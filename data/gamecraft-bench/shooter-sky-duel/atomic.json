@@ -1,0 +1,611 @@
+[
+  {
+    "requirement": "The game shall create the fantasy of piloting a nimble fighter through open sky and winning physics-driven dogfights. Success shall depend on controlling orientation and thrust while accounting for gravity, drag, momentum, altitude, and velocity; lining up weapon shots; surviving enemy attacks and hazards; and choosing aircraft parts whose handling, firepower, survivability, and weight tradeoffs suit the player's style.",
+    "atomic": [
+      "The game shall evoke piloting a nimble fighter in open sky.",
+      "The game shall evoke winning physics-driven dogfights.",
+      "Success shall depend on controlling aircraft orientation.",
+      "Success shall depend on controlling aircraft thrust.",
+      "Success shall require accounting for gravity, drag, momentum, altitude, and velocity.",
+      "Success shall depend on lining up weapon shots.",
+      "Success shall depend on surviving enemy attacks and hazards.",
+      "Success shall depend on choosing aircraft parts with handling, firepower, survivability, and weight tradeoffs suited to the player's style."
+    ]
+  },
+  {
+    "requirement": "On normal startup, the game shall display a styled hangar/title screen rather than entering combat directly. The screen shall show the title, the currently configured player aircraft, its equipped loadout, and a control that leads to sortie selection. [V1]",
+    "atomic": [
+      "On normal startup, the game shall display a styled hangar/title screen.",
+      "On normal startup, the game shall not enter combat directly.",
+      "The hangar/title screen shall show the title.",
+      "The hangar/title screen shall show the currently configured player aircraft.",
+      "The hangar/title screen shall show the player aircraft's equipped loadout.",
+      "The hangar/title screen shall provide a control that leads to sortie selection."
+    ]
+  },
+  {
+    "requirement": "The player shall be able to move from the hangar to sortie selection, launch a sortie, complete or fail combat, view a debrief, and return to the hangar or sortie-selection flow without restarting the executable. Screen transitions shall remain visually coherent. [V2]",
+    "atomic": [
+      "The player shall be able to move from the hangar to sortie selection.",
+      "The player shall be able to launch a sortie.",
+      "The player shall be able to complete combat.",
+      "The player shall be able to fail combat.",
+      "The player shall be able to view a debrief after combat.",
+      "The player shall be able to return to the hangar without restarting the executable.",
+      "The player shall be able to return to sortie selection without restarting the executable.",
+      "Screen transitions shall remain visually coherent."
+    ]
+  },
+  {
+    "requirement": "Sortie selection shall expose at least six playable sorties and indicate which sortie the player is selecting. [D1, V1]",
+    "atomic": [
+      "Sortie selection shall expose at least six playable sorties.",
+      "Sortie selection shall indicate which sortie the player is selecting."
+    ]
+  },
+  {
+    "requirement": "After each completed or failed sortie, a debrief screen shall report total score, enemies destroyed, firing accuracy, damage taken, and each newly unlocked part earned during that sortie. The debrief shall provide a way to continue the game flow. [D5, V2]",
+    "atomic": [
+      "A debrief screen shall be shown after each completed sortie.",
+      "A debrief screen shall be shown after each failed sortie.",
+      "The debrief shall report total score.",
+      "The debrief shall report enemies destroyed.",
+      "The debrief shall report firing accuracy.",
+      "The debrief shall report damage taken.",
+      "The debrief shall report each newly unlocked part earned during that sortie.",
+      "The debrief shall provide a way to continue the game flow."
+    ]
+  },
+  {
+    "requirement": "During a sortie, the player shall control the aircraft's rotation with left/right directional input, apply thrust with an input action, and fire the equipped weapon with an input action. The implemented bindings shall be discoverable in-game. [M1, M2]",
+    "atomic": [
+      "During a sortie, left/right directional input shall control aircraft rotation.",
+      "During a sortie, an input action shall apply thrust.",
+      "During a sortie, an input action shall fire the equipped weapon.",
+      "The implemented input bindings shall be discoverable in-game."
+    ]
+  },
+  {
+    "requirement": "The aircraft shall retain velocity and turn with inertia rather than changing position or direction instantaneously. Thrust shall accelerate it along its facing direction, gravity shall continuously accelerate it downward, and drag shall oppose its movement. [M1]",
+    "atomic": [
+      "The aircraft shall retain velocity.",
+      "The aircraft shall turn with inertia.",
+      "The aircraft shall not change position instantaneously.",
+      "The aircraft shall not change direction instantaneously.",
+      "Thrust shall accelerate the aircraft along its facing direction.",
+      "Gravity shall continuously accelerate the aircraft downward.",
+      "Drag shall oppose aircraft movement."
+    ]
+  },
+  {
+    "requirement": "Climbing shall consume kinetic energy and reduce speed, while diving shall increase speed. The player shall therefore be able to trade altitude and velocity through flight maneuvers. [M1]",
+    "atomic": [
+      "Climbing shall consume kinetic energy.",
+      "Climbing shall reduce speed.",
+      "Diving shall increase speed.",
+      "The player shall be able to trade altitude and velocity through flight maneuvers."
+    ]
+  },
+  {
+    "requirement": "The playable area shall use one consistent, clearly communicated boundary model: either aircraft wrap across specified edges or the world uses bounded edges. The player and enemies shall not become irretrievably lost outside the playable combat area.",
+    "atomic": [
+      "The playable area shall use one consistent boundary model.",
+      "The playable-area boundary model shall be clearly communicated.",
+      "The boundary model shall either wrap aircraft across specified edges or use bounded world edges.",
+      "The player shall not become irretrievably lost outside the playable combat area.",
+      "Enemies shall not become irretrievably lost outside the playable combat area."
+    ]
+  },
+  {
+    "requirement": "A low-energy or stalled flight state shall have a visible warning indicator and shall recover when the aircraft regains sufficient speed through thrust and/or diving. [V4]",
+    "atomic": [
+      "A low-energy flight state shall have a visible warning indicator.",
+      "A stalled flight state shall have a visible warning indicator.",
+      "A low-energy or stalled flight state shall recover when the aircraft regains sufficient speed through thrust and/or diving."
+    ]
+  },
+  {
+    "requirement": "Applying thrust shall produce visible exhaust, and changes in aircraft orientation shall be supported by a visible banking/turning animation. [V4, A3]",
+    "atomic": [
+      "Applying thrust shall produce visible exhaust.",
+      "Changes in aircraft orientation shall be supported by a visible banking or turning animation."
+    ]
+  },
+  {
+    "requirement": "Firing shall launch visible projectiles from the aircraft in its current facing direction. Projectiles shall travel through the world rather than resolving as instantaneous invisible hits. [M2]",
+    "atomic": [
+      "Firing shall launch visible projectiles from the aircraft.",
+      "Fired projectiles shall launch in the aircraft's current facing direction.",
+      "Projectiles shall travel through the world.",
+      "Projectile hits shall not resolve as instantaneous invisible hits."
+    ]
+  },
+  {
+    "requirement": "A projectile collision with an enemy or targetable boss component shall apply damage and produce visible hit feedback such as sparks. Destroyed enemies shall be removed from combat and produce a visible explosion sequence. [M2, V4]",
+    "atomic": [
+      "A projectile collision with an enemy shall apply damage.",
+      "A projectile collision with a targetable boss component shall apply damage.",
+      "A projectile collision with an enemy or targetable boss component shall produce visible hit feedback.",
+      "Destroyed enemies shall be removed from combat.",
+      "Destroyed enemies shall produce a visible explosion sequence."
+    ]
+  },
+  {
+    "requirement": "The equipped weapon option shall determine weapon behavior; available weapon options shall include meaningful alternatives such as spread fire or homing shots. [M3, D3]",
+    "atomic": [
+      "The equipped weapon option shall determine weapon behavior.",
+      "Available weapon options shall include meaningful behavior alternatives.",
+      "Available weapon options shall include spread fire or homing shots."
+    ]
+  },
+  {
+    "requirement": "The player aircraft shall have finite health. Enemy weapons, collisions, and applicable environmental hazards shall reduce health, and the HUD shall show the current health state. [M5, V3]",
+    "atomic": [
+      "The player aircraft shall have finite health.",
+      "Enemy weapons shall reduce player aircraft health.",
+      "Collisions shall reduce player aircraft health.",
+      "Applicable environmental hazards shall reduce player aircraft health.",
+      "The HUD shall show the current player aircraft health state."
+    ]
+  },
+  {
+    "requirement": "Damage shall have visible aircraft states. A damaged aircraft shall emit visible smoke or an equivalent persistent damage effect before destruction. [M5, V4]",
+    "atomic": [
+      "Damage shall have visible aircraft states.",
+      "A damaged aircraft shall emit visible smoke or an equivalent persistent damage effect before destruction."
+    ]
+  },
+  {
+    "requirement": "When health reaches zero, the aircraft shall enter a visible crash/destruction animation, player control shall cease as appropriate to that sequence, and the sortie shall end in failure before transitioning to a debrief. [M5, D5]",
+    "atomic": [
+      "When health reaches zero, the aircraft shall enter a visible crash or destruction animation.",
+      "When health reaches zero, player control shall cease as appropriate to the crash or destruction sequence.",
+      "When health reaches zero, the sortie shall end in failure.",
+      "After a zero-health failure, the game shall transition to a debrief."
+    ]
+  },
+  {
+    "requirement": "Combat shall maintain score, ammunition state, shots fired, shots hit, enemies destroyed, and damage taken so the HUD and debrief can display the required values. Accuracy shall be derived consistently from shots hit relative to shots fired, including a defined zero-shots-fired result. [D5, V3]",
+    "atomic": [
+      "Combat shall maintain score.",
+      "Combat shall maintain ammunition state.",
+      "Combat shall maintain shots fired.",
+      "Combat shall maintain shots hit.",
+      "Combat shall maintain enemies destroyed.",
+      "Combat shall maintain damage taken.",
+      "Maintained combat values shall be available to the HUD.",
+      "Maintained combat values shall be available to the debrief.",
+      "Accuracy shall be derived consistently from shots hit relative to shots fired.",
+      "Accuracy shall have a defined result when zero shots have been fired."
+    ]
+  },
+  {
+    "requirement": "Enemy aircraft shall enter combat in deliberate formations or encounter groups rather than appearing only as an undifferentiated stream.",
+    "atomic": [
+      "Enemy aircraft shall enter combat in deliberate formations or encounter groups.",
+      "Enemy aircraft shall not appear only as an undifferentiated stream."
+    ]
+  },
+  {
+    "requirement": "The game shall provide at least four visually distinct enemy aircraft types with distinct flight or combat behaviors: dive bombers that perform diving attacks, circling aces that maneuver around the player, heavy gunships that emphasize durability and heavy fire, and fast interceptors that emphasize speed. Their differences shall affect how the player engages them, not only their labels or appearance. [D2]",
+    "atomic": [
+      "The game shall provide at least four visually distinct enemy aircraft types.",
+      "The game shall provide dive bombers that perform diving attacks.",
+      "The game shall provide circling aces that maneuver around the player.",
+      "The game shall provide heavy gunships that emphasize durability and heavy fire.",
+      "The game shall provide fast interceptors that emphasize speed.",
+      "Enemy-type differences shall affect how the player engages each type.",
+      "Enemy-type differences shall not be limited to labels or appearance."
+    ]
+  },
+  {
+    "requirement": "Enemies shall move within the same physics-oriented aerial context as the player, visibly maneuvering through climbs, dives, and turns as appropriate to their behavior.",
+    "atomic": [
+      "Enemies shall move within the same physics-oriented aerial context as the player.",
+      "Enemies shall visibly maneuver through climbs as appropriate to their behavior.",
+      "Enemies shall visibly maneuver through dives as appropriate to their behavior.",
+      "Enemies shall visibly maneuver through turns as appropriate to their behavior."
+    ]
+  },
+  {
+    "requirement": "Each sortie shall define an objective and expose its current status on the HUD. Completing the objective shall end the sortie successfully; player destruction shall end it in failure. [D1, V3]",
+    "atomic": [
+      "Each sortie shall define an objective.",
+      "The HUD shall expose the current sortie-objective status.",
+      "Completing the objective shall end the sortie successfully.",
+      "Player destruction shall end the sortie in failure."
+    ]
+  },
+  {
+    "requirement": "The campaign shall contain at least six sorties with increasing challenge. Across the set, sorties shall differ in sky environment, enemy composition, and objective; they shall not differ solely by enemy count. [D1]",
+    "atomic": [
+      "The campaign shall contain at least six sorties.",
+      "Campaign sorties shall increase in challenge.",
+      "Campaign sorties shall differ in sky environment.",
+      "Campaign sorties shall differ in enemy composition.",
+      "Campaign sorties shall differ in objective.",
+      "Campaign sorties shall not differ solely by enemy count."
+    ]
+  },
+  {
+    "requirement": "The campaign shall include environmental hazards, including storms and flak towers. Hazards shall be identifiable before or while they threaten the player and shall have gameplay consequences such as damage or interference with flight.",
+    "atomic": [
+      "The campaign shall include environmental hazards.",
+      "The campaign shall include storms as environmental hazards.",
+      "The campaign shall include flak towers as environmental hazards.",
+      "Hazards shall be identifiable before or while they threaten the player.",
+      "Hazards shall have gameplay consequences, such as damage or interference with flight."
+    ]
+  },
+  {
+    "requirement": "At least one boss encounter shall feature a large aircraft with multiple independently presented turrets, targetable weak points, and at least two distinct attack phases. Phase changes shall alter its attack behavior or vulnerability, and defeating the boss shall require attacks on its weak points rather than merely depleting an undifferentiated large-enemy health bar. [D4]",
+    "atomic": [
+      "At least one boss encounter shall feature a large aircraft.",
+      "The boss aircraft shall have multiple independently presented turrets.",
+      "The boss aircraft shall have targetable weak points.",
+      "The boss encounter shall have at least two distinct attack phases.",
+      "Boss phase changes shall alter attack behavior or vulnerability.",
+      "Defeating the boss shall require attacks on its weak points.",
+      "Defeating the boss shall not be possible merely by depleting an undifferentiated large-enemy health bar."
+    ]
+  },
+  {
+    "requirement": "Destroying enemies and completing objectives shall award score. The game shall preserve the score needed for milestone progression across the hangar, sorties, and debriefs during the campaign.",
+    "atomic": [
+      "Destroying enemies shall award score.",
+      "Completing objectives shall award score.",
+      "The game shall preserve score needed for milestone progression across the hangar, sorties, and debriefs during the campaign."
+    ]
+  },
+  {
+    "requirement": "Reaching defined score milestones shall unlock new aircraft parts. A newly reached milestone shall unlock its part once, and the debrief shall identify newly unlocked parts. [M3, D5]",
+    "atomic": [
+      "Reaching defined score milestones shall unlock new aircraft parts.",
+      "A newly reached milestone shall unlock its part once.",
+      "The debrief shall identify newly unlocked parts."
+    ]
+  },
+  {
+    "requirement": "The hangar shall allow the player to inspect and equip unlocked parts in at least four categories: engine, wings, weapons, and armor. Each category shall contain multiple options. Locked options shall be visibly distinguishable and shall not be equippable before their milestone is reached. [M3, M4, D3]",
+    "atomic": [
+      "The hangar shall allow the player to inspect unlocked engine parts.",
+      "The hangar shall allow the player to equip unlocked engine parts.",
+      "The hangar shall allow the player to inspect unlocked wing parts.",
+      "The hangar shall allow the player to equip unlocked wing parts.",
+      "The hangar shall allow the player to inspect unlocked weapon parts.",
+      "The hangar shall allow the player to equip unlocked weapon parts.",
+      "The hangar shall allow the player to inspect unlocked armor parts.",
+      "The hangar shall allow the player to equip unlocked armor parts.",
+      "Each part category shall contain multiple options.",
+      "Locked part options shall be visibly distinguishable.",
+      "Locked part options shall not be equippable before their milestone is reached."
+    ]
+  },
+  {
+    "requirement": "Part choices shall have meaningful, visible performance tradeoffs: engines shall affect thrust, wings shall affect turning, weapons shall affect firing behavior or firepower, and armor shall increase survivability while adding weight. Multiple options shall not be statistically or behaviorally identical. [M3, M4, D3]",
+    "atomic": [
+      "Part choices shall have meaningful, visible performance tradeoffs.",
+      "Engine choices shall affect thrust.",
+      "Wing choices shall affect turning.",
+      "Weapon choices shall affect firing behavior or firepower.",
+      "Armor choices shall increase survivability.",
+      "Armor choices shall add weight.",
+      "Multiple part options shall not be statistically identical.",
+      "Multiple part options shall not be behaviorally identical."
+    ]
+  },
+  {
+    "requirement": "The hangar shall display the relevant aircraft statistics and update them immediately when an equipment selection changes. It shall also show weight and energy-related constraints or consequences so the player can understand how the loadout affects flight. [M4]",
+    "atomic": [
+      "The hangar shall display relevant aircraft statistics.",
+      "The hangar shall update displayed aircraft statistics immediately when an equipment selection changes.",
+      "The hangar shall show weight constraints or consequences.",
+      "The hangar shall show energy-related constraints or consequences.",
+      "The displayed constraints or consequences shall allow the player to understand how the loadout affects flight."
+    ]
+  },
+  {
+    "requirement": "Equipping a part shall visibly alter the displayed aircraft and its in-sortie appearance; category options shall use distinguishable authored visual components rather than being represented only by text or color changes. [M3, M4, D3]",
+    "atomic": [
+      "Equipping a part shall visibly alter the displayed aircraft.",
+      "Equipping a part shall visibly alter the aircraft's in-sortie appearance.",
+      "Category options shall use distinguishable authored visual components.",
+      "Category options shall not be represented only by text or color changes."
+    ]
+  },
+  {
+    "requirement": "The performance values shown in the hangar shall correspond to the behavior of the equipped loadout during the next sortie.",
+    "atomic": [
+      "Performance values shown in the hangar shall correspond to the equipped loadout's behavior during the next sortie."
+    ]
+  },
+  {
+    "requirement": "During combat, a readable, non-overlapping HUD shall display speed, altitude, health, ammunition, score, and current objective status. Information shall remain legible against every sortie environment. [V3]",
+    "atomic": [
+      "During combat, the HUD shall display speed.",
+      "During combat, the HUD shall display altitude.",
+      "During combat, the HUD shall display health.",
+      "During combat, the HUD shall display ammunition.",
+      "During combat, the HUD shall display score.",
+      "During combat, the HUD shall display current objective status.",
+      "The combat HUD shall be readable.",
+      "Combat-HUD elements shall not overlap.",
+      "Combat-HUD information shall remain legible against every sortie environment."
+    ]
+  },
+  {
+    "requirement": "The speed and altitude displays shall update from the aircraft's live flight state, health and ammunition shall update when consumed or changed, score shall update when earned, and objective status shall update as objective progress changes. [V3]",
+    "atomic": [
+      "The speed display shall update from the aircraft's live flight state.",
+      "The altitude display shall update from the aircraft's live flight state.",
+      "The health display shall update when health is changed.",
+      "The ammunition display shall update when ammunition is consumed or changed.",
+      "The score display shall update when score is earned.",
+      "The objective-status display shall update as objective progress changes."
+    ]
+  },
+  {
+    "requirement": "Player thrust, weapon fire, projectile impacts, enemy destruction, player damage, and stalls shall each produce distinct visible feedback. Required feedback includes exhaust, sparks, explosion animation, damage smoke, and a stall warning. [V4]",
+    "atomic": [
+      "Player thrust shall produce distinct visible feedback.",
+      "Weapon fire shall produce distinct visible feedback.",
+      "Projectile impacts shall produce distinct visible feedback.",
+      "Enemy destruction shall produce distinct visible feedback.",
+      "Player damage shall produce distinct visible feedback.",
+      "Stalls shall produce distinct visible feedback.",
+      "Required feedback shall include exhaust.",
+      "Required feedback shall include sparks.",
+      "Required feedback shall include explosion animation.",
+      "Required feedback shall include damage smoke.",
+      "Required feedback shall include a stall warning."
+    ]
+  },
+  {
+    "requirement": "Hangar, menus, HUD, aircraft, and sky environments shall share a coherent aviation-themed art direction and palette. Placeholder art, mismatched styles, and raw default Godot controls shall not dominate the presentation. [A1]",
+    "atomic": [
+      "Hangar, menus, HUD, aircraft, and sky environments shall share a coherent aviation-themed art direction.",
+      "Hangar, menus, HUD, aircraft, and sky environments shall share a coherent aviation-themed palette.",
+      "Placeholder art shall not dominate the presentation.",
+      "Mismatched styles shall not dominate the presentation.",
+      "Raw default Godot controls shall not dominate the presentation."
+    ]
+  },
+  {
+    "requirement": "Primary visual elements—including the player aircraft, each enemy type, projectiles, clouds, hazards, bosses, and environmental scenery—shall use authored sprite or illustrated assets with distinct designs. Solid-color rectangles, untextured geometry, programmatic shapes, or text labels alone shall not serve as their final representation. [M1–M5, D1–D4, A2]",
+    "atomic": [
+      "The player aircraft shall use an authored sprite or illustrated asset with a distinct design.",
+      "Each enemy type shall use an authored sprite or illustrated asset with a distinct design.",
+      "Projectiles shall use authored sprite or illustrated assets with distinct designs.",
+      "Clouds shall use authored sprite or illustrated assets with distinct designs.",
+      "Hazards shall use authored sprite or illustrated assets with distinct designs.",
+      "Bosses shall use authored sprite or illustrated assets with distinct designs.",
+      "Environmental scenery shall use authored sprite or illustrated assets with distinct designs.",
+      "Solid-color rectangles, untextured geometry, programmatic shapes, or text labels alone shall not serve as the final representation of primary visual elements."
+    ]
+  },
+  {
+    "requirement": "Different sortie environments shall use visibly different authored scenery or illustrated elements, not only palette swaps or environment-name labels. Enemy types and part variants shall likewise have real asset differences. [D1–D3]",
+    "atomic": [
+      "Different sortie environments shall use visibly different authored scenery or illustrated elements.",
+      "Different sortie environments shall not differ only by palette swaps or environment-name labels.",
+      "Enemy types shall have real asset differences.",
+      "Part variants shall have real asset differences."
+    ]
+  },
+  {
+    "requirement": "The sky shall include animated visual life: aircraft banking, exhaust trails, multi-frame or visibly staged explosions, persistent damage smoke, and layered cloud parallax. [A3]",
+    "atomic": [
+      "The sky shall include animated aircraft banking.",
+      "The sky shall include exhaust trails.",
+      "The sky shall include multi-frame or visibly staged explosions.",
+      "The sky shall include persistent damage smoke.",
+      "The sky shall include layered cloud parallax."
+    ]
+  },
+  {
+    "requirement": "UI controls and data panels shall use styled aviation-themed widgets, framed panels, instrument imagery, and/or a consistent custom font treatment. No required screen shall fall back to an entirely raw default Label/Button presentation. [V1–V4, A4]",
+    "atomic": [
+      "UI controls and data panels shall use styled aviation-themed widgets, framed panels, instrument imagery, or a consistent custom font treatment.",
+      "No required screen shall use an entirely raw default Label or Button presentation."
+    ]
+  },
+  {
+    "requirement": "Starting or restarting a sortie shall initialize combat-only state consistently, including player health, ammunition, objective progress, transient enemies, projectiles, and effects, while retaining campaign score, unlocks, and the equipped loadout.",
+    "atomic": [
+      "Starting a sortie shall initialize player health consistently.",
+      "Restarting a sortie shall initialize player health consistently.",
+      "Starting or restarting a sortie shall initialize ammunition, objective progress, transient enemies, projectiles, and effects consistently.",
+      "Starting or restarting a sortie shall retain campaign score.",
+      "Starting or restarting a sortie shall retain unlocks.",
+      "Starting or restarting a sortie shall retain the equipped loadout."
+    ]
+  },
+  {
+    "requirement": "A sortie shall resolve only once. Success and player destruction shall not generate duplicate score awards, unlocks, or debrief transitions.",
+    "atomic": [
+      "A sortie shall resolve only once.",
+      "Success shall not generate duplicate score awards.",
+      "Success shall not generate duplicate unlocks.",
+      "Success shall not generate duplicate debrief transitions.",
+      "Player destruction shall not generate duplicate score awards.",
+      "Player destruction shall not generate duplicate unlocks.",
+      "Player destruction shall not generate duplicate debrief transitions."
+    ]
+  },
+  {
+    "requirement": "Projectiles, destroyed actors, and expired effects shall be removed when no longer needed so repeated combat does not accumulate inactive objects.",
+    "atomic": [
+      "Projectiles shall be removed when no longer needed.",
+      "Destroyed actors shall be removed when no longer needed.",
+      "Expired effects shall be removed when no longer needed.",
+      "Repeated combat shall not accumulate inactive objects."
+    ]
+  },
+  {
+    "requirement": "Every required screen and combat state shall remain usable at the project's configured window size, with no required control or HUD element clipped or hidden behind another element.",
+    "atomic": [
+      "Every required screen shall remain usable at the project's configured window size.",
+      "Every combat state shall remain usable at the project's configured window size.",
+      "No required control shall be clipped or hidden behind another element.",
+      "No required HUD element shall be clipped or hidden behind another element."
+    ]
+  },
+  {
+    "requirement": "Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and produces no fatal errors. [BUILD]",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "Normal startup displays a styled aviation hangar/title screen containing the current plane/loadout and a sortie-selection control; it does not start directly in combat. [V1]",
+    "atomic": [
+      "Normal startup shall display a styled aviation hangar/title screen.",
+      "The startup hangar/title screen shall contain the current plane or loadout.",
+      "The startup hangar/title screen shall contain a sortie-selection control.",
+      "Normal startup shall not start directly in combat."
+    ]
+  },
+  {
+    "requirement": "In a sortie, observable flight demonstrates retained momentum, thrust acceleration, gravity, drag, inertial turning, speed loss while climbing, and speed gain while diving. [M1]",
+    "atomic": [
+      "In a sortie, observable flight shall demonstrate retained momentum.",
+      "In a sortie, observable flight shall demonstrate thrust acceleration.",
+      "In a sortie, observable flight shall demonstrate gravity.",
+      "In a sortie, observable flight shall demonstrate drag.",
+      "In a sortie, observable flight shall demonstrate inertial turning.",
+      "In a sortie, observable flight shall demonstrate speed loss while climbing.",
+      "In a sortie, observable flight shall demonstrate speed gain while diving."
+    ]
+  },
+  {
+    "requirement": "The player can rotate, thrust, and fire; visible projectiles travel in the facing direction, hits visibly affect enemies, and destroyed enemies explode and award score. [M2, V4]",
+    "atomic": [
+      "The player shall be able to rotate.",
+      "The player shall be able to apply thrust.",
+      "The player shall be able to fire.",
+      "Visible projectiles shall travel in the facing direction.",
+      "Hits shall visibly affect enemies.",
+      "Destroyed enemies shall explode.",
+      "Destroyed enemies shall award score."
+    ]
+  },
+  {
+    "requirement": "The player takes visible damage, enters a damaged/smoking state, and at zero health visibly crashes; the sortie then fails and reaches the debrief. [M5]",
+    "atomic": [
+      "The player shall take visible damage.",
+      "The player shall enter a damaged or smoking state.",
+      "At zero health, the player shall visibly crash.",
+      "After the zero-health crash, the sortie shall fail.",
+      "After the sortie fails, the game shall reach the debrief."
+    ]
+  },
+  {
+    "requirement": "The hangar offers multiple options in each of engine, wings, weapons, and armor; selecting unlocked options visibly changes the aircraft and displayed statistics, including meaningful weight/energy consequences, and the chosen performance changes apply in combat. [M3, M4, D3]",
+    "atomic": [
+      "The hangar shall offer multiple engine options.",
+      "The hangar shall offer multiple wing options.",
+      "The hangar shall offer multiple weapon options.",
+      "The hangar shall offer multiple armor options.",
+      "Selecting an unlocked option shall visibly change the aircraft.",
+      "Selecting an unlocked option shall visibly change displayed statistics.",
+      "Displayed statistics shall include meaningful weight or energy consequences.",
+      "Chosen performance changes shall apply in combat."
+    ]
+  },
+  {
+    "requirement": "Earning enough score crosses defined milestones, unlocks previously locked parts, reports them on the debrief, and permits them to be equipped afterward. [M3, D5]",
+    "atomic": [
+      "Earning enough score shall cross defined milestones.",
+      "Crossing defined score milestones shall unlock previously locked parts.",
+      "The debrief shall report parts unlocked by score milestones.",
+      "Parts unlocked by score milestones shall be equippable afterward."
+    ]
+  },
+  {
+    "requirement": "At least six selectable and playable sorties differ in authored sky scenery, enemy compositions, and objectives, increase in challenge, and collectively include storms and flak towers. [D1]",
+    "atomic": [
+      "At least six sorties shall be selectable.",
+      "At least six sorties shall be playable.",
+      "The sorties shall differ in authored sky scenery.",
+      "The sorties shall differ in enemy compositions.",
+      "The sorties shall differ in objectives.",
+      "The sorties shall increase in challenge.",
+      "The sorties shall collectively include storms.",
+      "The sorties shall collectively include flak towers."
+    ]
+  },
+  {
+    "requirement": "Dive bombers, circling aces, heavy gunships, and fast interceptors are each visibly distinct and exhibit their specified different behaviors in combat. [D2]",
+    "atomic": [
+      "Dive bombers shall be visibly distinct and exhibit their specified combat behavior.",
+      "Circling aces shall be visibly distinct and exhibit their specified combat behavior.",
+      "Heavy gunships shall be visibly distinct and exhibit their specified combat behavior.",
+      "Fast interceptors shall be visibly distinct and exhibit their specified combat behavior."
+    ]
+  },
+  {
+    "requirement": "A boss encounter presents a large aircraft with multiple turrets, targetable weak points, and at least two observably different attack phases; defeating it requires targeting weak points. [D4]",
+    "atomic": [
+      "A boss encounter shall present a large aircraft.",
+      "The boss aircraft shall have multiple turrets.",
+      "The boss aircraft shall have targetable weak points.",
+      "The boss encounter shall have at least two observably different attack phases.",
+      "Defeating the boss shall require targeting weak points."
+    ]
+  },
+  {
+    "requirement": "The combat HUD simultaneously and legibly shows live speed, altitude, health, ammunition, score, and objective status without overlap. [V3]",
+    "atomic": [
+      "The combat HUD shall simultaneously show live speed.",
+      "The combat HUD shall simultaneously show altitude.",
+      "The combat HUD shall simultaneously show health.",
+      "The combat HUD shall simultaneously show ammunition.",
+      "The combat HUD shall simultaneously show score.",
+      "The combat HUD shall simultaneously show objective status.",
+      "The combat HUD shall show information legibly.",
+      "Combat-HUD elements shall not overlap."
+    ]
+  },
+  {
+    "requirement": "Completing or failing a sortie displays a debrief with score, enemies destroyed, accuracy, damage taken, and new unlocks, and the player can continue to the hangar or sortie flow without restarting the game. [D5, V2]",
+    "atomic": [
+      "Completing a sortie shall display a debrief.",
+      "Failing a sortie shall display a debrief.",
+      "The debrief shall display score.",
+      "The debrief shall display enemies destroyed.",
+      "The debrief shall display accuracy.",
+      "The debrief shall display damage taken.",
+      "The debrief shall display new unlocks.",
+      "The player shall be able to continue from the debrief to the hangar without restarting the game.",
+      "The player shall be able to continue from the debrief to sortie flow without restarting the game."
+    ]
+  },
+  {
+    "requirement": "Thrust exhaust, banking, hit sparks, explosions, damage smoke, stall warnings, and cloud parallax are visibly present and animated. [V4, A3]",
+    "atomic": [
+      "Thrust exhaust shall be visibly present and animated.",
+      "Banking shall be visibly present and animated.",
+      "Hit sparks shall be visibly present and animated.",
+      "Explosions shall be visibly present and animated.",
+      "Damage smoke shall be visibly present and animated.",
+      "Stall warnings shall be visibly present and animated.",
+      "Cloud parallax shall be visibly present and animated."
+    ]
+  },
+  {
+    "requirement": "The hangar, all six or more environments, player plane, distinct enemy types, projectiles, hazards, boss, HUD, and menus use coherent authored sprite/illustrated assets and styled UI; required functionality is not represented solely by default widgets, plain text, solid fills, or untextured programmatic shapes. [A1, A2, A4]",
+    "atomic": [
+      "The hangar shall use coherent authored sprite or illustrated assets and styled UI.",
+      "All six or more environments shall use coherent authored sprite or illustrated assets and styled UI.",
+      "The player plane shall use coherent authored sprite or illustrated assets and styled UI.",
+      "Distinct enemy types shall use coherent authored sprite or illustrated assets and styled UI.",
+      "Projectiles shall use coherent authored sprite or illustrated assets and styled UI.",
+      "Hazards shall use coherent authored sprite or illustrated assets and styled UI.",
+      "The boss shall use coherent authored sprite or illustrated assets and styled UI.",
+      "The HUD shall use coherent authored sprite or illustrated assets and styled UI.",
+      "Menus shall use coherent authored sprite or illustrated assets and styled UI.",
+      "Required functionality shall not be represented solely by default widgets, plain text, solid fills, or untextured programmatic shapes."
+    ]
+  }
+]

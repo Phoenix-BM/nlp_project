@@ -1,0 +1,552 @@
+[
+  {
+    "requirement": "Magnet Dash is a complete, shippable 2D platformer micro-game for Godot 4. The player controls a magnetized robot through industrial chambers by attracting toward and repelling away from designated metal surfaces. Traversal centers on building, preserving, and redirecting momentum through chained magnetic moves rather than relying on conventional jumping.",
+    "atomic": [
+      "Magnet Dash is a complete, shippable 2D platformer micro-game for Godot 4.",
+      "The player controls a magnetized robot through industrial chambers by attracting toward and repelling away from designated metal surfaces.",
+      "Traversal centers on building, preserving, and redirecting momentum through chained magnetic moves rather than relying on conventional jumping."
+    ]
+  },
+  {
+    "requirement": "The game contains three visually distinct zones. Each zone contains ten traversal levels followed by a boss encounter, for 30 traversal levels and three bosses in total. Levels introduce increasingly complex arrangements of anchors, gaps, shafts, moving elements, collectibles, and magnetic hazards. Bosses require the same magnetic abilities to be used offensively. The complete player flow is title screen, zone selection, level play, level results, zone boss, boss results, and unlocking the next zone.",
+    "atomic": [
+      "The game contains three visually distinct zones.",
+      "Each zone contains ten traversal levels followed by a boss encounter, for 30 traversal levels and three bosses in total.",
+      "Levels introduce increasingly complex arrangements of anchors, gaps, shafts, moving elements, collectibles, and magnetic hazards.",
+      "Bosses require the same magnetic abilities to be used offensively.",
+      "The complete player flow is title screen, zone selection, level play, level results, zone boss, boss results, and unlocking the next zone."
+    ]
+  },
+  {
+    "requirement": "The game shall deliver a short but polished platforming experience built around controlled magnetic chaos. Players must learn when to hold attract, when to release into free flight, and when to repel to launch or redirect the robot. Success comes from reading the environment, chaining moves fluently, avoiding hazards, collecting optional rewards on skill routes, and applying the mechanics offensively during boss fights.",
+    "atomic": [
+      "The game shall deliver a short but polished platforming experience built around controlled magnetic chaos.",
+      "Players must learn when to hold attract, when to release into free flight, and when to repel to launch or redirect the robot.",
+      "Success comes from reading the environment, chaining moves fluently, avoiding hazards, collecting optional rewards on skill routes, and applying the mechanics offensively during boss fights."
+    ]
+  },
+  {
+    "requirement": "The game shall be implemented as a Godot 4 project that launches successfully from its project directory without fatal errors.",
+    "atomic": [
+      "The game shall be implemented as a Godot 4 project that launches successfully from its project directory without fatal errors."
+    ]
+  },
+  {
+    "requirement": "The game shall present a coherent industrial science-fiction art direction across the robot, environments, bosses, title screen, menus, HUD, magnetic effects, and results screens.",
+    "atomic": [
+      "The game shall present a coherent industrial science-fiction art direction across the robot, environments, bosses, title screen, menus, HUD, magnetic effects, and results screens."
+    ]
+  },
+  {
+    "requirement": "Gameplay and interface composition shall be readable at 1280x720. The player, metal surfaces, non-metal terrain, hazards, collectibles, bosses, projectiles, and active magnetic effects shall remain visually distinguishable during movement.",
+    "atomic": [
+      "Gameplay and interface composition shall be readable at 1280x720.",
+      "The player, metal surfaces, non-metal terrain, hazards, collectibles, bosses, projectiles, and active magnetic effects shall remain visually distinguishable during movement."
+    ]
+  },
+  {
+    "requirement": "Major visual content shall use authored sprite, tile, illustrated, or equivalent textured assets. Plain solid-color geometry and default Godot widgets shall not be the primary representation of environments, characters, hazards, effects, or interface chrome.",
+    "atomic": [
+      "Major visual content shall use authored sprite, tile, illustrated, or equivalent textured assets.",
+      "Plain solid-color geometry and default Godot widgets shall not be the primary representation of environments, characters, hazards, effects, or interface chrome."
+    ]
+  },
+  {
+    "requirement": "All interactive menus shall support a consistent selection and confirmation scheme, display the current selection, and provide a route back to the preceding screen where applicable.",
+    "atomic": [
+      "All interactive menus shall support a consistent selection and confirmation scheme, display the current selection, and provide a route back to the preceding screen where applicable."
+    ]
+  },
+  {
+    "requirement": "On launch, the game shall show a styled title screen rather than entering gameplay directly.",
+    "atomic": [
+      "On launch, the game shall show a styled title screen rather than entering gameplay directly."
+    ]
+  },
+  {
+    "requirement": "The title screen shall display the name **Magnet Dash** and an authored scene of the robot suspended between two magnets.",
+    "atomic": [
+      "The title screen shall display the name **Magnet Dash** and an authored scene of the robot suspended between two magnets."
+    ]
+  },
+  {
+    "requirement": "Starting the game shall open the zone-select screen.",
+    "atomic": [
+      "Starting the game shall open the zone-select screen."
+    ]
+  },
+  {
+    "requirement": "The zone-select screen shall show all three zones, the ten traversal levels belonging to each zone, and the boss encounter at the end of each zone.",
+    "atomic": [
+      "The zone-select screen shall show all three zones, the ten traversal levels belonging to each zone, and the boss encounter at the end of each zone."
+    ]
+  },
+  {
+    "requirement": "The zone-select screen shall show completion progress for each zone, including which levels and boss have been completed. Locked zones and encounters shall be visibly distinct from selectable ones.",
+    "atomic": [
+      "The zone-select screen shall show completion progress for each zone, including which levels and boss have been completed.",
+      "Locked zones and encounters shall be visibly distinct from selectable ones."
+    ]
+  },
+  {
+    "requirement": "Zone 1 shall be available on a new save. Zones 2 and 3 shall initially be locked. Defeating Zone 1's boss shall unlock Zone 2, and defeating Zone 2's boss shall unlock Zone 3.",
+    "atomic": [
+      "Zone 1 shall be available on a new save.",
+      "Zones 2 and 3 shall initially be locked.",
+      "Defeating Zone 1's boss shall unlock Zone 2, and defeating Zone 2's boss shall unlock Zone 3."
+    ]
+  },
+  {
+    "requirement": "The game shall preserve progression while running so the player can move from title screen through zone selection, levels, bosses, and later zones without restarting the application.",
+    "atomic": [
+      "The game shall preserve progression while running so the player can move from title screen through zone selection, levels, bosses, and later zones without restarting the application."
+    ]
+  },
+  {
+    "requirement": "The player shall control a magnetized robot capable of ordinary grounded movement and free flight under momentum. Ordinary movement or jumping alone shall not be sufficient to complete magnetic traversal levels.",
+    "atomic": [
+      "The player shall control a magnetized robot capable of ordinary grounded movement and free flight under momentum.",
+      "Ordinary movement or jumping alone shall not be sufficient to complete magnetic traversal levels."
+    ]
+  },
+  {
+    "requirement": "Metal surfaces shall act as magnetic anchors for both attract and repel. Non-metal surfaces shall provide ordinary collision but shall never be selected as magnetic anchors or respond to magnetic abilities.",
+    "atomic": [
+      "Metal surfaces shall act as magnetic anchors for both attract and repel.",
+      "Non-metal surfaces shall provide ordinary collision but shall never be selected as magnetic anchors or respond to magnetic abilities."
+    ]
+  },
+  {
+    "requirement": "Metal anchors shall use a distinct authored material treatment and shall glow or pulse to communicate magnetic interactability. An anchor in usable range or currently targeted shall receive stronger visual emphasis than inactive metal.",
+    "atomic": [
+      "Metal anchors shall use a distinct authored material treatment and shall glow or pulse to communicate magnetic interactability.",
+      "An anchor in usable range or currently targeted shall receive stronger visual emphasis than inactive metal."
+    ]
+  },
+  {
+    "requirement": "When more than one usable metal anchor is present, magnetic targeting shall select the nearest eligible anchor to the robot. The selected anchor shall update as distances and eligibility change.",
+    "atomic": [
+      "When more than one usable metal anchor is present, magnetic targeting shall select the nearest eligible anchor to the robot.",
+      "The selected anchor shall update as distances and eligibility change."
+    ]
+  },
+  {
+    "requirement": "Magnetic abilities shall have a defined usable range. Activating an ability with no eligible anchor in range shall apply no magnetic force and shall provide clear unavailable feedback without corrupting the robot's existing velocity.",
+    "atomic": [
+      "Magnetic abilities shall have a defined usable range.",
+      "Activating an ability with no eligible anchor in range shall apply no magnetic force and shall provide clear unavailable feedback without corrupting the robot's existing velocity."
+    ]
+  },
+  {
+    "requirement": "Holding the attract input while an eligible anchor is in range shall continuously accelerate the robot toward the nearest anchor.",
+    "atomic": [
+      "Holding the attract input while an eligible anchor is in range shall continuously accelerate the robot toward the nearest anchor."
+    ]
+  },
+  {
+    "requirement": "Attraction shall become stronger as the robot approaches the anchor, producing a noticeable build-up of speed rather than moving the robot at a fixed speed or teleporting it.",
+    "atomic": [
+      "Attraction shall become stronger as the robot approaches the anchor, producing a noticeable build-up of speed rather than moving the robot at a fixed speed or teleporting it."
+    ]
+  },
+  {
+    "requirement": "While attract is active, a visible energy stream, particle trail, or trajectory connection shall extend between the robot and the selected anchor.",
+    "atomic": [
+      "While attract is active, a visible energy stream, particle trail, or trajectory connection shall extend between the robot and the selected anchor."
+    ]
+  },
+  {
+    "requirement": "Releasing attract shall stop adding attraction force but shall preserve the robot's current velocity, converting the accumulated pull into ballistic free flight.",
+    "atomic": [
+      "Releasing attract shall stop adding attraction force but shall preserve the robot's current velocity, converting the accumulated pull into ballistic free flight."
+    ]
+  },
+  {
+    "requirement": "Attract shall support swinging or slingshot movement: the player must be able to release with a velocity that carries the robot across gaps or toward another anchor.",
+    "atomic": [
+      "Attract shall support swinging or slingshot movement: the player must be able to release with a velocity that carries the robot across gaps or toward another anchor."
+    ]
+  },
+  {
+    "requirement": "Pressing the repel input while an eligible anchor is in range shall apply an immediate, high-force impulse directly away from the selected anchor.",
+    "atomic": [
+      "Pressing the repel input while an eligible anchor is in range shall apply an immediate, high-force impulse directly away from the selected anchor."
+    ]
+  },
+  {
+    "requirement": "Repel strength shall be sufficient to cross designed gaps and ascend designed vertical shafts.",
+    "atomic": [
+      "Repel strength shall be sufficient to cross designed gaps and ascend designed vertical shafts."
+    ]
+  },
+  {
+    "requirement": "A repel activation shall produce an authored shockwave or burst effect centered on the interaction and shall clearly show the direction of launch.",
+    "atomic": [
+      "A repel activation shall produce an authored shockwave or burst effect centered on the interaction and shall clearly show the direction of launch."
+    ]
+  },
+  {
+    "requirement": "Repel shall not activate from non-metal terrain or from an anchor outside usable range.",
+    "atomic": [
+      "Repel shall not activate from non-metal terrain or from an anchor outside usable range."
+    ]
+  },
+  {
+    "requirement": "Level layouts shall require players to chain magnetic actions, including attracting toward an anchor, releasing into free flight, catching another anchor, and repelling from a surface.",
+    "atomic": [
+      "Level layouts shall require players to chain magnetic actions, including attracting toward an anchor, releasing into free flight, catching another anchor, and repelling from a surface."
+    ]
+  },
+  {
+    "requirement": "Critical routes shall include gaps, shafts, or obstacles that cannot be cleared through ordinary movement alone; completing them shall require momentum generated by attract, repel, or both.",
+    "atomic": [
+      "Critical routes shall include gaps, shafts, or obstacles that cannot be cleared through ordinary movement alone; completing them shall require momentum generated by attract, repel, or both."
+    ]
+  },
+  {
+    "requirement": "The game shall track a momentum chain while the player links magnetic moves without losing traversal flow. Sustained chains shall produce visible speed trails or equivalent authored motion feedback.",
+    "atomic": [
+      "The game shall track a momentum chain while the player links magnetic moves without losing traversal flow.",
+      "Sustained chains shall produce visible speed trails or equivalent authored motion feedback."
+    ]
+  },
+  {
+    "requirement": "A chain shall end under explicit conditions such as coming to rest, remaining grounded without a magnetic action beyond the chain window, taking damage, or dying.",
+    "atomic": [
+      "A chain shall end under explicit conditions such as coming to rest, remaining grounded without a magnetic action beyond the chain window, taking damage, or dying."
+    ]
+  },
+  {
+    "requirement": "Falling outside the playable area or receiving lethal damage shall restart the current encounter from its defined start or latest checkpoint and reset the active momentum chain.",
+    "atomic": [
+      "Falling outside the playable area or receiving lethal damage shall restart the current encounter from its defined start or latest checkpoint and reset the active momentum chain."
+    ]
+  },
+  {
+    "requirement": "Reaching the level exit shall stop the timer, record the completion data, and open the level-completion screen.",
+    "atomic": [
+      "Reaching the level exit shall stop the timer, record the completion data, and open the level-completion screen."
+    ]
+  },
+  {
+    "requirement": "The game shall provide exactly three zones with ten traversal levels in each zone. Levels within a zone shall share a recognizable theme while using meaningfully different layouts, anchor arrangements, hazards, and traversal sequences.",
+    "atomic": [
+      "The game shall provide exactly three zones with ten traversal levels in each zone.",
+      "Levels within a zone shall share a recognizable theme while using meaningfully different layouts, anchor arrangements, hazards, and traversal sequences."
+    ]
+  },
+  {
+    "requirement": "Each zone shall use distinct authored environment art rather than differing only through labels or color swaps. Backgrounds, terrain tiles, metal surfaces, and thematic set dressing shall visibly identify the current zone.",
+    "atomic": [
+      "Each zone shall use distinct authored environment art rather than differing only through labels or color swaps.",
+      "Backgrounds, terrain tiles, metal surfaces, and thematic set dressing shall visibly identify the current zone."
+    ]
+  },
+  {
+    "requirement": "Complexity shall escalate across the three zones. Each later zone shall introduce a new level element or new combinations of established hazards and magnetic traversal demands.",
+    "atomic": [
+      "Complexity shall escalate across the three zones.",
+      "Each later zone shall introduce a new level element or new combinations of established hazards and magnetic traversal demands."
+    ]
+  },
+  {
+    "requirement": "Anchor placement shall vary across levels and include traversal patterns such as horizontal gap crossing, vertical shaft ascent, swings around obstacles, mid-flight anchor changes, and repel redirects.",
+    "atomic": [
+      "Anchor placement shall vary across levels and include traversal patterns such as horizontal gap crossing, vertical shaft ascent, swings around obstacles, mid-flight anchor changes, and repel redirects."
+    ]
+  },
+  {
+    "requirement": "Each zone shall culminate in a dedicated boss arena after its tenth traversal level.",
+    "atomic": [
+      "Each zone shall culminate in a dedicated boss arena after its tenth traversal level."
+    ]
+  },
+  {
+    "requirement": "The game shall include all four magnetic-theme hazard or level-element types below across its levels:",
+    "atomic": [
+      "The game shall include all four magnetic-theme hazard or level-element types below across its levels:"
+    ]
+  },
+  {
+    "requirement": "**Electric fields:** visually energized regions that damage the robot on contact.",
+    "atomic": [
+      "**Electric fields:** visually energized regions that damage the robot on contact."
+    ]
+  },
+  {
+    "requirement": "**Crushers:** mechanical obstacles that close or strike when the robot approaches their metal trigger area and damage the robot on contact.",
+    "atomic": [
+      "**Crushers:** mechanical obstacles that close or strike when the robot approaches their metal trigger area and damage the robot on contact."
+    ]
+  },
+  {
+    "requirement": "**Moving metal platforms:** platforms whose movement changes the location of a usable magnetic anchor over time.",
+    "atomic": [
+      "**Moving metal platforms:** platforms whose movement changes the location of a usable magnetic anchor over time."
+    ]
+  },
+  {
+    "requirement": "**Demagnetized zones:** clearly bounded regions in which attract and repel cannot activate until the robot leaves the region.",
+    "atomic": [
+      "**Demagnetized zones:** clearly bounded regions in which attract and repel cannot activate until the robot leaves the region."
+    ]
+  },
+  {
+    "requirement": "Each hazard type shall have distinct authored visuals and readable active-state feedback. Hazards shall not rely solely on text or a color change to communicate their identity.",
+    "atomic": [
+      "Each hazard type shall have distinct authored visuals and readable active-state feedback.",
+      "Hazards shall not rely solely on text or a color change to communicate their identity."
+    ]
+  },
+  {
+    "requirement": "Hazard placement shall interact with magnetic movement, requiring timing, route choice, or velocity control rather than functioning only as decoration.",
+    "atomic": [
+      "Hazard placement shall interact with magnetic movement, requiring timing, route choice, or velocity control rather than functioning only as decoration."
+    ]
+  },
+  {
+    "requirement": "Contact with a damaging hazard shall produce visible and audible impact feedback, then apply the game's damage or restart rule. The robot shall not repeatedly take uncontrolled damage every frame while a temporary recovery state is active.",
+    "atomic": [
+      "Contact with a damaging hazard shall produce visible and audible impact feedback, then apply the game's damage or restart rule.",
+      "The robot shall not repeatedly take uncontrolled damage every frame while a temporary recovery state is active."
+    ]
+  },
+  {
+    "requirement": "In a demagnetized zone, attempted magnetic input shall provide unavailable feedback and apply no magnetic force. Existing physical momentum shall continue normally.",
+    "atomic": [
+      "In a demagnetized zone, attempted magnetic input shall provide unavailable feedback and apply no magnetic force.",
+      "Existing physical momentum shall continue normally."
+    ]
+  },
+  {
+    "requirement": "Traversal levels shall contain optional collectibles represented with authored game art.",
+    "atomic": [
+      "Traversal levels shall contain optional collectibles represented with authored game art."
+    ]
+  },
+  {
+    "requirement": "At least one collectible route per level shall require a more skillful attract/repel sequence than the direct completion route, such as preserving high momentum, releasing at a precise point, changing anchors in flight, or using a repel redirect.",
+    "atomic": [
+      "At least one collectible route per level shall require a more skillful attract/repel sequence than the direct completion route, such as preserving high momentum, releasing at a precise point, changing anchors in flight, or using a repel redirect."
+    ]
+  },
+  {
+    "requirement": "Collectibles shall not all be placed directly on the mandatory or ordinary walking path.",
+    "atomic": [
+      "Collectibles shall not all be placed directly on the mandatory or ordinary walking path."
+    ]
+  },
+  {
+    "requirement": "The game shall track collectibles obtained in the current level and the total available in that level.",
+    "atomic": [
+      "The game shall track collectibles obtained in the current level and the total available in that level."
+    ]
+  },
+  {
+    "requirement": "The game shall calculate a style rating for each completed level from observable momentum performance, including the quality or continuity of magnetic chains and the collectibles gathered.",
+    "atomic": [
+      "The game shall calculate a style rating for each completed level from observable momentum performance, including the quality or continuity of magnetic chains and the collectibles gathered."
+    ]
+  },
+  {
+    "requirement": "The style system shall use a defined ordered rating scale displayed consistently in gameplay results. Better sustained chains and more collected items shall never reduce the awarded rating.",
+    "atomic": [
+      "The style system shall use a defined ordered rating scale displayed consistently in gameplay results.",
+      "Better sustained chains and more collected items shall never reduce the awarded rating."
+    ]
+  },
+  {
+    "requirement": "The game shall contain one boss at the end of each zone, for three boss encounters total. Every boss fight shall take place in a dedicated arena containing usable metal anchors.",
+    "atomic": [
+      "The game shall contain one boss at the end of each zone, for three boss encounters total.",
+      "Every boss fight shall take place in a dedicated arena containing usable metal anchors."
+    ]
+  },
+  {
+    "requirement": "All three bosses shall require magnetic mechanics to deal damage or expose a vulnerable state. A boss shall not be defeatable solely through ordinary contact attacks or passive survival.",
+    "atomic": [
+      "All three bosses shall require magnetic mechanics to deal damage or expose a vulnerable state.",
+      "A boss shall not be defeatable solely through ordinary contact attacks or passive survival."
+    ]
+  },
+  {
+    "requirement": "Boss mechanics shall include one or both of the following offensive magnetic interactions:",
+    "atomic": [
+      "Boss mechanics shall include one or both of the following offensive magnetic interactions:"
+    ]
+  },
+  {
+    "requirement": "Projectiles that can be redirected into the boss or another required target by using repel.",
+    "atomic": [
+      "Projectiles that can be redirected into the boss or another required target by using repel."
+    ]
+  },
+  {
+    "requirement": "Metal armor or shield plates that can be pulled away by holding attract, exposing the boss to damage.",
+    "atomic": [
+      "Metal armor or shield plates that can be pulled away by holding attract, exposing the boss to damage."
+    ]
+  },
+  {
+    "requirement": "Each offensive interaction shall clearly signal when a projectile, plate, or shield is magnetically responsive and shall provide authored impact feedback when the interaction succeeds.",
+    "atomic": [
+      "Each offensive interaction shall clearly signal when a projectile, plate, or shield is magnetically responsive and shall provide authored impact feedback when the interaction succeeds."
+    ]
+  },
+  {
+    "requirement": "The gameplay HUD shall display the boss's remaining health throughout a boss fight.",
+    "atomic": [
+      "The gameplay HUD shall display the boss's remaining health throughout a boss fight."
+    ]
+  },
+  {
+    "requirement": "Boss attacks, vulnerable states, damage events, and defeat shall have distinct animation, energy, hit, or impact feedback.",
+    "atomic": [
+      "Boss attacks, vulnerable states, damage events, and defeat shall have distinct animation, energy, hit, or impact feedback."
+    ]
+  },
+  {
+    "requirement": "Defeating a boss shall stop the encounter, record completion, show results, and unlock the next zone when one exists. Defeating the Zone 3 boss shall mark the game's final progression as complete.",
+    "atomic": [
+      "Defeating a boss shall stop the encounter, record completion, show results, and unlock the next zone when one exists.",
+      "Defeating the Zone 3 boss shall mark the game's final progression as complete."
+    ]
+  },
+  {
+    "requirement": "During traversal levels, the HUD shall show the current level identifier, elapsed time, and collectible count. It shall not obscure the robot or critical traversal space at 1280x720.",
+    "atomic": [
+      "During traversal levels, the HUD shall show the current level identifier, elapsed time, and collectible count.",
+      "It shall not obscure the robot or critical traversal space at 1280x720."
+    ]
+  },
+  {
+    "requirement": "During boss fights, the HUD shall additionally show a styled boss name and health bar.",
+    "atomic": [
+      "During boss fights, the HUD shall additionally show a styled boss name and health bar."
+    ]
+  },
+  {
+    "requirement": "Magnetic feedback shall be state-specific: attract shall show a continuous connection or energy stream, repel shall show an explosive shockwave, sustained momentum chains shall show speed trails, and in-range metal shall pulse or glow.",
+    "atomic": [
+      "Magnetic feedback shall be state-specific: attract shall show a continuous connection or energy stream, repel shall show an explosive shockwave, sustained momentum chains shall show speed trails, and in-range metal shall pulse or glow."
+    ]
+  },
+  {
+    "requirement": "Level and boss completion shall open a styled results screen that shows completion time, collectibles gathered versus available, and the awarded style rating.",
+    "atomic": [
+      "Level and boss completion shall open a styled results screen that shows completion time, collectibles gathered versus available, and the awarded style rating."
+    ]
+  },
+  {
+    "requirement": "The results screen shall provide a clear way to continue to the next available encounter and a way to return to zone selection.",
+    "atomic": [
+      "The results screen shall provide a clear way to continue to the next available encounter and a way to return to zone selection."
+    ]
+  },
+  {
+    "requirement": "UI panels, buttons, progress indicators, rating displays, and health bars shall use themed visual chrome consistent with the industrial science-fiction art direction rather than raw default controls.",
+    "atomic": [
+      "UI panels, buttons, progress indicators, rating displays, and health bars shall use themed visual chrome consistent with the industrial science-fiction art direction rather than raw default controls."
+    ]
+  },
+  {
+    "requirement": "**AC-01 — Launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal project errors.",
+    "atomic": [
+      "**AC-01 — Launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal project errors."
+    ]
+  },
+  {
+    "requirement": "**AC-02 — Opening flow:** A fresh launch displays the Magnet Dash title screen with the robot suspended between two magnets; selecting Start opens the styled zone-select screen.",
+    "atomic": [
+      "**AC-02 — Opening flow:** A fresh launch displays the Magnet Dash title screen with the robot suspended between two magnets; selecting Start opens the styled zone-select screen."
+    ]
+  },
+  {
+    "requirement": "**AC-03 — Content inventory:** Zone select exposes three zones, each containing ten distinct traversal levels followed by one boss encounter. Zone progress and locked states are visible.",
+    "atomic": [
+      "**AC-03 — Content inventory:** Zone select exposes three zones, each containing ten distinct traversal levels followed by one boss encounter.",
+      "Zone progress and locked states are visible."
+    ]
+  },
+  {
+    "requirement": "**AC-04 — Attraction:** In a level, holding attract near multiple metal anchors selects the nearest eligible anchor, visibly connects robot and anchor, and accelerates the robot toward it with increasing strength as distance closes. Releasing preserves velocity and produces free flight.",
+    "atomic": [
+      "**AC-04 — Attraction:** In a level, holding attract near multiple metal anchors selects the nearest eligible anchor, visibly connects robot and anchor, and accelerates the robot toward it with increasing strength as distance closes.",
+      "Releasing preserves velocity and produces free flight."
+    ]
+  },
+  {
+    "requirement": "**AC-05 — Repulsion:** Pressing repel near a metal anchor produces a visible shockwave and an immediate launch directly away from that anchor with enough force to clear a designed gap or shaft.",
+    "atomic": [
+      "**AC-05 — Repulsion:** Pressing repel near a metal anchor produces a visible shockwave and an immediate launch directly away from that anchor with enough force to clear a designed gap or shaft."
+    ]
+  },
+  {
+    "requirement": "**AC-06 — Material rules:** Metal anchors are visually distinct, glow or pulse, and respond to both abilities. Non-metal terrain never becomes a target or applies magnetic force.",
+    "atomic": [
+      "**AC-06 — Material rules:** Metal anchors are visually distinct, glow or pulse, and respond to both abilities.",
+      "Non-metal terrain never becomes a target or applies magnetic force."
+    ]
+  },
+  {
+    "requirement": "**AC-07 — Required chaining:** Representative levels in every zone contain routes that cannot be completed by basic movement alone and require linked attract, release, anchor catch, or repel actions. A successful chain produces visible motion feedback.",
+    "atomic": [
+      "**AC-07 — Required chaining:** Representative levels in every zone contain routes that cannot be completed by basic movement alone and require linked attract, release, anchor catch, or repel actions.",
+      "A successful chain produces visible motion feedback."
+    ]
+  },
+  {
+    "requirement": "**AC-08 — Hazards:** Playable content demonstrates electric fields, proximity-activated crushers, moving magnetic platforms, and demagnetized zones. Each has distinct art, readable behavior, and a functional gameplay consequence.",
+    "atomic": [
+      "**AC-08 — Hazards:** Playable content demonstrates electric fields, proximity-activated crushers, moving magnetic platforms, and demagnetized zones.",
+      "Each has distinct art, readable behavior, and a functional gameplay consequence."
+    ]
+  },
+  {
+    "requirement": "**AC-09 — Zone differentiation:** The three zones can be identified from their authored environment art without reading their names, and later zones introduce new elements or more complex combinations rather than repeating the same layouts.",
+    "atomic": [
+      "**AC-09 — Zone differentiation:** The three zones can be identified from their authored environment art without reading their names, and later zones introduce new elements or more complex combinations rather than repeating the same layouts."
+    ]
+  },
+  {
+    "requirement": "**AC-10 — Collectibles and style:** Each traversal level contains optional collectibles on skill-dependent routes. Completion reports collected versus available items and a style rating that responds positively to stronger momentum chains and more collectibles.",
+    "atomic": [
+      "**AC-10 — Collectibles and style:** Each traversal level contains optional collectibles on skill-dependent routes.",
+      "Completion reports collected versus available items and a style rating that responds positively to stronger momentum chains and more collectibles."
+    ]
+  },
+  {
+    "requirement": "**AC-11 — Boss count and mechanics:** Three boss encounters are accessible through progression, use arenas with metal anchors, and each requires projectile deflection with repel or armor removal with attract to win. Boss health is visible during combat.",
+    "atomic": [
+      "**AC-11 — Boss count and mechanics:** Three boss encounters are accessible through progression, use arenas with metal anchors, and each requires projectile deflection with repel or armor removal with attract to win.",
+      "Boss health is visible during combat."
+    ]
+  },
+  {
+    "requirement": "**AC-12 — Progression:** Completing a traversal level records its result. Defeating the Zone 1 boss unlocks Zone 2; defeating the Zone 2 boss unlocks Zone 3; all transitions work without restarting the game.",
+    "atomic": [
+      "**AC-12 — Progression:** Completing a traversal level records its result.",
+      "Defeating the Zone 1 boss unlocks Zone 2; defeating the Zone 2 boss unlocks Zone 3; all transitions work without restarting the game."
+    ]
+  },
+  {
+    "requirement": "**AC-13 — Completion information:** Every completed level and boss produces a styled screen showing time, collectibles, and style rating, with working controls to continue or return to zone select.",
+    "atomic": [
+      "**AC-13 — Completion information:** Every completed level and boss produces a styled screen showing time, collectibles, and style rating, with working controls to continue or return to zone select."
+    ]
+  },
+  {
+    "requirement": "**AC-14 — Feedback:** Attract energy streams, repel shockwaves, momentum speed trails, in-range metal pulses, hazard impacts, and boss-hit effects are visibly distinct during play.",
+    "atomic": [
+      "**AC-14 — Feedback:** Attract energy streams, repel shockwaves, momentum speed trails, in-range metal pulses, hazard impacts, and boss-hit effects are visibly distinct during play."
+    ]
+  },
+  {
+    "requirement": "**AC-15 — Visual quality:** At 1280x720, player, terrain types, hazards, collectibles, magnetic effects, and boss attacks remain clearly readable. Title, environments, characters, effects, HUD, and results primarily use coherent authored or textured art rather than default widgets and untextured programmatic shapes.",
+    "atomic": [
+      "**AC-15 — Visual quality:** At 1280x720, player, terrain types, hazards, collectibles, magnetic effects, and boss attacks remain clearly readable.",
+      "Title, environments, characters, effects, HUD, and results primarily use coherent authored or textured art rather than default widgets and untextured programmatic shapes."
+    ]
+  }
+]
+

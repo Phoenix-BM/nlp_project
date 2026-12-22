@@ -1,0 +1,434 @@
+[
+  {
+    "requirement": "- The Godot 4 project must launch successfully as a playable game and must not emit fatal startup errors.",
+    "atomic": [
+      "The Godot 4 project must launch successfully as a playable game.",
+      "The Godot 4 project must not emit fatal startup errors."
+    ]
+  },
+  {
+    "requirement": "- The initial title/mode-select screen must show the name **Ivory Beats**, all selectable modes, and the saved personal best associated with each mode.",
+    "atomic": [
+      "The initial title/mode-select screen must show the name **Ivory Beats**, all selectable modes, and the saved personal best associated with each mode."
+    ]
+  },
+  {
+    "requirement": "- Selecting a mode must open that mode's ready state on the four-lane board.",
+    "atomic": [
+      "Selecting a mode must open that mode's ready state on the four-lane board."
+    ]
+  },
+  {
+    "requirement": "- The results screen must provide both **Retry** and **Return to Title** actions. Retry must reset all run-specific state and return to the selected mode's ready state without restarting the application. Return to Title must restore the title/mode-select screen.",
+    "atomic": [
+      "The results screen must provide both **Retry** and **Return to Title** actions.",
+      "Retry must reset all run-specific state and return to the selected mode's ready state without restarting the application.",
+      "Return to Title must restore the title/mode-select screen."
+    ]
+  },
+  {
+    "requirement": "- Screen transitions must preserve a coherent visual hierarchy and must not expose debug controls or placeholder output.",
+    "atomic": [
+      "Screen transitions must preserve a coherent visual hierarchy.",
+      "Screen transitions must not expose debug controls or placeholder output."
+    ]
+  },
+  {
+    "requirement": "- **Target Race:** The player races to clear a fixed, visibly stated number of target tiles. The HUD must show cleared tiles versus the target and elapsed time. Clearing the target completes the run and shows results; the result score must represent performance consistently, with better completion performance able to beat the saved best.",
+    "atomic": [
+      "**Target Race:** The player races to clear a fixed, visibly stated number of target tiles.",
+      "The HUD must show cleared tiles versus the target and elapsed time.",
+      "Clearing the target completes the run and shows results",
+      "the result score must represent performance consistently, with better completion performance able to beat the saved best."
+    ]
+  },
+  {
+    "requirement": "- **Acceleration/Endless:** The player survives for as many hits as possible. Scroll speed must increase after defined groups of successful hits, progressing from a visibly slow opening pace to a noticeably faster pace. The HUD must show score and a live speed level or equivalent speed indicator. A wrong input or escaped tile defeats the player.",
+    "atomic": [
+      "**Acceleration/Endless:** The player survives for as many hits as possible.",
+      "Scroll speed must increase after defined groups of successful hits, progressing from a visibly slow opening pace to a noticeably faster pace.",
+      "The HUD must show score and a live speed level or equivalent speed indicator.",
+      "A wrong input or escaped tile defeats the player."
+    ]
+  },
+  {
+    "requirement": "- **Timed:** A visible countdown begins only when active play starts. Each successful hit increases the score. When the countdown reaches zero, input and board motion stop and the run completes normally with the final score; the timer expiring is not presented as a mistap. The final score is compared with the saved best.",
+    "atomic": [
+      "**Timed:** A visible countdown begins only when active play starts.",
+      "Each successful hit increases the score.",
+      "When the countdown reaches zero, input and board motion stop and the run completes normally with the final score",
+      "the timer expiring is not presented as a mistap.",
+      "The final score is compared with the saved best."
+    ]
+  },
+  {
+    "requirement": "- The gameplay board must contain exactly four clearly delineated vertical lanes and a styled, visible strike line/hit zone near the bottom.",
+    "atomic": [
+      "The gameplay board must contain exactly four clearly delineated vertical lanes and a styled, visible strike line/hit zone near the bottom."
+    ]
+  },
+  {
+    "requirement": "- Target content must be organized into horizontal rows. Every generated row must contain exactly one dark target tile in exactly one of the four lanes; the other three lane positions in that row are empty.",
+    "atomic": [
+      "Target content must be organized into horizontal rows.",
+      "Every generated row must contain exactly one dark target tile in exactly one of the four lanes",
+      "the other three lane positions in that row are empty."
+    ]
+  },
+  {
+    "requirement": "- Lane assignments must vary across the generated sequence rather than remaining in one lane.",
+    "atomic": [
+      "Lane assignments must vary across the generated sequence rather than remaining in one lane."
+    ]
+  },
+  {
+    "requirement": "- Target generation must use a defined seed. Starting or retrying the same mode with the same seed must reproduce the same lane sequence, enabling identical-pattern replays.",
+    "atomic": [
+      "Target generation must use a defined seed.",
+      "Starting or retrying the same mode with the same seed must reproduce the same lane sequence, enabling identical-pattern replays."
+    ]
+  },
+  {
+    "requirement": "- Before active play, enough frozen target rows must be visible to make the next required lane readable. During active play, rows must move downward toward the strike line.",
+    "atomic": [
+      "Before active play, enough frozen target rows must be visible to make the next required lane readable.",
+      "During active play, rows must move downward toward the strike line."
+    ]
+  },
+  {
+    "requirement": "- The current required target is the lowest active target on the board. It must be visually identifiable, and only the lane corresponding to that target is the correct lane input at that moment.",
+    "atomic": [
+      "The current required target is the lowest active target on the board.",
+      "It must be visually identifiable, and only the lane corresponding to that target is the correct lane input at that moment."
+    ]
+  },
+  {
+    "requirement": "- On a successful hit, the required target is destroyed, the score or hit count increments exactly once, and the remaining stack advances downward toward the strike line. The destruction and stack movement must be animated rather than occurring as a hard single-frame disappearance and teleport.",
+    "atomic": [
+      "On a successful hit, the required target is destroyed, the score or hit count increments exactly once, and the remaining stack advances downward toward the strike line.",
+      "The destruction and stack movement must be animated rather than occurring as a hard single-frame disappearance and teleport."
+    ]
+  },
+  {
+    "requirement": "- New rows must be supplied as needed so active modes can continue until their own completion or defeat condition is reached.",
+    "atomic": [
+      "New rows must be supplied as needed so active modes can continue until their own completion or defeat condition is reached."
+    ]
+  },
+  {
+    "requirement": "- Each lane must have a distinct keyboard binding, arranged left-to-right in the same order as the lanes, and the bindings must be visibly communicated on the ready screen or board.",
+    "atomic": [
+      "Each lane must have a distinct keyboard binding, arranged left-to-right in the same order as the lanes.",
+      "the bindings must be visibly communicated on the ready screen or board."
+    ]
+  },
+  {
+    "requirement": "- Mouse or touch-style pointer input must also be supported by clicking/tapping within a lane's board area.",
+    "atomic": [
+      "Mouse or touch-style pointer input must also be supported by clicking/tapping within a lane's board area."
+    ]
+  },
+  {
+    "requirement": "- After mode selection and after retry, the board must be frozen and mode timers must be stopped. A visible pulsing prompt must invite the player to begin with a lane input.",
+    "atomic": [
+      "After mode selection and after retry, the board must be frozen and mode timers must be stopped.",
+      "A visible pulsing prompt must invite the player to begin with a lane input."
+    ]
+  },
+  {
+    "requirement": "- The first valid input is a press/click on the lane containing the current required target. That input must both register the first successful hit and transition the run to active play; scrolling, elapsed time, or countdown timing may begin only then.",
+    "atomic": [
+      "The first valid input is a press/click on the lane containing the current required target.",
+      "That input must both register the first successful hit and transition the run to active play",
+      "scrolling, elapsed time, or countdown timing may begin only then."
+    ]
+  },
+  {
+    "requirement": "- An input in any lane other than the current required target's lane, including a lane with no eligible target, is a wrong-lane input and must trigger immediate defeat while the run is active. Inputs outside all lane hit areas must not be interpreted as a lane hit.",
+    "atomic": [
+      "An input in any lane other than the current required target's lane, including a lane with no eligible target, is a wrong-lane input and must trigger immediate defeat while the run is active.",
+      "Inputs outside all lane hit areas must not be interpreted as a lane hit."
+    ]
+  },
+  {
+    "requirement": "- Once a run has ended, gameplay lane input must not change the board, score, or result.",
+    "atomic": [
+      "Once a run has ended, gameplay lane input must not change the board, score, or result."
+    ]
+  },
+  {
+    "requirement": "- Every successfully destroyed target must visibly increase the current score or hit counter by one. No failed input may increase it.",
+    "atomic": [
+      "Every successfully destroyed target must visibly increase the current score or hit counter by one.",
+      "No failed input may increase it."
+    ]
+  },
+  {
+    "requirement": "- The active HUD must continuously show the current score, selected mode name, and that mode's live counter: target progress and elapsed time for Target Race, speed level for Acceleration/Endless, or remaining time for Timed.",
+    "atomic": [
+      "The active HUD must continuously show the current score, selected mode name, and that mode's live counter: target progress and elapsed time for Target Race, speed level for Acceleration/Endless, or remaining time for Timed."
+    ]
+  },
+  {
+    "requirement": "- Score and counter updates must be visible on the same frame sequence as their triggering event and remain legible during rapid play.",
+    "atomic": [
+      "Score and counter updates must be visible on the same frame sequence as their triggering event and remain legible during rapid play."
+    ]
+  },
+  {
+    "requirement": "- Speed changes in the accelerating mode must affect actual target movement and be large enough to be readily perceptible over one run.",
+    "atomic": [
+      "Speed changes in the accelerating mode must affect actual target movement and be large enough to be readily perceptible over one run."
+    ]
+  },
+  {
+    "requirement": "- Run-specific score, timers, progress, speed, targets, input lock, and visual effects must reset to their initial values on retry.",
+    "atomic": [
+      "Run-specific score, timers, progress, speed, targets, input lock, and visual effects must reset to their initial values on retry."
+    ]
+  },
+  {
+    "requirement": "- During active play, pressing/clicking the wrong lane must cause immediate defeat.",
+    "atomic": [
+      "During active play, pressing/clicking the wrong lane must cause immediate defeat."
+    ]
+  },
+  {
+    "requirement": "- If the current target passes the bottom boundary without being successfully hit, the run must cause immediate defeat.",
+    "atomic": [
+      "If the current target passes the bottom boundary without being successfully hit, the run must cause immediate defeat."
+    ]
+  },
+  {
+    "requirement": "- On defeat, board motion, timers, target generation, and gameplay scoring must lock. The fault must be emphasized by a multi-frame red/error flash on or around the faulted target/hit zone and a brief screen shake.",
+    "atomic": [
+      "On defeat, board motion, timers, target generation, and gameplay scoring must lock.",
+      "The fault must be emphasized by a multi-frame red/error flash on or around the faulted target/hit zone and a brief screen shake."
+    ]
+  },
+  {
+    "requirement": "- On either defeat or normal mode completion, the grid must remain frozen behind a results panel that slides or fades into view.",
+    "atomic": [
+      "On either defeat or normal mode completion, the grid must remain frozen behind a results panel that slides or fades into view."
+    ]
+  },
+  {
+    "requirement": "- The results panel must state the selected mode, final score/performance result, prior or resulting personal best, and whether the run established a new record. It must distinguish a normal completion (such as timer expiry or target clearance) from a mistake-driven defeat.",
+    "atomic": [
+      "The results panel must state the selected mode, final score/performance result, prior or resulting personal best, and whether the run established a new record.",
+      "It must distinguish a normal completion (such as timer expiry or target clearance) from a mistake-driven defeat."
+    ]
+  },
+  {
+    "requirement": "- Results must not be limited to a generic game-over message.",
+    "atomic": [
+      "Results must not be limited to a generic game-over message."
+    ]
+  },
+  {
+    "requirement": "- Personal bests must be stored per mode in a save file in a Godot-appropriate persistent user-data location.",
+    "atomic": [
+      "Personal bests must be stored per mode in a save file in a Godot-appropriate persistent user-data location."
+    ]
+  },
+  {
+    "requirement": "- The save file must be loaded when the application starts. If no valid save exists, the game must initialize usable default best values without preventing play.",
+    "atomic": [
+      "The save file must be loaded when the application starts.",
+      "If no valid save exists, the game must initialize usable default best values without preventing play."
+    ]
+  },
+  {
+    "requirement": "- At the end of each run, its comparable result must be checked against the selected mode's saved best using that mode's stated performance direction. A new best must be written to persistent storage before leaving results.",
+    "atomic": [
+      "At the end of each run, its comparable result must be checked against the selected mode's saved best using that mode's stated performance direction.",
+      "A new best must be written to persistent storage before leaving results."
+    ]
+  },
+  {
+    "requirement": "- The mode-select screen and results panel must display the loaded or newly updated best. Relaunching the application must retain saved bests.",
+    "atomic": [
+      "The mode-select screen and results panel must display the loaded or newly updated best.",
+      "Relaunching the application must retain saved bests."
+    ]
+  },
+  {
+    "requirement": "- All screens must use a coherent sleek modernist design: a crisp monochrome grid, dark authored target-tile art, light negative space, and restrained neon accents for action feedback.",
+    "atomic": [
+      "All screens must use a coherent sleek modernist design: a crisp monochrome grid, dark authored target-tile art, light negative space, and restrained neon accents for action feedback."
+    ]
+  },
+  {
+    "requirement": "- Targets must use visually authored sprite or illustrated treatment rather than plain flat rectangles. Their styling must include recognizable detail such as rounded silhouettes, texture, gradient, border/glow treatment, or a combination of these.",
+    "atomic": [
+      "Targets must use visually authored sprite or illustrated treatment rather than plain flat rectangles.",
+      "Their styling must include recognizable detail such as rounded silhouettes, texture, gradient, border/glow treatment, or a combination of these."
+    ]
+  },
+  {
+    "requirement": "- The four lanes must use clean, consistent authored separators, and the strike line/hit zone must have a distinct styled marker. Targets, empty spaces, and the next required target must be distinguishable at a glance.",
+    "atomic": [
+      "The four lanes must use clean, consistent authored separators.",
+      "the strike line/hit zone must have a distinct styled marker.",
+      "Targets, empty spaces, and the next required target must be distinguishable at a glance."
+    ]
+  },
+  {
+    "requirement": "- Title, mode choices, best-score display, ready prompt, HUD, results panel, and buttons must use custom themed presentation such as styled panels, borders, glow details, and a deliberate font treatment. Default-looking Godot controls and naked floating labels are not acceptable as the final presentation.",
+    "atomic": [
+      "Title, mode choices, best-score display, ready prompt, HUD, results panel, and buttons must use custom themed presentation such as styled panels, borders, glow details, and a deliberate font treatment.",
+      "Default-looking Godot controls and naked floating labels are not acceptable as the final presentation."
+    ]
+  },
+  {
+    "requirement": "- A successful hit must produce a neon multi-frame vaporization, particle splash, or flash located at the destroyed target. The score must update visibly with it.",
+    "atomic": [
+      "A successful hit must produce a neon multi-frame vaporization, particle splash, or flash located at the destroyed target.",
+      "The score must update visibly with it."
+    ]
+  },
+  {
+    "requirement": "- A wrong input or escaped tile must use red error feedback that is unmistakably different from the successful-hit accent. The locked defeat appearance must remain visually distinct from normal active play.",
+    "atomic": [
+      "A wrong input or escaped tile must use red error feedback that is unmistakably different from the successful-hit accent.",
+      "The locked defeat appearance must remain visually distinct from normal active play."
+    ]
+  },
+  {
+    "requirement": "- The ready prompt must pulse. Stack advancement must animate. The results panel must slide or fade in. Screen changes must avoid abrupt, unstyled hard cuts.",
+    "atomic": [
+      "The ready prompt must pulse.",
+      "Stack advancement must animate.",
+      "The results panel must slide or fade in.",
+      "Screen changes must avoid abrupt, unstyled hard cuts."
+    ]
+  },
+  {
+    "requirement": "- Title/mode-select, ready state, gameplay HUD, and results UI must be legible, framed, and non-overlapping. HUD elements must occupy stable regions and must not obscure targets, the strike line, or one another at the supported game window size.",
+    "atomic": [
+      "Title/mode-select, ready state, gameplay HUD, and results UI must be legible, framed, and non-overlapping.",
+      "HUD elements must occupy stable regions.",
+      "HUD elements must not obscure targets, the strike line, or one another at the supported game window size."
+    ]
+  },
+  {
+    "requirement": "- **AC-01 — Build (BUILD):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": [
+      "**AC-01 — Build (BUILD):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors."
+    ]
+  },
+  {
+    "requirement": "- **AC-02 — Core input loop (M1):** In a visible four-lane game, pressing the bound key or clicking the lane of the lowest active target destroys it with an authored effect, increases score by one, and visibly animates the remaining stack downward.",
+    "atomic": [
+      "**AC-02 — Core input loop (M1):** In a visible four-lane game, pressing the bound key or clicking the lane of the lowest active target destroys it with an authored effect, increases score by one, and visibly animates the remaining stack downward."
+    ]
+  },
+  {
+    "requirement": "- **AC-03 — Ready gate (M2):** Immediately after choosing a mode, targets are visible but frozen, the start prompt pulses, and no scrolling or mode timer advances before the first valid lane action. That action hits the first target and begins play.",
+    "atomic": [
+      "**AC-03 — Ready gate (M2):** Immediately after choosing a mode, targets are visible but frozen, the start prompt pulses, and no scrolling or mode timer advances before the first valid lane action.",
+      "That action hits the first target and begins play."
+    ]
+  },
+  {
+    "requirement": "- **AC-04 — Mistakes and escape (M3):** An active-run input in a lane other than the required lane immediately locks the board and opens results. Separately, allowing a target to cross the bottom boundary produces the same locked defeat flow.",
+    "atomic": [
+      "**AC-04 — Mistakes and escape (M3):** An active-run input in a lane other than the required lane immediately locks the board and opens results.",
+      "Separately, allowing a target to cross the bottom boundary produces the same locked defeat flow."
+    ]
+  },
+  {
+    "requirement": "- **AC-05 — Persistence and retry (M4):** A best set in one run is visible on results and mode select after returning to title, remains after closing and relaunching the game, and retry resets the selected mode to its ready state without relaunching.",
+    "atomic": [
+      "**AC-05 — Persistence and retry (M4):** A best set in one run is visible on results and mode select after returning to title, remains after closing and relaunching the game, and retry resets the selected mode to its ready state without relaunching."
+    ]
+  },
+  {
+    "requirement": "- **AC-06 — Complete loop (M5):** A player can navigate title/mode select → ready → gameplay → results → retry → ready, and can also return from results to title, with functional input at every appropriate stage.",
+    "atomic": [
+      "**AC-06 — Complete loop (M5):** A player can navigate title/mode select → ready → gameplay → results → retry → ready, and can also return from results to title, with functional input at every appropriate stage."
+    ]
+  },
+  {
+    "requirement": "- **AC-07 — Distinct modes (D1):** Target Race, Acceleration/Endless, and Timed are selectable and exhibit their specified distinct end conditions, counters, progression, and visually authored mode presentation.",
+    "atomic": [
+      "**AC-07 — Distinct modes (D1):** Target Race, Acceleration/Endless, and Timed are selectable and exhibit their specified distinct end conditions, counters, progression, and visually authored mode presentation."
+    ]
+  },
+  {
+    "requirement": "- **AC-08 — Speed ramp (D2):** During an Acceleration/Endless run with repeated successful hits, both the live speed indication and actual target movement advance from the slow initial rate to a plainly faster rate.",
+    "atomic": [
+      "**AC-08 — Speed ramp (D2):** During an Acceleration/Endless run with repeated successful hits, both the live speed indication and actual target movement advance from the slow initial rate to a plainly faster rate."
+    ]
+  },
+  {
+    "requirement": "- **AC-09 — Deterministic rows (D3):** Inspection of a run confirms exactly one dark target in every row and variation among lanes. Two starts of the same mode using the same seed produce the identical lane order.",
+    "atomic": [
+      "**AC-09 — Deterministic rows (D3):** Inspection of a run confirms exactly one dark target in every row and variation among lanes.",
+      "Two starts of the same mode using the same seed produce the identical lane order."
+    ]
+  },
+  {
+    "requirement": "- **AC-10 — Timed completion (D4):** In Timed mode, the visible timer starts after the first valid action, counts down live, and at zero freezes gameplay and opens results showing the final score and saved-best comparison.",
+    "atomic": [
+      "**AC-10 — Timed completion (D4):** In Timed mode, the visible timer starts after the first valid action, counts down live, and at zero freezes gameplay and opens results showing the final score and saved-best comparison."
+    ]
+  },
+  {
+    "requirement": "- **AC-11 — Results detail (D5):** A results panel identifies the mode, final score/performance, personal best, and new-record status, and offers working Retry and Return to Title actions.",
+    "atomic": [
+      "**AC-11 — Results detail (D5):** A results panel identifies the mode, final score/performance, personal best, and new-record status, and offers working Retry and Return to Title actions."
+    ]
+  },
+  {
+    "requirement": "- **AC-12 — Board readability (V1):** A gameplay view clearly shows four separated lanes, distinct styled target art, a styled strike line/hit zone, and an immediately recognizable lowest required target.",
+    "atomic": [
+      "**AC-12 — Board readability (V1):** A gameplay view clearly shows four separated lanes, distinct styled target art, a styled strike line/hit zone, and an immediately recognizable lowest required target."
+    ]
+  },
+  {
+    "requirement": "- **AC-13 — HUD readability (V2):** Throughout each active mode, current score, mode name, and the correct live mode-specific counter update in stable, unobstructed HUD regions.",
+    "atomic": [
+      "**AC-13 — HUD readability (V2):** Throughout each active mode, current score, mode name, and the correct live mode-specific counter update in stable, unobstructed HUD regions."
+    ]
+  },
+  {
+    "requirement": "- **AC-14 — Action feedback (V3):** Successful hits show localized neon multi-frame destruction and a score update; failures show distinct red multi-frame feedback and screen shake; the subsequent locked state is visibly different from play.",
+    "atomic": [
+      "**AC-14 — Action feedback (V3):** Successful hits show localized neon multi-frame destruction and a score update",
+      "failures show distinct red multi-frame feedback and screen shake",
+      "the subsequent locked state is visibly different from play."
+    ]
+  },
+  {
+    "requirement": "- **AC-15 — Screen composition (V4):** Title/mode select, ready, gameplay, and results are all legible and framed at the supported window size, with no clipped controls or overlap among UI and gameplay-critical content.",
+    "atomic": [
+      "**AC-15 — Screen composition (V4):** Title/mode select, ready, gameplay, and results are all legible and framed at the supported window size, with no clipped controls or overlap among UI and gameplay-critical content."
+    ]
+  },
+  {
+    "requirement": "- **AC-16 — Coherent art direction (A1):** Screenshots across the full loop share an intentional monochrome modernist grid-and-UI style with neon used consistently for feedback and no default/debug presentation.",
+    "atomic": [
+      "**AC-16 — Coherent art direction (A1):** Screenshots across the full loop share an intentional monochrome modernist grid-and-UI style with neon used consistently for feedback and no default/debug presentation."
+    ]
+  },
+  {
+    "requirement": "- **AC-17 — Board art (A2):** Tiles use authored sprite/illustrated detail, lane dividers are clean and consistent, and the strike-zone marker is styled; the board is not composed solely of raw solid-color geometry.",
+    "atomic": [
+      "**AC-17 — Board art (A2):** Tiles use authored sprite/illustrated detail, lane dividers are clean and consistent, and the strike-zone marker is styled",
+      "the board is not composed solely of raw solid-color geometry."
+    ]
+  },
+  {
+    "requirement": "- **AC-18 — Themed UI (A3):** Every required menu, prompt, counter, panel, and button uses the same custom font/panel/border/glow language and does not appear as an unstyled default Godot control.",
+    "atomic": [
+      "**AC-18 — Themed UI (A3):** Every required menu, prompt, counter, panel, and button uses the same custom font/panel/border/glow language and does not appear as an unstyled default Godot control."
+    ]
+  },
+  {
+    "requirement": "- **AC-19 — Motion polish (A4):** Observation confirms multi-frame hit particles/flash, animated stack movement, a pulsing ready prompt, multi-frame miss feedback, and a sliding or fading results entrance rather than hard cuts.",
+    "atomic": [
+      "**AC-19 — Motion polish (A4):** Observation confirms multi-frame hit particles/flash, animated stack movement, a pulsing ready prompt, multi-frame miss feedback, and a sliding or fading results entrance rather than hard cuts."
+    ]
+  }
+]

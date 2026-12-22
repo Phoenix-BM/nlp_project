@@ -1,0 +1,537 @@
+[
+  {
+    "requirement": "Normal startup must open a styled, control-tower-themed title screen that displays the name **Air Control**, aviation/control-tower imagery, and a clear action for entering airport selection. [V1]",
+    "atomic": [
+      "Normal startup must open a styled, control-tower-themed title screen.",
+      "The title screen must display the name **Air Control**.",
+      "The title screen must display aviation/control-tower imagery.",
+      "The title screen must provide a clear action for entering airport selection."
+    ]
+  },
+  {
+    "requirement": "Airport and level selection must show campaign availability and progress for at least 12 playable levels across at least three airports. Selecting an available level must enter its radar gameplay view. [D1, D4, V1, V2]",
+    "atomic": [
+      "Airport and level selection must show campaign availability for at least 12 playable levels.",
+      "Airport and level selection must show campaign progress for at least 12 playable levels.",
+      "The at least 12 playable levels must be distributed across at least three airports.",
+      "Selecting an available level must enter that level's radar gameplay view."
+    ]
+  },
+  {
+    "requirement": "The continuous application flow must be: title screen → airport/level selection → radar gameplay → level summary → upgrade/next-level or selection screen. All transitions must occur without restarting the executable and must maintain a visually coherent presentation. [V2]",
+    "atomic": [
+      "The application flow must proceed from the title screen to airport/level selection.",
+      "The application flow must proceed from airport/level selection to radar gameplay.",
+      "The application flow must proceed from radar gameplay to the level summary.",
+      "The application flow must proceed from the level summary to an upgrade/next-level screen or selection screen.",
+      "All application-flow transitions must occur without restarting the executable.",
+      "All application-flow transitions must maintain a visually coherent presentation."
+    ]
+  },
+  {
+    "requirement": "Campaign difficulty must escalate through a combination of increasing simultaneous traffic, introduction of additional aircraft types, more complex or frequent weather effects, and tighter arrival or completion timing. Progression must not consist solely of increasing aircraft count. [D4]",
+    "atomic": [
+      "Campaign difficulty must escalate through increasing simultaneous traffic.",
+      "Campaign difficulty must escalate through introduction of additional aircraft types.",
+      "Campaign difficulty must escalate through more complex or more frequent weather effects.",
+      "Campaign difficulty must escalate through tighter arrival or completion timing.",
+      "Campaign progression must not consist solely of increasing aircraft count."
+    ]
+  },
+  {
+    "requirement": "Each of the three airports must have a different runway configuration, surrounding terrain artwork, and traffic pattern. Differences must be visible in layout and authored assets, not only airport names, labels, or palette swaps. [D1]",
+    "atomic": [
+      "Each of the three airports must have a different runway configuration.",
+      "Each of the three airports must have different surrounding terrain artwork.",
+      "Each of the three airports must have a different traffic pattern.",
+      "Airport differences must be visible in layout.",
+      "Airport differences must be visible in authored assets.",
+      "Airport differences must not be represented only by airport names, labels, or palette swaps."
+    ]
+  },
+  {
+    "requirement": "The gameplay view must depict a stylized top-down airport and surrounding controlled airspace, including runways, taxiways, terminal or airport buildings, terrain features, and the playable airspace boundary. [A1, A2]",
+    "atomic": [
+      "The gameplay view must depict a stylized top-down airport.",
+      "The gameplay view must depict surrounding controlled airspace.",
+      "The gameplay view must depict runways.",
+      "The gameplay view must depict taxiways.",
+      "The gameplay view must depict terminal or airport buildings.",
+      "The gameplay view must depict terrain features.",
+      "The gameplay view must depict the playable airspace boundary."
+    ]
+  },
+  {
+    "requirement": "The radar view must simultaneously communicate aircraft positions, callsigns, aircraft types, assigned destination runways, player-drawn paths, runway availability, and active weather zones. Labels and indicators must remain readable and be positioned to avoid obscuring essential aircraft or route information. [V3]",
+    "atomic": [
+      "The radar view must communicate aircraft positions.",
+      "The radar view must communicate aircraft callsigns.",
+      "The radar view must communicate aircraft types.",
+      "The radar view must communicate assigned destination runways.",
+      "The radar view must communicate player-drawn paths.",
+      "The radar view must communicate runway availability.",
+      "The radar view must communicate active weather zones.",
+      "Radar labels and indicators must remain readable.",
+      "Radar labels and indicators must avoid obscuring essential aircraft information.",
+      "Radar labels and indicators must avoid obscuring essential route information."
+    ]
+  },
+  {
+    "requirement": "A control-panel-styled HUD must continuously show at least the current score, remaining lives, level identity or progress, landed-aircraft count, and active weather or runway status. Interactive controls and panels must use a consistent radar/aviation visual theme rather than unmodified Godot widgets. [A4]",
+    "atomic": [
+      "A control-panel-styled HUD must continuously show the current score.",
+      "A control-panel-styled HUD must continuously show remaining lives.",
+      "A control-panel-styled HUD must continuously show level identity or progress.",
+      "A control-panel-styled HUD must continuously show the landed-aircraft count.",
+      "A control-panel-styled HUD must continuously show active weather or runway status.",
+      "Interactive controls and panels must use a consistent radar/aviation visual theme.",
+      "Interactive controls and panels must not use unmodified Godot widgets."
+    ]
+  },
+  {
+    "requirement": "A radar sweep must animate across or around the radar display without preventing the player from reading or interacting with aircraft and paths. [A3]",
+    "atomic": [
+      "A radar sweep must animate across or around the radar display.",
+      "The radar sweep must not prevent the player from reading aircraft and paths.",
+      "The radar sweep must not prevent the player from interacting with aircraft and paths."
+    ]
+  },
+  {
+    "requirement": "Levels must spawn multiple aircraft concurrently from positions on the edges of the controlled airspace. The system must support overlapping arrivals so the player must manage several active routes at once. [M3]",
+    "atomic": [
+      "Levels must spawn multiple aircraft concurrently.",
+      "Levels must spawn aircraft from positions on the edges of the controlled airspace.",
+      "The system must support overlapping aircraft arrivals.",
+      "The system must require the player to manage several active routes at once."
+    ]
+  },
+  {
+    "requirement": "Every aircraft must display a unique callsign, a visually readable type, and an unambiguous indicator linking it to its assigned destination runway. [M3, V3]",
+    "atomic": [
+      "Every aircraft must display a unique callsign.",
+      "Every aircraft must display a visually readable type.",
+      "Every aircraft must display an unambiguous indicator linking it to its assigned destination runway."
+    ]
+  },
+  {
+    "requirement": "The game must include at least four distinct aircraft types: small propeller aircraft, commercial jet, cargo aircraft, and helicopter. Each type must have its own authored sprite or illustration and must differ from at least one other type in speed and at least one handling characteristic, such as turn rate, acceleration/deceleration, or waypoint-following agility. Color-only variations with identical behavior do not satisfy this requirement. [D2, A2]",
+    "atomic": [
+      "The game must include a small propeller aircraft type.",
+      "The game must include a commercial jet type.",
+      "The game must include a cargo aircraft type.",
+      "The game must include a helicopter type.",
+      "Each aircraft type must have its own authored sprite or illustration.",
+      "Each aircraft type must differ in speed from at least one other aircraft type.",
+      "Each aircraft type must differ in at least one handling characteristic from at least one other aircraft type.",
+      "Color-only aircraft variations with identical behavior do not satisfy the aircraft-type requirement."
+    ]
+  },
+  {
+    "requirement": "Aircraft must enter with type-appropriate speeds and move smoothly over time. Their callsigns and destination assignments must remain associated with them while active. [M3, A3]",
+    "atomic": [
+      "Aircraft must enter with type-appropriate speeds.",
+      "Aircraft must move smoothly over time.",
+      "Aircraft callsigns must remain associated with their aircraft while active.",
+      "Aircraft destination assignments must remain associated with their aircraft while active."
+    ]
+  },
+  {
+    "requirement": "The player must be able to select an active aircraft and click/touch-drag through the airspace to create an ordered route of waypoints beginning at that aircraft. The route must be visible while it is being drawn and after it is committed. [M1, V4]",
+    "atomic": [
+      "The player must be able to select an active aircraft.",
+      "The player must be able to click/touch-drag through the airspace to create an ordered route of waypoints beginning at the selected aircraft.",
+      "The route must be visible while it is being drawn.",
+      "The route must be visible after it is committed."
+    ]
+  },
+  {
+    "requirement": "A routed aircraft must turn and move through the drawn waypoints in order at its own type-specific speed and handling rate. Replacing or revising a route must change the aircraft's subsequent movement. [M1, D2]",
+    "atomic": [
+      "A routed aircraft must turn through drawn waypoints in order.",
+      "A routed aircraft must move through drawn waypoints in order.",
+      "A routed aircraft must move at its own type-specific speed.",
+      "A routed aircraft must move at its own type-specific handling rate.",
+      "Replacing or revising a route must change the aircraft's subsequent movement."
+    ]
+  },
+  {
+    "requirement": "The route display must clearly identify which aircraft it controls and allow the player to distinguish simultaneous routes. The path and its destination must not conceal safety-critical labels or warnings. [V3]",
+    "atomic": [
+      "The route display must clearly identify the aircraft it controls.",
+      "The route display must allow the player to distinguish simultaneous routes.",
+      "A path and its destination must not conceal safety-critical labels.",
+      "A path and its destination must not conceal safety-critical warnings."
+    ]
+  },
+  {
+    "requirement": "If the speed-control upgrade has been unlocked, the player must receive visible controls for changing an aircraft's commanded speed, and the aircraft's actual movement speed must respond to the command within its type-specific limits. [D3]",
+    "atomic": [
+      "When the speed-control upgrade is unlocked, the player must receive visible controls for changing an aircraft's commanded speed.",
+      "When the speed-control upgrade is unlocked, an aircraft's actual movement speed must respond to its commanded speed.",
+      "An aircraft's actual movement speed must remain within its type-specific limits."
+    ]
+  },
+  {
+    "requirement": "Each aircraft must be assigned to a specific runway. A successful landing occurs only when it reaches an available assigned runway through a valid approach; reaching a different or closed runway must not award a successful landing. [M4, M5]",
+    "atomic": [
+      "Each aircraft must be assigned to a specific runway.",
+      "A successful landing must require the aircraft to reach its assigned runway.",
+      "A successful landing must require the assigned runway to be available.",
+      "A successful landing must require a valid approach.",
+      "Reaching a different runway must not award a successful landing.",
+      "Reaching a closed runway must not award a successful landing."
+    ]
+  },
+  {
+    "requirement": "A successful landing must remove the aircraft from active traffic through an animated landing sequence, increase the landed count, award visible score points, and provide a visible celebratory response. [M4, V4, A3]",
+    "atomic": [
+      "A successful landing must remove the aircraft from active traffic.",
+      "A successful landing must use an animated landing sequence.",
+      "A successful landing must increase the landed count.",
+      "A successful landing must award visible score points.",
+      "A successful landing must provide a visible celebratory response."
+    ]
+  },
+  {
+    "requirement": "If an aircraft exits the playable airspace without landing, the game must remove that aircraft and deduct one life. [M4]",
+    "atomic": [
+      "If an aircraft exits the playable airspace without landing, the game must remove that aircraft.",
+      "If an aircraft exits the playable airspace without landing, the game must deduct one life."
+    ]
+  },
+  {
+    "requirement": "A collision must remove or disable the involved aircraft, show a visible crash/impact effect, and deduct at least one life. It must never be treated as a successful landing. [M2, M4, V4]",
+    "atomic": [
+      "A collision must remove or disable the involved aircraft.",
+      "A collision must show a visible crash/impact effect.",
+      "A collision must deduct at least one life.",
+      "A collision must never be treated as a successful landing."
+    ]
+  },
+  {
+    "requirement": "When remaining lives reach zero, the level must enter a failed state, stop normal traffic resolution, and offer a clear retry or return-to-selection action. [M4, V2]",
+    "atomic": [
+      "When remaining lives reach zero, the level must enter a failed state.",
+      "When remaining lives reach zero, the level must stop normal traffic resolution.",
+      "When remaining lives reach zero, the level must offer a clear retry or return-to-selection action."
+    ]
+  },
+  {
+    "requirement": "A level must have an explicit completion target, such as safely landing a defined number of aircraft. Reaching it with at least one life remaining must end the level successfully and open the level summary. [M4, D5]",
+    "atomic": [
+      "A level must have an explicit completion target.",
+      "A level completion target may be safely landing a defined number of aircraft.",
+      "Reaching the completion target with at least one life remaining must end the level successfully.",
+      "Reaching the completion target with at least one life remaining must open the level summary."
+    ]
+  },
+  {
+    "requirement": "The game must continuously evaluate separation between every pair of active aircraft. A defined warning distance greater than the collision distance must trigger a near-miss/proximity warning before physical overlap or collision. [M2]",
+    "atomic": [
+      "The game must continuously evaluate separation between every pair of active aircraft.",
+      "The game must define a warning distance greater than the collision distance.",
+      "Entering the warning distance must trigger a near-miss/proximity warning before physical overlap or collision."
+    ]
+  },
+  {
+    "requirement": "While aircraft are inside the warning distance, the affected aircraft and/or their warning indicators must visibly flash or pulse. The warning must identify the conflicting aircraft clearly enough for the player to reroute them. [M2, V4, A3]",
+    "atomic": [
+      "While aircraft are inside the warning distance, the affected aircraft and/or their warning indicators must visibly flash or pulse.",
+      "The warning must identify the conflicting aircraft clearly enough for the player to reroute them."
+    ]
+  },
+  {
+    "requirement": "Entering warning distance must increment the level's near-miss count once per distinct conflict episode; remaining inside the same warning condition must not increment it every frame. The conflict becomes eligible to count again only after separation has been restored and a new warning episode begins. [D5]",
+    "atomic": [
+      "Entering warning distance must increment the level's near-miss count once per distinct conflict episode.",
+      "Remaining inside the same warning condition must not increment the near-miss count every frame.",
+      "A conflict must become eligible to count again only after separation has been restored.",
+      "A conflict must become eligible to count again only when a new warning episode begins."
+    ]
+  },
+  {
+    "requirement": "Reaching the smaller collision threshold must produce the collision consequences defined above. Warning-only proximity must not deduct a life unless it progresses to a collision. [M2, M4]",
+    "atomic": [
+      "Reaching the collision threshold must produce the defined collision consequences.",
+      "Warning-only proximity must not deduct a life unless it progresses to a collision."
+    ]
+  },
+  {
+    "requirement": "Gameplay must support all three weather event types: fog, storms, and crosswinds. Events must activate dynamically during applicable levels, be announced visibly, and have an observable gameplay effect. [M5, V4]",
+    "atomic": [
+      "Gameplay must support fog events.",
+      "Gameplay must support storm events.",
+      "Gameplay must support crosswind events.",
+      "Weather events must activate dynamically during applicable levels.",
+      "Weather events must be announced visibly.",
+      "Weather events must have an observable gameplay effect."
+    ]
+  },
+  {
+    "requirement": "Fog must reduce radar visibility, for example by obscuring parts of the airspace or reducing how early aircraft or route information is shown. It must not make all essential interaction permanently impossible. [M5]",
+    "atomic": [
+      "Fog must reduce radar visibility.",
+      "Fog must not make all essential interaction permanently impossible."
+    ]
+  },
+  {
+    "requirement": "Storms must create visible no-fly zones. Aircraft routes entering an active storm zone must incur an observable adverse effect, such as forced deviation, reduced handling, or a safety/efficiency penalty, so the player has a reason to route around the zone. [M5]",
+    "atomic": [
+      "Storms must create visible no-fly zones.",
+      "Aircraft routes entering an active storm zone must incur an observable adverse effect.",
+      "The storm-zone adverse effect must give the player a reason to route around the zone."
+    ]
+  },
+  {
+    "requirement": "Crosswinds must make one or more indicated runways temporarily unavailable. Aircraft assigned to an affected runway must require rerouting or waiting until availability changes; closed runways must visibly display their status. [M5]",
+    "atomic": [
+      "Crosswinds must make one or more indicated runways temporarily unavailable.",
+      "Aircraft assigned to an affected runway must require rerouting or waiting until availability changes.",
+      "Closed runways must visibly display their status."
+    ]
+  },
+  {
+    "requirement": "Weather zones and icons must use authored visual assets and animate into, across, or out of the map. Active zones must be distinguishable from routes, runways, and normal terrain. [V3, V4, A2, A3]",
+    "atomic": [
+      "Weather zones and icons must use authored visual assets.",
+      "Weather zones and icons must animate into, across, or out of the map.",
+      "Active weather zones must be distinguishable from routes.",
+      "Active weather zones must be distinguishable from runways.",
+      "Active weather zones must be distinguishable from normal terrain."
+    ]
+  },
+  {
+    "requirement": "The game must track which weather event types were encountered and successfully handled during the level for presentation in the level summary. [D5]",
+    "atomic": [
+      "The game must track which weather event types were encountered during the level.",
+      "The game must track which weather event types were successfully handled during the level.",
+      "The level summary must present the tracked encountered and successfully handled weather event types."
+    ]
+  },
+  {
+    "requirement": "Between levels, the player must be offered a persistent upgrade choice. The campaign must provide at least four distinct functional upgrades selected from: additional runways, weather radar, speed-control commands, expanded airspace boundary, and emergency landing pads. [D3]",
+    "atomic": [
+      "Between levels, the player must be offered a persistent upgrade choice.",
+      "The campaign must provide at least four distinct functional upgrades.",
+      "Campaign upgrades must be selected from additional runways, weather radar, speed-control commands, expanded airspace boundary, and emergency landing pads."
+    ]
+  },
+  {
+    "requirement": "Every offered upgrade must create an observable gameplay change in subsequent applicable levels. Required effects are: an additional-runway upgrade adds a usable runway; weather radar provides earlier or clearer weather information; speed control exposes effective speed commands; expanded airspace increases the usable routing boundary; and an emergency landing pad, if offered, provides a functional alternative landing destination under its stated conditions. [D3]",
+    "atomic": [
+      "Every offered upgrade must create an observable gameplay change in subsequent applicable levels.",
+      "An additional-runway upgrade must add a usable runway in subsequent applicable levels.",
+      "A weather-radar upgrade must provide earlier or clearer weather information in subsequent applicable levels.",
+      "A speed-control upgrade must expose effective speed commands in subsequent applicable levels.",
+      "An expanded-airspace upgrade must increase the usable routing boundary in subsequent applicable levels.",
+      "An emergency landing pad upgrade, if offered, must provide a functional alternative landing destination under its stated conditions in subsequent applicable levels."
+    ]
+  },
+  {
+    "requirement": "Upgrade choices must be presented with distinct themed icons or illustrations and a concise description of their concrete effect. They must not be inert text-only entries. [D3, A4]",
+    "atomic": [
+      "Upgrade choices must be presented with distinct themed icons or illustrations.",
+      "Upgrade choices must be presented with a concise description of their concrete effect.",
+      "Upgrade choices must not be inert text-only entries."
+    ]
+  },
+  {
+    "requirement": "Every completed level must show a styled summary before further progression. The summary must display: planes landed, near-misses, an efficiency rating, and the weather events handled. [D5]",
+    "atomic": [
+      "Every completed level must show a styled summary before further progression.",
+      "The summary must display planes landed.",
+      "The summary must display near-misses.",
+      "The summary must display an efficiency rating.",
+      "The summary must display weather events handled."
+    ]
+  },
+  {
+    "requirement": "The efficiency rating must be derived from recorded play performance, such as route length, landing time, safety events, or another disclosed combination, and must vary when those inputs vary. It must not be a fixed decorative value. [D5]",
+    "atomic": [
+      "The efficiency rating must be derived from recorded play performance.",
+      "The efficiency rating must use disclosed performance inputs.",
+      "The efficiency rating must vary when its performance inputs vary.",
+      "The efficiency rating must not be a fixed decorative value."
+    ]
+  },
+  {
+    "requirement": "The summary must clearly distinguish success from failure and provide context-appropriate navigation: successful completion permits upgrade/next-level progression or return to selection; failure permits retry or return to selection. [D5, V2]",
+    "atomic": [
+      "The summary must clearly distinguish success from failure.",
+      "For successful completion, the summary must permit upgrade/next-level progression or return to selection.",
+      "For failure, the summary must permit retry or return to selection."
+    ]
+  },
+  {
+    "requirement": "The title screen, airport maps, aircraft, runways, buildings, terrain, weather, menus, HUD, and summary must share a coherent aviation-control/radar art direction and palette. [A1]",
+    "atomic": [
+      "The title screen must share a coherent aviation-control/radar art direction and palette with airport maps, aircraft, runways, buildings, terrain, weather, menus, HUD, and summary.",
+      "Airport maps, aircraft, runways, buildings, terrain, weather, menus, HUD, and summary must share a coherent aviation-control/radar art direction and palette."
+    ]
+  },
+  {
+    "requirement": "Aircraft types, runways, terminal buildings, weather icons/zones, and terrain features must be rendered with real authored sprite, pixel-art, or illustrated assets that remain recognizable at gameplay scale. Primary visual elements must not be represented only by solid-color rectangles, untextured geometry, programmatic shapes, or default controls. [M1–M5, D1–D5, V1–V4, A1, A2, A4]",
+    "atomic": [
+      "Aircraft types must be rendered with real authored sprite, pixel-art, or illustrated assets recognizable at gameplay scale.",
+      "Runways must be rendered with real authored sprite, pixel-art, or illustrated assets recognizable at gameplay scale.",
+      "Terminal buildings must be rendered with real authored sprite, pixel-art, or illustrated assets recognizable at gameplay scale.",
+      "Weather icons/zones must be rendered with real authored sprite, pixel-art, or illustrated assets recognizable at gameplay scale.",
+      "Terrain features must be rendered with real authored sprite, pixel-art, or illustrated assets recognizable at gameplay scale.",
+      "Primary visual elements must not be represented only by solid-color rectangles, untextured geometry, programmatic shapes, or default controls."
+    ]
+  },
+  {
+    "requirement": "Motion and feedback must include smooth aircraft path following, drifting or transitioning weather, pulsing proximity warnings, animated landing feedback, crash impact effects, and an animated radar sweep. [V4, A3]",
+    "atomic": [
+      "Motion and feedback must include smooth aircraft path following.",
+      "Motion and feedback must include drifting or transitioning weather.",
+      "Motion and feedback must include pulsing proximity warnings.",
+      "Motion and feedback must include animated landing feedback.",
+      "Motion and feedback must include crash impact effects.",
+      "Motion and feedback must include an animated radar sweep."
+    ]
+  },
+  {
+    "requirement": "Visual feedback must occur at the moment the associated state changes: a path appears during drawing, landing feedback follows a valid landing, warnings persist only for active conflicts, crash effects follow a collision, and weather transitions accompany event activation or removal. [V4]",
+    "atomic": [
+      "A path must appear during drawing.",
+      "Landing feedback must follow a valid landing.",
+      "Warnings must persist only for active conflicts.",
+      "Crash effects must follow a collision.",
+      "Weather transitions must accompany weather-event activation or removal."
+    ]
+  },
+  {
+    "requirement": "**Build and startup:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal errors. A normal graphical launch begins at the styled Air Control title screen. [BUILD, V1]",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` must exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` must produce no fatal errors.",
+      "A normal graphical launch must begin at the styled Air Control title screen."
+    ]
+  },
+  {
+    "requirement": "**Complete navigation:** A tester can navigate from title screen to one of three airport campaign selections, start a level, play it to success or failure, view the level summary, and proceed or return without restarting the application. [V2]",
+    "atomic": [
+      "A tester must be able to navigate from the title screen to one of three airport campaign selections.",
+      "A tester must be able to start a level from airport campaign selection.",
+      "A tester must be able to play a level to success or failure.",
+      "A tester must be able to view the level summary.",
+      "A tester must be able to proceed or return without restarting the application."
+    ]
+  },
+  {
+    "requirement": "**Route control:** With at least two aircraft active, the tester can drag a visible waypoint path from each aircraft; each aircraft then follows its own route in waypoint order toward its indicated assigned runway. [M1, M3]",
+    "atomic": [
+      "With at least two aircraft active, a tester must be able to drag a visible waypoint path from each aircraft.",
+      "Each aircraft must follow its own route in waypoint order.",
+      "Each aircraft must follow its own route toward its indicated assigned runway."
+    ]
+  },
+  {
+    "requirement": "**Traffic variety:** The campaign visibly includes small propeller, commercial jet, cargo, and helicopter aircraft with distinct authored designs, different speeds, and differing handling behavior. Multiple aircraft can be active simultaneously and enter from airspace edges with callsigns and runway destinations. [M3, D2]",
+    "atomic": [
+      "The campaign must visibly include small propeller aircraft.",
+      "The campaign must visibly include commercial jet aircraft.",
+      "The campaign must visibly include cargo aircraft.",
+      "The campaign must visibly include helicopter aircraft.",
+      "The aircraft types must have distinct authored designs.",
+      "The aircraft types must have different speeds.",
+      "The aircraft types must have differing handling behavior.",
+      "Multiple aircraft must be able to be active simultaneously.",
+      "Aircraft must enter from airspace edges.",
+      "Aircraft must enter with callsigns.",
+      "Aircraft must enter with runway destinations."
+    ]
+  },
+  {
+    "requirement": "**Safety behavior:** Bringing two aircraft inside warning range produces an identifying pulsing/flashing warning and one near-miss record for that conflict episode. Bringing them inside collision range produces a crash effect, costs life, and can cause level failure. [M2, M4]",
+    "atomic": [
+      "Bringing two aircraft inside warning range must produce an identifying pulsing/flashing warning.",
+      "Bringing two aircraft inside warning range must produce one near-miss record for that conflict episode.",
+      "Bringing two aircraft inside collision range must produce a crash effect.",
+      "Bringing two aircraft inside collision range must cost life.",
+      "Bringing two aircraft inside collision range must be able to cause level failure."
+    ]
+  },
+  {
+    "requirement": "**Landing and escape outcomes:** Guiding an aircraft through a valid approach to its open assigned runway animates a landing, awards score, and increments landed count. Letting an aircraft leave the boundary without landing costs a life. Zero lives produces a clear failed state. [M4]",
+    "atomic": [
+      "Guiding an aircraft through a valid approach to its open assigned runway must animate a landing.",
+      "Guiding an aircraft through a valid approach to its open assigned runway must award score.",
+      "Guiding an aircraft through a valid approach to its open assigned runway must increment landed count.",
+      "Letting an aircraft leave the boundary without landing must cost a life.",
+      "Zero lives must produce a clear failed state."
+    ]
+  },
+  {
+    "requirement": "**Weather behavior:** During campaign play, fog visibly reduces information/visibility, a storm produces a consequential no-fly zone, and crosswinds visibly close at least one runway. Weather activation is animated or transitioned, and encountered/handled events are recorded. [M5, V4]",
+    "atomic": [
+      "During campaign play, fog must visibly reduce information or visibility.",
+      "During campaign play, a storm must produce a consequential no-fly zone.",
+      "During campaign play, crosswinds must visibly close at least one runway.",
+      "Weather activation must be animated or transitioned.",
+      "Encountered weather events must be recorded.",
+      "Handled weather events must be recorded."
+    ]
+  },
+  {
+    "requirement": "**Distinct airports and progression:** At least 12 selectable/playable levels span three airports whose runway layouts, terrain art, and traffic patterns differ. Later content adds traffic pressure, aircraft types, weather complexity, and tighter timing rather than changing only aircraft count. [D1, D4]",
+    "atomic": [
+      "At least 12 selectable/playable levels must span three airports.",
+      "The three airports must have different runway layouts.",
+      "The three airports must have different terrain art.",
+      "The three airports must have different traffic patterns.",
+      "Later content must add traffic pressure.",
+      "Later content must add aircraft types.",
+      "Later content must add weather complexity.",
+      "Later content must add tighter timing.",
+      "Later content must not change only aircraft count."
+    ]
+  },
+  {
+    "requirement": "**Effective upgrades:** Between levels, at least four illustrated upgrade options are available across the campaign, and selecting each option produces its described observable change during later applicable gameplay. [D3]",
+    "atomic": [
+      "Between levels, at least four illustrated upgrade options must be available across the campaign.",
+      "Selecting each upgrade option must produce its described observable change during later applicable gameplay."
+    ]
+  },
+  {
+    "requirement": "**Complete summary:** Level completion opens a styled summary showing planes landed, near-misses, a performance-derived efficiency rating, and weather events handled, with working progression/navigation actions. [D5]",
+    "atomic": [
+      "Level completion must open a styled summary.",
+      "The styled summary must show planes landed.",
+      "The styled summary must show near-misses.",
+      "The styled summary must show a performance-derived efficiency rating.",
+      "The styled summary must show weather events handled.",
+      "The styled summary must provide working progression/navigation actions."
+    ]
+  },
+  {
+    "requirement": "**Readable radar:** During a crowded level, a tester can identify every aircraft's position, callsign, type, assignment, and path, as well as runway status and weather zones, without persistent safety-critical overlap. [V3]",
+    "atomic": [
+      "During a crowded level, a tester must be able to identify every aircraft's position.",
+      "During a crowded level, a tester must be able to identify every aircraft's callsign.",
+      "During a crowded level, a tester must be able to identify every aircraft's type.",
+      "During a crowded level, a tester must be able to identify every aircraft's assignment.",
+      "During a crowded level, a tester must be able to identify every aircraft's path.",
+      "During a crowded level, a tester must be able to identify runway status.",
+      "During a crowded level, a tester must be able to identify weather zones.",
+      "During a crowded level, there must be no persistent safety-critical overlap."
+    ]
+  },
+  {
+    "requirement": "**Authored presentation:** The game consistently uses authored sprites/illustrations and themed control-panel widgets for primary game objects and screens; default Godot UI and bare programmatic shapes do not dominate the presentation. Aircraft movement, weather drift/transitions, warnings, landings, crashes, and radar sweep all visibly animate. [A1, A2, A3, A4]",
+    "atomic": [
+      "The game must consistently use authored sprites/illustrations for primary game objects and screens.",
+      "The game must consistently use themed control-panel widgets for primary game objects and screens.",
+      "Default Godot UI must not dominate the presentation.",
+      "Bare programmatic shapes must not dominate the presentation.",
+      "Aircraft movement must visibly animate.",
+      "Weather drift/transitions must visibly animate.",
+      "Warnings must visibly animate.",
+      "Landings must visibly animate.",
+      "Crashes must visibly animate.",
+      "The radar sweep must visibly animate."
+    ]
+  }
+]

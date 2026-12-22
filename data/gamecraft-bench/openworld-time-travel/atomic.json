@@ -1,0 +1,573 @@
+[
+  {
+    "requirement": "**FR-1.1 [A1, V3]** The application must open on a dedicated title screen rather than directly in gameplay.",
+    "atomic": [
+      "The application must open on a dedicated title screen rather than directly in gameplay."
+    ]
+  },
+  {
+    "requirement": "**FR-1.2 [A1]** The title screen must show the game name in a custom or themed font and an interactive button labeled **Begin Journey** or **Play**.",
+    "atomic": [
+      "The title screen must show the game name in a custom or themed font and an interactive button labeled **Begin Journey** or **Play**."
+    ]
+  },
+  {
+    "requirement": "**FR-1.3 [A1, A4]** Activating the start button must transition into the playable world through a brief animated fade, dissolve, or temporal warp; it must not use an instant cut.",
+    "atomic": [
+      "Activating the start button must transition into the playable world through a brief animated fade, dissolve, or temporal warp.",
+      "It must not use an instant cut."
+    ]
+  },
+  {
+    "requirement": "**FR-1.4 [A1, A2]** The title screen must use authored illustrated or pixel-art imagery depicting overlapping eras, clock imagery, a temporal aurora, or an equivalent temporal composition. It must not consist of Godot's default grey, a solid-color background, default widgets, or programmatic shapes alone.",
+    "atomic": [
+      "The title screen must use authored illustrated or pixel-art imagery depicting overlapping eras, clock imagery, a temporal aurora, or an equivalent temporal composition.",
+      "It must not consist of Godot's default grey, a solid-color background, default widgets, or programmatic shapes alone."
+    ]
+  },
+  {
+    "requirement": "**FR-1.5 [V3]** After starting, the player must be able to experience the entire core loop and visit all required content without restarting the application.",
+    "atomic": [
+      "After starting, the player must be able to experience the entire core loop and visit all required content without restarting the application."
+    ]
+  },
+  {
+    "requirement": "**FR-1.6 [BUILD]** The project must be a valid Godot 4 project at `/workspace/game/` and must launch, run for at least five seconds, and exit without fatal errors when invoked with `godot --headless --path /workspace/game --quit-after 5`.",
+    "atomic": [
+      "The project must be a valid Godot 4 project at `/workspace/game/`.",
+      "The project must launch, run for at least five seconds, and exit without fatal errors when invoked with `godot --headless --path /workspace/game --quit-after 5`."
+    ]
+  },
+  {
+    "requirement": "**FR-2.1 [D1]** The game must contain exactly the three required eras—Ancient, Industrial, and Future—as versions of the same geographical region.",
+    "atomic": [
+      "The game must contain exactly the three required eras—Ancient, Industrial, and Future—as versions of the same geographical region."
+    ]
+  },
+  {
+    "requirement": "**FR-2.2 [D1]** Each era must be a freely walkable 2D play space. Normal movement must permit exploration of all currently unlocked, traversable portions of that era and must prevent passage through solid terrain, closed routes, and other blocking objects.",
+    "atomic": [
+      "Each era must be a freely walkable 2D play space.",
+      "Normal movement must permit exploration of all currently unlocked, traversable portions of that era.",
+      "Normal movement must prevent passage through solid terrain, closed routes, and other blocking objects."
+    ]
+  },
+  {
+    "requirement": "**FR-2.3 [D1]** Multiple major landmarks, such as a hill, river, bridge/dam site, settlement, or monumental structure, must retain recognisable position and silhouette across all three eras while showing historically appropriate changes.",
+    "atomic": [
+      "Multiple major landmarks, such as a hill, river, bridge/dam site, settlement, or monumental structure, must retain recognisable position and silhouette across all three eras while showing historically appropriate changes."
+    ]
+  },
+  {
+    "requirement": "**FR-2.4 [D1, A2, A3]** Ancient must use authored verdant wilderness art with warm saturated greens and golds; Industrial must use authored factories or cityscape art with muted greys and oranges; Future must use authored high-technology ruins with cold blues and purples. Differences must include terrain and architecture assets, not only palette swaps or era labels.",
+    "atomic": [
+      "Ancient must use authored verdant wilderness art with warm saturated greens and golds.",
+      "Industrial must use authored factories or cityscape art with muted greys and oranges.",
+      "Future must use authored high-technology ruins with cold blues and purples.",
+      "Differences must include terrain and architecture assets, not only palette swaps or era labels."
+    ]
+  },
+  {
+    "requirement": "**FR-2.5 [A2, A3]** Terrain, props, characters, the time device, and UI must share one coherent illustrated or pixel-art visual language. No era may be a uniform fill, and the player, NPCs, device, or key interactables may be represented by plain primitives or placeholder rectangles.",
+    "atomic": [
+      "Terrain, props, characters, the time device, and UI must share one coherent illustrated or pixel-art visual language.",
+      "No era may be a uniform fill.",
+      "The player, NPCs, device, or key interactables may be represented by plain primitives or placeholder rectangles."
+    ]
+  },
+  {
+    "requirement": "**FR-2.6 [A3]** Environment art must contain readable surface detail at a 1280x720 viewport. The player and NPCs must have recognisable sprites, the time device must have a distinct sprite, and primary UI panels and buttons must use themed assets and styling.",
+    "atomic": [
+      "Environment art must contain readable surface detail at a 1280x720 viewport.",
+      "The player and NPCs must have recognisable sprites, the time device must have a distinct sprite, and primary UI panels and buttons must use themed assets and styling."
+    ]
+  },
+  {
+    "requirement": "**FR-3.1 [M1]** The player must be able to activate the time device during play and select or cycle to either of the other two eras. Travel must be repeatable and bidirectional; no era may be reachable only through one-way travel.",
+    "atomic": [
+      "The player must be able to activate the time device during play and select or cycle to either of the other two eras.",
+      "Travel must be repeatable and bidirectional.",
+      "No era may be reachable only through one-way travel."
+    ]
+  },
+  {
+    "requirement": "**FR-3.2 [M1]** An era jump must place the player at the destination-era position corresponding to their source map coordinates, adjusted only to the nearest valid walkable point if the exact coordinate is obstructed. It must never use an unrelated fixed spawn point.",
+    "atomic": [
+      "An era jump must place the player at the destination-era position corresponding to their source map coordinates, adjusted only to the nearest valid walkable point if the exact coordinate is obstructed.",
+      "It must never use an unrelated fixed spawn point."
+    ]
+  },
+  {
+    "requirement": "**FR-3.3 [M1, A4]** Every era jump must show a clearly visible, smooth multi-frame transition such as a warp tunnel, rotating clock hands, temporal dissolve, or equivalent effect before revealing the destination. Era changes must not be instant hard cuts.",
+    "atomic": [
+      "Every era jump must show a clearly visible, smooth multi-frame transition such as a warp tunnel, rotating clock hands, temporal dissolve, or equivalent effect before revealing the destination.",
+      "Era changes must not be instant hard cuts."
+    ]
+  },
+  {
+    "requirement": "**FR-3.4 [M1, A2, A3]** The time device and transition must appear in a visually authored context using sprites or illustrated assets rather than only untextured geometry, solid fills, or default widgets.",
+    "atomic": [
+      "The time device and transition must appear in a visually authored context using sprites or illustrated assets rather than only untextured geometry, solid fills, or default widgets."
+    ]
+  },
+  {
+    "requirement": "**FR-3.5 [V1]** When travel completes, the environment treatment and HUD must immediately and unambiguously identify the destination era.",
+    "atomic": [
+      "When travel completes, the environment treatment and HUD must immediately and unambiguously identify the destination era."
+    ]
+  },
+  {
+    "requirement": "**FR-4.1 [M2]** The game must implement at least three distinct persistent causal chains initiated in an earlier era and manifested in one or more later eras.",
+    "atomic": [
+      "The game must implement at least three distinct persistent causal chains initiated in an earlier era and manifested in one or more later eras."
+    ]
+  },
+  {
+    "requirement": "**FR-4.2 [M2]** Each causal chain must change traversal, quest availability, or access to a destination; a cosmetic-only change does not qualify.",
+    "atomic": [
+      "Each causal chain must change traversal, quest availability, or access to a destination.",
+      "A cosmetic-only change does not qualify."
+    ]
+  },
+  {
+    "requirement": "**FR-4.3 [M2, V2]** Each affected landmark or route must have clearly different authored visual states before and after its cause is established, so that the consequence is apparent when the player arrives in a later era.",
+    "atomic": [
+      "Each affected landmark or route must have clearly different authored visual states before and after its cause is established, so that the consequence is apparent when the player arrives in a later era."
+    ]
+  },
+  {
+    "requirement": "**FR-4.4 [M2]** Causal state must persist through subsequent era jumps for the duration of the play session and must be applied consistently in every era later than the initiating action.",
+    "atomic": [
+      "Causal state must persist through subsequent era jumps for the duration of the play session.",
+      "Causal state must be applied consistently in every era later than the initiating action."
+    ]
+  },
+  {
+    "requirement": "**FR-4.5 [M2, A4]** When the player witnesses a changed landmark, its change must be introduced with a smooth multi-frame animation or tween, such as growth, collapse, flooding, construction, or materialization; it must not snap between states in one frame.",
+    "atomic": [
+      "When the player witnesses a changed landmark, its change must be introduced with a smooth multi-frame animation or tween, such as growth, collapse, flooding, construction, or materialization.",
+      "It must not snap between states in one frame."
+    ]
+  },
+  {
+    "requirement": "**FR-4.6 [M2, D4]** The three chains must use distinct actions and consequences. Collectively they must demonstrate landscape change, route or infrastructure change, and an NPC/community legacy. Suitable concrete implementations include planting in Ancient to create later growth, altering Industrial infrastructure to change a Future route, and helping an earlier NPC so descendants provide later access or an item.",
+    "atomic": [
+      "The three chains must use distinct actions and consequences.",
+      "Collectively they must demonstrate landscape change, route or infrastructure change, and an NPC/community legacy.",
+      "Suitable concrete implementations include planting in Ancient to create later growth, altering Industrial infrastructure to change a Future route, and helping an earlier NPC so descendants provide later access or an item."
+    ]
+  },
+  {
+    "requirement": "**FR-5.1 [M3]** The game must track at least one key object or historical condition upon which a later-era player action, unlocked route, quest result, or acquired capability depends.",
+    "atomic": [
+      "The game must track at least one key object or historical condition upon which a later-era player action, unlocked route, quest result, or acquired capability depends."
+    ]
+  },
+  {
+    "requirement": "**FR-5.2 [M3]** If the player attempts to destroy or invalidate that dependency in an earlier era, the game must detect the contradiction at the attempted interaction rather than silently accepting it.",
+    "atomic": [
+      "If the player attempts to destroy or invalidate that dependency in an earlier era, the game must detect the contradiction at the attempted interaction rather than silently accepting it."
+    ]
+  },
+  {
+    "requirement": "**FR-5.3 [M3]** A detected paradox must block the causal action or impose a temporary instability penalty until the player performs a clearly defined resolution action. The dependent progression state must not be silently erased.",
+    "atomic": [
+      "A detected paradox must block the causal action or impose a temporary instability penalty until the player performs a clearly defined resolution action.",
+      "The dependent progression state must not be silently erased."
+    ]
+  },
+  {
+    "requirement": "**FR-5.4 [M3, V2]** Paradox onset, persistence, and resolution must each produce visible feedback. The warning must combine a themed warning message with unmistakable effects such as flashing temporal geometry, a strong color shift, screen shake, an alarm effect, or temporary reversed controls.",
+    "atomic": [
+      "Paradox onset, persistence, and resolution must each produce visible feedback.",
+      "The warning must combine a themed warning message with unmistakable effects such as flashing temporal geometry, a strong color shift, screen shake, an alarm effect, or temporary reversed controls."
+    ]
+  },
+  {
+    "requirement": "**FR-5.5 [V2]** Paradox feedback must use visual language distinct from ordinary interactions, quests, time travel, and butterfly effects, and must explain what dependency is threatened and whether the attempted action was blocked or how instability can be resolved.",
+    "atomic": [
+      "Paradox feedback must use visual language distinct from ordinary interactions, quests, time travel, and butterfly effects.",
+      "Paradox feedback must explain what dependency is threatened and whether the attempted action was blocked or how instability can be resolved."
+    ]
+  },
+  {
+    "requirement": "**FR-5.6 [M3, A4]** The paradox effect must animate smoothly over multiple frames and visibly clear when resolved; neither onset nor resolution may be a single-frame state change.",
+    "atomic": [
+      "The paradox effect must animate smoothly over multiple frames and visibly clear when resolved.",
+      "Neither onset nor resolution may be a single-frame state change."
+    ]
+  },
+  {
+    "requirement": "**FR-6.1 [D2]** Every era must contain at least one unique, visually distinct NPC with era-appropriate authored sprite art and dialogue or interaction content.",
+    "atomic": [
+      "Every era must contain at least one unique, visually distinct NPC with era-appropriate authored sprite art and dialogue or interaction content."
+    ]
+  },
+  {
+    "requirement": "**FR-6.2 [D2]** The game must provide at least two completable cross-era quests. Each must begin through interaction with an NPC in one era and require the player to retrieve, alter, or deliver something in a different era.",
+    "atomic": [
+      "The game must provide at least two completable cross-era quests.",
+      "Each must begin through interaction with an NPC in one era and require the player to retrieve, alter, or deliver something in a different era."
+    ]
+  },
+  {
+    "requirement": "**FR-6.3 [D2]** Quest state must persist across time travel. Returning to a quest giver or reaching a designated consequence must recognize completed objectives without requiring an application restart.",
+    "atomic": [
+      "Quest state must persist across time travel.",
+      "Returning to a quest giver or reaching a designated consequence must recognize completed objectives without requiring an application restart."
+    ]
+  },
+  {
+    "requirement": "**FR-6.4 [D2, D5]** Completing each cross-era quest must produce an observable reward that expands play, such as opening a blocked path, unlocking a previously inaccessible destination, or upgrading the time device. A text-only completion notice is insufficient.",
+    "atomic": [
+      "Completing each cross-era quest must produce an observable reward that expands play, such as opening a blocked path, unlocking a previously inaccessible destination, or upgrading the time device.",
+      "A text-only completion notice is insufficient."
+    ]
+  },
+  {
+    "requirement": "**FR-6.5 [V1]** At all times during play, the HUD must display the current active quest objective or explicitly indicate that no objective is active.",
+    "atomic": [
+      "At all times during play, the HUD must display the current active quest objective or explicitly indicate that no objective is active."
+    ]
+  },
+  {
+    "requirement": "**FR-6.6 [A4]** NPCs must use a smooth looping idle or movement animation; they must not remain completely static sprites during gameplay.",
+    "atomic": [
+      "NPCs must use a smooth looping idle or movement animation.",
+      "They must not remain completely static sprites during gameplay."
+    ]
+  },
+  {
+    "requirement": "**FR-7.1 [D4]** Each era must contain at least two interactable objects or environmental features unique to that era, for a total of at least six unique era-specific interactables.",
+    "atomic": [
+      "Each era must contain at least two interactable objects or environmental features unique to that era, for a total of at least six unique era-specific interactables."
+    ]
+  },
+  {
+    "requirement": "**FR-7.2 [D4]** Every required interactable must participate in a causal chain or cross-era quest and must produce an immediately observable state change, feedback animation, inventory change, quest update, or route change when used.",
+    "atomic": [
+      "Every required interactable must participate in a causal chain or cross-era quest.",
+      "Every required interactable must produce an immediately observable state change, feedback animation, inventory change, quest update, or route change when used."
+    ]
+  },
+  {
+    "requirement": "**FR-7.3 [D4]** Ancient interactions must be appropriate to the wilderness period, Industrial interactions to the mechanical/city period, and Future interactions to the ruined high-technology period. Examples include planting or tending in Ancient, operating machinery in Industrial, and hacking or repairing technology in Future.",
+    "atomic": [
+      "Ancient interactions must be appropriate to the wilderness period, Industrial interactions to the mechanical/city period, and Future interactions to the ruined high-technology period.",
+      "Examples include planting or tending in Ancient, operating machinery in Industrial, and hacking or repairing technology in Future."
+    ]
+  },
+  {
+    "requirement": "**FR-7.4 [D4]** An interaction prompt must appear when the player is within usable range, identify the target or action, disappear when out of range, and prevent activation through walls or from outside that range.",
+    "atomic": [
+      "An interaction prompt must appear when the player is within usable range, identify the target or action, disappear when out of range, and prevent activation through walls or from outside that range."
+    ]
+  },
+  {
+    "requirement": "**FR-8.1 [D3]** The game must provide an inventory that records items acquired through exploration, causal actions, and quests.",
+    "atomic": [
+      "The game must provide an inventory that records items acquired through exploration, causal actions, and quests."
+    ]
+  },
+  {
+    "requirement": "**FR-8.2 [D3]** Every inventory item must display an era-compatibility status. The game must include both stable items, such as metal tools or stone artefacts, and unstable items, such as food or paper.",
+    "atomic": [
+      "Every inventory item must display an era-compatibility status.",
+      "The game must include both stable items, such as metal tools or stone artefacts, and unstable items, such as food or paper."
+    ]
+  },
+  {
+    "requirement": "**FR-8.3 [D3, V1]** Before a jump, the inventory UI must clearly distinguish items that will survive from items that will decay or transform on that jump, using styled icons or badges plus readable text or a legend; color alone must not be the sole distinction.",
+    "atomic": [
+      "Before a jump, the inventory UI must clearly distinguish items that will survive from items that will decay or transform on that jump, using styled icons or badges plus readable text or a legend.",
+      "Color alone must not be the sole distinction."
+    ]
+  },
+  {
+    "requirement": "**FR-8.4 [D3]** Stable items must remain available after an era jump. Applicable unstable items must be removed or replaced by their defined decayed/transformed version when the jump completes.",
+    "atomic": [
+      "Stable items must remain available after an era jump.",
+      "Applicable unstable items must be removed or replaced by their defined decayed/transformed version when the jump completes."
+    ]
+  },
+  {
+    "requirement": "**FR-8.5 [D3, A4]** Item decay or transformation must be shown through a smooth multi-frame inventory animation and a readable notification naming the affected item and result; it must not happen invisibly or as a one-frame replacement.",
+    "atomic": [
+      "Item decay or transformation must be shown through a smooth multi-frame inventory animation and a readable notification naming the affected item and result.",
+      "It must not happen invisibly or as a one-frame replacement."
+    ]
+  },
+  {
+    "requirement": "**FR-8.6 [D3]** Quest-critical inventory handling must be deterministic: the quest objective and pre-jump compatibility indicator must disclose if a jump would decay an item needed for the current objective, and the game must retain a reachable way to reacquire or replace that item.",
+    "atomic": [
+      "Quest-critical inventory handling must be deterministic: the quest objective and pre-jump compatibility indicator must disclose if a jump would decay an item needed for the current objective.",
+      "The game must retain a reachable way to reacquire or replace that item."
+    ]
+  },
+  {
+    "requirement": "**FR-9.1 [D5]** Completing butterfly-effect chains or cross-era quests must advance a progression layer that visibly expands the player's capabilities or accessible world.",
+    "atomic": [
+      "Completing butterfly-effect chains or cross-era quests must advance a progression layer that visibly expands the player's capabilities or accessible world."
+    ]
+  },
+  {
+    "requirement": "**FR-9.2 [D5]** The game must include at least one time-device upgrade or destination unlock and at least one newly opened path or area within an era.",
+    "atomic": [
+      "The game must include at least one time-device upgrade or destination unlock and at least one newly opened path or area within an era."
+    ]
+  },
+  {
+    "requirement": "**FR-9.3 [D5]** Before an unlock, its destination or route must be visibly identifiable but inaccessible. After completion, both the world state and UI must visibly communicate that it is accessible.",
+    "atomic": [
+      "Before an unlock, its destination or route must be visibly identifiable but inaccessible.",
+      "After completion, both the world state and UI must visibly communicate that it is accessible."
+    ]
+  },
+  {
+    "requirement": "**FR-9.4 [D5, V3]** Required progression must not create an unwinnable dependency cycle. All actions, items, eras, and routes needed for the two cross-era quests and three causal chains must remain reachable in a valid order.",
+    "atomic": [
+      "Required progression must not create an unwinnable dependency cycle.",
+      "All actions, items, eras, and routes needed for the two cross-era quests and three causal chains must remain reachable in a valid order."
+    ]
+  },
+  {
+    "requirement": "**FR-10.1 [V1]** During gameplay, the HUD must continuously show the current era, active quest objective, and inventory status in fixed, non-overlapping screen regions at 1280x720.",
+    "atomic": [
+      "During gameplay, the HUD must continuously show the current era, active quest objective, and inventory status in fixed, non-overlapping screen regions at 1280x720."
+    ]
+  },
+  {
+    "requirement": "**FR-10.2 [V1, A2, A3]** HUD and inventory panels must use themed frames, icons, typography, and buttons consistent with the game's art style; raw default Godot controls, unstyled labels, and plain geometric panels are not acceptable as the primary presentation.",
+    "atomic": [
+      "HUD and inventory panels must use themed frames, icons, typography, and buttons consistent with the game's art style.",
+      "Raw default Godot controls, unstyled labels, and plain geometric panels are not acceptable as the primary presentation."
+    ]
+  },
+  {
+    "requirement": "**FR-10.3 [V1]** Era-specific color grading, a themed border, or both must reinforce the current era while preserving text and gameplay readability.",
+    "atomic": [
+      "Era-specific color grading, a themed border, or both must reinforce the current era while preserving text and gameplay readability."
+    ]
+  },
+  {
+    "requirement": "**FR-10.4 [V2]** Interaction results, quest updates, causal consequences, progression unlocks, item changes, and blocked paradox actions must each provide immediate visual feedback appropriate to their type.",
+    "atomic": [
+      "Interaction results, quest updates, causal consequences, progression unlocks, item changes, and blocked paradox actions must each provide immediate visual feedback appropriate to their type."
+    ]
+  },
+  {
+    "requirement": "**FR-10.5 [A4]** Title-to-game transitions, era jumps, butterfly-effect reveals, paradox effects, NPC idle/movement, inventory decay, and major environmental changes must all use smooth multi-frame animation or tweening. None of these required moments may change instantaneously.",
+    "atomic": [
+      "Title-to-game transitions, era jumps, butterfly-effect reveals, paradox effects, NPC idle/movement, inventory decay, and major environmental changes must all use smooth multi-frame animation or tweening.",
+      "None of these required moments may change instantaneously."
+    ]
+  },
+  {
+    "requirement": "Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal error.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal error."
+    ]
+  },
+  {
+    "requirement": "A normal launch displays a styled title screen with authored temporal imagery, the game name, and a functional **Begin Journey** or **Play** button.",
+    "atomic": [
+      "A normal launch displays a styled title screen with authored temporal imagery, the game name, and a functional **Begin Journey** or **Play** button."
+    ]
+  },
+  {
+    "requirement": "Activating the button plays an animated transition and enters the playable world.",
+    "atomic": [
+      "Activating the button plays an animated transition and enters the playable world."
+    ]
+  },
+  {
+    "requirement": "A tester can freely walk in Ancient, Industrial, and Future.",
+    "atomic": [
+      "A tester can freely walk in Ancient, Industrial, and Future."
+    ]
+  },
+  {
+    "requirement": "The same major landmarks occupy corresponding locations and remain recognisable in all three eras.",
+    "atomic": [
+      "The same major landmarks occupy corresponding locations and remain recognisable in all three eras."
+    ]
+  },
+  {
+    "requirement": "Each era uses different authored terrain and architecture: warm green/gold wilderness, grey/orange industry, and blue/purple high-tech ruins respectively.",
+    "atomic": [
+      "Each era uses different authored terrain and architecture: warm green/gold wilderness, grey/orange industry, and blue/purple high-tech ruins respectively."
+    ]
+  },
+  {
+    "requirement": "The world, sprites, device, and UI are finished art assets in a coherent style rather than placeholder primitives or default UI.",
+    "atomic": [
+      "The world, sprites, device, and UI are finished art assets in a coherent style rather than placeholder primitives or default UI."
+    ]
+  },
+  {
+    "requirement": "From every era, a tester can travel to both an earlier and a later available era and can repeat travel in both directions.",
+    "atomic": [
+      "From every era, a tester can travel to both an earlier and a later available era and can repeat travel in both directions."
+    ]
+  },
+  {
+    "requirement": "Each jump plays a visible multi-frame temporal effect.",
+    "atomic": [
+      "Each jump plays a visible multi-frame temporal effect."
+    ]
+  },
+  {
+    "requirement": "The tester arrives at the corresponding map coordinate, or the nearest valid walkable coordinate when obstructed, rather than at a fixed spawn.",
+    "atomic": [
+      "The tester arrives at the corresponding map coordinate, or the nearest valid walkable coordinate when obstructed, rather than at a fixed spawn."
+    ]
+  },
+  {
+    "requirement": "The destination environment and HUD clearly identify the new era.",
+    "atomic": [
+      "The destination environment and HUD clearly identify the new era."
+    ]
+  },
+  {
+    "requirement": "A tester can perform at least three distinct earlier-era causal actions.",
+    "atomic": [
+      "A tester can perform at least three distinct earlier-era causal actions."
+    ]
+  },
+  {
+    "requirement": "Traveling forward after each action reveals an obviously altered authored landmark or world object.",
+    "atomic": [
+      "Traveling forward after each action reveals an obviously altered authored landmark or world object."
+    ]
+  },
+  {
+    "requirement": "Every chain changes a route, destination, or quest availability; none of the three is cosmetic-only.",
+    "atomic": [
+      "Every chain changes a route, destination, or quest availability.",
+      "None of the three is cosmetic-only."
+    ]
+  },
+  {
+    "requirement": "The consequence is persistent across additional jumps and is revealed with animation rather than a one-frame swap.",
+    "atomic": [
+      "The consequence is persistent across additional jumps and is revealed with animation rather than a one-frame swap."
+    ]
+  },
+  {
+    "requirement": "After establishing a later-era dependency, attempting to invalidate its key earlier-era object triggers paradox detection.",
+    "atomic": [
+      "After establishing a later-era dependency, attempting to invalidate its key earlier-era object triggers paradox detection."
+    ]
+  },
+  {
+    "requirement": "The attempted action is blocked or instability remains active until a communicated resolution is performed.",
+    "atomic": [
+      "The attempted action is blocked or instability remains active until a communicated resolution is performed."
+    ]
+  },
+  {
+    "requirement": "The game identifies the threatened dependency and presents animated warning effects visually distinct from normal play.",
+    "atomic": [
+      "The game identifies the threatened dependency and presents animated warning effects visually distinct from normal play."
+    ]
+  },
+  {
+    "requirement": "Resolving the paradox visibly clears the warning and restores normal state.",
+    "atomic": [
+      "Resolving the paradox visibly clears the warning and restores normal state."
+    ]
+  },
+  {
+    "requirement": "Each of the three eras contains at least one era-unique animated NPC.",
+    "atomic": [
+      "Each of the three eras contains at least one era-unique animated NPC."
+    ]
+  },
+  {
+    "requirement": "A tester can accept and complete at least two quests that require an action, retrieval, or delivery in a different era from the quest's origin.",
+    "atomic": [
+      "A tester can accept and complete at least two quests that require an action, retrieval, or delivery in a different era from the quest's origin."
+    ]
+  },
+  {
+    "requirement": "Quest objectives update across jumps, and each completion visibly opens a path/destination or upgrades the device.",
+    "atomic": [
+      "Quest objectives update across jumps.",
+      "Each completion visibly opens a path/destination or upgrades the device."
+    ]
+  },
+  {
+    "requirement": "Inspection finds at least two unique, usable interactables in each era and at least six total.",
+    "atomic": [
+      "Inspection finds at least two unique, usable interactables in each era and at least six total."
+    ]
+  },
+  {
+    "requirement": "Each displays an in-range prompt and causes visible feedback or state change when used.",
+    "atomic": [
+      "Each displays an in-range prompt and causes visible feedback or state change when used."
+    ]
+  },
+  {
+    "requirement": "Each contributes to a cross-era quest or causal chain.",
+    "atomic": [
+      "Each contributes to a cross-era quest or causal chain."
+    ]
+  },
+  {
+    "requirement": "The inventory contains both stable and unstable item types and displays their compatibility before travel.",
+    "atomic": [
+      "The inventory contains both stable and unstable item types and displays their compatibility before travel."
+    ]
+  },
+  {
+    "requirement": "After a jump, stable items remain while applicable unstable items visibly decay or transform as predicted.",
+    "atomic": [
+      "After a jump, stable items remain while applicable unstable items visibly decay or transform as predicted."
+    ]
+  },
+  {
+    "requirement": "The change uses an animation and names the affected item; it does not occur invisibly.",
+    "atomic": [
+      "The change uses an animation and names the affected item.",
+      "It does not occur invisibly."
+    ]
+  },
+  {
+    "requirement": "Completing required quests or causal chains visibly unlocks at least one device capability/destination and at least one previously blocked world path or area.",
+    "atomic": [
+      "Completing required quests or causal chains visibly unlocks at least one device capability/destination and at least one previously blocked world path or area."
+    ]
+  },
+  {
+    "requirement": "Locked content is identifiable before completion and usable afterward.",
+    "atomic": [
+      "Locked content is identifiable before completion and usable afterward."
+    ]
+  },
+  {
+    "requirement": "The required content can be completed in a valid order without becoming permanently inaccessible.",
+    "atomic": [
+      "The required content can be completed in a valid order without becoming permanently inaccessible."
+    ]
+  },
+  {
+    "requirement": "At 1280x720, the current era, active objective, and inventory status remain readable in stable, non-overlapping HUD regions.",
+    "atomic": [
+      "At 1280x720, the current era, active objective, and inventory status remain readable in stable, non-overlapping HUD regions."
+    ]
+  },
+  {
+    "requirement": "A tester can complete, without restarting: Title -> Explore Era -> Interact with Object/NPC -> Time Jump -> Observe Butterfly Effect -> Complete Cross-Era Quest -> Unlock Progression.",
+    "atomic": [
+      "A tester can complete, without restarting: Title -> Explore Era -> Interact with Object/NPC -> Time Jump -> Observe Butterfly Effect -> Complete Cross-Era Quest -> Unlock Progression."
+    ]
+  },
+  {
+    "requirement": "All required transitions and state reveals are animated, and no link in the loop crashes, stalls, or produces only a text response with no corresponding gameplay result.",
+    "atomic": [
+      "All required transitions and state reveals are animated.",
+      "No link in the loop crashes, stalls, or produces only a text response with no corresponding gameplay result."
+    ]
+  }
+]

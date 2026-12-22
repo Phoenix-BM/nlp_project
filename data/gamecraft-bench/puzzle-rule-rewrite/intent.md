@@ -1,0 +1,1 @@
+Build a polished 2D grid-based word-block puzzle game with a progressive, replayable campaign.

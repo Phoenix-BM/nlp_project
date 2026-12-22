@@ -1,0 +1,588 @@
+[
+  {
+    "requirement": "- **FR-01 — Launch and title:** The project shall launch without fatal errors in Godot 4 and open on a styled title screen that identifies the game and provides a control to enter the campaign.",
+    "atomic": [
+      "The project shall launch without fatal errors in Godot 4.",
+      "The project shall open on a styled title screen.",
+      "The title screen shall identify the game.",
+      "The title screen shall provide a control to enter the campaign."
+    ]
+  },
+  {
+    "requirement": "- **FR-02 — Campaign map:** Entering the campaign shall show a medieval-fantasy level-select map containing at least five sequential levels. Each level node shall visibly communicate whether it is locked, unlocked, or completed.",
+    "atomic": [
+      "Entering the campaign shall show a medieval-fantasy level-select map.",
+      "The level-select map shall contain at least five sequential levels.",
+      "Each level node shall visibly communicate whether it is locked, unlocked, or completed."
+    ]
+  },
+  {
+    "requirement": "- **FR-03 — Progression gates:** Level 1 shall be available initially. Completing a level shall mark it complete and unlock the next sequential level. A locked level shall not be playable.",
+    "atomic": [
+      "Level 1 shall be available initially.",
+      "Completing a level shall mark that level complete.",
+      "Completing a level shall unlock the next sequential level.",
+      "A locked level shall not be playable."
+    ]
+  },
+  {
+    "requirement": "- **FR-04 — Escalation:** The campaign shall increase difficulty across its levels. Early levels shall introduce one mechanic at a time; later levels shall use additional piece types, more complex combinations and placements of terrain, and stronger AI decision-making.",
+    "atomic": [
+      "The campaign shall increase difficulty across its levels.",
+      "Early levels shall introduce one mechanic at a time.",
+      "Later levels shall use additional piece types.",
+      "Later levels shall use more complex combinations and placements of terrain.",
+      "Later levels shall use stronger AI decision-making."
+    ]
+  },
+  {
+    "requirement": "- **FR-05 — Level setup:** Selecting an unlocked level shall load its predefined board, terrain layout, player roster, enemy roster, and a visible objective. Terrain placement and/or roster composition shall vary between levels so that levels present distinct tactical situations.",
+    "atomic": [
+      "Selecting an unlocked level shall load its predefined board.",
+      "Selecting an unlocked level shall load its predefined terrain layout.",
+      "Selecting an unlocked level shall load its predefined player roster.",
+      "Selecting an unlocked level shall load its predefined enemy roster.",
+      "Selecting an unlocked level shall show a visible objective.",
+      "Terrain placement or roster composition shall vary between levels.",
+      "Levels shall present distinct tactical situations."
+    ]
+  },
+  {
+    "requirement": "- **FR-06 — Results:** Capturing the enemy king shall end the battle in victory; loss of the player's king shall end it in defeat. A styled result screen shall state the outcome. Defeat shall offer Retry and a return to campaign selection. Victory shall offer Retry, a return to campaign selection, and advancement to the next level when one exists.",
+    "atomic": [
+      "Capturing the enemy king shall end the battle in victory.",
+      "Loss of the player's king shall end the battle in defeat.",
+      "A styled result screen shall state the outcome.",
+      "Defeat shall offer Retry.",
+      "Defeat shall offer a return to campaign selection.",
+      "Victory shall offer Retry.",
+      "Victory shall offer a return to campaign selection.",
+      "Victory shall offer advancement to the next level when one exists."
+    ]
+  },
+  {
+    "requirement": "- **FR-07 — Retry and advance:** Retry shall restart the current level from its initial state. Advance shall load the newly unlocked next level, or return to the campaign map after the final level.",
+    "atomic": [
+      "Retry shall restart the current level from its initial state.",
+      "Advance shall load the newly unlocked next level when one exists.",
+      "Advance shall return to the campaign map after the final level."
+    ]
+  },
+  {
+    "requirement": "- **FR-08 — Piece unlocks:** Campaign progression shall unlock new player piece types for use in later levels; all piece types shall not be available from the start. Each new-piece unlock shall be communicated by a dedicated reveal that shows the piece's identity and its tactical capability before the player continues.",
+    "atomic": [
+      "Campaign progression shall unlock new player piece types for use in later levels.",
+      "All piece types shall not be available from the start.",
+      "Each new-piece unlock shall be communicated by a dedicated reveal.",
+      "Each new-piece unlock reveal shall show the piece's identity.",
+      "Each new-piece unlock reveal shall show the piece's tactical capability.",
+      "Each new-piece unlock reveal shall occur before the player continues."
+    ]
+  },
+  {
+    "requirement": "- **FR-09 — Board:** Battles shall use a clearly bounded grid board with individually distinguishable tiles and visible tile borders. Every piece and terrain effect shall occupy a specific tile.",
+    "atomic": [
+      "Battles shall use a clearly bounded grid board.",
+      "Board tiles shall be individually distinguishable.",
+      "Board tiles shall have visible borders.",
+      "Every piece shall occupy a specific tile.",
+      "Every terrain effect shall occupy a specific tile."
+    ]
+  },
+  {
+    "requirement": "- **FR-10 — Side distinction:** Player and enemy pieces shall be immediately distinguishable through consistent visual treatment while preserving unique silhouettes for each piece type.",
+    "atomic": [
+      "Player and enemy pieces shall be immediately distinguishable through consistent visual treatment.",
+      "Each piece type shall preserve a unique silhouette."
+    ]
+  },
+  {
+    "requirement": "- **FR-11 — Turn ownership:** Player and enemy turns shall alternate. The HUD shall clearly identify whose turn it is, and player input shall not move or activate enemy pieces or take battle actions during the enemy turn.",
+    "atomic": [
+      "Player and enemy turns shall alternate.",
+      "The HUD shall clearly identify whose turn it is.",
+      "During the enemy turn, player input shall not move enemy pieces.",
+      "During the enemy turn, player input shall not activate enemy pieces.",
+      "During the enemy turn, player input shall not take battle actions."
+    ]
+  },
+  {
+    "requirement": "- **FR-12 — Selection:** Clicking or tapping a player piece on the player's turn shall select it, show its details in the HUD, and highlight only its currently legal movement destinations. Selecting another eligible player piece shall replace the selection.",
+    "atomic": [
+      "Clicking or tapping a player piece on the player's turn shall select it.",
+      "Selecting a player piece shall show its details in the HUD.",
+      "Selecting a player piece shall highlight only its currently legal movement destinations.",
+      "Selecting another eligible player piece shall replace the selection."
+    ]
+  },
+  {
+    "requirement": "- **FR-13 — Movement validation:** A movement action shall be accepted only when its destination obeys that piece's defined chess-style movement pattern, board occupancy, path-blocking rules where applicable, board boundaries, and impassable terrain. Clicking an invalid destination shall not consume the turn or alter board state.",
+    "atomic": [
+      "A movement action shall be accepted only when its destination obeys that piece's defined chess-style movement pattern.",
+      "A movement action shall be accepted only when its destination obeys board occupancy rules.",
+      "A movement action shall be accepted only when its destination obeys applicable path-blocking rules.",
+      "A movement action shall be accepted only when its destination is within board boundaries.",
+      "A movement action shall be accepted only when its destination obeys impassable terrain rules.",
+      "Clicking an invalid destination shall not consume the turn.",
+      "Clicking an invalid destination shall not alter board state."
+    ]
+  },
+  {
+    "requirement": "- **FR-14 — Standard movement families:** The roster shall contain at least four distinct piece types whose normal moves use different recognizable chess movement families, including examples such as orthogonal sliding, diagonal sliding, and L-shaped jumping. Sliding pieces shall not pass through occupied or blocking tiles; a jumping movement pattern may pass over intervening tiles but may not land on an illegal tile.",
+    "atomic": [
+      "The roster shall contain at least four distinct piece types.",
+      "Each distinct piece type shall use a different recognizable chess movement family for its normal moves.",
+      "The movement families shall include orthogonal sliding.",
+      "The movement families shall include diagonal sliding.",
+      "The movement families shall include L-shaped jumping.",
+      "Sliding pieces shall not pass through occupied tiles.",
+      "Sliding pieces shall not pass through blocking tiles.",
+      "A jumping movement pattern may pass over intervening tiles.",
+      "A jumping movement pattern shall not land on an illegal tile."
+    ]
+  },
+  {
+    "requirement": "- **FR-15 — Movement action:** Completing a legal move shall animate the piece from origin to destination, resolve the destination terrain effect, consume the acting side's turn, update cooldowns, and then pass control to the other side unless the battle has ended.",
+    "atomic": [
+      "Completing a legal move shall animate the piece from origin to destination.",
+      "Completing a legal move shall resolve the destination terrain effect.",
+      "Completing a legal move shall consume the acting side's turn.",
+      "Completing a legal move shall update cooldowns.",
+      "Completing a legal move shall pass control to the other side unless the battle has ended."
+    ]
+  },
+  {
+    "requirement": "- **FR-16 — Piece diversity:** At least four distinct piece types shall exist. Each shall have a unique authored sprite or illustration, silhouette, movement pattern, special ability, stat profile, and tactical role; variants differentiated only by name or color do not count as distinct types.",
+    "atomic": [
+      "At least four distinct piece types shall exist.",
+      "Each piece type shall have a unique authored sprite or illustration.",
+      "Each piece type shall have a unique silhouette.",
+      "Each piece type shall have a unique movement pattern.",
+      "Each piece type shall have a unique special ability.",
+      "Each piece type shall have a unique stat profile.",
+      "Each piece type shall have a unique tactical role.",
+      "Variants differentiated only by name or color shall not count as distinct piece types."
+    ]
+  },
+  {
+    "requirement": "- **FR-17 — Statistics:** Every piece, including kings, shall have a piece type, side, current and maximum HP, attack damage, movement definition, ability, and cooldown state. Multiple-hit survival shall be possible: pieces shall not universally disappear after one damaging hit.",
+    "atomic": [
+      "Every piece, including kings, shall have a piece type.",
+      "Every piece, including kings, shall have a side.",
+      "Every piece, including kings, shall have current HP.",
+      "Every piece, including kings, shall have maximum HP.",
+      "Every piece, including kings, shall have attack damage.",
+      "Every piece, including kings, shall have a movement definition.",
+      "Every piece, including kings, shall have an ability.",
+      "Every piece, including kings, shall have a cooldown state.",
+      "Multiple-hit survival shall be possible.",
+      "Pieces shall not universally disappear after one damaging hit."
+    ]
+  },
+  {
+    "requirement": "- **FR-18 — Adjacent combat:** A piece shall be able to attack an adjacent enemy piece when allowed by the active-turn rules. An attack shall deal damage based on the attacker's defined damage stat, consume the turn, and provide visible hit and HP-change feedback.",
+    "atomic": [
+      "A piece shall be able to attack an adjacent enemy piece when allowed by the active-turn rules.",
+      "An attack shall deal damage based on the attacker's defined damage stat.",
+      "An attack shall consume the turn.",
+      "An attack shall provide visible hit feedback.",
+      "An attack shall provide visible HP-change feedback."
+    ]
+  },
+  {
+    "requirement": "- **FR-19 — Defeat and removal:** When a non-king piece's HP reaches zero, it shall be removed from the board with a visible capture/removal effect. When a king's HP reaches zero, or the king is otherwise captured through the same combat rules, the battle shall immediately resolve in favor of the opposing side.",
+    "atomic": [
+      "When a non-king piece's HP reaches zero, it shall be removed from the board.",
+      "When a non-king piece's HP reaches zero, its removal shall use a visible capture/removal effect.",
+      "When a king's HP reaches zero, the battle shall immediately resolve in favor of the opposing side.",
+      "When a king is captured through the same combat rules, the battle shall immediately resolve in favor of the opposing side."
+    ]
+  },
+  {
+    "requirement": "- **FR-20 — State visibility:** Selecting a piece shall display at minimum its type, current and maximum HP, ability name or icon, ability description sufficient to understand its effect, and current cooldown. Damage and healing shall visibly update HP values or bars.",
+    "atomic": [
+      "Selecting a piece shall display its type.",
+      "Selecting a piece shall display its current HP.",
+      "Selecting a piece shall display its maximum HP.",
+      "Selecting a piece shall display its ability name or icon.",
+      "Selecting a piece shall display an ability description sufficient to understand its effect.",
+      "Selecting a piece shall display its current cooldown.",
+      "Damage shall visibly update HP values or bars.",
+      "Healing shall visibly update HP values or bars."
+    ]
+  },
+  {
+    "requirement": "- **FR-21 — Unique abilities:** Each piece type shall have a unique special ability. Across the roster, abilities shall include the tactical roles represented by charge or dash, shield, teleport, and area attack; each ability's targets, range, and effect shall be explicitly encoded and consistently enforced.",
+    "atomic": [
+      "Each piece type shall have a unique special ability.",
+      "The roster shall include an ability with a charge or dash tactical role.",
+      "The roster shall include an ability with a shield tactical role.",
+      "The roster shall include an ability with a teleport tactical role.",
+      "The roster shall include an ability with an area attack tactical role.",
+      "Each ability's targets shall be explicitly encoded.",
+      "Each ability's range shall be explicitly encoded.",
+      "Each ability's effect shall be explicitly encoded.",
+      "Each ability's targets, range, and effect shall be consistently enforced."
+    ]
+  },
+  {
+    "requirement": "- **FR-22 — Ability control:** The selected piece's ability shall be represented by a themed button with an illustrated frame and a visible cooldown display. Activating an available targeted ability shall show its valid target or effect tiles before confirmation. Ability-range highlights shall be visually distinct from normal-move highlights.",
+    "atomic": [
+      "The selected piece's ability shall be represented by a themed button.",
+      "The ability button shall have an illustrated frame.",
+      "The ability button shall have a visible cooldown display.",
+      "Activating an available targeted ability shall show its valid target or effect tiles before confirmation.",
+      "Ability-range highlights shall be visually distinct from normal-move highlights."
+    ]
+  },
+  {
+    "requirement": "- **FR-23 — Ability validity:** An ability shall only be confirmable when its piece is eligible, its cooldown is zero, and the chosen target satisfies that ability's rules. Invalid targets and abilities still cooling down shall be rejected without consuming the turn.",
+    "atomic": [
+      "An ability shall only be confirmable when its piece is eligible.",
+      "An ability shall only be confirmable when its cooldown is zero.",
+      "An ability shall only be confirmable when the chosen target satisfies that ability's rules.",
+      "Invalid targets shall be rejected without consuming the turn.",
+      "Abilities still cooling down shall be rejected without consuming the turn."
+    ]
+  },
+  {
+    "requirement": "- **FR-24 — Ability turn cost:** A confirmed ability shall apply its defined effect, consume the entire acting side's turn, start that ability's defined cooldown, and show ability-specific visual feedback such as a charge trail, shield effect, teleport flash, projectile, or area impact.",
+    "atomic": [
+      "A confirmed ability shall apply its defined effect.",
+      "A confirmed ability shall consume the entire acting side's turn.",
+      "A confirmed ability shall start that ability's defined cooldown.",
+      "A confirmed ability shall show ability-specific visual feedback."
+    ]
+  },
+  {
+    "requirement": "- **FR-25 — Cooldown timing:** Cooldowns shall decrease according to a single documented in-game convention as turns advance. The displayed counter shall always match the remaining wait, and an ability shall become usable again only when its counter reaches zero. The AI shall obey identical cooldown rules.",
+    "atomic": [
+      "Cooldowns shall decrease according to a single documented in-game convention as turns advance.",
+      "The displayed cooldown counter shall always match the remaining wait.",
+      "An ability shall become usable again only when its counter reaches zero.",
+      "The AI shall obey identical cooldown rules."
+    ]
+  },
+  {
+    "requirement": "- **FR-26 — Terrain set:** The game shall include at least three visually and mechanically distinct terrain types: healing, damage, and blocking terrain.",
+    "atomic": [
+      "The game shall include healing terrain.",
+      "The game shall include damage terrain.",
+      "The game shall include blocking terrain.",
+      "Healing, damage, and blocking terrain shall be visually distinct.",
+      "Healing, damage, and blocking terrain shall be mechanically distinct."
+    ]
+  },
+  {
+    "requirement": "- **FR-27 — Healing terrain:** A piece that ends movement on a healing tile shall restore a defined amount of HP without exceeding maximum HP. The tile shall use a green healing treatment and trigger visible healing feedback.",
+    "atomic": [
+      "A piece that ends movement on a healing tile shall restore a defined amount of HP.",
+      "Healing terrain shall not restore a piece's HP beyond maximum HP.",
+      "A healing tile shall use a green healing treatment.",
+      "A healing tile shall trigger visible healing feedback."
+    ]
+  },
+  {
+    "requirement": "- **FR-28 — Damage terrain:** A piece that ends movement on a damage tile shall lose a defined amount of HP. The tile shall use a red hazardous treatment, trigger visible damage feedback, and remove or defeat the piece if the damage reduces HP to zero.",
+    "atomic": [
+      "A piece that ends movement on a damage tile shall lose a defined amount of HP.",
+      "A damage tile shall use a red hazardous treatment.",
+      "A damage tile shall trigger visible damage feedback.",
+      "Damage terrain shall remove or defeat a piece if the damage reduces its HP to zero."
+    ]
+  },
+  {
+    "requirement": "- **FR-29 — Blocking terrain:** Grey blocking terrain shall be impassable. It shall reject landing and, for non-jumping movement, block traversal. Blocking terrain shall have no occupant.",
+    "atomic": [
+      "Grey blocking terrain shall be impassable.",
+      "Blocking terrain shall reject landing.",
+      "For non-jumping movement, blocking terrain shall block traversal.",
+      "Blocking terrain shall have no occupant."
+    ]
+  },
+  {
+    "requirement": "- **FR-30 — Terrain legibility:** Terrain shall be integrated into textured stone tiles through distinct authored overlays such as glowing runes, cracks, or vegetation. Color shall reinforce, but shall not be the sole distinguishing visual cue.",
+    "atomic": [
+      "Terrain shall be integrated into textured stone tiles.",
+      "Terrain shall use distinct authored overlays.",
+      "Terrain overlays shall include visual treatments such as glowing runes, cracks, or vegetation.",
+      "Color shall reinforce terrain distinction.",
+      "Color shall not be the sole distinguishing visual cue for terrain."
+    ]
+  },
+  {
+    "requirement": "- **FR-31 — Rule parity:** The enemy AI shall choose only legal actions and shall use the same movement, combat, terrain, ability, cooldown, and turn-consumption rules as the player.",
+    "atomic": [
+      "The enemy AI shall choose only legal actions.",
+      "The enemy AI shall use the same movement rules as the player.",
+      "The enemy AI shall use the same combat rules as the player.",
+      "The enemy AI shall use the same terrain rules as the player.",
+      "The enemy AI shall use the same ability rules as the player.",
+      "The enemy AI shall use the same cooldown rules as the player.",
+      "The enemy AI shall use the same turn-consumption rules as the player."
+    ]
+  },
+  {
+    "requirement": "- **FR-32 — Tactical choice:** The AI shall evaluate available moves, adjacent attacks, and abilities rather than select uniformly at random. Its evaluation shall favor capturing or damaging valuable targets, avoid unnecessary lethal terrain damage, seek healing terrain when injured, use an available ability when its tactical result exceeds ordinary actions, and reduce immediate threats to its king.",
+    "atomic": [
+      "The AI shall evaluate available moves rather than select uniformly at random.",
+      "The AI shall evaluate adjacent attacks rather than select uniformly at random.",
+      "The AI shall evaluate abilities rather than select uniformly at random.",
+      "The AI evaluation shall favor capturing valuable targets.",
+      "The AI evaluation shall favor damaging valuable targets.",
+      "The AI evaluation shall avoid unnecessary lethal terrain damage.",
+      "The AI evaluation shall seek healing terrain when injured.",
+      "The AI evaluation shall use an available ability when its tactical result exceeds ordinary actions.",
+      "The AI evaluation shall reduce immediate threats to its king."
+    ]
+  },
+  {
+    "requirement": "- **FR-33 — Difficulty growth:** Later-level AI shall be stronger through increased evaluation depth, improved weighting, stronger roster/setup, or a combination of these observable measures; it shall continue to protect its king and use abilities throughout the campaign.",
+    "atomic": [
+      "Later-level AI shall be stronger through increased evaluation depth, improved weighting, stronger roster/setup, or a combination of these observable measures.",
+      "The AI shall continue to protect its king throughout the campaign.",
+      "The AI shall continue to use abilities throughout the campaign."
+    ]
+  },
+  {
+    "requirement": "- **FR-34 — AI presentation:** During the enemy turn, chosen moves, combat, abilities, terrain resolution, HP changes, and cooldown updates shall be shown using the same visual feedback standards as player actions before control returns to the player.",
+    "atomic": [
+      "During the enemy turn, chosen moves shall be shown using the same visual feedback standards as player actions.",
+      "During the enemy turn, combat shall be shown using the same visual feedback standards as player actions.",
+      "During the enemy turn, abilities shall be shown using the same visual feedback standards as player actions.",
+      "During the enemy turn, terrain resolution shall be shown using the same visual feedback standards as player actions.",
+      "During the enemy turn, HP changes shall be shown using the same visual feedback standards as player actions.",
+      "During the enemy turn, cooldown updates shall be shown using the same visual feedback standards as player actions.",
+      "Enemy-turn action feedback shall be shown before control returns to the player."
+    ]
+  },
+  {
+    "requirement": "- **FR-35 — Battle HUD:** The battle screen shall place the selected-piece panel, turn indicator, level objective, and ability control in clear, non-overlapping regions that do not obscure required board interactions.",
+    "atomic": [
+      "The battle screen shall place the selected-piece panel in a clear region.",
+      "The battle screen shall place the turn indicator in a clear region.",
+      "The battle screen shall place the level objective in a clear region.",
+      "The battle screen shall place the ability control in a clear region.",
+      "The selected-piece panel, turn indicator, level objective, and ability control shall be in non-overlapping regions.",
+      "The selected-piece panel, turn indicator, level objective, and ability control shall not obscure required board interactions."
+    ]
+  },
+  {
+    "requirement": "- **FR-36 — Action feedback:** Movement shall animate; attacks shall show impact; abilities shall show effect-specific animation or particles; shields shall remain visibly identifiable while active; teleportation shall show departure and arrival feedback; terrain activation shall animate; and defeated pieces shall visibly disappear through a removal effect rather than vanish without feedback.",
+    "atomic": [
+      "Movement shall animate.",
+      "Attacks shall show impact.",
+      "Abilities shall show effect-specific animation or particles.",
+      "Shields shall remain visibly identifiable while active.",
+      "Teleportation shall show departure feedback.",
+      "Teleportation shall show arrival feedback.",
+      "Terrain activation shall animate.",
+      "Defeated pieces shall visibly disappear through a removal effect.",
+      "Defeated pieces shall not vanish without feedback."
+    ]
+  },
+  {
+    "requirement": "- **FR-37 — Turn feedback:** Turn transitions shall use a visible animated cue, and input shall remain consistent with the active side while action animations resolve.",
+    "atomic": [
+      "Turn transitions shall use a visible animated cue.",
+      "Input shall remain consistent with the active side while action animations resolve."
+    ]
+  },
+  {
+    "requirement": "- **FR-38 — Art direction:** Boards, pieces, terrain, menus, HUD, buttons, effects, and result screens shall share a coherent medieval-fantasy art direction featuring stone textures, enchanted-warrior pieces, fantasy UI chrome, and glowing rune motifs. The shipped presentation shall not rely on default Godot controls, plain solid-color grids, or primitive shapes as final artwork.",
+    "atomic": [
+      "Boards, pieces, terrain, menus, HUD, buttons, effects, and result screens shall share a coherent medieval-fantasy art direction.",
+      "The art direction shall feature stone textures.",
+      "The art direction shall feature enchanted-warrior pieces.",
+      "The art direction shall feature fantasy UI chrome.",
+      "The art direction shall feature glowing rune motifs.",
+      "The shipped presentation shall not rely on default Godot controls as final artwork.",
+      "The shipped presentation shall not rely on plain solid-color grids as final artwork.",
+      "The shipped presentation shall not rely on primitive shapes as final artwork."
+    ]
+  },
+  {
+    "requirement": "- **FR-39 — Authored assets:** Piece types shall use distinct illustrated or pixel-art fantasy-warrior assets. Boards shall use textured stone tile assets; menus shall use authored backgrounds; and ability controls and cooldown indicators shall use themed frames and iconography.",
+    "atomic": [
+      "Piece types shall use distinct illustrated or pixel-art fantasy-warrior assets.",
+      "Boards shall use textured stone tile assets.",
+      "Menus shall use authored backgrounds.",
+      "Ability controls shall use themed frames and iconography.",
+      "Cooldown indicators shall use themed frames and iconography."
+    ]
+  },
+  {
+    "requirement": "- **FR-40 — Atmosphere:** Battle boards shall include restrained ambient motion such as drifting particles or pulsing rune glows. Ambient effects shall preserve board, piece, terrain, and highlight readability.",
+    "atomic": [
+      "Battle boards shall include restrained ambient motion.",
+      "Ambient effects shall preserve board readability.",
+      "Ambient effects shall preserve piece readability.",
+      "Ambient effects shall preserve terrain readability.",
+      "Ambient effects shall preserve highlight readability."
+    ]
+  },
+  {
+    "requirement": "- **AC-01 [BUILD]:** Running `godot --headless --path /workspace/game --quit-after 5` exits with status 0 and reports no fatal launch error.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with status 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal launch error."
+    ]
+  },
+  {
+    "requirement": "- **AC-02 [M1, V2]:** In a battle, selecting each available player piece highlights only legal destinations for its movement family. A legal destination animates movement and consumes the turn; an illegal or out-of-board destination changes neither position nor turn. Sliding paths respect obstacles, and an L-shaped piece demonstrates its defined jump behavior.",
+    "atomic": [
+      "In a battle, selecting each available player piece shall highlight only legal destinations for its movement family.",
+      "Selecting a legal destination shall animate movement.",
+      "Selecting a legal destination shall consume the turn.",
+      "Selecting an illegal destination shall not change position.",
+      "Selecting an illegal destination shall not change the turn.",
+      "Selecting an out-of-board destination shall not change position.",
+      "Selecting an out-of-board destination shall not change the turn.",
+      "Sliding paths shall respect obstacles.",
+      "An L-shaped piece shall demonstrate its defined jump behavior."
+    ]
+  },
+  {
+    "requirement": "- **AC-03 [M2, V1, V2, V3]:** For each represented ability role—charge/dash, shield, teleport, and area attack—the selected-piece HUD identifies the ability and cooldown, activation displays its valid range, confirmation produces a distinct visible effect and consumes the turn, the counter becomes nonzero, repeated activation is rejected, and usability returns only at zero.",
+    "atomic": [
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—the selected-piece HUD shall identify the ability.",
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—the selected-piece HUD shall identify the cooldown.",
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—activation shall display its valid range.",
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—confirmation shall produce a distinct visible effect.",
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—confirmation shall consume the turn.",
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—the cooldown counter shall become nonzero after confirmation.",
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—repeated activation shall be rejected while the counter is nonzero.",
+      "For each represented ability role—charge/dash, shield, teleport, and area attack—usability shall return only when the counter is zero."
+    ]
+  },
+  {
+    "requirement": "- **AC-04 [M3, D2, V2, V3]:** Across playable levels, healing, damage, and blocking tiles have distinct authored appearances and placements. Landing on healing terrain raises HP up to its maximum; landing on damage terrain lowers HP; attempts to enter blocking terrain fail. Each triggered effect is visibly communicated.",
+    "atomic": [
+      "Across playable levels, healing, damage, and blocking tiles shall have distinct authored appearances.",
+      "Across playable levels, healing, damage, and blocking tiles shall have distinct placements.",
+      "Landing on healing terrain shall raise HP up to its maximum.",
+      "Landing on damage terrain shall lower HP.",
+      "Attempts to enter blocking terrain shall fail.",
+      "Each triggered terrain effect shall be visibly communicated."
+    ]
+  },
+  {
+    "requirement": "- **AC-05 [M4, V1, V3]:** An adjacent attack reduces the target's displayed HP by the attacker's damage value. At least one configured combat interaction permits a damaged piece to remain alive. Reducing a non-king to zero removes it with an effect; reducing/capturing the enemy or player king immediately opens the correct victory or defeat screen.",
+    "atomic": [
+      "An adjacent attack shall reduce the target's displayed HP by the attacker's damage value.",
+      "At least one configured combat interaction shall permit a damaged piece to remain alive.",
+      "Reducing a non-king to zero shall remove it with an effect.",
+      "Reducing the enemy king to zero shall immediately open the victory screen.",
+      "Capturing the enemy king shall immediately open the victory screen.",
+      "Reducing the player king to zero shall immediately open the defeat screen.",
+      "Capturing the player king shall immediately open the defeat screen."
+    ]
+  },
+  {
+    "requirement": "- **AC-06 [M5]:** From a fresh campaign, a tester can traverse title screen → campaign map → unlocked level → battle → result. Retry restores the same level's initial state. Winning unlocks and permits entry to the next level; losing does not falsely complete it.",
+    "atomic": [
+      "From a fresh campaign, a tester shall be able to traverse title screen → campaign map → unlocked level → battle → result.",
+      "Retry shall restore the same level's initial state.",
+      "Winning shall unlock the next level.",
+      "Winning shall permit entry to the next level.",
+      "Losing shall not falsely complete the level."
+    ]
+  },
+  {
+    "requirement": "- **AC-07 [D1, A2]:** Inspection of game content and play confirms at least four functionally distinct piece types, each with different normal movement, ability, stats, tactical use, and a unique authored fantasy-warrior sprite and silhouette.",
+    "atomic": [
+      "Inspection of game content and play shall confirm at least four functionally distinct piece types.",
+      "Each functionally distinct piece type shall have different normal movement.",
+      "Each functionally distinct piece type shall have a different ability.",
+      "Each functionally distinct piece type shall have different stats.",
+      "Each functionally distinct piece type shall have a different tactical use.",
+      "Each functionally distinct piece type shall have a unique authored fantasy-warrior sprite.",
+      "Each functionally distinct piece type shall have a unique silhouette."
+    ]
+  },
+  {
+    "requirement": "- **AC-08 [D2, D3]:** The campaign contains at least five selectable levels. Comparing early and late levels demonstrates changed terrain placement, introduction of new piece types, more complex terrain combinations, and increased opposition difficulty.",
+    "atomic": [
+      "The campaign shall contain at least five selectable levels.",
+      "Comparing early and late levels shall demonstrate changed terrain placement.",
+      "Comparing early and late levels shall demonstrate introduction of new piece types.",
+      "Comparing early and late levels shall demonstrate more complex terrain combinations.",
+      "Comparing early and late levels shall demonstrate increased opposition difficulty."
+    ]
+  },
+  {
+    "requirement": "- **AC-09 [D4]:** At least one piece type is unavailable at campaign start, is awarded by completing a specified level, appears in a dedicated unlock reveal, and is included in the player's roster in a later level.",
+    "atomic": [
+      "At least one piece type shall be unavailable at campaign start.",
+      "At least one piece type shall be awarded by completing a specified level.",
+      "At least one piece type shall appear in a dedicated unlock reveal.",
+      "At least one piece type shall be included in the player's roster in a later level."
+    ]
+  },
+  {
+    "requirement": "- **AC-10 [D5]:** In reproducible tactical states, an injured AI has a positive preference for reachable healing terrain, an AI with a beneficial available ability can choose it, an AI rejects needless lethal hazard exposure when a safer useful action exists, and an AI responds to an immediate threat against its king. AI actions remain legal and respect cooldowns.",
+    "atomic": [
+      "In reproducible tactical states, an injured AI shall have a positive preference for reachable healing terrain.",
+      "In reproducible tactical states, an AI with a beneficial available ability shall be able to choose it.",
+      "In reproducible tactical states, an AI shall reject needless lethal hazard exposure when a safer useful action exists.",
+      "In reproducible tactical states, an AI shall respond to an immediate threat against its king.",
+      "AI actions shall remain legal.",
+      "AI actions shall respect cooldowns."
+    ]
+  },
+  {
+    "requirement": "- **AC-11 [V1]:** During battle, the objective and active side are continuously visible. Selecting a piece shows type, HP, ability, and cooldown in a themed, readable panel; these regions neither overlap one another nor prevent tile selection.",
+    "atomic": [
+      "During battle, the objective shall be continuously visible.",
+      "During battle, the active side shall be continuously visible.",
+      "Selecting a piece shall show its type in a themed, readable panel.",
+      "Selecting a piece shall show its HP in a themed, readable panel.",
+      "Selecting a piece shall show its ability in a themed, readable panel.",
+      "Selecting a piece shall show its cooldown in a themed, readable panel.",
+      "The objective, active-side indicator, and selected-piece panel shall not overlap one another.",
+      "The objective, active-side indicator, and selected-piece panel shall not prevent tile selection."
+    ]
+  },
+  {
+    "requirement": "- **AC-12 [V2]:** A gameplay screenshot clearly distinguishes grid cells, all three terrain types, player versus enemy pieces, normal-move highlights, and ability-range highlights without relying on labels alone.",
+    "atomic": [
+      "A gameplay screenshot shall clearly distinguish grid cells without relying on labels alone.",
+      "A gameplay screenshot shall clearly distinguish all three terrain types without relying on labels alone.",
+      "A gameplay screenshot shall clearly distinguish player versus enemy pieces without relying on labels alone.",
+      "A gameplay screenshot shall clearly distinguish normal-move highlights without relying on labels alone.",
+      "A gameplay screenshot shall clearly distinguish ability-range highlights without relying on labels alone."
+    ]
+  },
+  {
+    "requirement": "- **AC-13 [V3, A5]:** Observed play shows non-instant feedback for movement, combat, each ability family, healing, terrain damage, capture/removal, and turn changes, plus ambient rune or particle motion on the board.",
+    "atomic": [
+      "Observed play shall show non-instant feedback for movement.",
+      "Observed play shall show non-instant feedback for combat.",
+      "Observed play shall show non-instant feedback for each ability family.",
+      "Observed play shall show non-instant feedback for healing.",
+      "Observed play shall show non-instant feedback for terrain damage.",
+      "Observed play shall show non-instant feedback for capture/removal.",
+      "Observed play shall show non-instant feedback for turn changes.",
+      "Observed play shall show ambient rune or particle motion on the board."
+    ]
+  },
+  {
+    "requirement": "- **AC-14 [A1, A3]:** Visual inspection confirms a coherent medieval-fantasy language across board, pieces, terrain, UI, and effects. Board cells use stone texture artwork and terrain uses authored rune/crack/vegetation overlays rather than a plain colored grid.",
+    "atomic": [
+      "Visual inspection shall confirm a coherent medieval-fantasy language across board, pieces, terrain, UI, and effects.",
+      "Board cells shall use stone texture artwork.",
+      "Terrain shall use authored rune, crack, or vegetation overlays.",
+      "Terrain shall not use a plain colored grid."
+    ]
+  },
+  {
+    "requirement": "- **AC-15 [A4]:** Title, campaign, battle HUD, ability controls, cooldown display, unlock reveal, and result screen use authored backgrounds, fantasy chrome, icons, and styled states; no user-facing screen presents unstyled default Godot widgets as final UI.",
+    "atomic": [
+      "Title, campaign, battle HUD, ability controls, cooldown display, unlock reveal, and result screen shall use authored backgrounds.",
+      "Title, campaign, battle HUD, ability controls, cooldown display, unlock reveal, and result screen shall use fantasy chrome.",
+      "Title, campaign, battle HUD, ability controls, cooldown display, unlock reveal, and result screen shall use icons.",
+      "Title, campaign, battle HUD, ability controls, cooldown display, unlock reveal, and result screen shall use styled states.",
+      "No user-facing screen shall present unstyled default Godot widgets as final UI."
+    ]
+  }
+]

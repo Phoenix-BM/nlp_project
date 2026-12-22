@@ -1,0 +1,306 @@
+[
+  {
+    "requirement": "The title screen shall identify the game as **Music Label** and provide a control that starts a new label.",
+    "atomic": ["The title screen shall identify the game as **Music Label**.", "The title screen shall provide a control that starts a new label."]
+  },
+  {
+    "requirement": "Starting a new label shall initialize the label’s finances, reputation, current week, genre trends, scouting pool, empty signed roster, and all release and tour state, then open the label dashboard.",
+    "atomic": ["Starting a new label shall initialize label finances.", "Starting a new label shall initialize label reputation.", "Starting a new label shall initialize the current week.", "Starting a new label shall initialize genre trends.", "Starting a new label shall initialize the scouting pool.", "Starting a new label shall initialize an empty signed roster.", "Starting a new label shall initialize all release state.", "Starting a new label shall initialize all tour state.", "Starting a new label shall open the label dashboard."]
+  },
+  {
+    "requirement": "Time shall advance only in discrete one-week steps initiated through a clearly labeled control. Each advance shall resolve scheduled production, releases, album sales and streaming royalties, tours, merchandise, recurring studio rent, staff salaries, artist morale changes, and genre-trend changes that apply to that week.",
+    "atomic": ["Time shall advance only in discrete one-week steps.", "A clearly labeled control shall initiate each one-week advance.", "Each weekly advance shall resolve scheduled production.", "Each weekly advance shall resolve releases.", "Each weekly advance shall resolve album sales.", "Each weekly advance shall resolve streaming royalties.", "Each weekly advance shall resolve tours.", "Each weekly advance shall resolve merchandise.", "Each weekly advance shall resolve recurring studio rent due that week.", "Each weekly advance shall resolve staff salaries due that week.", "Each weekly advance shall resolve artist morale changes applicable that week.", "Each weekly advance shall resolve genre-trend changes applicable that week."]
+  },
+  {
+    "requirement": "Every quarter shall comprise a defined, consistent number of weeks. At a quarter boundary, normal progression shall display a styled quarterly result screen before the player continues.",
+    "atomic": ["Every quarter shall comprise a defined number of weeks.", "Every quarter shall comprise a consistent number of weeks.", "At a quarter boundary, normal progression shall display a styled quarterly result screen before the player continues."]
+  },
+  {
+    "requirement": "The quarterly result screen shall summarize that quarter’s achievements and outcomes, including financial performance, label reputation, release/chart performance, and notable artist results. It shall provide a way to continue into the next quarter.",
+    "atomic": ["The quarterly result screen shall summarize that quarter’s achievements and outcomes.", "The quarterly result screen shall include financial performance.", "The quarterly result screen shall include label reputation.", "The quarterly result screen shall include release/chart performance.", "The quarterly result screen shall include notable artist results.", "The quarterly result screen shall provide a way to continue into the next quarter."]
+  },
+  {
+    "requirement": "If the label can no longer meet its financial obligations, the game shall enter a bankruptcy outcome rather than allowing unrestricted play with an unusable economy. The bankruptcy state shall clearly show the failure and provide a route to begin a new game or return to the title screen.",
+    "atomic": ["The game shall enter a bankruptcy outcome if the label can no longer meet its financial obligations.", "The game shall not allow unrestricted play with an unusable economy after bankruptcy conditions are met.", "The bankruptcy state shall clearly show the failure.", "The bankruptcy state shall provide a route to begin a new game.", "The bankruptcy state shall provide a route to return to the title screen."]
+  },
+  {
+    "requirement": "A persistent HUD on management screens shall show current money, label reputation, and current week in separate, readable, non-overlapping regions.",
+    "atomic": ["A persistent HUD shall appear on management screens.", "The HUD shall show current money.", "The HUD shall show label reputation.", "The HUD shall show the current week.", "The HUD regions for current money, reputation, and week shall be separate, readable, and non-overlapping."]
+  },
+  {
+    "requirement": "The main dashboard shall provide an at-a-glance signed-artist roster, upcoming release information, financial summary, and visible genre-trend chart.",
+    "atomic": ["The main dashboard shall provide an at-a-glance signed-artist roster.", "The main dashboard shall provide upcoming release information.", "The main dashboard shall provide a financial summary.", "The main dashboard shall provide a visible genre-trend chart."]
+  },
+  {
+    "requirement": "The artist roster shall be directly accessible from the dashboard. Each signed-artist entry shall show a distinct portrait, name, genre, talent, current morale, fanbase, current album status, and current marketing allocation where applicable.",
+    "atomic": ["The artist roster shall be directly accessible from the dashboard.", "Each signed-artist entry shall show a distinct portrait.", "Each signed-artist entry shall show its name.", "Each signed-artist entry shall show its genre.", "Each signed-artist entry shall show its talent.", "Each signed-artist entry shall show its current morale.", "Each signed-artist entry shall show its fanbase.", "Each signed-artist entry shall show its current album status.", "Each signed-artist entry shall show its current marketing allocation when applicable."]
+  },
+  {
+    "requirement": "The player shall be able to navigate among distinct dashboard, scouting, studio/production, marketing/release, tour, and finance views. The active view and available actions shall be visually clear, and navigation shall preserve current game state.",
+    "atomic": ["The player shall be able to navigate to a dashboard view.", "The player shall be able to navigate to a scouting view.", "The player shall be able to navigate to a studio/production view.", "The player shall be able to navigate to a marketing/release view.", "The player shall be able to navigate to a tour view.", "The player shall be able to navigate to a finance view.", "The active view shall be visually clear.", "Available actions shall be visually clear.", "Navigation shall preserve the current game state."]
+  },
+  {
+    "requirement": "The finance view or dashboard summary shall distinguish income sources—album sales, streaming royalties, tour profit, and merchandise—from expenses—studio rent, staff salaries, artist advances, studio production, marketing, and tour costs.",
+    "atomic": ["The finance view or dashboard summary shall distinguish income from expenses.", "It shall identify album sales as an income source.", "It shall identify streaming royalties as an income source.", "It shall identify tour profit as an income source.", "It shall identify merchandise as an income source.", "It shall identify studio rent as an expense.", "It shall identify staff salaries as an expense.", "It shall identify artist advances as an expense.", "It shall identify studio production as an expense.", "It shall identify marketing as an expense.", "It shall identify tour costs as an expense."]
+  },
+  {
+    "requirement": "Management screens shall use authored recording-studio or label-office backgrounds. Record-sleeve styling shall frame artist and album cards, ledger styling shall identify financial information, and studio-panel styling shall frame menus and controls. Charts shall use a consistent themed palette.",
+    "atomic": ["Management screens shall use authored recording-studio or label-office backgrounds.", "Record-sleeve styling shall frame artist cards.", "Record-sleeve styling shall frame album cards.", "Ledger styling shall identify financial information.", "Studio-panel styling shall frame menus.", "Studio-panel styling shall frame controls.", "Charts shall use a consistent themed palette."]
+  },
+  {
+    "requirement": "The game shall include at least four genres: rock, pop, electronic, and hip-hop.",
+    "atomic": ["The game shall include rock.", "The game shall include pop.", "The game shall include electronic.", "The game shall include hip-hop.", "The game shall include at least four genres."]
+  },
+  {
+    "requirement": "Each genre shall have its own changing trend cycle; genre trends shall not all move identically. The trend chart shall show the current and recent trend level for every genre and remain available from the main management interface.",
+    "atomic": ["Each genre shall have its own changing trend cycle.", "Genre trends shall not all move identically.", "The trend chart shall show the current trend level for every genre.", "The trend chart shall show the recent trend level for every genre.", "The trend chart shall remain available from the main management interface."]
+  },
+  {
+    "requirement": "A release’s sales/exposure calculation shall apply the current trend of the matching artist or album genre. A release during a higher trend shall receive a larger trend multiplier than the same release under otherwise identical conditions during a lower trend.",
+    "atomic": ["A release’s sales/exposure calculation shall apply the current trend of the matching artist or album genre.", "Under otherwise identical conditions, a release during a higher trend shall receive a larger trend multiplier than during a lower trend."]
+  },
+  {
+    "requirement": "Genre variants shall be visually distinguishable through authored genre-specific artwork or decorative assets, not solely by names or simple color swaps.",
+    "atomic": ["Genre variants shall be visually distinguishable through authored genre-specific artwork or decorative assets.", "Genre variants shall not be distinguished solely by names or simple color swaps."]
+  },
+  {
+    "requirement": "Trend changes shall animate when weeks advance so the player can perceive market movement.",
+    "atomic": ["Trend changes shall animate when weeks advance.", "Trend-change animation shall allow the player to perceive market movement."]
+  },
+  {
+    "requirement": "The scouting pool shall contain at least four available artists, including different specialties across the supported genres. At least three shall always be available at the point when the signing mechanic is first evaluated.",
+    "atomic": ["The scouting pool shall contain at least four available artists.", "The scouting pool shall include different specialties across the supported genres.", "At least three artists shall be available when the signing mechanic is first evaluated."]
+  },
+  {
+    "requirement": "Every scoutable artist shall have a name, distinct authored portrait/appearance, genre specialty, talent rating, current morale, fanbase, signing advance, and at least one personality trait.",
+    "atomic": ["Every scoutable artist shall have a name.", "Every scoutable artist shall have a distinct authored portrait or appearance.", "Every scoutable artist shall have a genre specialty.", "Every scoutable artist shall have a talent rating.", "Every scoutable artist shall have current morale.", "Every scoutable artist shall have a fanbase.", "Every scoutable artist shall have a signing advance.", "Every scoutable artist shall have at least one personality trait."]
+  },
+  {
+    "requirement": "Artists shall differ meaningfully in genre, talent, and personality. Personality traits shall modify a documented studio-related behavior or outcome, such as response to producer style, production speed, quality, or morale cost.",
+    "atomic": ["Artists shall differ meaningfully in genre.", "Artists shall differ meaningfully in talent.", "Artists shall differ meaningfully in personality.", "Personality traits shall modify a documented studio-related behavior or outcome.", "A personality trait may modify response to producer style, production speed, quality, or morale cost."]
+  },
+  {
+    "requirement": "Signing an artist shall require and deduct the displayed advance. Signing shall be disabled when the label cannot afford that advance.",
+    "atomic": ["Signing an artist shall require the displayed advance.", "Signing an artist shall deduct the displayed advance.", "Signing shall be disabled when the label cannot afford the displayed advance."]
+  },
+  {
+    "requirement": "A successful signing shall remove the artist from the scouting pool, add them to the signed roster, commit the label to producing an album for them, and show immediate join-roster feedback.",
+    "atomic": ["A successful signing shall remove the artist from the scouting pool.", "A successful signing shall add the artist to the signed roster.", "A successful signing shall commit the label to producing an album for the artist.", "A successful signing shall show immediate join-roster feedback."]
+  },
+  {
+    "requirement": "An artist already signed by the label shall not be signable again.",
+    "atomic": ["An artist already signed by the label shall not be signable again."]
+  },
+  {
+    "requirement": "The player shall be able to begin an album for a signed artist by allocating a positive number of production weeks and choosing exactly one producer style: **polished**, **raw**, or **experimental**.",
+    "atomic": ["The player shall be able to begin an album for a signed artist.", "Beginning an album shall require allocation of a positive number of production weeks.", "Beginning an album shall require choosing exactly one producer style.", "The available producer styles shall be **polished**, **raw**, and **experimental**."]
+  },
+  {
+    "requirement": "Starting production shall deduct its displayed studio cost and reserve/consume the selected studio time. Limited studio capacity shall prevent incompatible production bookings from using the same capacity at the same time.",
+    "atomic": ["Starting production shall deduct its displayed studio cost.", "Starting production shall reserve or consume the selected studio time.", "Limited studio capacity shall prevent incompatible production bookings from using the same capacity at the same time."]
+  },
+  {
+    "requirement": "Album production shall advance with weekly time progression and display remaining time or a visible progress bar throughout production.",
+    "atomic": ["Album production shall advance with weekly time progression.", "Album production shall display remaining time or a visible progress bar throughout production."]
+  },
+  {
+    "requirement": "Final album quality shall depend on the allocated production time, selected producer style and its fit with the artist/genre, artist talent, personality effects, and artist morale. More production investment shall be capable of changing quality; producer styles shall not be cosmetic equivalents.",
+    "atomic": ["Final album quality shall depend on allocated production time.", "Final album quality shall depend on the selected producer style.", "Final album quality shall depend on producer-style fit with the artist or genre.", "Final album quality shall depend on artist talent.", "Final album quality shall depend on personality effects.", "Final album quality shall depend on artist morale.", "More production investment shall be capable of changing quality.", "Producer styles shall not be cosmetic equivalents."]
+  },
+  {
+    "requirement": "Low morale at production time shall reduce album quality relative to otherwise identical production at healthy morale.",
+    "atomic": ["Low morale at production time shall reduce album quality relative to otherwise identical production at healthy morale."]
+  },
+  {
+    "requirement": "On completion, the album shall receive a distinct illustrated cover and become ready for marketing/release. The player shall be able to release it rather than production ending without a commercial outcome.",
+    "atomic": ["On completion, the album shall receive a distinct illustrated cover.", "On completion, the album shall become ready for marketing or release.", "The player shall be able to release a completed album.", "Production shall not end without a commercial outcome."]
+  },
+  {
+    "requirement": "A released album shall receive a chart position and generate album-sale revenue over subsequent weekly advances. It shall also contribute streaming royalties; its sales shall be affected by quality, marketing reach, fanbase, and the release-time genre trend.",
+    "atomic": ["A released album shall receive a chart position.", "A released album shall generate album-sale revenue over subsequent weekly advances.", "A released album shall contribute streaming royalties.", "A released album’s sales shall be affected by quality.", "A released album’s sales shall be affected by marketing reach.", "A released album’s sales shall be affected by fanbase.", "A released album’s sales shall be affected by the release-time genre trend."]
+  },
+  {
+    "requirement": "The release view shall show launch feedback and a sales history/chart. Sales totals or revenue numbers shall visibly tick upward as new results resolve.",
+    "atomic": ["The release view shall show launch feedback.", "The release view shall show a sales history or chart.", "Sales totals or revenue numbers shall visibly tick upward as new results resolve."]
+  },
+  {
+    "requirement": "Before releasing an album, the player shall be able to allocate a finite monetary budget independently across **social media**, **radio**, **press**, and **touring** marketing channels.",
+    "atomic": ["Before releasing an album, the player shall be able to allocate a finite monetary budget across marketing channels.", "The player shall be able to allocate marketing budget independently across channels.", "The available marketing channels shall include **social media**, **radio**, **press**, and **touring**."]
+  },
+  {
+    "requirement": "Confirming marketing shall deduct the total allocated spend from label money; the player shall not be able to confirm a total that exceeds available funds.",
+    "atomic": ["Confirming marketing shall deduct the total allocated spend from label money.", "The player shall not be able to confirm marketing spend that exceeds available funds."]
+  },
+  {
+    "requirement": "Each channel shall have a different effectiveness profile across genres, so changing the allocation can change reach for the same total spend. Channels shall use distinct authored visual elements rather than identical controls distinguished only by text.",
+    "atomic": ["Each marketing channel shall have a different effectiveness profile across genres.", "Changing the allocation shall be capable of changing reach for the same total spend.", "Marketing channels shall use distinct authored visual elements.", "Marketing channels shall not use identical controls distinguished only by text."]
+  },
+  {
+    "requirement": "Each channel shall have diminishing marginal returns: adding the same additional amount to a channel at a higher existing allocation shall add less reach than adding it at a lower allocation.",
+    "atomic": ["Each marketing channel shall have diminishing marginal returns.", "Adding the same amount at a higher existing channel allocation shall add less reach than adding it at a lower allocation."]
+  },
+  {
+    "requirement": "The marketing screen shall show per-channel allocation and resulting reach indicators before confirmation, allowing the player to compare allocations.",
+    "atomic": ["The marketing screen shall show per-channel allocation before confirmation.", "The marketing screen shall show resulting reach indicators before confirmation.", "The marketing screen shall allow the player to compare allocations."]
+  },
+  {
+    "requirement": "Marketing reach shall increase album sales/exposure and artist fanbase growth. Under otherwise identical conditions, a marketed release shall outperform an unmarketed release; marketing shall not be a cosmetic expense.",
+    "atomic": ["Marketing reach shall increase album sales or exposure.", "Marketing reach shall increase artist fanbase growth.", "Under otherwise identical conditions, a marketed release shall outperform an unmarketed release.", "Marketing shall not be a cosmetic expense."]
+  },
+  {
+    "requirement": "The dashboard and applicable artist/album cards shall retain and display the confirmed allocation for the current release.",
+    "atomic": ["The dashboard shall retain the confirmed allocation for the current release.", "The dashboard shall display the confirmed allocation for the current release.", "Applicable artist or album cards shall retain the confirmed allocation for the current release.", "Applicable artist or album cards shall display the confirmed allocation for the current release."]
+  },
+  {
+    "requirement": "The player shall be able to schedule a tour for an eligible signed artist, with its upfront cost, duration, and expected effects shown before confirmation.",
+    "atomic": ["The player shall be able to schedule a tour for an eligible signed artist.", "A tour’s upfront cost shall be shown before confirmation.", "A tour’s duration shall be shown before confirmation.", "A tour’s expected effects shall be shown before confirmation."]
+  },
+  {
+    "requirement": "Scheduling shall require and immediately deduct the tour’s upfront cost. A tour that the label cannot afford shall not be schedulable.",
+    "atomic": ["Scheduling a tour shall require its upfront cost.", "Scheduling a tour shall immediately deduct its upfront cost.", "A tour that the label cannot afford shall not be schedulable."]
+  },
+  {
+    "requirement": "Tours shall resolve through weekly progression, generate tour revenue and merchandise income, and grow the touring artist’s fanbase.",
+    "atomic": ["Tours shall resolve through weekly progression.", "Tours shall generate tour revenue.", "Tours shall generate merchandise income.", "Tours shall grow the touring artist’s fanbase."]
+  },
+  {
+    "requirement": "Tour success and revenue shall depend on the artist’s fanbase and relevant marketing; these inputs shall produce differing results rather than a fixed return.",
+    "atomic": ["Tour success shall depend on the artist’s fanbase.", "Tour success shall depend on relevant marketing.", "Tour revenue shall depend on the artist’s fanbase.", "Tour revenue shall depend on relevant marketing.", "Fanbase and relevant marketing shall produce differing tour results rather than a fixed return."]
+  },
+  {
+    "requirement": "Touring shall reduce artist morale, creating a trade-off between income/fan growth and artist welfare. Tour state and its remaining duration shall be visible.",
+    "atomic": ["Touring shall reduce artist morale.", "Touring shall create a trade-off between income or fan growth and artist welfare.", "Tour state shall be visible.", "A tour’s remaining duration shall be visible."]
+  },
+  {
+    "requirement": "Each signed artist shall have a bounded, visible morale value and an understandable displayed state such as healthy, strained, or exhausted.",
+    "atomic": ["Each signed artist shall have a bounded morale value.", "Each signed artist’s morale value shall be visible.", "Each signed artist shall have an understandable displayed morale state."]
+  },
+  {
+    "requirement": "Production workload and tour scheduling shall reduce morale. Album success shall affect morale, with successful outcomes improving it relative to unsuccessful outcomes.",
+    "atomic": ["Production workload shall reduce morale.", "Tour scheduling shall reduce morale.", "Album success shall affect morale.", "Successful album outcomes shall improve morale relative to unsuccessful outcomes."]
+  },
+  {
+    "requirement": "Low morale shall visibly reduce album quality and shall create a risk that the artist leaves the label. Leaving shall occur through a defined, state-based rule rather than arbitrary UI-only flavor.",
+    "atomic": ["Low morale shall visibly reduce album quality.", "Low morale shall create a risk that the artist leaves the label.", "Artist departure shall occur through a defined state-based rule.", "Artist departure shall not occur as arbitrary UI-only flavor."]
+  },
+  {
+    "requirement": "When morale changes, the artist card/portrait shall show a visible reaction and the game shall identify the cause and direction of the change.",
+    "atomic": ["When morale changes, the artist card or portrait shall show a visible reaction.", "When morale changes, the game shall identify the cause of the change.", "When morale changes, the game shall identify the direction of the change."]
+  },
+  {
+    "requirement": "If an artist leaves, the game shall notify the player, remove the artist from the active roster, and prevent new management actions for that artist while preserving historical financial and release records.",
+    "atomic": ["If an artist leaves, the game shall notify the player.", "If an artist leaves, the game shall remove the artist from the active roster.", "If an artist leaves, the game shall prevent new management actions for that artist.", "If an artist leaves, the game shall preserve historical financial records.", "If an artist leaves, the game shall preserve historical release records."]
+  },
+  {
+    "requirement": "Label money shall be the shared constraint for advances, production/studio costs, marketing, tours, recurring studio rent, and staff salaries.",
+    "atomic": ["Label money shall constrain advances.", "Label money shall constrain production or studio costs.", "Label money shall constrain marketing.", "Label money shall constrain tours.", "Label money shall constrain recurring studio rent.", "Label money shall constrain staff salaries."]
+  },
+  {
+    "requirement": "Weekly accounting shall add album sales, streaming royalties, tour proceeds, and merchandise income, and deduct due recurring and scheduled expenses. The permanently visible money counter and financial summary shall update after resolution.",
+    "atomic": ["Weekly accounting shall add album sales.", "Weekly accounting shall add streaming royalties.", "Weekly accounting shall add tour proceeds.", "Weekly accounting shall add merchandise income.", "Weekly accounting shall deduct due recurring expenses.", "Weekly accounting shall deduct due scheduled expenses.", "The permanently visible money counter shall update after weekly accounting resolution.", "The financial summary shall update after weekly accounting resolution."]
+  },
+  {
+    "requirement": "The game shall track label reputation, total revenue, and album chart positions. Management outcomes shall be capable of changing reputation, and the player shall be able to inspect these records.",
+    "atomic": ["The game shall track label reputation.", "The game shall track total revenue.", "The game shall track album chart positions.", "Management outcomes shall be capable of changing reputation.", "The player shall be able to inspect label reputation, total revenue, and album chart positions."]
+  },
+  {
+    "requirement": "Each weekly advance shall present visible feedback for material transactions and state changes rather than silently changing values.",
+    "atomic": ["Each weekly advance shall present visible feedback for material transactions.", "Each weekly advance shall present visible feedback for state changes.", "Each weekly advance shall not silently change values."]
+  },
+  {
+    "requirement": "Artist portraits shall be real illustrated or pixel-art characters with distinct appearances. Album covers shall be illustrated objects rather than plain text placeholders.",
+    "atomic": ["Artist portraits shall be illustrated or pixel-art characters.", "Artist portraits shall have distinct appearances.", "Album covers shall be illustrated objects.", "Album covers shall not be plain text placeholders."]
+  },
+  {
+    "requirement": "The dashboard, cards, charts, menus, and result screens shall share a modern creative-studio/music-industry visual language and shall not display as default Godot grey controls.",
+    "atomic": ["The dashboard, cards, charts, menus, and result screens shall share a modern creative-studio or music-industry visual language.", "The dashboard, cards, charts, menus, and result screens shall not display as default Godot grey controls."]
+  },
+  {
+    "requirement": "Required action feedback shall include: an artist visibly joining the roster after signing; a production progress bar changing each week; release sales appearing on a chart; marketing reach indicators responding to allocation; and artist reactions when morale changes.",
+    "atomic": ["Action feedback shall show an artist visibly joining the roster after signing.", "Action feedback shall show a production progress bar changing each week.", "Action feedback shall show release sales appearing on a chart.", "Action feedback shall show marketing reach indicators responding to allocation.", "Action feedback shall show artist reactions when morale changes."]
+  },
+  {
+    "requirement": "Album release shall use a visible launch effect. The dashboard shall contain ambient activity, such as animated equalizer bars or notification pulses, without obscuring controls or required information.",
+    "atomic": ["Album release shall use a visible launch effect.", "The dashboard shall contain ambient activity.", "Dashboard ambient activity shall not obscure controls.", "Dashboard ambient activity shall not obscure required information."]
+  },
+  {
+    "requirement": "Motion shall support state comprehension: trend lines animate to new values, numeric sales updates tick toward resolved totals, and feedback completes without preventing subsequent interaction.",
+    "atomic": ["Trend lines shall animate to new values.", "Numeric sales updates shall tick toward resolved totals.", "Feedback shall complete without preventing subsequent interaction."]
+  },
+  {
+    "requirement": "**BUILD — Launchability:** Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with code 0 and no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit successfully with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."]
+  },
+  {
+    "requirement": "**M1 — Signing:** From a new game, the player can open a populated scouting pool, inspect genre/talent/morale and an advance for each artist, pay a nonzero advance, and see the selected artist’s illustrated card move into the signed roster.",
+    "atomic": ["From a new game, the player can open a populated scouting pool.", "The player can inspect each scoutable artist’s genre.", "The player can inspect each scoutable artist’s talent.", "The player can inspect each scoutable artist’s morale.", "The player can inspect each scoutable artist’s advance.", "The player can pay a nonzero advance to sign an artist.", "The selected artist’s illustrated card moves into the signed roster after signing."]
+  },
+  {
+    "requirement": "**M2 — Production:** A signed artist can receive an album with allocated studio weeks and one of three producer styles; progress advances by week, time/style change quality, and the completed release produces ongoing sales revenue with illustrated album presentation.",
+    "atomic": ["A signed artist can receive an album with allocated studio weeks.", "A signed artist can receive an album with one of three producer styles.", "Production progress advances by week.", "Production time can change album quality.", "Producer style can change album quality.", "A completed release produces ongoing sales revenue.", "A completed release has illustrated album presentation."]
+  },
+  {
+    "requirement": "**M3 — Marketing:** For a release, the player can divide paid budget among social media, radio, press, and touring; the allocation changes visible reach, later sales, and fan growth.",
+    "atomic": ["For a release, the player can divide paid budget among social media, radio, press, and touring.", "Marketing allocation changes visible reach.", "Marketing allocation changes later sales.", "Marketing allocation changes fan growth."]
+  },
+  {
+    "requirement": "**M4 — Economy:** Money remains visible during management; album and tour income and rent, salary, advance, studio, and marketing expenses change it; excessive financial failure can end in bankruptcy.",
+    "atomic": ["Money remains visible during management.", "Album income changes money.", "Tour income changes money.", "Rent expense changes money.", "Salary expense changes money.", "Advance expense changes money.", "Studio expense changes money.", "Marketing expense changes money.", "Excessive financial failure can end in bankruptcy."]
+  },
+  {
+    "requirement": "**M5 — Complete loop:** A playable run can proceed from title to new label, signing, production, marketing, release/touring, weekly progression with shifting trends, and a quarterly results screen.",
+    "atomic": ["A playable run can proceed from the title screen to a new label.", "A playable run can proceed through signing.", "A playable run can proceed through production.", "A playable run can proceed through marketing.", "A playable run can proceed through release or touring.", "A playable run can proceed through weekly progression with shifting trends.", "A playable run can proceed to a quarterly results screen."]
+  },
+  {
+    "requirement": "**D1 — Genre depth:** Rock, pop, electronic, and hip-hop have visibly distinct authored treatments and independently changing charted trends; matching trend level modifies release sales.",
+    "atomic": ["Rock has a visibly distinct authored treatment.", "Pop has a visibly distinct authored treatment.", "Electronic has a visibly distinct authored treatment.", "Hip-hop has a visibly distinct authored treatment.", "Genre trends change independently and are charted.", "Matching trend level modifies release sales."]
+  },
+  {
+    "requirement": "**D2 — Artist depth:** At least four distinct illustrated artists are scoutable with different genre specialties, talent levels, personalities, and morale values; no fewer than three are available initially.",
+    "atomic": ["At least four distinct illustrated artists are scoutable.", "Scoutable artists have different genre specialties.", "Scoutable artists have different talent levels.", "Scoutable artists have different personalities.", "Scoutable artists have different morale values.", "No fewer than three scoutable artists are available initially."]
+  },
+  {
+    "requirement": "**D3 — Morale consequences:** Workload, tours, and album success modify visible morale; low morale reduces quality and can cause a clearly communicated artist departure.",
+    "atomic": ["Workload modifies visible morale.", "Tours modify visible morale.", "Album success modifies visible morale.", "Low morale reduces quality.", "Low morale can cause artist departure.", "Artist departure is clearly communicated."]
+  },
+  {
+    "requirement": "**D4 — Tour trade-off:** A tour costs money upfront, resolves over time, earns revenue and fans according to fanbase/marketing, and drains morale.",
+    "atomic": ["A tour costs money upfront.", "A tour resolves over time.", "A tour earns revenue according to fanbase and marketing.", "A tour earns fans according to fanbase and marketing.", "A tour drains morale."]
+  },
+  {
+    "requirement": "**D5 — Marketing strategy:** Four visually distinct channels have different genre effectiveness and diminishing returns, making allocations with the same total budget capable of producing different reach.",
+    "atomic": ["Four marketing channels are visually distinct.", "Marketing channels have different genre effectiveness.", "Marketing channels have diminishing returns.", "Allocations with the same total budget can produce different reach."]
+  },
+  {
+    "requirement": "**V1 — HUD clarity:** Money, reputation, week, and the genre-trend chart are simultaneously readable in non-overlapping themed regions, and the roster is directly accessible.",
+    "atomic": ["Money is readable in a themed region.", "Reputation is readable in a themed region.", "Week is readable in a themed region.", "The genre-trend chart is readable in a themed region.", "Money, reputation, week, and the genre-trend chart are simultaneously readable in non-overlapping regions.", "The roster is directly accessible."]
+  },
+  {
+    "requirement": "**V2 — Dashboard clarity:** Signed artists show portraits, album status, and marketing allocation; the financial summary is readable; and scouting, studio, marketing, tour, and finance screens are visually and navigationally distinct.",
+    "atomic": ["Signed artists show portraits.", "Signed artists show album status.", "Signed artists show marketing allocation.", "The financial summary is readable.", "Scouting, studio, marketing, tour, and finance screens are visually distinct.", "Scouting, studio, marketing, tour, and finance screens are navigationally distinct."]
+  },
+  {
+    "requirement": "**V3 — Action feedback:** Signing changes the roster, production changes a progress bar, releases populate sales charts, allocation changes reach indicators, and morale changes produce artist reactions.",
+    "atomic": ["Signing changes the roster.", "Production changes a progress bar.", "Releases populate sales charts.", "Allocation changes reach indicators.", "Morale changes produce artist reactions."]
+  },
+  {
+    "requirement": "**A1 — Coherent art:** Dashboard, cards, charts, album covers, and UI consistently resemble a modern music-label/creative-studio product and do not rely entirely on programmatic shapes or default widgets.",
+    "atomic": ["Dashboard, cards, charts, album covers, and UI consistently resemble a modern music-label or creative-studio product.", "Dashboard, cards, charts, album covers, and UI do not rely entirely on programmatic shapes or default widgets."]
+  },
+  {
+    "requirement": "**A2 — Character and album art:** Each artist has a distinct authored illustrated or pixel-art portrait, and completed albums use illustrated covers.",
+    "atomic": ["Each artist has a distinct authored illustrated or pixel-art portrait.", "Completed albums use illustrated covers."]
+  },
+  {
+    "requirement": "**A3 — Environments and charts:** Management screens use illustrated studio/office backgrounds, while charts use intentionally styled themed colors rather than flat default presentation.",
+    "atomic": ["Management screens use illustrated studio or office backgrounds.", "Charts use intentionally styled themed colors.", "Charts do not use flat default presentation."]
+  },
+  {
+    "requirement": "**A4 — Themed interface:** Record-sleeve artist cards, ledger-like financial displays, and studio-panel menus are implemented with authored visual assets and styled widgets.",
+    "atomic": ["Record-sleeve artist cards are implemented with authored visual assets and styled widgets.", "Ledger-like financial displays are implemented with authored visual assets and styled widgets.", "Studio-panel menus are implemented with authored visual assets and styled widgets."]
+  },
+  {
+    "requirement": "**A5 — Animation and atmosphere:** Trend changes animate, sales values tick up, morale reactions are visible, releases have launch effects, and at least one unobtrusive ambient dashboard element remains active.",
+    "atomic": ["Trend changes animate.", "Sales values tick up.", "Morale reactions are visible.", "Releases have launch effects.", "At least one unobtrusive ambient dashboard element remains active."]
+  }
+]

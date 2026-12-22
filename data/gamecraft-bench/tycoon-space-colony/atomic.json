@@ -1,0 +1,814 @@
+[
+  {
+    "requirement": "**FR-01 — Title screen:** On launch, the game shall display a styled title screen identifying the game as Space Colony and providing a control that starts a new colony.",
+    "atomic": [
+      "On launch, the game shall display a styled title screen.",
+      "The title screen shall identify the game as Space Colony.",
+      "The title screen shall provide a control that starts a new colony."
+    ]
+  },
+  {
+    "requirement": "**FR-02 — New-colony initialization:** Starting a new colony shall transition to the colony-management view and initialize a small living crew, an initial lander, limited starting resources, an empty buildable grid, day 1, and no previously placed player modules or prior-session progress.",
+    "atomic": [
+      "Starting a new colony shall transition to the colony-management view.",
+      "Starting a new colony shall initialize a small living crew.",
+      "Starting a new colony shall initialize an initial lander.",
+      "Starting a new colony shall initialize limited starting resources.",
+      "Starting a new colony shall initialize an empty buildable grid.",
+      "Starting a new colony shall initialize day 1.",
+      "Starting a new colony shall initialize no previously placed player modules.",
+      "Starting a new colony shall initialize no prior-session progress."
+    ]
+  },
+  {
+    "requirement": "**FR-03 — Simulation:** During colony play, simulation time shall advance continuously or in visible discrete ticks. Time advancement shall update the day counter, resource production and consumption, job output, research progress, population conditions, and meteor-event scheduling.",
+    "atomic": [
+      "During colony play, simulation time shall advance continuously or in visible discrete ticks.",
+      "Time advancement shall update the day counter.",
+      "Time advancement shall update resource production and consumption.",
+      "Time advancement shall update job output.",
+      "Time advancement shall update research progress.",
+      "Time advancement shall update population conditions.",
+      "Time advancement shall update meteor-event scheduling."
+    ]
+  },
+  {
+    "requirement": "**FR-04 — Complete loop:** The playable flow shall support title screen -> new colony -> building and job assignment -> ongoing resource and threat management -> victory or defeat -> result screen.",
+    "atomic": [
+      "The playable flow shall support transitioning from the title screen to a new colony.",
+      "The playable flow shall support building and job assignment in a new colony.",
+      "The playable flow shall support ongoing resource management.",
+      "The playable flow shall support ongoing threat management.",
+      "The playable flow shall support reaching victory or defeat.",
+      "The playable flow shall support transitioning from victory or defeat to a result screen."
+    ]
+  },
+  {
+    "requirement": "**FR-05 — End conditions:** The colony shall end in defeat when no colonists remain and in victory when the colony reaches a clearly defined population milestone. Once either condition occurs, normal management input shall cease and the result screen shall be shown.",
+    "atomic": [
+      "The colony shall end in defeat when no colonists remain.",
+      "The colony shall end in victory when the colony reaches a clearly defined population milestone.",
+      "Once either end condition occurs, normal management input shall cease.",
+      "Once either end condition occurs, the result screen shall be shown."
+    ]
+  },
+  {
+    "requirement": "**FR-06 — Result screen:** The result screen shall state whether the outcome was victory or defeat and shall present the colony's population, days survived, colony rating, and earned colony achievements in a styled sci-fi presentation.",
+    "atomic": [
+      "The result screen shall state whether the outcome was victory or defeat.",
+      "The result screen shall present the colony's population.",
+      "The result screen shall present days survived.",
+      "The result screen shall present the colony rating.",
+      "The result screen shall present earned colony achievements.",
+      "The result screen shall use a styled sci-fi presentation."
+    ]
+  },
+  {
+    "requirement": "**FR-07 — Colony view:** The main play area shall show a top-down, rocky and cratered asteroid surface over a space backdrop, with a readable placement grid over the buildable area.",
+    "atomic": [
+      "The main play area shall show a top-down asteroid surface.",
+      "The asteroid surface shall be rocky and cratered.",
+      "The asteroid surface shall be shown over a space backdrop.",
+      "The main play area shall show a readable placement grid over the buildable area."
+    ]
+  },
+  {
+    "requirement": "**FR-08 — Build interface:** A visually separate build menu shall list modules available for construction. Each entry shall identify its module type and material cost and shall communicate whether it is available, unaffordable, or locked by research.",
+    "atomic": [
+      "A visually separate build menu shall list modules available for construction.",
+      "Each build-menu entry shall identify its module type.",
+      "Each build-menu entry shall identify its material cost.",
+      "Each build-menu entry shall communicate whether the module is available.",
+      "Each build-menu entry shall communicate whether the module is unaffordable.",
+      "Each build-menu entry shall communicate whether the module is locked by research."
+    ]
+  },
+  {
+    "requirement": "**FR-09 — Placement:** The player shall be able to select an available, affordable module and place it on a valid unoccupied grid cell. A successful placement shall deduct the displayed material cost exactly once and make the module immediately visible in the colony.",
+    "atomic": [
+      "The player shall be able to select an available module.",
+      "The player shall be able to select an affordable module.",
+      "The player shall be able to place a selected module on a valid unoccupied grid cell.",
+      "A successful placement shall deduct the displayed material cost exactly once.",
+      "A successful placement shall make the module immediately visible in the colony."
+    ]
+  },
+  {
+    "requirement": "**FR-10 — Placement validation:** Placement shall be rejected without spending materials when the target cell is occupied, outside the buildable grid, disconnected from the existing colony, the module is locked, or the colony lacks the required materials. The interface shall visibly communicate why placement was rejected.",
+    "atomic": [
+      "Placement on an occupied target cell shall be rejected without spending materials.",
+      "Placement outside the buildable grid shall be rejected without spending materials.",
+      "Placement disconnected from the existing colony shall be rejected without spending materials.",
+      "Placement of a locked module shall be rejected without spending materials.",
+      "Placement without the required materials shall be rejected without spending materials.",
+      "The interface shall visibly communicate why placement was rejected."
+    ]
+  },
+  {
+    "requirement": "**FR-11 — Adjacency:** Every player-built module shall connect orthogonally to at least one existing lander or module. The colony view shall visibly represent connections between adjacent connected structures.",
+    "atomic": [
+      "Every player-built module shall connect orthogonally to at least one existing lander or module.",
+      "The colony view shall visibly represent connections between adjacent connected structures."
+    ]
+  },
+  {
+    "requirement": "**FR-12 — Module differentiation:** Each module type shall have its own function, name, cost, and visually distinct authored sprite or illustration with a recognizable silhouette. Text labels or color swaps alone shall not be the only means of distinguishing module types.",
+    "atomic": [
+      "Each module type shall have its own function.",
+      "Each module type shall have its own name.",
+      "Each module type shall have its own cost.",
+      "Each module type shall have a visually distinct authored sprite or illustration.",
+      "Each module type's sprite or illustration shall have a recognizable silhouette.",
+      "Text labels alone shall not be the only means of distinguishing module types.",
+      "Color swaps alone shall not be the only means of distinguishing module types."
+    ]
+  },
+  {
+    "requirement": "**FR-13 — Basic module set:** At minimum, the build system shall include:\n  - a **habitat**, which adds colonist housing capacity and contributes living-condition quality;\n  - a **farm**, which produces food when supported by the required workforce and colony inputs;\n  - a **solar panel**, which produces power;\n  - an **oxygen recycler**, which produces oxygen;\n  - a **mine**, which enables assigned miners to extract materials from the asteroid.",
+    "atomic": [
+      "The build system shall include a habitat.",
+      "A habitat shall add colonist housing capacity.",
+      "A habitat shall contribute living-condition quality.",
+      "The build system shall include a farm.",
+      "A farm shall produce food when supported by the required workforce and colony inputs.",
+      "The build system shall include a solar panel.",
+      "A solar panel shall produce power.",
+      "The build system shall include an oxygen recycler.",
+      "An oxygen recycler shall produce oxygen.",
+      "The build system shall include a mine.",
+      "A mine shall enable assigned miners to extract materials from the asteroid."
+    ]
+  },
+  {
+    "requirement": "**FR-14 — Advanced modules:** Research shall unlock at least a **greenhouse**, **fusion reactor**, and **shield generator**. These structures shall use distinct authored art and provide advanced food production, power production, and meteor protection respectively. A deep-mining rig may also be included as an additional advanced material-production module, consistent with the source vision.",
+    "atomic": [
+      "Research shall unlock a greenhouse.",
+      "Research shall unlock a fusion reactor.",
+      "Research shall unlock a shield generator.",
+      "The greenhouse shall use distinct authored art.",
+      "The fusion reactor shall use distinct authored art.",
+      "The shield generator shall use distinct authored art.",
+      "The greenhouse shall provide advanced food production.",
+      "The fusion reactor shall provide advanced power production.",
+      "The shield generator shall provide meteor protection."
+    ]
+  },
+  {
+    "requirement": "**FR-15 — Visible growth:** Placed modules and their connections shall remain visible, causing the colony to transform spatially and visually from a lone lander into a substantially larger base as the player builds.",
+    "atomic": [
+      "Placed modules shall remain visible.",
+      "Connections of placed modules shall remain visible.",
+      "As the player builds, the colony shall transform spatially from a lone lander into a substantially larger base.",
+      "As the player builds, the colony shall transform visually from a lone lander into a substantially larger base."
+    ]
+  },
+  {
+    "requirement": "**FR-16 — Tracked resources:** The simulation shall track oxygen, food, power, and construction materials as finite numerical state. These values shall not be cosmetic.",
+    "atomic": [
+      "The simulation shall track oxygen as finite numerical state.",
+      "The simulation shall track food as finite numerical state.",
+      "The simulation shall track power as finite numerical state.",
+      "The simulation shall track construction materials as finite numerical state.",
+      "Tracked resource values shall not be cosmetic."
+    ]
+  },
+  {
+    "requirement": "**FR-17 — Lifeline balance:** Colonists and operating modules shall consume their applicable resources over time, while staffed and operational production modules shall add their applicable output. The resulting changes shall be reflected in the HUD.",
+    "atomic": [
+      "Colonists shall consume their applicable resources over time.",
+      "Operating modules shall consume their applicable resources over time.",
+      "Staffed and operational production modules shall add their applicable output.",
+      "The HUD shall reflect resulting resource changes."
+    ]
+  },
+  {
+    "requirement": "**FR-18 — Resource failure:** If oxygen, food, or power reaches zero, a critical warning shall appear and colonists shall begin dying while that shortage persists. Restoring the depleted resource shall stop shortage-caused deaths, but shall not revive dead colonists.",
+    "atomic": [
+      "If oxygen reaches zero, a critical warning shall appear.",
+      "If food reaches zero, a critical warning shall appear.",
+      "If power reaches zero, a critical warning shall appear.",
+      "Colonists shall begin dying while an oxygen, food, or power shortage persists.",
+      "Restoring a depleted resource shall stop shortage-caused deaths.",
+      "Restoring a depleted resource shall not revive dead colonists."
+    ]
+  },
+  {
+    "requirement": "**FR-19 — Material production:** Assigned miners working through an operational mine or mining facility shall generate construction materials over time. Colonists not assigned as miners shall not generate mining output.",
+    "atomic": [
+      "Assigned miners working through an operational mine or mining facility shall generate construction materials over time.",
+      "Colonists not assigned as miners shall not generate mining output."
+    ]
+  },
+  {
+    "requirement": "**FR-20 — Material spending:** Construction shall require and consume materials. Materials shall not be infinite, building shall never be free unless a module is explicitly displayed with a zero cost, and no purchase shall reduce the counter below zero.",
+    "atomic": [
+      "Construction shall require materials.",
+      "Construction shall consume materials.",
+      "Materials shall not be infinite.",
+      "Building shall not be free unless a module is explicitly displayed with a zero cost.",
+      "No purchase shall reduce the material counter below zero."
+    ]
+  },
+  {
+    "requirement": "**FR-21 — Visible feedback:** Resource production and extraction shall produce visible activity or feedback in the colony view in addition to updating the relevant counters or meters.",
+    "atomic": [
+      "Resource production shall produce visible activity or feedback in the colony view.",
+      "Resource extraction shall produce visible activity or feedback in the colony view.",
+      "Resource production shall update the relevant counters or meters.",
+      "Resource extraction shall update the relevant counters or meters."
+    ]
+  },
+  {
+    "requirement": "**FR-22 — Colonist representation:** Every living colonist shall exist as an individual visible character sprite in the colony view. Colonists shall move between appropriate modules rather than being represented only as a number or as dots.",
+    "atomic": [
+      "Every living colonist shall exist as an individual visible character sprite in the colony view.",
+      "Colonists shall move between appropriate modules.",
+      "Colonists shall not be represented only as a number.",
+      "Colonists shall not be represented only as dots."
+    ]
+  },
+  {
+    "requirement": "**FR-23 — Job roles:** Each colonist shall have exactly one current assignment from **idle**, **miner**, **farmer**, **engineer**, or **researcher**. The player shall be able to change assignments through the interface, subject to the number of living colonists.",
+    "atomic": [
+      "Each colonist shall have exactly one current assignment.",
+      "A colonist's current assignment shall be idle, miner, farmer, engineer, or researcher.",
+      "The player shall be able to change assignments through the interface.",
+      "Assignment changes shall be subject to the number of living colonists."
+    ]
+  },
+  {
+    "requirement": "**FR-24 — Automatic work:** Assigned colonists shall perform their role automatically over simulation time: miners extract materials, farmers support food production, engineers repair or maintain modules, and researchers generate research progress.",
+    "atomic": [
+      "Assigned colonists shall perform their role automatically over simulation time.",
+      "Miners shall extract materials.",
+      "Farmers shall support food production.",
+      "Engineers shall repair or maintain modules.",
+      "Researchers shall generate research progress."
+    ]
+  },
+  {
+    "requirement": "**FR-25 — Idle workers:** Idle colonists shall continue consuming applicable colony resources but shall produce no job output.",
+    "atomic": [
+      "Idle colonists shall continue consuming applicable colony resources.",
+      "Idle colonists shall produce no job output."
+    ]
+  },
+  {
+    "requirement": "**FR-26 — Assignment integrity:** The sum of colonists assigned across all roles, including idle, shall equal the living population; the interface shall prevent assigning more workers than exist.",
+    "atomic": [
+      "The sum of colonists assigned across all roles, including idle, shall equal the living population.",
+      "The interface shall prevent assigning more workers than exist."
+    ]
+  },
+  {
+    "requirement": "**FR-27 — Morale state:** The game shall maintain and visibly display colonist or colony morale. Morale shall change in response to habitat quality or capacity, workload, and access to habitat amenities.",
+    "atomic": [
+      "The game shall maintain colonist or colony morale.",
+      "The game shall visibly display colonist or colony morale.",
+      "Morale shall change in response to habitat quality or capacity.",
+      "Morale shall change in response to workload.",
+      "Morale shall change in response to access to habitat amenities."
+    ]
+  },
+  {
+    "requirement": "**FR-28 — Morale effect:** Low morale shall reduce colonist productivity, measurably lowering job output compared with otherwise equivalent colonists at normal morale. The interface shall communicate when low morale is affecting production.",
+    "atomic": [
+      "Low morale shall reduce colonist productivity.",
+      "Low morale shall measurably lower job output compared with otherwise equivalent colonists at normal morale.",
+      "The interface shall communicate when low morale is affecting production."
+    ]
+  },
+  {
+    "requirement": "**FR-29 — Death feedback:** When a colonist dies, the population and job totals shall update immediately, any invalid excess assignments shall be resolved, and a visible death notification or effect shall identify the event and its cause.",
+    "atomic": [
+      "When a colonist dies, the population shall update immediately.",
+      "When a colonist dies, job totals shall update immediately.",
+      "When a colonist dies, any invalid excess assignments shall be resolved.",
+      "When a colonist dies, a visible death notification or effect shall identify the event.",
+      "When a colonist dies, a visible death notification or effect shall identify its cause."
+    ]
+  },
+  {
+    "requirement": "**FR-30 — Research access:** Advanced modules shall begin locked and shall not be constructible until their corresponding research is completed.",
+    "atomic": [
+      "Advanced modules shall begin locked.",
+      "An advanced module shall not be constructible until its corresponding research is completed."
+    ]
+  },
+  {
+    "requirement": "**FR-31 — Research production:** Colonists assigned as researchers shall generate research progress over time. With no researchers assigned, research shall not advance.",
+    "atomic": [
+      "Colonists assigned as researchers shall generate research progress over time.",
+      "With no researchers assigned, research shall not advance."
+    ]
+  },
+  {
+    "requirement": "**FR-32 — Research choices:** The research interface shall expose at least three completable unlocks corresponding to the greenhouse, fusion reactor, and shield generator, and shall display locked, in-progress, and completed states.",
+    "atomic": [
+      "The research interface shall expose a completable greenhouse unlock.",
+      "The research interface shall expose a completable fusion-reactor unlock.",
+      "The research interface shall expose a completable shield-generator unlock.",
+      "The research interface shall display locked research states.",
+      "The research interface shall display in-progress research states.",
+      "The research interface shall display completed research states."
+    ]
+  },
+  {
+    "requirement": "**FR-33 — Unlock outcome:** Completing research shall permanently unlock its associated module for the current colony and make that module available in the build menu, subject to construction cost and placement rules.",
+    "atomic": [
+      "Completing research shall permanently unlock its associated module for the current colony.",
+      "Completing research shall make its associated module available in the build menu.",
+      "Availability of an unlocked module in the build menu shall remain subject to construction cost and placement rules."
+    ]
+  },
+  {
+    "requirement": "**FR-34 — Conditional growth:** Population shall increase only when the colony simultaneously has sustained surplus lifeline resources and unused habitat capacity. Population growth shall not occur merely because time passes.",
+    "atomic": [
+      "Population shall increase only when the colony has sustained surplus lifeline resources.",
+      "Population shall increase only when the colony has unused habitat capacity.",
+      "Population growth shall require sustained surplus lifeline resources and unused habitat capacity simultaneously.",
+      "Population growth shall not occur merely because time passes."
+    ]
+  },
+  {
+    "requirement": "**FR-35 — Growth effects:** Each new colonist shall become visible, enter the job-assignment pool as idle, add to the population total, and increase ongoing colony consumption.",
+    "atomic": [
+      "Each new colonist shall become visible.",
+      "Each new colonist shall enter the job-assignment pool as idle.",
+      "Each new colonist shall add to the population total.",
+      "Each new colonist shall increase ongoing colony consumption."
+    ]
+  },
+  {
+    "requirement": "**FR-36 — Capacity boundary:** Population growth shall not cause the population to exceed available habitat capacity.",
+    "atomic": [
+      "Population growth shall not cause the population to exceed available habitat capacity."
+    ]
+  },
+  {
+    "requirement": "**FR-37 — Random threat:** During colony play, meteor strikes shall occur at unpredictable simulation times and target colony locations or modules.",
+    "atomic": [
+      "During colony play, meteor strikes shall occur at unpredictable simulation times.",
+      "Meteor strikes shall target colony locations or modules."
+    ]
+  },
+  {
+    "requirement": "**FR-38 — Strike sequence:** A meteor strike shall use a visible animated approach or impact effect, identify the affected area, and apply damage to a struck module. The event shall also produce a clear alert.",
+    "atomic": [
+      "A meteor strike shall use a visible animated approach or impact effect.",
+      "A meteor strike shall identify the affected area.",
+      "A meteor strike shall apply damage to a struck module.",
+      "A meteor strike shall produce a clear alert."
+    ]
+  },
+  {
+    "requirement": "**FR-39 — Damage states:** Module damage shall be visibly distinguishable from an undamaged state. Damage shall reduce or disable the module's function, and sufficient damage shall destroy and remove the module and its output.",
+    "atomic": [
+      "Module damage shall be visibly distinguishable from an undamaged state.",
+      "Damage shall reduce or disable the module's function.",
+      "Sufficient damage shall destroy and remove the module.",
+      "Sufficient damage shall remove the module's output."
+    ]
+  },
+  {
+    "requirement": "**FR-40 — Repair:** The player shall have an actionable means to repair damaged modules using engineer capacity. Repair progress and completion shall be visible; completed repair shall restore the module's functionality.",
+    "atomic": [
+      "The player shall have an actionable means to repair damaged modules using engineer capacity.",
+      "Repair progress shall be visible.",
+      "Repair completion shall be visible.",
+      "Completed repair shall restore the module's functionality."
+    ]
+  },
+  {
+    "requirement": "**FR-41 — Redundancy:** Destruction or disabling of a production module shall immediately remove or reduce its resource contribution, so redundant production has a meaningful survival benefit.",
+    "atomic": [
+      "Destruction of a production module shall immediately remove or reduce its resource contribution.",
+      "Disabling of a production module shall immediately remove or reduce its resource contribution.",
+      "Redundant production shall have a meaningful survival benefit."
+    ]
+  },
+  {
+    "requirement": "**FR-42 — Shield protection:** An operational shield generator shall visibly protect a defined part or all of the colony and shall prevent or reduce meteor damage within its protection coverage.",
+    "atomic": [
+      "An operational shield generator shall visibly protect a defined part or all of the colony.",
+      "An operational shield generator shall prevent or reduce meteor damage within its protection coverage."
+    ]
+  },
+  {
+    "requirement": "**FR-43 — Persistent HUD:** During colony play, the HUD shall simultaneously show oxygen, food, and power levels; construction materials; living population; morale; and current day in clear, non-overlapping regions.",
+    "atomic": [
+      "During colony play, the HUD shall show oxygen levels.",
+      "During colony play, the HUD shall show food levels.",
+      "During colony play, the HUD shall show power levels.",
+      "During colony play, the HUD shall show construction materials.",
+      "During colony play, the HUD shall show living population.",
+      "During colony play, the HUD shall show morale.",
+      "During colony play, the HUD shall show the current day.",
+      "The HUD information regions shall be clear.",
+      "The HUD information regions shall not overlap."
+    ]
+  },
+  {
+    "requirement": "**FR-44 — Resource meters:** Oxygen, food, and power shall use visually distinct meters that update as values change and make current quantity or fill state readable.",
+    "atomic": [
+      "Oxygen shall use a visually distinct meter.",
+      "Food shall use a visually distinct meter.",
+      "Power shall use a visually distinct meter.",
+      "Resource meters shall update as values change.",
+      "Resource meters shall make current quantity or fill state readable."
+    ]
+  },
+  {
+    "requirement": "**FR-45 — Critical warnings:** A lifeline approaching or reaching depletion shall trigger an attention-catching, resource-specific warning using warning-light styling or an equivalent themed visual treatment. Warnings shall not obscure required controls.",
+    "atomic": [
+      "A lifeline approaching depletion shall trigger an attention-catching, resource-specific warning.",
+      "A lifeline reaching depletion shall trigger an attention-catching, resource-specific warning.",
+      "Critical-resource warnings shall use warning-light styling or an equivalent themed visual treatment.",
+      "Warnings shall not obscure required controls."
+    ]
+  },
+  {
+    "requirement": "**FR-46 — Action feedback:** Building, assignment changes, resource extraction, research completion, population growth, repairs, meteor impacts, resource depletion, and colonist deaths shall each produce an observable visual response beyond an unchanged static display.",
+    "atomic": [
+      "Building shall produce an observable visual response beyond an unchanged static display.",
+      "Assignment changes shall produce an observable visual response beyond an unchanged static display.",
+      "Resource extraction shall produce an observable visual response beyond an unchanged static display.",
+      "Research completion shall produce an observable visual response beyond an unchanged static display.",
+      "Population growth shall produce an observable visual response beyond an unchanged static display.",
+      "Repairs shall produce an observable visual response beyond an unchanged static display.",
+      "Meteor impacts shall produce an observable visual response beyond an unchanged static display.",
+      "Resource depletion shall produce an observable visual response beyond an unchanged static display.",
+      "Colonist deaths shall produce an observable visual response beyond an unchanged static display."
+    ]
+  },
+  {
+    "requirement": "**FR-47 — Input clarity:** Selectable build entries, grid cells, modules, job controls, research entries, repair actions, and end-screen controls shall visibly react to hover, focus, selection, availability, or activation as appropriate to the supported input method.",
+    "atomic": [
+      "Selectable build entries shall visibly react to applicable hover, focus, selection, availability, or activation states.",
+      "Selectable grid cells shall visibly react to applicable hover, focus, selection, availability, or activation states.",
+      "Selectable modules shall visibly react to applicable hover, focus, selection, availability, or activation states.",
+      "Job controls shall visibly react to applicable hover, focus, selection, availability, or activation states.",
+      "Research entries shall visibly react to applicable hover, focus, selection, availability, or activation states.",
+      "Repair actions shall visibly react to applicable hover, focus, selection, availability, or activation states.",
+      "End-screen controls shall visibly react to applicable hover, focus, selection, availability, or activation states."
+    ]
+  },
+  {
+    "requirement": "**FR-48 — Art direction:** The asteroid, modules, colonists, interface, and effects shall share a consistent space-industrial frontier visual language. The final presentation shall not resemble default Godot controls or an unstyled debug view.",
+    "atomic": [
+      "The asteroid shall share a consistent space-industrial frontier visual language with modules, colonists, interface, and effects.",
+      "Modules shall share a consistent space-industrial frontier visual language with the asteroid, colonists, interface, and effects.",
+      "Colonists shall share a consistent space-industrial frontier visual language with the asteroid, modules, interface, and effects.",
+      "The interface shall share a consistent space-industrial frontier visual language with the asteroid, modules, colonists, and effects.",
+      "Effects shall share a consistent space-industrial frontier visual language with the asteroid, modules, colonists, and interface.",
+      "The final presentation shall not resemble default Godot controls.",
+      "The final presentation shall not resemble an unstyled debug view."
+    ]
+  },
+  {
+    "requirement": "**FR-49 — Authored imagery:** The environment, module structures, colonists, and important UI framing shall use authored illustrated or pixel-art assets. Plain programmatic shapes, solid-color fills, text-only markers, or untextured geometry shall not serve as the primary visual representation.",
+    "atomic": [
+      "The environment shall use authored illustrated or pixel-art assets.",
+      "Module structures shall use authored illustrated or pixel-art assets.",
+      "Colonists shall use authored illustrated or pixel-art assets.",
+      "Important UI framing shall use authored illustrated or pixel-art assets.",
+      "Plain programmatic shapes shall not serve as the primary visual representation.",
+      "Solid-color fills shall not serve as the primary visual representation.",
+      "Text-only markers shall not serve as the primary visual representation.",
+      "Untextured geometry shall not serve as the primary visual representation."
+    ]
+  },
+  {
+    "requirement": "**FR-50 — Environment art:** The asteroid shall use textured rocky terrain with visible crater detail, while the surrounding space shall contain stars and distant celestial bodies so the setting reads as an alien world rather than a flat gray board.",
+    "atomic": [
+      "The asteroid shall use textured rocky terrain.",
+      "The asteroid terrain shall have visible crater detail.",
+      "The surrounding space shall contain stars.",
+      "The surrounding space shall contain distant celestial bodies.",
+      "The setting shall read as an alien world rather than a flat gray board."
+    ]
+  },
+  {
+    "requirement": "**FR-51 — Themed UI:** Resource meters shall have holographic or equivalent sci-fi treatment, the build and research menus shall use tech-panel framing, and alerts shall use warning-light aesthetics. All text and controls shall remain legible against their backgrounds.",
+    "atomic": [
+      "Resource meters shall have holographic or equivalent sci-fi treatment.",
+      "The build menu shall use tech-panel framing.",
+      "The research menu shall use tech-panel framing.",
+      "Alerts shall use warning-light aesthetics.",
+      "All text shall remain legible against its background.",
+      "All controls shall remain legible against their backgrounds."
+    ]
+  },
+  {
+    "requirement": "**FR-52 — Animation and atmosphere:** The game shall visibly animate colonist travel, solar-panel motion, meteor approach and impact, active resource production, and ambient space motion such as twinkling stars. The play screen shall not be wholly static when the simulation is running.",
+    "atomic": [
+      "The game shall visibly animate colonist travel.",
+      "The game shall visibly animate solar-panel motion.",
+      "The game shall visibly animate meteor approach and impact.",
+      "The game shall visibly animate active resource production.",
+      "The game shall visibly animate ambient space motion such as twinkling stars.",
+      "The play screen shall not be wholly static when the simulation is running."
+    ]
+  },
+  {
+    "requirement": "**FR-53 — Layering and readability:** The grid, terrain, connections, modules, colonists, effects, menus, HUD, and alerts shall be layered so that gameplay state remains readable and interface regions do not unintentionally overlap.",
+    "atomic": [
+      "The grid, terrain, connections, modules, colonists, effects, menus, HUD, and alerts shall be layered so that gameplay state remains readable.",
+      "Interface regions shall not unintentionally overlap."
+    ]
+  },
+  {
+    "requirement": "**FR-54 — Launch target:** The deliverable shall be a Godot 4 project located at `/workspace/game/` and shall launch without fatal errors using `godot --headless --path /workspace/game --quit-after 5`.",
+    "atomic": [
+      "The deliverable shall be a Godot 4 project located at `/workspace/game/`.",
+      "The project shall launch without fatal errors using `godot --headless --path /workspace/game --quit-after 5`."
+    ]
+  },
+  {
+    "requirement": "**FR-55 — State consistency:** Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every construction, production tick, assignment, growth, damage, repair, death, and scene transition.",
+    "atomic": [
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every construction.",
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every production tick.",
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every assignment.",
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every growth event.",
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every damage event.",
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every repair.",
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every death.",
+      "Resource values, population, assignments, capacity, research state, module state, day, rating inputs, and end conditions shall remain synchronized after every scene transition."
+    ]
+  },
+  {
+    "requirement": "**FR-56 — Empty-population behavior:** Once population reaches zero, production requiring workers and research progress shall stop, no further population growth shall occur, and defeat shall be resolved once.",
+    "atomic": [
+      "Once population reaches zero, production requiring workers shall stop.",
+      "Once population reaches zero, research progress shall stop.",
+      "Once population reaches zero, no further population growth shall occur.",
+      "Once population reaches zero, defeat shall be resolved once."
+    ]
+  },
+  {
+    "requirement": "**FR-57 — Destroyed-module behavior:** Destroyed modules shall not produce resources, provide housing or amenities, enable mining, grant shield protection, or accept repair as though merely damaged.",
+    "atomic": [
+      "Destroyed modules shall not produce resources.",
+      "Destroyed modules shall not provide housing.",
+      "Destroyed modules shall not provide amenities.",
+      "Destroyed modules shall not enable mining.",
+      "Destroyed modules shall not grant shield protection.",
+      "Destroyed modules shall not accept repair as though merely damaged."
+    ]
+  },
+  {
+    "requirement": "**AC-01 (BUILD):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal error.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal error."
+    ]
+  },
+  {
+    "requirement": "**AC-02 (M5):** From the title screen, a tester can start a fresh colony, build modules, assign jobs, observe time and threats advance, and reach a styled result screen by either losing all colonists or reaching the population milestone.",
+    "atomic": [
+      "From the title screen, a tester can start a fresh colony.",
+      "A tester can build modules in a fresh colony.",
+      "A tester can assign jobs in a fresh colony.",
+      "A tester can observe time advance in a fresh colony.",
+      "A tester can observe threats advance in a fresh colony.",
+      "A tester can reach a styled result screen by losing all colonists.",
+      "A tester can reach a styled result screen by reaching the population milestone."
+    ]
+  },
+  {
+    "requirement": "**AC-03 (M5):** The result screen clearly distinguishes victory from defeat and shows population, days survived, colony rating, and achievements.",
+    "atomic": [
+      "The result screen clearly distinguishes victory from defeat.",
+      "The result screen shows population.",
+      "The result screen shows days survived.",
+      "The result screen shows colony rating.",
+      "The result screen shows achievements."
+    ]
+  },
+  {
+    "requirement": "**AC-04 (M1):** The tester can spend materials to place a module on an unoccupied grid cell adjacent to the current colony; the placed illustrated module and its connection appear, and invalid placement does not spend materials.",
+    "atomic": [
+      "The tester can spend materials to place a module on an unoccupied grid cell adjacent to the current colony.",
+      "A placed module appears as an illustrated module.",
+      "The placed module's connection appears.",
+      "Invalid placement does not spend materials."
+    ]
+  },
+  {
+    "requirement": "**AC-05 (M1, V1):** Oxygen, food, and power meters are simultaneously visible and change during play. Driving any one to zero produces a critical warning and observable colonist deaths if the shortage persists.",
+    "atomic": [
+      "Oxygen, food, and power meters are simultaneously visible.",
+      "Oxygen, food, and power meters change during play.",
+      "Driving oxygen to zero produces a critical warning.",
+      "Driving food to zero produces a critical warning.",
+      "Driving power to zero produces a critical warning.",
+      "A persistent oxygen, food, or power shortage produces observable colonist deaths."
+    ]
+  },
+  {
+    "requirement": "**AC-06 (M2):** The tester can move living colonists among idle, miner, farmer, engineer, and researcher roles. Each assigned role performs its distinct automatic function, while idle colonists consume resources without generating job output.",
+    "atomic": [
+      "The tester can move living colonists to the idle role.",
+      "The tester can move living colonists to the miner role.",
+      "The tester can move living colonists to the farmer role.",
+      "The tester can move living colonists to the engineer role.",
+      "The tester can move living colonists to the researcher role.",
+      "Each assigned role performs its distinct automatic function.",
+      "Idle colonists consume resources.",
+      "Idle colonists do not generate job output."
+    ]
+  },
+  {
+    "requirement": "**AC-07 (M3):** With at least one miner and an operational mining facility, the visible material counter increases over time; placing a priced module decreases it by that cost, and construction cannot make it negative.",
+    "atomic": [
+      "With at least one miner and an operational mining facility, the visible material counter increases over time.",
+      "Placing a priced module decreases the visible material counter by that module's cost.",
+      "Construction cannot make the visible material counter negative."
+    ]
+  },
+  {
+    "requirement": "**AC-08 (M4):** During a meteor event, an animated strike visibly damages or destroys a module. Damage has a visible state and gameplay consequence, and a damaged non-destroyed module can be restored through engineer repair capacity.",
+    "atomic": [
+      "During a meteor event, an animated strike visibly damages or destroys a module.",
+      "Damage has a visible state.",
+      "Damage has a gameplay consequence.",
+      "A damaged non-destroyed module can be restored through engineer repair capacity."
+    ]
+  },
+  {
+    "requirement": "**AC-09 (D1):** Habitat, farm, solar panel, oxygen recycler, and mine are available as five functionally different basic module types, each represented by distinct authored structure art and not merely by labels or color changes.",
+    "atomic": [
+      "A habitat is available as a basic module type.",
+      "A farm is available as a basic module type.",
+      "A solar panel is available as a basic module type.",
+      "An oxygen recycler is available as a basic module type.",
+      "A mine is available as a basic module type.",
+      "The five basic module types are functionally different.",
+      "Each basic module type is represented by distinct authored structure art.",
+      "Basic module types are not distinguished merely by labels.",
+      "Basic module types are not distinguished merely by color changes."
+    ]
+  },
+  {
+    "requirement": "**AC-10 (D2):** A visible morale indicator changes in response to living conditions, workload, or amenities; deliberately lowering morale causes measurable reduction in job output.",
+    "atomic": [
+      "A visible morale indicator changes in response to living conditions.",
+      "A visible morale indicator changes in response to workload.",
+      "A visible morale indicator changes in response to amenities.",
+      "Deliberately lowering morale causes measurable reduction in job output."
+    ]
+  },
+  {
+    "requirement": "**AC-11 (D3):** Greenhouse, fusion reactor, and shield generator begin locked. Assigning researchers advances visible research, and completing each of at least three research entries unlocks the corresponding advanced module.",
+    "atomic": [
+      "The greenhouse begins locked.",
+      "The fusion reactor begins locked.",
+      "The shield generator begins locked.",
+      "Assigning researchers advances visible research.",
+      "Completing the greenhouse research entry unlocks the greenhouse.",
+      "Completing the fusion-reactor research entry unlocks the fusion reactor.",
+      "Completing the shield-generator research entry unlocks the shield generator."
+    ]
+  },
+  {
+    "requirement": "**AC-12 (D4):** Population does not grow without both surplus lifeline resources and free habitat capacity. When both conditions persist, a new visible colonist joins, consumption rises, and habitat capacity is never exceeded.",
+    "atomic": [
+      "Population does not grow without surplus lifeline resources.",
+      "Population does not grow without free habitat capacity.",
+      "When surplus lifeline resources and free habitat capacity both persist, a new visible colonist joins.",
+      "When surplus lifeline resources and free habitat capacity both persist, consumption rises.",
+      "Habitat capacity is never exceeded."
+    ]
+  },
+  {
+    "requirement": "**AC-13 (D5):** A newly started colony is visually dominated by its lander, while a developed colony contains numerous persistent, connected structures and is immediately recognizable as a larger base.",
+    "atomic": [
+      "A newly started colony is visually dominated by its lander.",
+      "A developed colony contains numerous persistent structures.",
+      "A developed colony contains connected structures.",
+      "A developed colony is immediately recognizable as a larger base."
+    ]
+  },
+  {
+    "requirement": "**AC-14 (V1):** Oxygen, food, power, population, materials, morale, and day are readable at the same time in non-overlapping themed HUD regions, and critical-resource warnings are conspicuous.",
+    "atomic": [
+      "Oxygen, food, power, population, materials, morale, and day are readable at the same time.",
+      "HUD regions are non-overlapping.",
+      "HUD regions are themed.",
+      "Critical-resource warnings are conspicuous."
+    ]
+  },
+  {
+    "requirement": "**AC-15 (V2):** The colony view visibly distinguishes textured asteroid terrain, a readable grid, connected module types, and moving colonist characters; the build menu does not cover or blend into the play area.",
+    "atomic": [
+      "The colony view visibly distinguishes textured asteroid terrain.",
+      "The colony view visibly distinguishes a readable grid.",
+      "The colony view visibly distinguishes connected module types.",
+      "The colony view visibly distinguishes moving colonist characters.",
+      "The build menu does not cover the play area.",
+      "The build menu does not blend into the play area."
+    ]
+  },
+  {
+    "requirement": "**AC-16 (V3):** A tester can visually identify successful construction, mining output, meteor impact and damage, lifeline depletion, repair progress, research completion, population growth, and colonist death without relying solely on hidden state or console output.",
+    "atomic": [
+      "A tester can visually identify successful construction without relying solely on hidden state or console output.",
+      "A tester can visually identify mining output without relying solely on hidden state or console output.",
+      "A tester can visually identify meteor impact without relying solely on hidden state or console output.",
+      "A tester can visually identify meteor damage without relying solely on hidden state or console output.",
+      "A tester can visually identify lifeline depletion without relying solely on hidden state or console output.",
+      "A tester can visually identify repair progress without relying solely on hidden state or console output.",
+      "A tester can visually identify research completion without relying solely on hidden state or console output.",
+      "A tester can visually identify population growth without relying solely on hidden state or console output.",
+      "A tester can visually identify colonist death without relying solely on hidden state or console output."
+    ]
+  },
+  {
+    "requirement": "**AC-17 (A1):** The play screen and result screen consistently use a sci-fi frontier, space-industrial art direction across terrain, structures, characters, effects, and UI, with no unstyled default-Godot presentation.",
+    "atomic": [
+      "The play screen consistently uses a sci-fi frontier, space-industrial art direction across terrain, structures, characters, effects, and UI.",
+      "The result screen consistently uses a sci-fi frontier, space-industrial art direction across terrain, structures, characters, effects, and UI.",
+      "The presentation has no unstyled default-Godot presentation."
+    ]
+  },
+  {
+    "requirement": "**AC-18 (A2):** Structures use illustrated or pixel-art depictions with distinct silhouettes such as domes, arrays, recyclers, mines, greenhouses, and reactors; colonists are recognizable character sprites rather than dots.",
+    "atomic": [
+      "Structures use illustrated or pixel-art depictions.",
+      "Structures have distinct silhouettes.",
+      "Colonists are recognizable character sprites.",
+      "Colonists are not dots."
+    ]
+  },
+  {
+    "requirement": "**AC-19 (A3):** The play area contains authored rocky/cratered surface texture plus a star field and distant celestial detail; it is not a flat gray background.",
+    "atomic": [
+      "The play area contains authored rocky/cratered surface texture.",
+      "The play area contains a star field.",
+      "The play area contains distant celestial detail.",
+      "The play area is not a flat gray background."
+    ]
+  },
+  {
+    "requirement": "**AC-20 (A4):** The HUD uses styled sci-fi chrome, including themed lifeline meters, framed technology/build panels, and warning-light alerts rather than default widgets or raw geometric placeholders.",
+    "atomic": [
+      "The HUD uses styled sci-fi chrome.",
+      "The HUD includes themed lifeline meters.",
+      "The HUD includes framed technology panels.",
+      "The HUD includes framed build panels.",
+      "The HUD includes warning-light alerts.",
+      "The HUD does not use default widgets as its primary presentation.",
+      "The HUD does not use raw geometric placeholders as its primary presentation."
+    ]
+  },
+  {
+    "requirement": "**AC-21 (A5):** While simulation is active, colonists walk, solar panels move, active production shows visible activity, meteor strikes animate and create impact effects, and at least the stars exhibit ambient motion.",
+    "atomic": [
+      "While simulation is active, colonists walk.",
+      "While simulation is active, solar panels move.",
+      "While simulation is active, active production shows visible activity.",
+      "While simulation is active, meteor strikes animate.",
+      "While simulation is active, meteor strikes create impact effects.",
+      "While simulation is active, stars exhibit ambient motion."
+    ]
+  },
+  {
+    "requirement": "**AC-22:** Attempting to build while a module is locked, unaffordable, outside the grid, on an occupied cell, or disconnected is rejected with visible feedback and no state or material change.",
+    "atomic": [
+      "Attempting to build a locked module is rejected with visible feedback and no state or material change.",
+      "Attempting to build an unaffordable module is rejected with visible feedback and no state or material change.",
+      "Attempting to build outside the grid is rejected with visible feedback and no state or material change.",
+      "Attempting to build on an occupied cell is rejected with visible feedback and no state or material change.",
+      "Attempting to build a disconnected module is rejected with visible feedback and no state or material change."
+    ]
+  },
+  {
+    "requirement": "**AC-23:** Job totals never exceed living population; after deaths, displayed assignments and automatic output agree with the reduced workforce.",
+    "atomic": [
+      "Job totals never exceed living population.",
+      "After deaths, displayed assignments agree with the reduced workforce.",
+      "After deaths, automatic output agrees with the reduced workforce."
+    ]
+  },
+  {
+    "requirement": "**AC-24:** A destroyed habitat immediately removes its capacity and amenities, a destroyed producer removes its output, and a destroyed shield removes its protection. Destroyed structures cannot continue functioning invisibly.",
+    "atomic": [
+      "A destroyed habitat immediately removes its capacity.",
+      "A destroyed habitat immediately removes its amenities.",
+      "A destroyed producer removes its output.",
+      "A destroyed shield removes its protection.",
+      "Destroyed structures cannot continue functioning invisibly."
+    ]
+  },
+  {
+    "requirement": "**AC-25:** Defeat and victory each trigger only once, stop further management actions, and cannot both be awarded for the same colony.",
+    "atomic": [
+      "Defeat triggers only once.",
+      "Victory triggers only once.",
+      "Defeat stops further management actions.",
+      "Victory stops further management actions.",
+      "Defeat and victory cannot both be awarded for the same colony."
+    ]
+  }
+]

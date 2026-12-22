@@ -1,0 +1,531 @@
+[
+  {
+    "requirement": "**FR-01 — Title state:** On launch, the game shall show a styled title screen containing the name **Dig Descent**, the recorded high score, thematic artwork, and an operable Start button. Gameplay shall not begin before Start is activated. [V1]",
+    "atomic": [
+      "On launch, the game shall show a styled title screen.",
+      "The title screen shall contain the name **Dig Descent**.",
+      "The title screen shall show the recorded high score.",
+      "The title screen shall contain thematic artwork.",
+      "The title screen shall contain an operable Start button.",
+      "Gameplay shall not begin before Start is activated."
+    ]
+  },
+  {
+    "requirement": "**FR-02 — Starting a run:** Activating Start shall initialize a new run at the surface, reset all run-specific values, and begin the descent immediately. Run-specific values include health, gems, combo, maximum combo, depth, enemies killed, and purchased upgrades. [V2]",
+    "atomic": [
+      "Activating Start shall initialize a new run at the surface.",
+      "Activating Start shall reset health.",
+      "Activating Start shall reset gems.",
+      "Activating Start shall reset combo.",
+      "Activating Start shall reset maximum combo.",
+      "Activating Start shall reset depth.",
+      "Activating Start shall reset enemies killed.",
+      "Activating Start shall reset purchased upgrades.",
+      "Activating Start shall begin the descent immediately."
+    ]
+  },
+  {
+    "requirement": "**FR-03 — Continuous state flow:** The game shall support the complete flow `title -> descent gameplay -> shop encounter(s) -> continued descent -> game over -> retry or title` without requiring the application to be restarted. Transitions shall not expose broken, empty, or default-engine screens. [V2]",
+    "atomic": [
+      "The game shall support the flow from title to descent gameplay without restarting the application.",
+      "The game shall support shop encounters during descent without restarting the application.",
+      "The game shall support continuing descent after a shop encounter without restarting the application.",
+      "The game shall support the transition from descent gameplay to game over without restarting the application.",
+      "The post-run flow shall support retry without restarting the application.",
+      "The post-run flow shall support returning to the title without restarting the application.",
+      "Transitions shall not expose broken screens.",
+      "Transitions shall not expose empty screens.",
+      "Transitions shall not expose default-engine screens."
+    ]
+  },
+  {
+    "requirement": "**FR-04 — End of run:** When player health reaches zero, active descent gameplay shall stop and the game-over state shall appear. [M3, D5]",
+    "atomic": [
+      "When player health reaches zero, active descent gameplay shall stop.",
+      "When player health reaches zero, the game-over state shall appear."
+    ]
+  },
+  {
+    "requirement": "**FR-05 — Results:** The game-over screen shall show the actual depth reached, gems collected during the run, maximum combo achieved, and enemies killed, together with an operable Retry button. [D5]",
+    "atomic": [
+      "The game-over screen shall show the actual depth reached.",
+      "The game-over screen shall show gems collected during the run.",
+      "The game-over screen shall show the maximum combo achieved.",
+      "The game-over screen shall show enemies killed.",
+      "The game-over screen shall contain an operable Retry button."
+    ]
+  },
+  {
+    "requirement": "**FR-06 — Retry and persistence:** Retry shall start a fresh run from the surface with no gems, upgrades, or other run benefits retained. The high score displayed on the title screen shall be updated when the completed run exceeds it. A route back to the title screen shall also be available from the post-run flow. [V1, V2]",
+    "atomic": [
+      "Retry shall start a fresh run from the surface.",
+      "Retry shall retain no gems from the completed run.",
+      "Retry shall retain no upgrades from the completed run.",
+      "Retry shall retain no other run benefits from the completed run.",
+      "The recorded high score shall be updated when a completed run exceeds it.",
+      "The title screen shall display the updated high score.",
+      "The post-run flow shall provide a route back to the title screen."
+    ]
+  },
+  {
+    "requirement": "**FR-07 — Falling:** During active gameplay, the diver shall continuously move downward under gravity. The player shall be able to steer within the shaft while falling so hazards and landing surfaces can be approached or avoided. [M1]",
+    "atomic": [
+      "During active gameplay, the diver shall continuously move downward under gravity.",
+      "The player shall be able to steer within the shaft while falling.",
+      "Steering shall allow hazards to be approached or avoided.",
+      "Steering shall allow landing surfaces to be approached or avoided."
+    ]
+  },
+  {
+    "requirement": "**FR-08 — Downward fire:** Activating the fire input shall launch a visible projectile beneath the diver. Projectiles shall travel downward and interact with valid targets below the player. [M1]",
+    "atomic": [
+      "Activating the fire input shall launch a visible projectile beneath the diver.",
+      "Projectiles shall travel downward.",
+      "Projectiles shall interact with valid targets below the player."
+    ]
+  },
+  {
+    "requirement": "**FR-09 — Recoil:** Every valid shot shall apply a visible upward impulse to the diver. This impulse shall measurably slow the current descent or alter the diver's trajectory; it shall not be cosmetic only. Shooting feedback shall include both recoil motion and a muzzle flash. [M1, A4]",
+    "atomic": [
+      "Every valid shot shall apply a visible upward impulse to the diver.",
+      "The upward impulse shall measurably slow the current descent or alter the diver's trajectory.",
+      "The upward impulse shall not be cosmetic only.",
+      "Shooting feedback shall include recoil motion.",
+      "Shooting feedback shall include a muzzle flash."
+    ]
+  },
+  {
+    "requirement": "**FR-10 — Terrain interaction:** Projectiles shall destroy soft blocks and gem blocks but shall not destroy hard blocks. Projectile contact with an enemy shall damage or kill that enemy according to its implemented durability. [M1, D2]",
+    "atomic": [
+      "Projectiles shall destroy soft blocks.",
+      "Projectiles shall destroy gem blocks.",
+      "Projectiles shall not destroy hard blocks.",
+      "Projectile contact with an enemy shall damage or kill the enemy according to its implemented durability."
+    ]
+  },
+  {
+    "requirement": "**FR-11 — Landing:** The diver shall be able to land on valid platform surfaces. Landing shall provide a stable safe moment and shall reset the current combo immediately. [M2]",
+    "atomic": [
+      "The diver shall be able to land on valid platform surfaces.",
+      "Landing shall provide a stable safe moment.",
+      "Landing shall reset the current combo immediately."
+    ]
+  },
+  {
+    "requirement": "**FR-12 — Damage:** Contact with an enemy, spikes, or the top edge of the screen shall remove health. After taking nonfatal contact damage, the implementation shall prevent one continuous overlap from draining the entire health pool instantaneously, such as by separating the player or applying a brief damage cooldown. [M3]",
+    "atomic": [
+      "Contact with an enemy shall remove health.",
+      "Contact with spikes shall remove health.",
+      "Contact with the top edge of the screen shall remove health.",
+      "After nonfatal contact damage, one continuous overlap shall not drain the entire health pool instantaneously."
+    ]
+  },
+  {
+    "requirement": "**FR-13 — Health:** The diver shall have a finite, visible health value. Health shall never exceed its implemented maximum, and reaching zero shall end the run. [M3, V3]",
+    "atomic": [
+      "The diver shall have a finite health value.",
+      "The diver's health value shall be visible.",
+      "Health shall never exceed its implemented maximum.",
+      "Reaching zero health shall end the run."
+    ]
+  },
+  {
+    "requirement": "**FR-14 — Combo accumulation:** Destroying an enemy or a destructible block while airborne shall increment the current combo. Consecutive qualifying destructions shall accumulate until the diver lands. [M2]",
+    "atomic": [
+      "Destroying an enemy while airborne shall increment the current combo.",
+      "Destroying a destructible block while airborne shall increment the current combo.",
+      "Consecutive qualifying destructions shall accumulate until the diver lands."
+    ]
+  },
+  {
+    "requirement": "**FR-15 — Combo reset:** Landing on a platform shall reset the current combo to its base state. Taking damage or entering a shop shall not silently reset it unless the diver also lands. [M2]",
+    "atomic": [
+      "Landing on a platform shall reset the current combo to its base state.",
+      "Taking damage shall not reset the current combo unless the diver also lands.",
+      "Entering a shop shall not reset the current combo unless the diver also lands."
+    ]
+  },
+  {
+    "requirement": "**FR-16 — Gem multiplier:** The current combo shall apply an increasing multiplier to the value of gems awarded or collected. A higher combo must yield more gem currency for an otherwise equivalent gem reward than the base combo does. The displayed gem count shall reflect the multiplied award. [M2]",
+    "atomic": [
+      "The current combo shall apply an increasing multiplier to the value of gems awarded or collected.",
+      "A higher combo shall yield more gem currency for an otherwise equivalent gem reward than the base combo.",
+      "The displayed gem count shall reflect the multiplied award."
+    ]
+  },
+  {
+    "requirement": "**FR-17 — Gem collection:** Destroying gem blocks shall release visible collectible gems. Collected gems shall add currency to the current run and be available for shop purchases. Gems shall have an authored sparkle animation or equivalent animated highlight. [D2, A4]",
+    "atomic": [
+      "Destroying gem blocks shall release visible collectible gems.",
+      "Collected gems shall add currency to the current run.",
+      "Collected gems shall be available for shop purchases.",
+      "Gems shall have an authored sparkle animation or equivalent animated highlight."
+    ]
+  },
+  {
+    "requirement": "**FR-18 — Statistics:** The game shall continuously track current depth, current gems, current combo, maximum combo reached, enemies killed, and the run's score/high-score metric. Enemy kills shall increment only when an enemy is defeated during the current run. [D5, V1, V3]",
+    "atomic": [
+      "The game shall continuously track current depth.",
+      "The game shall continuously track current gems.",
+      "The game shall continuously track current combo.",
+      "The game shall continuously track maximum combo reached.",
+      "The game shall continuously track enemies killed.",
+      "The game shall continuously track the run's score/high-score metric.",
+      "Enemy kills shall increment only when an enemy is defeated during the current run."
+    ]
+  },
+  {
+    "requirement": "**FR-19 — Procedural generation:** Each new run shall generate a different arrangement of platforms, enemies, blocks, and hazards. Variation shall affect the playable layout and encounter sequence rather than only decoration, while preserving a traversable downward route. [M4]",
+    "atomic": [
+      "Each new run shall generate a different arrangement of platforms.",
+      "Each new run shall generate a different arrangement of enemies.",
+      "Each new run shall generate a different arrangement of blocks.",
+      "Each new run shall generate a different arrangement of hazards.",
+      "Procedural variation shall affect the playable layout.",
+      "Procedural variation shall affect the encounter sequence.",
+      "Procedural generation shall preserve a traversable downward route."
+    ]
+  },
+  {
+    "requirement": "**FR-20 — Endless assembly:** New shaft content shall be assembled ahead of the descending player and obsolete content may be removed after it leaves play. Generation shall continue for as long as the player survives; the game shall not expose an unintended empty end. [M4]",
+    "atomic": [
+      "New shaft content shall be assembled ahead of the descending player.",
+      "Obsolete content may be removed after it leaves play.",
+      "Generation shall continue for as long as the player survives.",
+      "The game shall not expose an unintended empty end."
+    ]
+  },
+  {
+    "requirement": "**FR-21 — Terrain types:** The shaft shall contain at least four mechanically and visually distinct terrain types: destructible soft blocks, indestructible hard blocks, spike hazard blocks that damage on contact, and destructible gem blocks that release currency. Their silhouettes, textures, or authored tile art shall let players distinguish their behavior without depending only on text labels or simple color swaps. [D2]",
+    "atomic": [
+      "The shaft shall contain destructible soft blocks.",
+      "The shaft shall contain indestructible hard blocks.",
+      "The shaft shall contain spike hazard blocks that damage on contact.",
+      "The shaft shall contain destructible gem blocks that release currency.",
+      "The four terrain types shall be mechanically distinct.",
+      "The four terrain types shall be visually distinct.",
+      "Authored terrain visuals shall communicate behavior without depending only on text labels or simple color swaps."
+    ]
+  },
+  {
+    "requirement": "**FR-22 — Enemy variety:** At least three visually distinct enemy types shall occur: horizontal drifters that traverse laterally, vertical bouncers that move up and down, and chasers that steer toward the diver. Their movement patterns shall create meaningfully different avoidance or attack decisions. [D1]",
+    "atomic": [
+      "Horizontal drifters shall occur and traverse laterally.",
+      "Vertical bouncers shall occur and move up and down.",
+      "Chasers shall occur and steer toward the diver.",
+      "The three enemy types shall be visually distinct.",
+      "The enemy movement patterns shall create meaningfully different avoidance or attack decisions."
+    ]
+  },
+  {
+    "requirement": "**FR-23 — Enemy defeat feedback:** Defeated enemies shall be removed from play, count toward the kill/combo systems, and show an authored explosion or equivalent destruction animation rather than disappearing silently. [M2, D1, A4]",
+    "atomic": [
+      "Defeated enemies shall be removed from play.",
+      "Defeated enemies shall count toward the kill system.",
+      "Defeated enemies shall count toward the combo system.",
+      "Defeated enemies shall show an authored explosion or equivalent destruction animation."
+    ]
+  },
+  {
+    "requirement": "**FR-24 — Depth tiers:** At least three depth tiers shall be observable during a run. Crossing tier thresholds shall change the environment's authored background/tile theme and shall increase difficulty through faster scrolling/descent pressure and denser hazard placement. Tier changes shall affect both presentation and gameplay. [D3, A2]",
+    "atomic": [
+      "At least three depth tiers shall be observable during a run.",
+      "Crossing tier thresholds shall change the environment's authored background/tile theme.",
+      "Crossing tier thresholds shall increase difficulty through faster scrolling or descent pressure.",
+      "Crossing tier thresholds shall increase difficulty through denser hazard placement.",
+      "Tier changes shall affect presentation.",
+      "Tier changes shall affect gameplay."
+    ]
+  },
+  {
+    "requirement": "**FR-25 — Difficulty validity:** Increased hazard density shall not eliminate all navigable routes or create unavoidable damage at generation time. Player, projectiles, enemies, all block types, gems, and hazards shall remain visually distinguishable from every tier background. [D3, V4]",
+    "atomic": [
+      "Increased hazard density shall not eliminate all navigable routes.",
+      "Procedural generation shall not create unavoidable damage at generation time.",
+      "The player shall remain visually distinguishable from every tier background.",
+      "Projectiles shall remain visually distinguishable from every tier background.",
+      "Enemies shall remain visually distinguishable from every tier background.",
+      "All block types shall remain visually distinguishable from every tier background.",
+      "Gems shall remain visually distinguishable from every tier background.",
+      "Hazards shall remain visually distinguishable from every tier background."
+    ]
+  },
+  {
+    "requirement": "**FR-26 — Shop frequency:** A recognizable shop platform shall be inserted periodically, every few depth tiers, as part of the procedural descent. Reaching it shall present a mid-run shop and allow the player a safe opportunity to evaluate purchases before continuing downward. [M5, V2]",
+    "atomic": [
+      "A recognizable shop platform shall be inserted periodically every few depth tiers.",
+      "The shop platform shall be part of the procedural descent.",
+      "Reaching the shop platform shall present a mid-run shop.",
+      "The shop shall provide a safe opportunity to evaluate purchases before continuing downward."
+    ]
+  },
+  {
+    "requirement": "**FR-27 — Shop inventory:** Each shop encounter shall offer three purchasable choices drawn from the supported upgrades: weapon spread, fire rate, health refill, and shield. Price, effect, and affordability shall be readable for every offered choice. [M5]",
+    "atomic": [
+      "Each shop encounter shall offer three purchasable choices.",
+      "Shop choices shall be drawn from weapon spread, fire rate, health refill, and shield upgrades.",
+      "The price shall be readable for every offered choice.",
+      "The effect shall be readable for every offered choice.",
+      "Affordability shall be readable for every offered choice."
+    ]
+  },
+  {
+    "requirement": "**FR-28 — Purchase rules:** A purchase shall succeed only when the player has at least the displayed gem cost. A successful purchase shall deduct exactly that cost and apply its effect immediately; an unaffordable purchase shall leave currency and state unchanged and provide visible feedback. [M5]",
+    "atomic": [
+      "A purchase shall succeed only when the player has at least the displayed gem cost.",
+      "A successful purchase shall deduct exactly the displayed gem cost.",
+      "A successful purchase shall apply its effect immediately.",
+      "An unaffordable purchase shall leave currency unchanged.",
+      "An unaffordable purchase shall leave state unchanged.",
+      "An unaffordable purchase shall provide visible feedback."
+    ]
+  },
+  {
+    "requirement": "**FR-29 — Upgrade effects:** Upgrade categories shall have observable mechanical effects: weapon spread increases the number or angular coverage of downward projectiles; fire rate reduces the interval between allowed shots; health refill restores health without exceeding maximum health; and shield provides a visible defensive benefit by preventing at least one otherwise valid damage event. [M5, D4]",
+    "atomic": [
+      "Weapon spread shall increase the number or angular coverage of downward projectiles.",
+      "Fire rate shall reduce the interval between allowed shots.",
+      "Health refill shall restore health.",
+      "Health refill shall not raise health above maximum health.",
+      "Shield shall visibly prevent at least one otherwise valid damage event."
+    ]
+  },
+  {
+    "requirement": "**FR-30 — Mechanical categories:** Across the shop system, at least three distinct gameplay categories shall be represented: an offensive weapon modification, a defensive option, and a utility/sustain option. At least three distinct upgrade options shall be available during play, and no upgrade may be cosmetic only. [D4]",
+    "atomic": [
+      "The shop system shall represent an offensive weapon modification category.",
+      "The shop system shall represent a defensive option category.",
+      "The shop system shall represent a utility/sustain option category.",
+      "At least three distinct upgrade options shall be available during play.",
+      "No upgrade shall be cosmetic only."
+    ]
+  },
+  {
+    "requirement": "**FR-31 — Shop feedback and exit:** Purchase success and the resulting upgrade shall be visually confirmed. Entering and leaving a shop shall use a visible transition animation, and the player shall be able to continue the same run afterward with health, gems, statistics, combo state subject to landing, and purchased effects preserved. [V2, A4]",
+    "atomic": [
+      "Purchase success shall be visually confirmed.",
+      "The resulting upgrade shall be visually confirmed.",
+      "Entering a shop shall use a visible transition animation.",
+      "Leaving a shop shall use a visible transition animation.",
+      "The player shall be able to continue the same run after leaving a shop.",
+      "Health shall be preserved after leaving a shop.",
+      "Gems shall be preserved after leaving a shop.",
+      "Statistics shall be preserved after leaving a shop.",
+      "Combo state shall be preserved after leaving a shop, subject to landing.",
+      "Purchased effects shall be preserved after leaving a shop."
+    ]
+  },
+  {
+    "requirement": "**FR-32 — Gameplay HUD:** During descent, a styled HUD shall continuously show health, gem count, current combo, and depth. It shall remain readable at 1280x720 and occupy screen-edge regions so it does not obscure the principal movement and hazard area. [V3, A3]",
+    "atomic": [
+      "During descent, a styled HUD shall continuously show health.",
+      "During descent, a styled HUD shall continuously show gem count.",
+      "During descent, a styled HUD shall continuously show current combo.",
+      "During descent, a styled HUD shall continuously show depth.",
+      "The HUD shall remain readable at 1280x720.",
+      "The HUD shall occupy screen-edge regions.",
+      "The HUD shall not obscure the principal movement and hazard area."
+    ]
+  },
+  {
+    "requirement": "**FR-33 — Combo feedback:** The combo indicator shall update immediately after each qualifying destruction and visibly pulse or animate on increment. Landing shall visibly return it to the base state. [M2, A4]",
+    "atomic": [
+      "The combo indicator shall update immediately after each qualifying destruction.",
+      "The combo indicator shall visibly pulse or animate on increment.",
+      "Landing shall visibly return the combo indicator to the base state."
+    ]
+  },
+  {
+    "requirement": "**FR-34 — Visual readability:** The diver, projectiles, enemies, soft blocks, hard blocks, spike blocks, gem blocks, and collectible gems shall each have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720. [V4, A2]",
+    "atomic": [
+      "The diver shall have distinct authored visuals, a legible silhouette, and sufficient contrast against all backgrounds at 1280x720.",
+      "Projectiles shall have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720.",
+      "Enemies shall have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720.",
+      "Soft blocks shall have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720.",
+      "Hard blocks shall have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720.",
+      "Spike blocks shall have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720.",
+      "Gem blocks shall have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720.",
+      "Collectible gems shall have distinct authored visuals, legible silhouettes, and sufficient contrast against all backgrounds at 1280x720."
+    ]
+  },
+  {
+    "requirement": "**FR-35 — Cohesive art:** Title artwork, shaft themes, character and enemy sprites, terrain tiles, shop presentation, HUD chrome, and game-over presentation shall use a consistent visual style and hierarchy. Raw default Godot controls shall not be visible in the shipped presentation. [A1, A3]",
+    "atomic": [
+      "Title artwork, shaft themes, character and enemy sprites, terrain tiles, shop presentation, HUD chrome, and game-over presentation shall use a consistent visual style.",
+      "Title artwork, shaft themes, character and enemy sprites, terrain tiles, shop presentation, HUD chrome, and game-over presentation shall use a consistent visual hierarchy.",
+      "Raw default Godot controls shall not be visible in the shipped presentation."
+    ]
+  },
+  {
+    "requirement": "**FR-36 — State-change feedback:** Shooting, recoil, enemy defeat, combo increase, gem availability/collection, damage, purchases, tier changes, and shop entry/exit shall each provide immediate visual feedback. Required authored animations include muzzle flash and recoil motion, enemy destruction, combo pulse, gem sparkle, and shop transitions. [A4]",
+    "atomic": [
+      "Shooting shall provide immediate visual feedback.",
+      "Recoil shall provide immediate visual feedback.",
+      "Enemy defeat shall provide immediate visual feedback.",
+      "Combo increase shall provide immediate visual feedback.",
+      "Gem availability shall provide immediate visual feedback.",
+      "Gem collection shall provide immediate visual feedback.",
+      "Damage shall provide immediate visual feedback.",
+      "Purchases shall provide immediate visual feedback.",
+      "Tier changes shall provide immediate visual feedback.",
+      "Shop entry shall provide immediate visual feedback.",
+      "Shop exit shall provide immediate visual feedback.",
+      "Authored animations shall include a muzzle flash.",
+      "Authored animations shall include recoil motion.",
+      "Authored animations shall include enemy destruction.",
+      "Authored animations shall include a combo pulse.",
+      "Authored animations shall include a gem sparkle.",
+      "Authored animations shall include shop transitions."
+    ]
+  },
+  {
+    "requirement": "**AC-01 — Build gate:** Opening `/workspace/game/` with Godot 4 and running `godot --headless --path /workspace/game --quit-after 5` exits with status 0 and reports no fatal errors.",
+    "atomic": [
+      "Opening `/workspace/game/` with Godot 4 shall succeed.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with status 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal errors."
+    ]
+  },
+  {
+    "requirement": "**AC-02 — Title and start:** Launching the game at 1280x720 first displays themed artwork, **Dig Descent**, a high-score value, and a styled Start button. Activating Start begins a fresh falling run without relaunching the application. [FR-01–FR-03]",
+    "atomic": [
+      "Launching the game at 1280x720 shall first display themed artwork.",
+      "Launching the game at 1280x720 shall first display **Dig Descent**.",
+      "Launching the game at 1280x720 shall first display a high-score value.",
+      "Launching the game at 1280x720 shall first display a styled Start button.",
+      "Activating Start shall begin a fresh falling run without relaunching the application."
+    ]
+  },
+  {
+    "requirement": "**AC-03 — Weapon as movement:** During a fall, firing produces a downward projectile and muzzle flash, applies a clearly observable upward displacement or descent slowdown, destroys a soft block on impact, and fails to destroy a hard block. [FR-07–FR-10]",
+    "atomic": [
+      "During a fall, firing shall produce a downward projectile.",
+      "During a fall, firing shall produce a muzzle flash.",
+      "During a fall, firing shall apply a clearly observable upward displacement or descent slowdown.",
+      "A fired projectile shall destroy a soft block on impact.",
+      "A fired projectile shall fail to destroy a hard block."
+    ]
+  },
+  {
+    "requirement": "**AC-04 — Combo economy:** Destroying multiple enemies or destructible blocks before landing raises the visible combo; an equivalent gem reward at the raised combo increases the gem count by more than it does at base combo; landing resets the displayed combo. [FR-11, FR-14–FR-17, FR-33]",
+    "atomic": [
+      "Destroying multiple enemies or destructible blocks before landing shall raise the visible combo.",
+      "An equivalent gem reward at a raised combo shall increase the gem count by more than at base combo.",
+      "Landing shall reset the displayed combo."
+    ]
+  },
+  {
+    "requirement": "**AC-05 — Damage and death:** Separate contacts with an enemy, spikes, and the top screen edge each reduce visible health. Reducing health to zero stops gameplay and opens the results screen. [FR-12, FR-13]",
+    "atomic": [
+      "Contact with an enemy shall reduce visible health.",
+      "Contact with spikes shall reduce visible health.",
+      "Contact with the top screen edge shall reduce visible health.",
+      "Reducing health to zero shall stop gameplay.",
+      "Reducing health to zero shall open the results screen."
+    ]
+  },
+  {
+    "requirement": "**AC-06 — Procedural replay:** Starting at least two fresh runs produces observably different platform, enemy, block, and hazard arrangements while retaining a traversable descending route in each. [FR-19, FR-20, FR-25]",
+    "atomic": [
+      "Starting at least two fresh runs shall produce observably different platform arrangements.",
+      "Starting at least two fresh runs shall produce observably different enemy arrangements.",
+      "Starting at least two fresh runs shall produce observably different block arrangements.",
+      "Starting at least two fresh runs shall produce observably different hazard arrangements.",
+      "Each fresh run shall retain a traversable descending route."
+    ]
+  },
+  {
+    "requirement": "**AC-07 — Terrain set:** Gameplay visibly contains soft, hard, spike, and gem blocks; testing projectile and player interactions confirms their four distinct behaviors. Gem blocks release collectible currency. [FR-10, FR-17, FR-21]",
+    "atomic": [
+      "Gameplay shall visibly contain soft blocks.",
+      "Gameplay shall visibly contain hard blocks.",
+      "Gameplay shall visibly contain spike blocks.",
+      "Gameplay shall visibly contain gem blocks.",
+      "Projectile and player interaction testing shall confirm the four block types' distinct behaviors.",
+      "Gem blocks shall release collectible currency."
+    ]
+  },
+  {
+    "requirement": "**AC-08 — Enemy set:** During play, horizontal drifters, vertical bouncers, and chasers are visually distinct and demonstrate lateral, vertical, and player-seeking movement respectively. Enemy defeat produces an animation and updates combo and enemy-kill statistics. [FR-22, FR-23]",
+    "atomic": [
+      "Horizontal drifters shall be visually distinct and demonstrate lateral movement.",
+      "Vertical bouncers shall be visually distinct and demonstrate vertical movement.",
+      "Chasers shall be visually distinct and demonstrate player-seeking movement.",
+      "Enemy defeat shall produce an animation.",
+      "Enemy defeat shall update combo statistics.",
+      "Enemy defeat shall update enemy-kill statistics."
+    ]
+  },
+  {
+    "requirement": "**AC-09 — Tier escalation:** Continued descent reveals at least three visually distinct environment tiers. Later tiers scroll faster and contain a higher hazard density than the first tier while gameplay elements remain readable. [FR-24, FR-25, FR-34]",
+    "atomic": [
+      "Continued descent shall reveal at least three visually distinct environment tiers.",
+      "Later tiers shall scroll faster than the first tier.",
+      "Later tiers shall contain a higher hazard density than the first tier.",
+      "Gameplay elements shall remain readable in later tiers."
+    ]
+  },
+  {
+    "requirement": "**AC-10 — Shop operation:** A periodic shop platform presents three choices from spread, fire rate, health refill, and shield, with readable prices and effects. An affordable purchase deducts gems and visibly changes gameplay; an unaffordable purchase does not alter currency or upgrades. Across available choices, offensive, defensive, and utility/sustain categories are represented. [FR-26–FR-31]",
+    "atomic": [
+      "A periodic shop platform shall present three choices from spread, fire rate, health refill, and shield.",
+      "Every shop choice shall have a readable price.",
+      "Every shop choice shall have a readable effect.",
+      "An affordable purchase shall deduct gems.",
+      "An affordable purchase shall visibly change gameplay.",
+      "An unaffordable purchase shall not alter currency.",
+      "An unaffordable purchase shall not alter upgrades.",
+      "Available choices shall represent an offensive category.",
+      "Available choices shall represent a defensive category.",
+      "Available choices shall represent a utility/sustain category."
+    ]
+  },
+  {
+    "requirement": "**AC-11 — HUD and feedback:** Throughout gameplay the styled HUD shows health, gems, combo, and depth without covering the central play space. Muzzle flash/recoil, enemy destruction, combo pulse, gem sparkle, damage response, and shop transitions are visible at their corresponding events. [FR-32–FR-36]",
+    "atomic": [
+      "Throughout gameplay, the styled HUD shall show health.",
+      "Throughout gameplay, the styled HUD shall show gems.",
+      "Throughout gameplay, the styled HUD shall show combo.",
+      "Throughout gameplay, the styled HUD shall show depth.",
+      "The HUD shall not cover the central play space.",
+      "Muzzle flash and recoil shall be visible when firing.",
+      "Enemy destruction shall be visible when an enemy is defeated.",
+      "Combo pulse shall be visible when combo increases.",
+      "Gem sparkle shall be visible when gems are available.",
+      "Damage response shall be visible when damage occurs.",
+      "Shop transitions shall be visible when entering or leaving a shop."
+    ]
+  },
+  {
+    "requirement": "**AC-12 — Results accuracy:** After a controlled run, the game-over screen values for depth, collected gems, maximum combo, and enemies killed match the values observed during that run, and Retry starts a zeroed run from the surface. [FR-05, FR-06, FR-18]",
+    "atomic": [
+      "After a controlled run, the game-over depth shall match the depth observed during the run.",
+      "After a controlled run, the game-over collected gems shall match the gems observed during the run.",
+      "After a controlled run, the game-over maximum combo shall match the maximum combo observed during the run.",
+      "After a controlled run, the game-over enemies killed shall match the kills observed during the run.",
+      "Retry shall start a zeroed run from the surface."
+    ]
+  },
+  {
+    "requirement": "**AC-13 — Complete flow:** A tester can navigate title, gameplay, a shop encounter, continued gameplay, game over, retry, and return to title without restarting the executable or encountering a broken transition. [FR-03, FR-31]",
+    "atomic": [
+      "A tester shall be able to navigate from title to gameplay without restarting the executable or encountering a broken transition.",
+      "A tester shall be able to navigate from gameplay to a shop encounter without restarting the executable or encountering a broken transition.",
+      "A tester shall be able to continue gameplay after a shop encounter without restarting the executable or encountering a broken transition.",
+      "A tester shall be able to navigate from gameplay to game over without restarting the executable or encountering a broken transition.",
+      "A tester shall be able to retry without restarting the executable or encountering a broken transition.",
+      "A tester shall be able to return to title without restarting the executable or encountering a broken transition."
+    ]
+  },
+  {
+    "requirement": "**AC-14 — Art and UI quality:** At 1280x720, all critical entities and terrain types are distinguishable against every tier, the title/gameplay/shop/results screens share one authored art direction, and no primary interface is presented using raw default widgets, plain placeholder labels, or untextured solid geometry. [FR-34–FR-36]",
+    "atomic": [
+      "At 1280x720, all critical entities shall be distinguishable against every tier.",
+      "At 1280x720, all terrain types shall be distinguishable against every tier.",
+      "The title, gameplay, shop, and results screens shall share one authored art direction.",
+      "No primary interface shall use raw default widgets.",
+      "No primary interface shall use plain placeholder labels.",
+      "No primary interface shall use untextured solid geometry."
+    ]
+  }
+]

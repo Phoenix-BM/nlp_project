@@ -1,0 +1,711 @@
+[
+  {
+    "requirement": "Sports Skateboard Park is a polished, self-contained Godot 4 micro-game centered on momentum, trick chaining, clean landings, career progression, and custom park creation. The complete experience shall be accessible in one application run: title screen, park selection, skating sessions, career goals, trick and park unlocks, and a grid-snapped park editor whose creations can be played immediately.",
+    "atomic": [
+      "The game shall be implemented as a self-contained Godot 4 micro-game.",
+      "The game shall center on momentum-based skating.",
+      "The game shall support trick chaining.",
+      "The game shall support clean landings.",
+      "The game shall support career progression.",
+      "The game shall support custom park creation.",
+      "A single application run shall provide a title screen.",
+      "A single application run shall provide park selection.",
+      "A single application run shall provide skating sessions.",
+      "A single application run shall provide career goals.",
+      "A single application run shall provide trick unlocks.",
+      "A single application run shall provide park unlocks.",
+      "A single application run shall provide a grid-snapped park editor.",
+      "A park created in the editor shall be playable immediately."
+    ]
+  },
+  {
+    "requirement": "The game shall use a consistent bold urban/street-art presentation. Parks, skater art, obstacles, effects, and interface panels shall look intentionally related and shall not appear as raw Godot controls, uniform-color placeholders, or incompatible asset styles.",
+    "atomic": [
+      "The game shall use a bold urban/street-art presentation.",
+      "The game's visual presentation shall be consistent.",
+      "Parks, skater art, obstacles, effects, and interface panels shall use intentionally related visual styling.",
+      "Interface panels shall not appear as raw Godot controls.",
+      "Visual assets shall not appear as uniform-color placeholders.",
+      "Visual assets shall not use incompatible styles."
+    ]
+  },
+  {
+    "requirement": "The player shall build speed through terrain, jump, perform and combine tricks, and manage the risk of landing in order to earn high scores. The intended emotional arc is flow followed by landing tension: successful linked tricks raise a visible multiplier and potential combo value; a clean landing banks that value, while a bail discards it. Career goals provide directed mastery and unlock additional tricks and progressively larger parks. The park editor extends the loop by allowing players to assemble and immediately skate custom layouts.",
+    "atomic": [
+      "Terrain traversal shall allow the player to build speed.",
+      "The player shall be able to jump.",
+      "The player shall be able to perform tricks.",
+      "The player shall be able to combine tricks.",
+      "Landing outcomes shall affect high-score earning.",
+      "Successful linked tricks shall increase a visible multiplier.",
+      "Successful linked tricks shall increase visible potential combo value.",
+      "A clean landing shall bank the potential combo value.",
+      "A bail shall discard the potential combo value.",
+      "Career goals shall unlock additional tricks.",
+      "Career goals shall unlock progressively larger parks.",
+      "The park editor shall allow players to assemble custom layouts.",
+      "Players shall be able to skate a custom layout immediately after assembling it."
+    ]
+  },
+  {
+    "requirement": "The project shall be a Godot 4 game located at `/workspace/game/` and shall launch without fatal errors using `godot --headless --path /workspace/game --quit-after 5`.",
+    "atomic": [
+      "The project shall be a Godot 4 game.",
+      "The project shall be located at `/workspace/game/`.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall launch the project without fatal errors."
+    ]
+  },
+  {
+    "requirement": "The initial screen shall be a title screen showing the name **Sports Skateboard Park** in a graffiti or spray-paint visual treatment over a non-default skate-park background that includes a half-pipe silhouette or equivalent illustrated skate imagery.",
+    "atomic": [
+      "The initial screen shall be a title screen.",
+      "The title screen shall show the name **Sports Skateboard Park**.",
+      "The game name on the title screen shall use graffiti or spray-paint visual treatment.",
+      "The title screen shall use a non-default skate-park background.",
+      "The title background shall include a half-pipe silhouette or equivalent illustrated skate imagery."
+    ]
+  },
+  {
+    "requirement": "The title screen shall include an interactive wheel-shaped Play button. Activating it shall transition to park selection.",
+    "atomic": [
+      "The title screen shall include a Play button.",
+      "The Play button shall be wheel-shaped.",
+      "The Play button shall be interactive.",
+      "Activating the Play button shall transition to park selection."
+    ]
+  },
+  {
+    "requirement": "Park selection shall show all three career parks, their names, visual previews or thematic representations, and their locked, unlocked, or completed state. Selecting an unlocked park shall start its skate session; selecting a locked park shall not start it and shall visibly state its unlock condition.",
+    "atomic": [
+      "Park selection shall show all three career parks.",
+      "Park selection shall show each career park's name.",
+      "Park selection shall show a visual preview or thematic representation for each career park.",
+      "Park selection shall show each career park's locked, unlocked, or completed state.",
+      "Selecting an unlocked park shall start that park's skate session.",
+      "Selecting a locked park shall not start a skate session.",
+      "Selecting a locked park shall visibly state its unlock condition."
+    ]
+  },
+  {
+    "requirement": "The player shall be able to reach the career goals list, trick list, and park editor through labeled navigation controls. From gameplay and editor playtesting, the player shall be able to return to the appropriate menu without restarting the application.",
+    "atomic": [
+      "Labeled navigation controls shall provide access to the career goals list.",
+      "Labeled navigation controls shall provide access to the trick list.",
+      "Labeled navigation controls shall provide access to the park editor.",
+      "The player shall be able to return from gameplay to the appropriate menu without restarting the application.",
+      "The player shall be able to return from editor playtesting to the appropriate menu without restarting the application."
+    ]
+  },
+  {
+    "requirement": "Every screen change shall use a brief animated fade rather than a hard cut.",
+    "atomic": [
+      "Every screen change shall use a brief animated fade.",
+      "No screen change shall use a hard cut."
+    ]
+  },
+  {
+    "requirement": "The game shall provide at least these three visually and structurally distinct career parks:",
+    "atomic": [
+      "The game shall provide at least three career parks.",
+      "The career parks shall be visually distinct.",
+      "The career parks shall be structurally distinct."
+    ]
+  },
+  {
+    "requirement": "**Street Course:** a street-themed layout containing usable rails, stairs, and ledges.",
+    "atomic": [
+      "The game shall provide a career park named **Street Course**.",
+      "Street Course shall use a street-themed layout.",
+      "Street Course shall contain usable rails.",
+      "Street Course shall contain usable stairs.",
+      "Street Course shall contain usable ledges."
+    ]
+  },
+  {
+    "requirement": "**Vert Ramp:** a vert-themed layout containing usable half-pipes and bowls.",
+    "atomic": [
+      "The game shall provide a career park named **Vert Ramp**.",
+      "Vert Ramp shall use a vert-themed layout.",
+      "Vert Ramp shall contain usable half-pipes.",
+      "Vert Ramp shall contain usable bowls."
+    ]
+  },
+  {
+    "requirement": "**Mega Park:** a larger combined layout containing street, vert, and other obstacle elements from the first two parks.",
+    "atomic": [
+      "The game shall provide a career park named **Mega Park**.",
+      "Mega Park shall be larger than the first two career parks.",
+      "Mega Park shall combine street elements from the first two parks.",
+      "Mega Park shall combine vert elements from the first two parks.",
+      "Mega Park shall include other obstacle elements from the first two parks."
+    ]
+  },
+  {
+    "requirement": "The parks shall differ in obstacle placement, traversal profile, background treatment, surface illustration or texture, and accent palette while remaining within one coherent urban/street-art style.",
+    "atomic": [
+      "Career parks shall differ in obstacle placement.",
+      "Career parks shall differ in traversal profile.",
+      "Career parks shall differ in background treatment.",
+      "Career parks shall differ in surface illustration or texture.",
+      "Career parks shall differ in accent palette.",
+      "Career parks shall remain within one coherent urban/street-art style."
+    ]
+  },
+  {
+    "requirement": "Parks shall unlock progressively. On a fresh progression state, the Street Course shall be playable and the Vert Ramp and Mega Park shall be locked. Completion of displayed career-goal requirements shall unlock later parks in sequence.",
+    "atomic": [
+      "Career parks shall unlock progressively.",
+      "In a fresh progression state, Street Course shall be playable.",
+      "In a fresh progression state, Vert Ramp shall be locked.",
+      "In a fresh progression state, Mega Park shall be locked.",
+      "Completion of displayed career-goal requirements shall unlock later parks in sequence."
+    ]
+  },
+  {
+    "requirement": "A newly unlocked park or trick shall produce visible unlock feedback, and its locked state shall update immediately in the park or trick list.",
+    "atomic": [
+      "Unlocking a park shall produce visible unlock feedback.",
+      "Unlocking a trick shall produce visible unlock feedback.",
+      "A newly unlocked park's state shall update immediately in the park list.",
+      "A newly unlocked trick's state shall update immediately in the trick list."
+    ]
+  },
+  {
+    "requirement": "Progress earned during a session shall remain available while navigating among game screens during the same application run.",
+    "atomic": [
+      "Progress earned during a session shall remain available while navigating among game screens during the same application run."
+    ]
+  },
+  {
+    "requirement": "During a skate session, left and right movement input shall propel and steer the skater along the terrain using momentum rather than a fixed movement speed.",
+    "atomic": [
+      "During a skate session, left movement input shall propel the skater along terrain.",
+      "During a skate session, right movement input shall propel the skater along terrain.",
+      "Left and right movement input shall steer the skater along terrain.",
+      "Skater movement shall use momentum rather than a fixed movement speed."
+    ]
+  },
+  {
+    "requirement": "The skater's speed shall visibly increase while traveling downhill and decrease while traveling uphill. Coasting and directional input shall affect velocity continuously rather than teleporting or snapping the skater.",
+    "atomic": [
+      "The skater's speed shall visibly increase while traveling downhill.",
+      "The skater's speed shall visibly decrease while traveling uphill.",
+      "Coasting shall affect velocity continuously.",
+      "Directional input shall affect velocity continuously.",
+      "Coasting and directional input shall not teleport the skater.",
+      "Coasting and directional input shall not snap the skater."
+    ]
+  },
+  {
+    "requirement": "Jump input while grounded shall launch the skater into the air. Gravity shall pull the skater back toward terrain.",
+    "atomic": [
+      "Jump input while the skater is grounded shall launch the skater into the air.",
+      "Gravity shall pull the skater back toward terrain."
+    ]
+  },
+  {
+    "requirement": "Landing aligned with a ramp or surface shall preserve forward momentum and allow continued skating. The skater shall respond to the angle and contour of ramps, bowls, and other rideable terrain.",
+    "atomic": [
+      "An aligned landing on a ramp or surface shall preserve forward momentum.",
+      "An aligned landing on a ramp or surface shall allow continued skating.",
+      "The skater shall respond to the angle of ramps, bowls, and other rideable terrain.",
+      "The skater shall respond to the contour of ramps, bowls, and other rideable terrain."
+    ]
+  },
+  {
+    "requirement": "The skater shall have a recognizable illustrated or sprite-based body and skateboard, with smooth multi-frame or tweened rolling motion and terrain-responsive orientation. The skater shall not be represented by a plain geometric primitive.",
+    "atomic": [
+      "The skater shall have a recognizable illustrated or sprite-based body.",
+      "The skater shall have a recognizable illustrated or sprite-based skateboard.",
+      "The skater's rolling motion shall be smooth and multi-frame or tweened.",
+      "The skater shall have terrain-responsive orientation.",
+      "The skater shall not be represented by a plain geometric primitive."
+    ]
+  },
+  {
+    "requirement": "Current motion, airborne state, landing, and loss of control shall each be visually distinguishable.",
+    "atomic": [
+      "The skater's current motion shall be visually distinguishable.",
+      "The skater's airborne state shall be visually distinguishable.",
+      "Landing shall be visually distinguishable.",
+      "Loss of control shall be visually distinguishable."
+    ]
+  },
+  {
+    "requirement": "The game shall support at least five named tricks across all progression states and all three of these categories:",
+    "atomic": [
+      "The game shall support at least five named tricks across all progression states.",
+      "The game shall support flip tricks.",
+      "The game shall support grind tricks.",
+      "The game shall support grab tricks."
+    ]
+  },
+  {
+    "requirement": "**Flip tricks:** initiated with tap-based trick input while airborne.",
+    "atomic": [
+      "Flip tricks shall be initiated with tap-based trick input.",
+      "Flip tricks shall be initiated only while the skater is airborne."
+    ]
+  },
+  {
+    "requirement": "**Grind tricks:** initiated with grind input while the skater is close enough to a rail or grindable ledge.",
+    "atomic": [
+      "Grind tricks shall be initiated with grind input.",
+      "Grind tricks shall be initiated only when the skater is close enough to a rail or grindable ledge."
+    ]
+  },
+  {
+    "requirement": "**Grab tricks:** initiated and sustained by holding grab input while airborne.",
+    "atomic": [
+      "Grab tricks shall be initiated by holding grab input while the skater is airborne.",
+      "Grab tricks shall be sustained only while grab input is held and the skater is airborne."
+    ]
+  },
+  {
+    "requirement": "Trick controls shall support button combinations and shall be presented to the player in the trick list or an in-game controls reference. Input mappings shall identify jump, movement, and the inputs for all three trick categories.",
+    "atomic": [
+      "Trick controls shall support button combinations.",
+      "Trick controls shall be presented in the trick list or an in-game controls reference.",
+      "Input mappings shall identify jump input.",
+      "Input mappings shall identify movement input.",
+      "Input mappings shall identify flip-trick input.",
+      "Input mappings shall identify grind-trick input.",
+      "Input mappings shall identify grab-trick input."
+    ]
+  },
+  {
+    "requirement": "A trick shall activate only when its context is valid. In particular, an aerial trick requires the skater to be airborne, a grind requires proximity and alignment to a grindable object, and a grab lasts only while airborne and held.",
+    "atomic": [
+      "A trick shall activate only in a valid context.",
+      "An aerial trick shall require the skater to be airborne.",
+      "A grind shall require proximity to a grindable object.",
+      "A grind shall require alignment to a grindable object.",
+      "A grab shall last only while the skater is airborne.",
+      "A grab shall last only while grab input is held."
+    ]
+  },
+  {
+    "requirement": "Every successful trick shall display its name as an animated on-screen popup and play a distinct multi-frame or tweened skater animation. Grind tricks shall visibly attach movement to the rail or ledge and emit animated grind sparks.",
+    "atomic": [
+      "Every successful trick shall display its name in an on-screen popup.",
+      "Every successful trick-name popup shall be animated.",
+      "Every successful trick shall play a distinct skater animation.",
+      "Every successful trick animation shall be multi-frame or tweened.",
+      "Grind tricks shall visibly attach skater movement to the rail or ledge.",
+      "Grind tricks shall emit animated grind sparks."
+    ]
+  },
+  {
+    "requirement": "The trick list shall show every trick, its category, its control combination, point value, and whether it is locked or unlocked.",
+    "atomic": [
+      "The trick list shall show every trick.",
+      "The trick list shall show each trick's category.",
+      "The trick list shall show each trick's control combination.",
+      "The trick list shall show each trick's point value.",
+      "The trick list shall show whether each trick is locked or unlocked."
+    ]
+  },
+  {
+    "requirement": "At least one trick shall initially be locked. Completing career goals shall unlock additional tricks; unlockable tricks shall use more complex input or execution conditions and award more base points than simpler starting tricks.",
+    "atomic": [
+      "At least one trick shall initially be locked.",
+      "Completing career goals shall unlock additional tricks.",
+      "Unlockable tricks shall use more complex input or execution conditions than simpler starting tricks.",
+      "Unlockable tricks shall award more base points than simpler starting tricks."
+    ]
+  },
+  {
+    "requirement": "Input for a locked trick shall not award that trick or its points.",
+    "atomic": [
+      "Input for a locked trick shall not award that trick.",
+      "Input for a locked trick shall not award that trick's points."
+    ]
+  },
+  {
+    "requirement": "Starting a valid trick shall begin a combo if none is active. Completing additional valid tricks before the combo resolves shall extend the same combo, increase its chain length, and increase its score multiplier.",
+    "atomic": [
+      "Starting a valid trick shall begin a combo if no combo is active.",
+      "Completing an additional valid trick before combo resolution shall extend the active combo.",
+      "Completing an additional valid trick before combo resolution shall increase the combo chain length.",
+      "Completing an additional valid trick before combo resolution shall increase the score multiplier."
+    ]
+  },
+  {
+    "requirement": "Each completed trick shall add its base points to the unbanked combo. The displayed potential score shall reflect the unbanked trick points and current multiplier.",
+    "atomic": [
+      "Each completed trick shall add its base points to the unbanked combo.",
+      "The displayed potential score shall reflect unbanked trick points.",
+      "The displayed potential score shall reflect the current multiplier."
+    ]
+  },
+  {
+    "requirement": "The gameplay HUD shall continuously show total banked score, active combo chain length, active multiplier, potential combo score, and current trick-name feedback.",
+    "atomic": [
+      "The gameplay HUD shall continuously show total banked score.",
+      "The gameplay HUD shall continuously show active combo chain length.",
+      "The gameplay HUD shall continuously show active multiplier.",
+      "The gameplay HUD shall continuously show potential combo score.",
+      "The gameplay HUD shall continuously show current trick-name feedback."
+    ]
+  },
+  {
+    "requirement": "A clean landing shall end the active airborne or grind sequence, add the potential combo score to the total banked score, and then reset the chain length, multiplier, and potential score for the next combo.",
+    "atomic": [
+      "A clean landing shall end the active airborne or grind sequence.",
+      "A clean landing shall add the potential combo score to total banked score.",
+      "A clean landing shall reset chain length for the next combo.",
+      "A clean landing shall reset multiplier for the next combo.",
+      "A clean landing shall reset potential score for the next combo."
+    ]
+  },
+  {
+    "requirement": "A bail shall discard the entire active combo without adding its potential score to the banked total, then reset the chain length, multiplier, and potential score. A bail shall play a smooth tumble animation and clearly communicate that the combo was lost.",
+    "atomic": [
+      "A bail shall discard the entire active combo.",
+      "A bail shall not add potential combo score to the banked total.",
+      "A bail shall reset chain length.",
+      "A bail shall reset multiplier.",
+      "A bail shall reset potential score.",
+      "A bail shall play a smooth tumble animation.",
+      "A bail shall clearly communicate that the combo was lost."
+    ]
+  },
+  {
+    "requirement": "Invalid or mistimed execution that causes loss of control, including an unaligned landing, shall produce a bail rather than silently banking the combo.",
+    "atomic": [
+      "Invalid or mistimed execution that causes loss of control shall produce a bail.",
+      "An unaligned landing shall produce a bail.",
+      "Invalid or mistimed execution that causes loss of control shall not silently bank the combo."
+    ]
+  },
+  {
+    "requirement": "A clean landing shall produce a visible landing-impact animation or effect and a banking popup. Combo and score popups shall animate into and out of view rather than appear or disappear in a single frame.",
+    "atomic": [
+      "A clean landing shall produce a visible landing-impact animation or effect.",
+      "A clean landing shall produce a banking popup.",
+      "Combo popups shall animate into view.",
+      "Combo popups shall animate out of view.",
+      "Score popups shall animate into view.",
+      "Score popups shall animate out of view.",
+      "Combo and score popups shall not appear or disappear in a single frame."
+    ]
+  },
+  {
+    "requirement": "After landing or bailing, the player shall regain skating control and be able to build speed and attempt another combo without reloading the park.",
+    "atomic": [
+      "After landing, the player shall regain skating control.",
+      "After bailing, the player shall regain skating control.",
+      "After landing or bailing, the player shall be able to build speed without reloading the park.",
+      "After landing or bailing, the player shall be able to attempt another combo without reloading the park."
+    ]
+  },
+  {
+    "requirement": "Every career park shall have one or more specific, machine-detectable goals. Across the game, goals shall include all of the following challenge forms: a target score or single-combo score, a required ordered trick sequence, and a park-specific traversal feat or time-limited objective.",
+    "atomic": [
+      "Every career park shall have at least one goal.",
+      "Every career goal shall be specific.",
+      "Every career goal shall be machine-detectable.",
+      "Goals shall include a target-score or single-combo-score challenge.",
+      "Goals shall include a required ordered-trick-sequence challenge.",
+      "Goals shall include a park-specific traversal-feat or time-limited-objective challenge."
+    ]
+  },
+  {
+    "requirement": "The goal set shall include recognizable implementations of these source challenges: **Score 10,000 in one combo**, **Land a kickflip to grind**, and **Complete a full pipe rotation**. Each shall be assigned to a park whose geometry supports it.",
+    "atomic": [
+      "The goal set shall include a recognizable implementation of **Score 10,000 in one combo**.",
+      "The goal set shall include a recognizable implementation of **Land a kickflip to grind**.",
+      "The goal set shall include a recognizable implementation of **Complete a full pipe rotation**.",
+      "Each source challenge shall be assigned to a park whose geometry supports it."
+    ]
+  },
+  {
+    "requirement": "A goals list shall show goals grouped by park, a precise objective description, completion state, and the park or trick reward granted for completion. Current-session objectives shall also be viewable during skating without ending the session.",
+    "atomic": [
+      "The goals list shall group goals by park.",
+      "The goals list shall show each goal's precise objective description.",
+      "The goals list shall show each goal's completion state.",
+      "The goals list shall show the park or trick reward granted for completing each goal.",
+      "Current-session objectives shall be viewable during skating.",
+      "Viewing current-session objectives during skating shall not end the session."
+    ]
+  },
+  {
+    "requirement": "Goal progress shall update from actual gameplay events. A score goal shall use a successfully banked score or combo as stated; a sequence goal shall require the named tricks in the displayed order and a clean landing; a traversal goal shall require completion of the defined movement before a bail or timeout.",
+    "atomic": [
+      "Goal progress shall update from actual gameplay events.",
+      "A score goal shall use a successfully banked score or combo as stated.",
+      "A sequence goal shall require the named tricks in the displayed order.",
+      "A sequence goal shall require a clean landing.",
+      "A traversal goal shall require completion of the defined movement before a bail or timeout."
+    ]
+  },
+  {
+    "requirement": "A completed goal shall remain marked complete during the current application run and shall grant its displayed reward exactly once.",
+    "atomic": [
+      "A completed goal shall remain marked complete during the current application run.",
+      "A completed goal shall grant its displayed reward exactly once."
+    ]
+  },
+  {
+    "requirement": "When a goal is completed, an animated notification shall identify both the completed goal and any newly unlocked trick or park.",
+    "atomic": [
+      "Completing a goal shall show an animated notification.",
+      "The goal-completion notification shall identify the completed goal.",
+      "The goal-completion notification shall identify any newly unlocked trick or park."
+    ]
+  },
+  {
+    "requirement": "The park editor shall present a visible placement grid and a palette containing at least three distinct functional element types: ramp, rail, and obstacle. The obstacle type shall be visibly distinct from the ramp and rail, such as a ledge, stair set, or block.",
+    "atomic": [
+      "The park editor shall present a visible placement grid.",
+      "The park editor shall present an element palette.",
+      "The palette shall contain at least three distinct functional element types.",
+      "The palette shall contain a ramp element type.",
+      "The palette shall contain a rail element type.",
+      "The palette shall contain an obstacle element type.",
+      "The obstacle element type shall be visibly distinct from the ramp and rail."
+    ]
+  },
+  {
+    "requirement": "The player shall be able to choose an element type and place multiple instances into the editable park area. Each instance shall snap to valid grid positions rather than remain at arbitrary coordinates.",
+    "atomic": [
+      "The player shall be able to choose an element type.",
+      "The player shall be able to place multiple instances in the editable park area.",
+      "Each placed instance shall snap to a valid grid position.",
+      "Placed instances shall not remain at arbitrary coordinates."
+    ]
+  },
+  {
+    "requirement": "The editor shall provide a way to remove a selected or indicated placed element and shall prevent placement outside the editable area.",
+    "atomic": [
+      "The editor shall provide a way to remove a selected or indicated placed element.",
+      "The editor shall prevent placement outside the editable area."
+    ]
+  },
+  {
+    "requirement": "Placed ramps shall provide rideable sloped terrain, rails shall support grind tricks, and placed obstacles shall provide physical traversal, collision, or trick opportunities appropriate to their displayed form. They shall not be decorative-only images.",
+    "atomic": [
+      "Placed ramps shall provide rideable sloped terrain.",
+      "Placed rails shall support grind tricks.",
+      "Placed obstacles shall provide physical traversal, collision, or trick opportunities appropriate to their displayed form.",
+      "Placed park elements shall not be decorative-only images."
+    ]
+  },
+  {
+    "requirement": "A labeled Play or Test control shall immediately start a skate session using the current custom layout, without requiring an application restart or external save/import step.",
+    "atomic": [
+      "The editor shall provide a labeled Play or Test control.",
+      "Activating the Play or Test control shall immediately start a skate session using the current custom layout.",
+      "Starting a custom skate session shall not require an application restart.",
+      "Starting a custom skate session shall not require an external save or import step."
+    ]
+  },
+  {
+    "requirement": "The custom session shall use the same momentum, jumping, trick, combo, scoring, landing, and bail systems as career parks. The player shall be able to return to the editor with the current layout still present during the same application run.",
+    "atomic": [
+      "A custom session shall use the same momentum system as career parks.",
+      "A custom session shall use the same jumping system as career parks.",
+      "A custom session shall use the same trick system as career parks.",
+      "A custom session shall use the same combo system as career parks.",
+      "A custom session shall use the same scoring system as career parks.",
+      "A custom session shall use the same landing system as career parks.",
+      "A custom session shall use the same bail system as career parks.",
+      "The player shall be able to return from a custom session to the editor during the same application run.",
+      "Returning to the editor shall retain the current layout during the same application run."
+    ]
+  },
+  {
+    "requirement": "Park surfaces shall use illustrated or textured treatments with visible construction details on ramps, rails, ledges, stairs, half-pipes, and bowls; playable geometry shall remain visually readable against its background.",
+    "atomic": [
+      "Park surfaces shall use illustrated or textured treatments.",
+      "Ramps shall show visible construction details.",
+      "Rails shall show visible construction details.",
+      "Ledges shall show visible construction details.",
+      "Stairs shall show visible construction details.",
+      "Half-pipes shall show visible construction details.",
+      "Bowls shall show visible construction details.",
+      "Playable geometry shall remain visually readable against its background."
+    ]
+  },
+  {
+    "requirement": "Score, combo, goals, trick list, park cards, buttons, and editor palette shall use themed panels, typography, colors, and interaction states rather than raw default Godot widgets.",
+    "atomic": [
+      "Score, combo, goals, trick list, park cards, buttons, and editor palette shall use themed panels.",
+      "Score, combo, goals, trick list, park cards, buttons, and editor palette shall use themed typography.",
+      "Score, combo, goals, trick list, park cards, buttons, and editor palette shall use themed colors.",
+      "Score, combo, goals, trick list, park cards, buttons, and editor palette shall use themed interaction states.",
+      "Score, combo, goals, trick list, park cards, buttons, and editor palette shall not use raw default Godot widgets."
+    ]
+  },
+  {
+    "requirement": "The overall palette shall be bold and energetic, with recurring street-art motifs and consistent line, shading, and texture treatment across character, environment, effects, and interface.",
+    "atomic": [
+      "The overall palette shall be bold and energetic.",
+      "The game shall use recurring street-art motifs.",
+      "Character, environment, effects, and interface shall use consistent line treatment.",
+      "Character, environment, effects, and interface shall use consistent shading treatment.",
+      "Character, environment, effects, and interface shall use consistent texture treatment."
+    ]
+  },
+  {
+    "requirement": "Rolling, aerial trick rotations, grabs, grind motion and sparks, landing impact, bail tumble, combo popup, unlock notification, and screen fades shall each animate over multiple rendered frames. None of these events shall be conveyed solely by an instantaneous pose or state swap.",
+    "atomic": [
+      "Rolling shall animate over multiple rendered frames.",
+      "Aerial trick rotations shall animate over multiple rendered frames.",
+      "Grabs shall animate over multiple rendered frames.",
+      "Grind motion shall animate over multiple rendered frames.",
+      "Grind sparks shall animate over multiple rendered frames.",
+      "Landing impact shall animate over multiple rendered frames.",
+      "Bail tumble shall animate over multiple rendered frames.",
+      "Combo popups shall animate over multiple rendered frames.",
+      "Unlock notifications shall animate over multiple rendered frames.",
+      "Screen fades shall animate over multiple rendered frames.",
+      "These events shall not be conveyed solely by an instantaneous pose or state swap."
+    ]
+  },
+  {
+    "requirement": "Build — BUILD: From `/workspace/game/`, the prescribed headless Godot command exits with code 0 within its run window and reports no fatal project errors.",
+    "atomic": [
+      "From `/workspace/game/`, the prescribed headless Godot command shall exit with code 0 within its run window.",
+      "The prescribed headless Godot command shall report no fatal project errors."
+    ]
+  },
+  {
+    "requirement": "Navigation and title — V2, A1, A4: A fresh launch opens the styled Sports Skateboard Park title screen. Its wheel-shaped Play button works, the title background contains illustrated skate imagery, and fades connect title, selection, gameplay, goal/trick views, and editor flows without restarting.",
+    "atomic": [
+      "A fresh launch shall open the styled Sports Skateboard Park title screen.",
+      "The title screen's wheel-shaped Play button shall work.",
+      "The title background shall contain illustrated skate imagery.",
+      "Animated fades shall connect title and selection without restarting.",
+      "Animated fades shall connect selection and gameplay without restarting.",
+      "Animated fades shall connect goal/trick views without restarting.",
+      "Animated fades shall connect editor flows without restarting."
+    ]
+  },
+  {
+    "requirement": "Momentum loop — M1, V1: In a playable park, the skater accelerates downhill, loses speed uphill, rolls smoothly, jumps under gravity, and retains meaningful forward momentum on a clean ramp landing. Terrain slope observably changes speed; movement is not constant-speed.",
+    "atomic": [
+      "In a playable park, the skater shall accelerate downhill.",
+      "In a playable park, the skater shall lose speed uphill.",
+      "In a playable park, the skater shall roll smoothly.",
+      "In a playable park, the skater shall jump under gravity.",
+      "A clean ramp landing shall retain meaningful forward momentum.",
+      "Terrain slope shall observably change speed.",
+      "Movement shall not be constant-speed."
+    ]
+  },
+  {
+    "requirement": "Tricks — M2, D3: The trick list contains at least five named tricks spanning flip, grind, and grab categories, with at least one locked trick. Valid aerial, rail-proximity, and held-air inputs execute their corresponding categories with distinct animated poses and name popups; a grind also produces sparks.",
+    "atomic": [
+      "The trick list shall contain at least five named tricks.",
+      "The trick list shall contain flip tricks.",
+      "The trick list shall contain grind tricks.",
+      "The trick list shall contain grab tricks.",
+      "The trick list shall contain at least one locked trick.",
+      "Valid aerial input shall execute its corresponding trick category.",
+      "Valid rail-proximity input shall execute its corresponding trick category.",
+      "Valid held-air input shall execute its corresponding trick category.",
+      "Executed trick categories shall use distinct animated poses.",
+      "Executed tricks shall display name popups.",
+      "A grind shall produce sparks."
+    ]
+  },
+  {
+    "requirement": "Combo resolution — M3, V1: Performing two or more valid linked tricks increases both chain length and multiplier and updates potential score. A clean landing animates, banks the potential score, and resets the combo. Repeating the sequence and bailing animates a tumble, leaves banked score unchanged, and resets the combo.",
+    "atomic": [
+      "Performing two or more valid linked tricks shall increase chain length.",
+      "Performing two or more valid linked tricks shall increase multiplier.",
+      "Performing two or more valid linked tricks shall update potential score.",
+      "A clean landing shall animate.",
+      "A clean landing shall bank the potential score.",
+      "A clean landing shall reset the combo.",
+      "Bailing after repeating the sequence shall animate a tumble.",
+      "Bailing after repeating the sequence shall leave banked score unchanged.",
+      "Bailing after repeating the sequence shall reset the combo."
+    ]
+  },
+  {
+    "requirement": "Career park depth — D1: Park selection exposes Street Course, Vert Ramp, and Mega Park. Their layouts, obstacle sets, and visual themes are visibly different. On fresh progress only Street Course is available; displayed accomplishments progressively unlock Vert Ramp and then Mega Park.",
+    "atomic": [
+      "Park selection shall expose Street Course.",
+      "Park selection shall expose Vert Ramp.",
+      "Park selection shall expose Mega Park.",
+      "Street Course, Vert Ramp, and Mega Park shall have visibly different layouts.",
+      "Street Course, Vert Ramp, and Mega Park shall have visibly different obstacle sets.",
+      "Street Course, Vert Ramp, and Mega Park shall have visibly different visual themes.",
+      "On fresh progress, only Street Course shall be available.",
+      "Displayed accomplishments shall progressively unlock Vert Ramp and then Mega Park."
+    ]
+  },
+  {
+    "requirement": "Goals and rewards — D2, D3: Every park has displayed goals with status and named rewards. Gameplay can complete score, ordered-sequence, and traversal or timed goals, including the three explicitly named challenges. Completion changes status, displays feedback, and unlocks a trick or park that was previously shown as locked.",
+    "atomic": [
+      "Every park shall have displayed goals.",
+      "Every displayed goal shall show status.",
+      "Every displayed goal shall show a named reward.",
+      "Gameplay shall be able to complete score goals.",
+      "Gameplay shall be able to complete ordered-sequence goals.",
+      "Gameplay shall be able to complete traversal or timed goals.",
+      "Gameplay shall be able to complete the three explicitly named challenges.",
+      "Goal completion shall change goal status.",
+      "Goal completion shall display feedback.",
+      "Goal completion shall unlock a trick or park previously shown as locked."
+    ]
+  },
+  {
+    "requirement": "Editor — D4: The editor places at least a ramp, rail, and third obstacle type on visible snapped grid positions and can remove a placed item. Starting a test immediately loads that layout; the ramp is rideable, the rail grindable, and the obstacle physically functional. Returning to the editor preserves the layout for the current run.",
+    "atomic": [
+      "The editor shall place a ramp on visible snapped grid positions.",
+      "The editor shall place a rail on visible snapped grid positions.",
+      "The editor shall place a third obstacle type on visible snapped grid positions.",
+      "The editor shall remove a placed item.",
+      "Starting a test shall immediately load the current layout.",
+      "The placed ramp shall be rideable.",
+      "The placed rail shall be grindable.",
+      "The placed obstacle shall be physically functional.",
+      "Returning to the editor shall preserve the layout for the current run."
+    ]
+  },
+  {
+    "requirement": "Connected full game — V2: Without closing or restarting the application, a player can proceed from title to park selection, skate and bank a combo, complete a goal, observe a trick or park unlock, enter the park editor, place elements, test the custom park, and return to navigation.",
+    "atomic": [
+      "Without closing or restarting the application, a player shall be able to proceed from title to park selection.",
+      "Without closing or restarting the application, a player shall be able to skate and bank a combo.",
+      "Without closing or restarting the application, a player shall be able to complete a goal.",
+      "Without closing or restarting the application, a player shall be able to observe a trick or park unlock.",
+      "Without closing or restarting the application, a player shall be able to enter the park editor.",
+      "Without closing or restarting the application, a player shall be able to place editor elements.",
+      "Without closing or restarting the application, a player shall be able to test the custom park.",
+      "Without closing or restarting the application, a player shall be able to return to navigation."
+    ]
+  },
+  {
+    "requirement": "Presentation — A2, A3: Screenshots of each major screen show one coherent urban/street visual language; parks are not uniform fills, the skater is recognizable with distinct poses, obstacles have visible detail, and primary UI controls and panels are themed rather than default widgets.",
+    "atomic": [
+      "Screenshots of each major screen shall show one coherent urban/street visual language.",
+      "Parks shall not be uniform fills.",
+      "The skater shall be recognizable with distinct poses.",
+      "Obstacles shall have visible detail.",
+      "Primary UI controls shall be themed rather than default widgets.",
+      "Primary UI panels shall be themed rather than default widgets."
+    ]
+  },
+  {
+    "requirement": "Animation polish — A4: Observing rolling, a trick rotation, a grind, landing, bail, combo popup, and a screen transition shows temporal animation across multiple frames for each event, with grind sparks, landing impact, bail tumble, popup motion, and fade transitions all present.",
+    "atomic": [
+      "Rolling shall show temporal animation across multiple frames.",
+      "A trick rotation shall show temporal animation across multiple frames.",
+      "A grind shall show temporal animation across multiple frames.",
+      "Landing shall show temporal animation across multiple frames.",
+      "A bail shall show temporal animation across multiple frames.",
+      "A combo popup shall show temporal animation across multiple frames.",
+      "A screen transition shall show temporal animation across multiple frames.",
+      "Grind sparks shall be present.",
+      "Landing impact shall be present.",
+      "Bail tumble shall be present.",
+      "Popup motion shall be present.",
+      "Fade transitions shall be present."
+    ]
+  }
+]

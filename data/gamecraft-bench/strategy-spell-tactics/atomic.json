@@ -1,0 +1,595 @@
+[
+  {
+    "requirement": "The project must run in Godot 4 from `/workspace/game/` and launch without fatal errors.",
+    "atomic": [
+      "The project must run in Godot 4 from `/workspace/game/`.",
+      "The project must launch without fatal errors."
+    ]
+  },
+  {
+    "requirement": "The title screen must provide a clear action that proceeds to deck selection.",
+    "atomic": [
+      "The title screen must provide a clear action that proceeds to deck selection."
+    ]
+  },
+  {
+    "requirement": "Deck selection must display a collection larger than the number of cards placed in the active deck. It must distinguish unlocked cards from locked cards, allow the player to choose an active deck from unlocked cards, and use that chosen deck as the source of the player's cards in the next duel.",
+    "atomic": [
+      "Deck selection must display a collection larger than the active deck.",
+      "Deck selection must distinguish unlocked cards from locked cards.",
+      "The player must be able to choose an active deck from unlocked cards.",
+      "The next duel must use the chosen deck as the source of the player's cards."
+    ]
+  },
+  {
+    "requirement": "Starting a duel must select or present an arena layout, initialize the two wizards on opposite sides with full HP and full starting mana, populate the arena terrain, and create the player's initial usable hand.",
+    "atomic": [
+      "Starting a duel must select or present an arena layout.",
+      "Starting a duel must initialize two wizards on opposite sides.",
+      "Starting a duel must initialize both wizards with full HP.",
+      "Starting a duel must initialize both wizards with full starting mana.",
+      "Starting a duel must populate arena terrain.",
+      "Starting a duel must create the player's initial usable hand."
+    ]
+  },
+  {
+    "requirement": "The game must contain at least two arena layouts. Their terrain placement must produce materially different routes, lines of sight, targets, or opportunities for spell/terrain interactions; a cosmetic reskin of the same tactical layout does not qualify.",
+    "atomic": [
+      "The game must contain at least two arena layouts.",
+      "The arena layouts must have terrain placements that produce materially different routes, lines of sight, targets, or spell/terrain-interaction opportunities.",
+      "A cosmetic reskin of the same tactical layout does not qualify as a separate arena layout."
+    ]
+  },
+  {
+    "requirement": "The duel must end immediately after resolution of an action that reduces either wizard to zero HP. No further normal turn may begin.",
+    "atomic": [
+      "The duel must end immediately after an action reducing either wizard to zero HP resolves.",
+      "No further normal turn may begin after the duel ends."
+    ]
+  },
+  {
+    "requirement": "The result screen must identify the winner and show, at minimum, damage dealt and spells cast for the completed duel. It must offer both Rematch and Return to Menu actions.",
+    "atomic": [
+      "The result screen must identify the winner.",
+      "The result screen must show damage dealt for the completed duel.",
+      "The result screen must show spells cast for the completed duel.",
+      "The result screen must offer a Rematch action.",
+      "The result screen must offer a Return to Menu action."
+    ]
+  },
+  {
+    "requirement": "Rematch must initialize a fresh duel with restored combat state. Return to Menu must leave the duel and restore the title/deck-selection flow.",
+    "atomic": [
+      "Rematch must initialize a fresh duel with restored combat state.",
+      "Return to Menu must leave the duel.",
+      "Return to Menu must restore the title/deck-selection flow."
+    ]
+  },
+  {
+    "requirement": "A player victory must unlock a previously locked spell card. The unlocked card must appear as unlocked in later deck selection and must be selectable into a deck that affects subsequent duels.",
+    "atomic": [
+      "A player victory must unlock a previously locked spell card.",
+      "An unlocked card must appear unlocked in later deck selection.",
+      "An unlocked card must be selectable into a deck.",
+      "A deck containing the unlocked card must affect subsequent duels."
+    ]
+  },
+  {
+    "requirement": "Turns must alternate between the player wizard and the AI wizard, with the current side clearly indicated.",
+    "atomic": [
+      "Turns must alternate between the player wizard and the AI wizard.",
+      "The current side must be clearly indicated."
+    ]
+  },
+  {
+    "requirement": "At the beginning of each wizard's turn, that wizard must draw a spell card and gain mana, subject to the implementation's declared hand and mana limits. The HUD must visibly update when these changes occur.",
+    "atomic": [
+      "At the beginning of each wizard's turn, that wizard must draw a spell card subject to the declared hand limit.",
+      "At the beginning of each wizard's turn, that wizard must gain mana subject to the declared mana limit.",
+      "The HUD must visibly update when a card is drawn or mana is gained."
+    ]
+  },
+  {
+    "requirement": "During its turn, a wizard may move a cumulative maximum of two legal grid tiles and may cast no more than one spell. The implementation may allow move then cast, casting without moving, moving fewer than two tiles, or ending the turn without casting.",
+    "atomic": [
+      "During its turn, a wizard may move a cumulative maximum of two legal grid tiles.",
+      "During its turn, a wizard may cast no more than one spell.",
+      "The implementation may allow moving then casting.",
+      "The implementation may allow casting without moving.",
+      "The implementation may allow moving fewer than two tiles.",
+      "The implementation may allow ending the turn without casting."
+    ]
+  },
+  {
+    "requirement": "A legal move must remain within the arena, follow the arena's traversability rules, and not end on a blocking tile, pit, or the other wizard. Legal destinations must be visibly previewed before the player commits movement.",
+    "atomic": [
+      "A legal move must remain within the arena.",
+      "A legal move must follow the arena's traversability rules.",
+      "A legal move must not end on a blocking tile.",
+      "A legal move must not end on a pit.",
+      "A legal move must not end on the other wizard.",
+      "Legal destinations must be visibly previewed before the player commits movement."
+    ]
+  },
+  {
+    "requirement": "Each spell must have a visible mana cost. A successful cast must deduct exactly that cost from the caster's visible mana.",
+    "atomic": [
+      "Each spell must have a visible mana cost.",
+      "A successful cast must deduct exactly that cost from the caster's visible mana."
+    ]
+  },
+  {
+    "requirement": "A cast is legal only when the selected card is in the caster's hand, the caster has enough mana, the target and direction satisfy that spell's range and shape, and terrain/line-of-sight constraints are satisfied. A legal cast consumes or otherwise removes the played card from the hand according to one consistent card lifecycle.",
+    "atomic": [
+      "A cast is legal only when the selected card is in the caster's hand.",
+      "A cast is legal only when the caster has enough mana.",
+      "A cast is legal only when the target and direction satisfy the spell's range and shape.",
+      "A cast is legal only when terrain and line-of-sight constraints are satisfied.",
+      "A legal cast must consume or otherwise remove the played card according to one consistent card lifecycle."
+    ]
+  },
+  {
+    "requirement": "Attempts to cast without enough mana or at an illegal target must not spend mana, consume the card, or resolve spell effects. They must produce immediate visible invalid-action feedback.",
+    "atomic": [
+      "A cast attempted without enough mana must not spend mana.",
+      "A cast attempted without enough mana must not consume the card.",
+      "A cast attempted without enough mana must not resolve spell effects.",
+      "A cast attempted at an illegal target must not spend mana.",
+      "A cast attempted at an illegal target must not consume the card.",
+      "A cast attempted at an illegal target must not resolve spell effects.",
+      "Invalid casts must produce immediate visible invalid-action feedback."
+    ]
+  },
+  {
+    "requirement": "After a cast or an explicit End Turn action, control must pass to the opposing wizard and the turn display must update.",
+    "atomic": [
+      "After a cast, control must pass to the opposing wizard.",
+      "After an explicit End Turn action, control must pass to the opposing wizard.",
+      "The turn display must update when control passes."
+    ]
+  },
+  {
+    "requirement": "The playable collection must contain at least five spells. They must differ in element, mana cost, targeting pattern, mechanical effect, and tactical role; differences limited to name, color, or damage value do not qualify.",
+    "atomic": [
+      "The playable collection must contain at least five spells.",
+      "Playable spells must differ in element.",
+      "Playable spells must differ in mana cost.",
+      "Playable spells must differ in targeting pattern.",
+      "Playable spells must differ in mechanical effect.",
+      "Playable spells must differ in tactical role.",
+      "Differences limited to name, color, or damage value do not qualify."
+    ]
+  },
+  {
+    "requirement": "The spell set must include the following source-described behaviors:",
+    "atomic": [
+      "The spell set must include the source-described Fireball behavior.",
+      "The spell set must include the source-described Ice Wall behavior.",
+      "The spell set must include the source-described Lightning Bolt behavior."
+    ]
+  },
+  {
+    "requirement": "**Fireball:** projects a 3-by-1 line from the caster in a chosen legal direction, damages an opposing wizard in affected cells, and burns forest terrain in its affected cells.",
+    "atomic": [
+      "**Fireball:** must project a 3-by-1 line from the caster in a chosen legal direction.",
+      "**Fireball:** must damage an opposing wizard in affected cells.",
+      "**Fireball:** must burn forest terrain in affected cells."
+    ]
+  },
+  {
+    "requirement": "**Ice Wall:** creates persistent blocking terrain in its displayed target pattern. When its effect includes water, the affected water must freeze into a mechanically distinct traversable or blocking state as defined and communicated by the game.",
+    "atomic": [
+      "**Ice Wall:** must create persistent blocking terrain in its displayed target pattern.",
+      "When **Ice Wall** affects water, the water must freeze.",
+      "Frozen water must enter a mechanically distinct traversable or blocking state defined and communicated by the game."
+    ]
+  },
+  {
+    "requirement": "**Lightning Bolt:** travels from the caster/initial target and can chain through eligible metal tiles, visibly identifying the chain path and applying its defined effects to reached targets.",
+    "atomic": [
+      "**Lightning Bolt:** must travel from the caster or initial target.",
+      "**Lightning Bolt:** must be able to chain through eligible metal tiles.",
+      "**Lightning Bolt:** must visibly identify the chain path.",
+      "**Lightning Bolt:** must apply its defined effects to reached targets."
+    ]
+  },
+  {
+    "requirement": "At least two spells must mechanically transform or destroy terrain. Qualifying examples include forest becoming burned/destroyed terrain, water becoming frozen terrain, or a spell removing a blocking tile. A label or color-only state change with unchanged gameplay does not qualify.",
+    "atomic": [
+      "At least two spells must mechanically transform or destroy terrain.",
+      "A terrain state change with unchanged gameplay does not qualify."
+    ]
+  },
+  {
+    "requirement": "Before confirming a cast, the arena must show the selected spell's exact affected cells and distinguish legal from illegal targeting. The set of affected cells must be computed from the casting wizard's current position.",
+    "atomic": [
+      "Before a cast is confirmed, the arena must show the selected spell's exact affected cells.",
+      "Before a cast is confirmed, the arena must distinguish legal from illegal targeting.",
+      "Affected cells must be computed from the casting wizard's current position."
+    ]
+  },
+  {
+    "requirement": "Collectively, playable spells must include line, cone, and area targeting patterns. Pattern geometry, range, damage, terrain interactions, mana cost, and any blocking/line-of-sight rule must be stated on the card or exposed through concise in-game details.",
+    "atomic": [
+      "Playable spells must collectively include a line targeting pattern.",
+      "Playable spells must collectively include a cone targeting pattern.",
+      "Playable spells must collectively include an area targeting pattern.",
+      "Each spell's pattern geometry, range, damage, terrain interactions, mana cost, and blocking/line-of-sight rule must be stated on the card or exposed through concise in-game details."
+    ]
+  },
+  {
+    "requirement": "Spell resolution must apply effects only to cells in the confirmed pattern, including wizard damage and terrain effects. The display and simulation must agree about which cells are affected.",
+    "atomic": [
+      "Spell resolution must apply effects only to cells in the confirmed pattern.",
+      "Spell resolution must apply wizard damage only to cells in the confirmed pattern.",
+      "Spell resolution must apply terrain effects only to cells in the confirmed pattern.",
+      "The display and simulation must agree on the affected cells."
+    ]
+  },
+  {
+    "requirement": "Persistent constructs and transformed terrain, including ice walls and frozen water, must remain in effect for their defined duration. If temporary, the remaining duration and expiration must be deterministic and visible.",
+    "atomic": [
+      "Persistent constructs and transformed terrain must remain in effect for their defined duration.",
+      "A temporary construct or transformed terrain state must have deterministic expiration.",
+      "The remaining duration of a temporary construct or transformed terrain state must be visible."
+    ]
+  },
+  {
+    "requirement": "Every arena must be a readable grid containing stone, forest, water, metal, and empty pits. At least four of these terrain types must be mechanically distinct as well as visually distinct.",
+    "atomic": [
+      "Every arena must be a readable grid containing stone, forest, water, metal, and empty pits.",
+      "At least four terrain types must be mechanically distinct.",
+      "At least four terrain types must be visually distinct."
+    ]
+  },
+  {
+    "requirement": "Terrain rules must be consistent and discoverable through visuals and/or concise UI details. At minimum:",
+    "atomic": [
+      "Terrain rules must be consistent.",
+      "Terrain rules must be discoverable through visuals and/or concise UI details."
+    ]
+  },
+  {
+    "requirement": "Forest must support the fire interaction and, before and after burning, must differ in a later movement, blocking, cover, or targeting property.",
+    "atomic": [
+      "Forest must support the fire interaction.",
+      "Forest before and after burning must differ in a later movement, blocking, cover, or targeting property."
+    ]
+  },
+  {
+    "requirement": "Water must support freezing and frozen water must change later traversal, blocking, or targeting compared with normal water.",
+    "atomic": [
+      "Water must support freezing.",
+      "Frozen water must change later traversal, blocking, or targeting compared with normal water."
+    ]
+  },
+  {
+    "requirement": "Metal must enable or extend lightning chaining in a way unavailable on non-metal tiles.",
+    "atomic": [
+      "Metal must enable or extend lightning chaining in a way unavailable on non-metal tiles."
+    ]
+  },
+  {
+    "requirement": "Empty pits must be non-traversable and must visibly read as absent/destroyed floor.",
+    "atomic": [
+      "Empty pits must be non-traversable.",
+      "Empty pits must visibly read as absent or destroyed floor."
+    ]
+  },
+  {
+    "requirement": "Stone must provide a stable baseline floor or obstacle behavior distinct from at least one other terrain category.",
+    "atomic": [
+      "Stone must provide a stable baseline floor or obstacle behavior.",
+      "Stone behavior must be distinct from at least one other terrain category."
+    ]
+  },
+  {
+    "requirement": "Destroyed and transformed terrain must update both its authored visual state and its collision/pathfinding/targeting data during the same resolution. Subsequent turns must use the new state.",
+    "atomic": [
+      "Destroyed and transformed terrain must update its authored visual state during the same resolution.",
+      "Destroyed and transformed terrain must update its collision, pathfinding, and targeting data during the same resolution.",
+      "Subsequent turns must use the new terrain state."
+    ]
+  },
+  {
+    "requirement": "Terrain changes must be capable of opening or closing routes, lines of sight, spell coverage, cover, or chain paths. They may not be cosmetic-only.",
+    "atomic": [
+      "Terrain changes must be capable of opening or closing routes, lines of sight, spell coverage, cover, or chain paths.",
+      "Terrain changes may not be cosmetic-only."
+    ]
+  },
+  {
+    "requirement": "Wizards, terrain, legal movement cells, selected targeting shapes, transformed cells, and destroyed cells must remain visually distinguishable at normal play scale.",
+    "atomic": [
+      "Wizards must remain visually distinguishable at normal play scale.",
+      "Terrain must remain visually distinguishable at normal play scale.",
+      "Legal movement cells must remain visually distinguishable at normal play scale.",
+      "Selected targeting shapes must remain visually distinguishable at normal play scale.",
+      "Transformed cells must remain visually distinguishable at normal play scale.",
+      "Destroyed cells must remain visually distinguishable at normal play scale."
+    ]
+  },
+  {
+    "requirement": "A spell that includes the opposing wizard in its resolved affected cells must apply its defined damage and update that wizard's visible HP. HP must not fall below zero for display or win checking.",
+    "atomic": [
+      "A spell affecting the opposing wizard must apply its defined damage.",
+      "A spell affecting the opposing wizard must update that wizard's visible HP.",
+      "HP must not fall below zero for display or win checking."
+    ]
+  },
+  {
+    "requirement": "The AI must use the same turn economy as the player: it draws cards, gains and spends mana, moves no more than two legal tiles, casts no more than one affordable legal spell, and obeys spell range, shape, terrain, and line-of-sight rules.",
+    "atomic": [
+      "The AI must draw cards.",
+      "The AI must gain and spend mana.",
+      "The AI must move no more than two legal tiles per turn.",
+      "The AI must cast no more than one affordable legal spell per turn.",
+      "The AI must obey spell range, shape, terrain, and line-of-sight rules."
+    ]
+  },
+  {
+    "requirement": "On its turn, the AI must evaluate actual board state rather than follow a fixed script or choose actions purely at random. Its decisions must consider at least reachable positions, danger from the player, potential wizard damage, and a terrain interaction or terrain-dependent spell opportunity.",
+    "atomic": [
+      "The AI must evaluate actual board state.",
+      "The AI must not follow a fixed script.",
+      "The AI must not choose actions purely at random.",
+      "AI decisions must consider reachable positions, danger from the player, potential wizard damage, and a terrain interaction or terrain-dependent spell opportunity."
+    ]
+  },
+  {
+    "requirement": "The AI must visibly move and cast so the player can follow its decision and the resulting mana, HP, and terrain changes.",
+    "atomic": [
+      "The AI must visibly move.",
+      "The AI must visibly cast.",
+      "The player must be able to follow the AI decision and resulting mana, HP, and terrain changes."
+    ]
+  },
+  {
+    "requirement": "AI actions must be robust when no useful move, target, affordable spell, or path exists: the AI must select another legal action or end its turn without stalling the game.",
+    "atomic": [
+      "When no useful move, target, affordable spell, or path exists, the AI must select another legal action or end its turn.",
+      "The AI must not stall the game."
+    ]
+  },
+  {
+    "requirement": "During a duel, a themed HUD must simultaneously show both wizards' HP bars, the active wizard's visible mana, whose turn it is, the player's spell hand, every displayed card's mana cost, and an unmistakable selected-card state. Elements must not overlap the arena controls or one another at the supported window size.",
+    "atomic": [
+      "During a duel, a themed HUD must simultaneously show both wizards' HP bars, the active wizard's visible mana, whose turn it is, the player's spell hand, every displayed card's mana cost, and an unmistakable selected-card state.",
+      "HUD elements must not overlap arena controls or one another at the supported window size."
+    ]
+  },
+  {
+    "requirement": "Cards must use themed frames, spell/element artwork or icons, cost indicators, and readable rules summaries. Menus, deck selection, HUD, and results must use consistent arcane UI chrome, typography, icons, and framing rather than default Godot controls or plain text on rectangles.",
+    "atomic": [
+      "Cards must use themed frames, spell/element artwork or icons, cost indicators, and readable rules summaries.",
+      "Menus, deck selection, HUD, and results must use consistent arcane UI chrome, typography, icons, and framing.",
+      "Menus, deck selection, HUD, and results must not use default Godot controls or plain text on rectangles."
+    ]
+  },
+  {
+    "requirement": "Wizards must be represented with authored sprites or illustrated/pixel-art forms that distinguish player and opponent. Letters, rectangles, or basic shapes alone are not acceptable representations.",
+    "atomic": [
+      "Wizards must use authored sprites or illustrated/pixel-art forms.",
+      "Wizard representations must distinguish player and opponent.",
+      "Letters, rectangles, or basic shapes alone are not acceptable wizard representations."
+    ]
+  },
+  {
+    "requirement": "Terrain and its intact, transformed, damaged, and destroyed states must use authored textures with material detail. Uniform color-only grid squares are not acceptable.",
+    "atomic": [
+      "Terrain and all intact, transformed, damaged, and destroyed states must use authored textures with material detail.",
+      "Uniform color-only grid squares are not acceptable."
+    ]
+  },
+  {
+    "requirement": "Player input must support selecting a wizard movement destination, selecting a hand card, previewing a target shape, confirming a legal cast, cancelling a pending selection, and ending the turn. Click/tap targets must correspond to the visible cells and UI controls.",
+    "atomic": [
+      "Player input must support selecting a wizard movement destination.",
+      "Player input must support selecting a hand card.",
+      "Player input must support previewing a target shape.",
+      "Player input must support confirming a legal cast.",
+      "Player input must support cancelling a pending selection.",
+      "Player input must support ending the turn.",
+      "Click/tap targets must correspond to visible cells and UI controls."
+    ]
+  },
+  {
+    "requirement": "Movement must animate between cells. Casting must use spell-specific anticipation/projectile or propagation effects and an impact effect. HP and mana changes must animate or visibly transition, while damage must create a reaction on the affected wizard.",
+    "atomic": [
+      "Movement must animate between cells.",
+      "Casting must use spell-specific anticipation, projectile, or propagation effects.",
+      "Casting must use an impact effect.",
+      "HP and mana changes must animate or visibly transition.",
+      "Damage must create a reaction on the affected wizard."
+    ]
+  },
+  {
+    "requirement": "Terrain transformation/destruction must use a material-appropriate animation such as burning, freezing, cracking, shattering, or particles, and must settle into a readable persistent state.",
+    "atomic": [
+      "Terrain transformation or destruction must use a material-appropriate animation.",
+      "Terrain transformation or destruction must settle into a readable persistent state."
+    ]
+  },
+  {
+    "requirement": "Turn transitions must have a deliberate banner, animation, or equivalent visual treatment. Ambient magical motion or effects must keep the arena visually alive without obscuring grid state.",
+    "atomic": [
+      "Turn transitions must have a deliberate banner, animation, or equivalent visual treatment.",
+      "Ambient magical motion or effects must keep the arena visually alive.",
+      "Ambient magical motion or effects must not obscure grid state."
+    ]
+  },
+  {
+    "requirement": "Invalid movement and casts must receive immediate visual feedback at the attempted cell/card and must leave state unchanged. Victory and defeat must receive distinct visual feedback before or as the result screen appears.",
+    "atomic": [
+      "Invalid movement and casts must receive immediate visual feedback at the attempted cell or card.",
+      "Invalid movement and casts must leave state unchanged.",
+      "Victory and defeat must receive distinct visual feedback before or as the result screen appears."
+    ]
+  },
+  {
+    "requirement": "Input must be ignored or constrained while movement, casting, damage, terrain resolution, AI actions, or the transition to results is in progress, preventing duplicate casts, extra movement, or overlapping turns.",
+    "atomic": [
+      "Input must be ignored or constrained while movement, casting, damage, terrain resolution, AI actions, or the transition to results is in progress.",
+      "Input handling must prevent duplicate casts, extra movement, and overlapping turns."
+    ]
+  },
+  {
+    "requirement": "Target previews and legal-move highlights must refresh after every movement or terrain change and must clear when a selection is cancelled, a spell resolves, or the turn changes.",
+    "atomic": [
+      "Target previews and legal-move highlights must refresh after every movement or terrain change.",
+      "Target previews and legal-move highlights must clear when a selection is cancelled, a spell resolves, or the turn changes."
+    ]
+  },
+  {
+    "requirement": "A wizard may not move or target beyond grid bounds. Spell propagation must stop, skip, or otherwise handle pits and blockers according to the spell's displayed rules without indexing nonexistent cells.",
+    "atomic": [
+      "A wizard may not move beyond grid bounds.",
+      "A wizard may not target beyond grid bounds.",
+      "Spell propagation must handle pits and blockers according to the spell's displayed rules without indexing nonexistent cells."
+    ]
+  },
+  {
+    "requirement": "A spell affecting multiple entities or terrain cells must resolve each affected cell at most once unless its rules explicitly communicate repeated hits. Victory checking must occur after the complete atomic spell resolution so simultaneous effects have deterministic results.",
+    "atomic": [
+      "A spell affecting multiple entities or terrain cells must resolve each affected cell at most once unless its rules explicitly communicate repeated hits.",
+      "Victory checking must occur after complete atomic spell resolution.",
+      "Simultaneous spell effects must have deterministic results."
+    ]
+  },
+  {
+    "requirement": "Starting a new duel, rematching, or returning to the menu must clear transient previews, animations, previous statistics, AI state, and modified terrain so state cannot leak between matches.",
+    "atomic": [
+      "Starting a new duel, rematching, or returning to the menu must clear transient previews, animations, previous statistics, AI state, and modified terrain.",
+      "State must not leak between matches."
+    ]
+  },
+  {
+    "requirement": "**BUILD — Launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with no fatal error.",
+    "atomic": [
+      "**BUILD — Launch:** Running `godot --headless --path /workspace/game --quit-after 5` must exit successfully.",
+      "**BUILD — Launch:** Running `godot --headless --path /workspace/game --quit-after 5` must produce no fatal error."
+    ]
+  },
+  {
+    "requirement": "**M1 — Playable casting:** In a live player turn, the player can move the wizard, select a card, preview and confirm a legal line/cone/area target, spend the visible mana cost, and observe the spell resolve. An illegal cast preserves mana and the card.",
+    "atomic": [
+      "**M1 — Playable casting:** In a live player turn, the player must be able to move the wizard, select a card, preview and confirm a legal line, cone, or area target, spend the visible mana cost, and observe the spell resolve.",
+      "**M1 — Playable casting:** An illegal cast must preserve mana and the card."
+    ]
+  },
+  {
+    "requirement": "**M2 — Mechanical terrain spells:** In one or more duels, at least two spells cause terrain changes that alter subsequent legal movement, blocking, line of sight, targeting, or chaining; fire/forest and ice/water are directly demonstrable.",
+    "atomic": [
+      "**M2 — Mechanical terrain spells:** At least two spells must cause terrain changes that alter subsequent legal movement, blocking, line of sight, targeting, or chaining.",
+      "**M2 — Mechanical terrain spells:** Fire/forest and ice/water interactions must be directly demonstrable."
+    ]
+  },
+  {
+    "requirement": "**M3 — Spatial parity:** Casting the same directional or ranged spell from two different wizard positions produces different origin/coverage or legality, and the AI visibly repositions and casts under the same constraints.",
+    "atomic": [
+      "**M3 — Spatial parity:** Casting the same directional or ranged spell from two different wizard positions must produce different origin, coverage, or legality.",
+      "**M3 — Spatial parity:** The AI must visibly reposition and cast under the same constraints."
+    ]
+  },
+  {
+    "requirement": "**M4 — Persistent arena change:** After terrain is destroyed or transformed, a later turn's movement or spell preview visibly uses the new tactical state rather than the original state.",
+    "atomic": [
+      "**M4 — Persistent arena change:** After terrain is destroyed or transformed, a later turn's movement or spell preview must visibly use the new tactical state rather than the original state."
+    ]
+  },
+  {
+    "requirement": "**M5 — Complete loop:** A player can traverse title, deck selection, alternating-turn duel, both possible HP defeat outcomes, result statistics, rematch, and return-to-menu navigation without a dead end.",
+    "atomic": [
+      "**M5 — Complete loop:** A player must be able to traverse title, deck selection, alternating-turn duel, both possible HP defeat outcomes, result statistics, rematch, and return-to-menu navigation without a dead end."
+    ]
+  },
+  {
+    "requirement": "**D1 — Spell depth:** The usable collection exposes at least five spells with demonstrably different element, cost, pattern, effect, and tactical use, including line, cone, and area patterns.",
+    "atomic": [
+      "**D1 — Spell depth:** The usable collection must expose at least five spells with demonstrably different element, cost, pattern, effect, and tactical use, including line, cone, and area patterns."
+    ]
+  },
+  {
+    "requirement": "**D2 — Terrain depth:** Stone, forest, water, metal, and pits are visibly identifiable, and at least four terrain categories produce different gameplay behavior.",
+    "atomic": [
+      "**D2 — Terrain depth:** Stone, forest, water, metal, and pits must be visibly identifiable.",
+      "**D2 — Terrain depth:** At least four terrain categories must produce different gameplay behavior."
+    ]
+  },
+  {
+    "requirement": "**D3 — Tactical AI:** Across observable turns, the AI draws, spends mana, makes legal moves and casts, attacks advantageous targets, avoids danger when useful, and exploits or responds to terrain rather than executing a fixed/random-only sequence.",
+    "atomic": [
+      "**D3 — Tactical AI:** Across observable turns, the AI must draw, spend mana, make legal moves and casts, attack advantageous targets, avoid danger when useful, and exploit or respond to terrain rather than executing a fixed/random-only sequence."
+    ]
+  },
+  {
+    "requirement": "**D4 — Deck progression:** The player selects a subset from a larger unlocked collection; the chosen cards appear in the duel; winning unlocks a formerly locked card; and that card can be selected and cast in a later duel.",
+    "atomic": [
+      "**D4 — Deck progression:** The player must select a subset from a larger unlocked collection.",
+      "**D4 — Deck progression:** Chosen cards must appear in the duel.",
+      "**D4 — Deck progression:** Winning must unlock a formerly locked card.",
+      "**D4 — Deck progression:** The unlocked card must be selectable and castable in a later duel."
+    ]
+  },
+  {
+    "requirement": "**D5 — Arena variety:** At least two playable layouts have different terrain arrangements that change reachable paths, valid targeting, or useful spell choices.",
+    "atomic": [
+      "**D5 — Arena variety:** At least two playable layouts must have different terrain arrangements that change reachable paths, valid targeting, or useful spell choices."
+    ]
+  },
+  {
+    "requirement": "**V1 — Complete HUD:** During play, both HP bars, mana, current turn, hand, card costs, and selected-card state are all readable simultaneously without overlap and are presented as themed UI rather than debug counters.",
+    "atomic": [
+      "**V1 — Complete HUD:** During play, both HP bars, mana, current turn, hand, card costs, and selected-card state must be readable simultaneously without overlap.",
+      "**V1 — Complete HUD:** The HUD must be themed UI rather than debug counters."
+    ]
+  },
+  {
+    "requirement": "**V2 — Board readability:** A player can distinguish all terrain, both wizards, legal movement, the complete target shape, and transformed/destroyed states through visual treatment rather than cell labels alone.",
+    "atomic": [
+      "**V2 — Board readability:** A player must be able to distinguish all terrain, both wizards, legal movement, the complete target shape, and transformed/destroyed states through visual treatment rather than cell labels alone."
+    ]
+  },
+  {
+    "requirement": "**V3 — Action feedback:** Movement, casting, mana spending/gain, HP loss, terrain changes, rejected actions, victory, and defeat each produce visible, state-consistent feedback.",
+    "atomic": [
+      "**V3 — Action feedback:** Movement, casting, mana spending/gain, HP loss, terrain changes, rejected actions, victory, and defeat must each produce visible, state-consistent feedback."
+    ]
+  },
+  {
+    "requirement": "**A1 — Cohesive direction:** Title, deck builder, arena, cards, effects, HUD, and results share a deliberate arcane-duel palette, motifs, and rendering style.",
+    "atomic": [
+      "**A1 — Cohesive direction:** Title, deck builder, arena, cards, effects, HUD, and results must share a deliberate arcane-duel palette, motifs, and rendering style."
+    ]
+  },
+  {
+    "requirement": "**A2 — Authored combatants/effects:** Wizards and spells use authored sprite/illustration/pixel artwork, animation, and particles or comparable effects; basic shapes, letters, and placeholder icons do not constitute final art.",
+    "atomic": [
+      "**A2 — Authored combatants/effects:** Wizards and spells must use authored sprite, illustration, or pixel artwork.",
+      "**A2 — Authored combatants/effects:** Wizards and spells must use animation and particles or comparable effects.",
+      "**A2 — Authored combatants/effects:** Basic shapes, letters, and placeholder icons do not constitute final art."
+    ]
+  },
+  {
+    "requirement": "**A3 — Authored terrain:** Terrain materials and their damage/transformation states have textured visual detail and are not uniform color-only tiles.",
+    "atomic": [
+      "**A3 — Authored terrain:** Terrain materials and their damage/transformation states must have textured visual detail.",
+      "**A3 — Authored terrain:** Terrain must not use uniform color-only tiles."
+    ]
+  },
+  {
+    "requirement": "**A4 — Themed interface:** Cards and all screens use consistent custom frames, icons, fonts, and controls, with no exposed default-control or rectangle-and-text presentation.",
+    "atomic": [
+      "**A4 — Themed interface:** Cards and all screens must use consistent custom frames, icons, fonts, and controls.",
+      "**A4 — Themed interface:** No default-control or rectangle-and-text presentation may be exposed."
+    ]
+  },
+  {
+    "requirement": "**A5 — Motion and polish:** Movement, spell wind-up/travel/impact, terrain change, damage reaction, turn transition, and ambient magic each have deliberate animation or effects, and no core action is represented solely by a single-frame swap.",
+    "atomic": [
+      "**A5 — Motion and polish:** Movement, spell wind-up/travel/impact, terrain change, damage reaction, turn transition, and ambient magic must each have deliberate animation or effects.",
+      "**A5 — Motion and polish:** No core action may be represented solely by a single-frame swap."
+    ]
+  }
+]
+

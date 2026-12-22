@@ -1,0 +1,856 @@
+[
+  {
+    "requirement": "**News Editor** is a complete, playable 2D newspaper-management simulation for Godot 4. The player runs a small newsroom over a campaign of at least 20 editions, choosing which leads to pursue, matching reporters to stories, balancing publication speed against factual accuracy, deciding story prominence, and managing the newspaper's finances and reputation.",
+    "atomic": [
+      "News Editor shall be a playable 2D newspaper-management simulation for Godot 4.",
+      "The player shall run a small newsroom.",
+      "The campaign shall contain at least 20 editions.",
+      "The player shall be able to choose which leads to pursue.",
+      "The player shall be able to match reporters to stories.",
+      "The player shall balance publication speed against factual accuracy.",
+      "The player shall be able to decide story prominence.",
+      "The player shall manage newspaper finances.",
+      "The player shall manage newspaper reputation."
+    ]
+  },
+  {
+    "requirement": "The game shall present a coherent newspaper-office setting rather than a prototype interface. Its title screen, editor's desk, reporter and story art, edition layout, management screens, and results screens shall share an authored press-room visual style. The complete play flow shall run in one executable session.",
+    "atomic": [
+      "The game shall present a coherent newspaper-office setting.",
+      "The title screen shall use an authored press-room visual style.",
+      "The editor's desk shall use an authored press-room visual style.",
+      "Reporter art shall use an authored press-room visual style.",
+      "Story art shall use an authored press-room visual style.",
+      "The edition layout shall use an authored press-room visual style.",
+      "Management screens shall use an authored press-room visual style.",
+      "Results screens shall use an authored press-room visual style.",
+      "The complete play flow shall run in one executable session."
+    ]
+  },
+  {
+    "requirement": "The game shall make editorial judgment the central challenge. Fast reporting can win attention and revenue but increases the chance of errors; deeper investigation improves accuracy but consumes more time and risks being scooped. Success requires the player to use reporter specialties and reliability effectively, give important stories suitable placement, maintain readership and credibility, and keep enough money to continue operating as campaign pressure rises.",
+    "atomic": [
+      "The game shall make editorial judgment the central challenge.",
+      "Fast reporting shall be able to increase attention.",
+      "Fast reporting shall be able to increase revenue.",
+      "Fast reporting shall increase the chance of errors.",
+      "Deeper investigation shall improve accuracy.",
+      "Deeper investigation shall consume more time.",
+      "Deeper investigation shall risk a competitor scoop.",
+      "Reporter specialties shall affect success.",
+      "Reporter reliability shall affect success.",
+      "Story placement shall affect success.",
+      "Readership shall affect success.",
+      "Credibility shall affect success.",
+      "Available money shall affect continued operation as campaign pressure rises."
+    ]
+  },
+  {
+    "requirement": "Normal startup shall show a styled title screen containing the name **News Editor**, authored newsroom or printing-press imagery, and a clearly identifiable Start control.",
+    "atomic": [
+      "Normal startup shall show a styled title screen.",
+      "The title screen shall contain the name **News Editor**.",
+      "The title screen shall contain authored newsroom or printing-press imagery.",
+      "The title screen shall contain a clearly identifiable Start control."
+    ]
+  },
+  {
+    "requirement": "Activating Start shall enter the editor's desk for the current edition without restarting the executable.",
+    "atomic": [
+      "Activating Start shall enter the editor's desk for the current edition.",
+      "Activating Start shall not restart the executable."
+    ]
+  },
+  {
+    "requirement": "Each edition shall support this playable sequence: receive and inspect leads; assign reporters and coverage approaches; observe assigned work progress; place completed stories in the edition; publish; review reader, reputation, and financial consequences; view an edition summary; perform between-edition management; then advance to the next edition.",
+    "atomic": [
+      "Each edition shall allow the player to receive leads.",
+      "Each edition shall allow the player to inspect leads.",
+      "Each edition shall allow the player to assign reporters.",
+      "Each edition shall allow the player to choose coverage approaches.",
+      "Each edition shall allow the player to observe assigned work progress.",
+      "Each edition shall allow the player to place completed stories in the edition.",
+      "Each edition shall allow the player to publish.",
+      "Each edition shall allow the player to review reader consequences.",
+      "Each edition shall allow the player to review reputation consequences.",
+      "Each edition shall allow the player to review financial consequences.",
+      "Each edition shall allow the player to view an edition summary.",
+      "Each edition shall allow the player to perform between-edition management.",
+      "Each edition shall allow the player to advance to the next edition."
+    ]
+  },
+  {
+    "requirement": "Controls required for the current phase shall be visibly enabled. Invalid actions, such as placing an unfinished story or assigning an unavailable reporter, shall be rejected without corrupting state and shall produce a brief visible explanation.",
+    "atomic": [
+      "Controls required for the current phase shall be visibly enabled.",
+      "Invalid actions shall be rejected.",
+      "Invalid actions shall not corrupt state.",
+      "Invalid actions shall produce a brief visible explanation.",
+      "Placing an unfinished story shall be rejected.",
+      "Assigning an unavailable reporter shall be rejected."
+    ]
+  },
+  {
+    "requirement": "The campaign shall contain at least 20 playable editions. The current edition number and the edition's deadline or remaining work time shall remain visible during newsroom play.",
+    "atomic": [
+      "The campaign shall contain at least 20 playable editions.",
+      "The current edition number shall remain visible during newsroom play.",
+      "The edition deadline or remaining work time shall remain visible during newsroom play."
+    ]
+  },
+  {
+    "requirement": "Across the campaign, lead complexity shall increase, competitor pressure shall become stronger, and financial targets shall rise. These changes shall affect outcomes, not merely labels: later stories require more work, delayed coverage is more likely to lose reader value or be scooped, and continued operation requires greater financial performance.",
+    "atomic": [
+      "Lead complexity shall increase across the campaign.",
+      "Competitor pressure shall become stronger across the campaign.",
+      "Financial targets shall rise across the campaign.",
+      "Campaign progression changes shall affect outcomes.",
+      "Later stories shall require more work.",
+      "Delayed coverage shall be more likely to lose reader value later in the campaign.",
+      "Delayed coverage shall be more likely to be scooped later in the campaign.",
+      "Continued operation shall require greater financial performance later in the campaign."
+    ]
+  },
+  {
+    "requirement": "The game shall define an observable success condition for completing the campaign and a failure condition for bankruptcy. Either condition shall show a result screen and an option to begin a new campaign or return to the title screen.",
+    "atomic": [
+      "The game shall define an observable success condition for completing the campaign.",
+      "The game shall define a failure condition for bankruptcy.",
+      "Campaign success shall show a result screen.",
+      "Bankruptcy failure shall show a result screen.",
+      "A campaign result screen shall offer an option to begin a new campaign.",
+      "A campaign result screen shall offer an option to return to the title screen."
+    ]
+  },
+  {
+    "requirement": "The editor view shall divide story leads, reporter assignments, the current edition layout, and newspaper status into readable, non-overlapping regions.",
+    "atomic": [
+      "The editor view shall contain a readable story-leads region.",
+      "The editor view shall contain a readable reporter-assignments region.",
+      "The editor view shall contain a readable current-edition-layout region.",
+      "The editor view shall contain a readable newspaper-status region.",
+      "The editor view regions shall not overlap."
+    ]
+  },
+  {
+    "requirement": "Newspaper status shall visibly show available budget, readership, reputation, expected or current edition finances, the current edition number, and deadline status.",
+    "atomic": [
+      "Newspaper status shall visibly show available budget.",
+      "Newspaper status shall visibly show readership.",
+      "Newspaper status shall visibly show expected or current edition finances.",
+      "Newspaper status shall visibly show reputation.",
+      "Newspaper status shall visibly show the current edition number.",
+      "Newspaper status shall visibly show deadline status."
+    ]
+  },
+  {
+    "requirement": "The editor shall be able to determine at a glance which reporters are idle, assigned, or finished; which stories are unassigned, in progress, completed, or placed; and which edition positions remain available.",
+    "atomic": [
+      "The editor shall be able to determine at a glance which reporters are idle.",
+      "The editor shall be able to determine at a glance which reporters are assigned.",
+      "The editor shall be able to determine at a glance which reporters are finished.",
+      "The editor shall be able to determine at a glance which stories are unassigned.",
+      "The editor shall be able to determine at a glance which stories are in progress.",
+      "The editor shall be able to determine at a glance which stories are completed.",
+      "The editor shall be able to determine at a glance which stories are placed.",
+      "The editor shall be able to determine at a glance which edition positions remain available."
+    ]
+  },
+  {
+    "requirement": "The interface shall use themed newspaper-column, editor-desk, or press-room panels and styled controls. Raw default Godot widgets shall not dominate any principal screen.",
+    "atomic": [
+      "The interface shall use themed newspaper-column, editor-desk, or press-room panels.",
+      "The interface shall use styled controls.",
+      "Raw default Godot widgets shall not dominate any principal screen."
+    ]
+  },
+  {
+    "requirement": "Leads shall arrive during an edition rather than all being permanently fixed at campaign start. Arrival shall be visibly announced and the new lead shall appear in the lead inbox.",
+    "atomic": [
+      "Leads shall arrive during an edition.",
+      "Lead arrival shall be visibly announced.",
+      "A new lead shall appear in the lead inbox."
+    ]
+  },
+  {
+    "requirement": "Every lead shall display a headline or identifying title, topic category, complexity, time sensitivity, and potential impact before assignment.",
+    "atomic": [
+      "Every lead shall display a headline or identifying title before assignment.",
+      "Every lead shall display a topic category before assignment.",
+      "Every lead shall display complexity before assignment.",
+      "Every lead shall display time sensitivity before assignment.",
+      "Every lead shall display potential impact before assignment."
+    ]
+  },
+  {
+    "requirement": "The game shall include at least five mechanically distinct categories: politics, crime, sports, business, and culture. Categories shall differ in reader interest and shall interact with reporter specialties and coverage-area investments.",
+    "atomic": [
+      "The game shall include a politics story category.",
+      "The game shall include a crime story category.",
+      "The game shall include a sports story category.",
+      "The game shall include a business story category.",
+      "The game shall include a culture story category.",
+      "Story categories shall be mechanically distinct.",
+      "Story categories shall differ in reader interest.",
+      "Story categories shall interact with reporter specialties.",
+      "Story categories shall interact with coverage-area investments."
+    ]
+  },
+  {
+    "requirement": "Complexity shall affect the work or difficulty required to complete accurate coverage. Time sensitivity shall control how quickly a lead loses value or becomes vulnerable to a competitor scoop. Potential impact and category interest shall affect the readership and reputation consequences of publication.",
+    "atomic": [
+      "Complexity shall affect the work or difficulty required to complete accurate coverage.",
+      "Time sensitivity shall control how quickly a lead loses value.",
+      "Time sensitivity shall control how quickly a lead becomes vulnerable to a competitor scoop.",
+      "Potential impact shall affect readership consequences of publication.",
+      "Potential impact shall affect reputation consequences of publication.",
+      "Category interest shall affect readership consequences of publication.",
+      "Category interest shall affect reputation consequences of publication."
+    ]
+  },
+  {
+    "requirement": "Story categories shall have distinct authored visual treatments or illustrations, rather than being distinguished only by text or simple color swaps.",
+    "atomic": [
+      "Story categories shall have distinct authored visual treatments or illustrations.",
+      "Story categories shall not be distinguished only by text or simple color swaps."
+    ]
+  },
+  {
+    "requirement": "A lead that is not completed before its opportunity expires shall no longer be publishable for full scoop value. The interface shall clearly mark an expired or scooped story and its resulting loss of value.",
+    "atomic": [
+      "A lead not completed before its opportunity expires shall no longer be publishable for full scoop value.",
+      "The interface shall clearly mark an expired story.",
+      "The interface shall clearly mark a scooped story.",
+      "The interface shall clearly mark the resulting loss of value for an expired or scooped story."
+    ]
+  },
+  {
+    "requirement": "The newsroom shall offer at least four distinct reporter types. Each reporter shall have a name or identity, a visible portrait, one or more topic specialties, visible skill ratings, a reliability rating, and a salary demand.",
+    "atomic": [
+      "The newsroom shall offer at least four distinct reporter types.",
+      "Each reporter shall have a name or identity.",
+      "Each reporter shall have a visible portrait.",
+      "Each reporter shall have one or more topic specialties.",
+      "Each reporter shall have visible skill ratings.",
+      "Each reporter shall have a reliability rating.",
+      "Each reporter shall have a salary demand."
+    ]
+  },
+  {
+    "requirement": "Reporter types shall have meaningfully different combinations of specialty, skill, reliability, and salary, and shall use distinct authored portraits or sprites.",
+    "atomic": [
+      "Reporter types shall have meaningfully different combinations of specialty, skill, reliability, and salary.",
+      "Reporter types shall use distinct authored portraits or sprites."
+    ]
+  },
+  {
+    "requirement": "The player shall assign an available reporter to a lead by clicking or dragging. The assignment shall be visibly reflected both on the reporter and on the story card.",
+    "atomic": [
+      "The player shall be able to assign an available reporter to a lead by clicking or dragging.",
+      "An assignment shall be visibly reflected on the reporter.",
+      "An assignment shall be visibly reflected on the story card."
+    ]
+  },
+  {
+    "requirement": "A reporter shall not work on more than one story simultaneously. Assigned reporters shall be unavailable for other assignments until their work is completed or the assignment is cancelled where cancellation is offered.",
+    "atomic": [
+      "A reporter shall not work on more than one story simultaneously.",
+      "An assigned reporter shall be unavailable for other assignments until their work is completed.",
+      "Where cancellation is offered, an assigned reporter shall be unavailable for other assignments until the assignment is cancelled."
+    ]
+  },
+  {
+    "requirement": "Matching a reporter's specialty and skill to a story shall improve its completion speed and/or quality. Reliability shall reduce the chance of factual error. These stats shall participate in outcome calculation and shall not be cosmetic.",
+    "atomic": [
+      "Matching a reporter's specialty to a story shall improve its completion speed and/or quality.",
+      "Matching a reporter's skill to a story shall improve its completion speed and/or quality.",
+      "Reporter reliability shall reduce the chance of factual error.",
+      "Reporter specialty shall participate in outcome calculation.",
+      "Reporter skill shall participate in outcome calculation.",
+      "Reporter reliability shall participate in outcome calculation."
+    ]
+  },
+  {
+    "requirement": "Assigning a poorly matched, low-skill, or low-reliability reporter shall create a visibly less favorable prediction or outcome than assigning a suitable reporter under otherwise equivalent conditions.",
+    "atomic": [
+      "Assigning a poorly matched reporter shall create a visibly less favorable prediction or outcome than assigning a suitable reporter under otherwise equivalent conditions.",
+      "Assigning a low-skill reporter shall create a visibly less favorable prediction or outcome than assigning a suitable reporter under otherwise equivalent conditions.",
+      "Assigning a low-reliability reporter shall create a visibly less favorable prediction or outcome than assigning a suitable reporter under otherwise equivalent conditions."
+    ]
+  },
+  {
+    "requirement": "While work is underway, the reporter shall visibly appear to be working, such as through a typing animation, and the story shall show animated development progress.",
+    "atomic": [
+      "While work is underway, the reporter shall visibly appear to be working.",
+      "While work is underway, the story shall show animated development progress."
+    ]
+  },
+  {
+    "requirement": "For every pursued story, the player shall choose between at least two explicit approaches: **Fast Coverage** and **Deep Investigation**.",
+    "atomic": [
+      "For every pursued story, the player shall be able to choose **Fast Coverage**.",
+      "For every pursued story, the player shall be able to choose **Deep Investigation**."
+    ]
+  },
+  {
+    "requirement": "Fast Coverage shall complete sooner and preserve more time-sensitive reader or scoop value, but shall have a higher factual-error risk.",
+    "atomic": [
+      "Fast Coverage shall complete sooner.",
+      "Fast Coverage shall preserve more time-sensitive reader or scoop value.",
+      "Fast Coverage shall have a higher factual-error risk."
+    ]
+  },
+  {
+    "requirement": "Deep Investigation shall take longer and lower factual-error risk, but shall increase the chance of losing timeliness, reader interest, or the scoop to competitors.",
+    "atomic": [
+      "Deep Investigation shall take longer.",
+      "Deep Investigation shall lower factual-error risk.",
+      "Deep Investigation shall increase the chance of losing timeliness.",
+      "Deep Investigation shall increase the chance of losing reader interest.",
+      "Deep Investigation shall increase the chance of losing the scoop to competitors."
+    ]
+  },
+  {
+    "requirement": "Reporter skills, specialty match, reliability, fact-checking upgrades, story complexity, time sensitivity, and the chosen approach shall all affect the resulting time and/or accuracy calculation as applicable.",
+    "atomic": [
+      "Reporter skills shall affect the resulting time and/or accuracy calculation as applicable.",
+      "Specialty match shall affect the resulting time and/or accuracy calculation as applicable.",
+      "Reliability shall affect the resulting time and/or accuracy calculation as applicable.",
+      "Fact-checking upgrades shall affect the resulting time and/or accuracy calculation as applicable.",
+      "Story complexity shall affect the resulting time and/or accuracy calculation as applicable.",
+      "Time sensitivity shall affect the resulting time and/or accuracy calculation as applicable.",
+      "The chosen approach shall affect the resulting time and/or accuracy calculation as applicable."
+    ]
+  },
+  {
+    "requirement": "Before commitment, the interface shall communicate the directional tradeoff of the selected approach, including relative completion time and error risk. It need not expose the exact random roll.",
+    "atomic": [
+      "Before commitment, the interface shall communicate the directional tradeoff of the selected approach.",
+      "Before commitment, the interface shall communicate relative completion time for the selected approach.",
+      "Before commitment, the interface shall communicate error risk for the selected approach."
+    ]
+  },
+  {
+    "requirement": "Completion shall produce a finished story with a resolved accuracy state for publication. If random resolution is used, identical choices may vary, but higher reliability, better matching, deeper investigation, and fact-check investments shall never be configured to worsen accuracy probability.",
+    "atomic": [
+      "Completion shall produce a finished story.",
+      "A finished story shall have a resolved accuracy state for publication.",
+      "Higher reliability shall never be configured to worsen accuracy probability.",
+      "Better matching shall never be configured to worsen accuracy probability.",
+      "Deeper investigation shall never be configured to worsen accuracy probability.",
+      "Fact-check investments shall never be configured to worsen accuracy probability."
+    ]
+  },
+  {
+    "requirement": "Completed stories shall be placeable in three named prominence levels: **Front Page**, **Inside**, and **Buried**. Placement shall be performed by clicking or dragging and shall be visually represented as a newspaper edition layout.",
+    "atomic": [
+      "Completed stories shall be placeable in the **Front Page** prominence level.",
+      "Completed stories shall be placeable in the **Inside** prominence level.",
+      "Completed stories shall be placeable in the **Buried** prominence level.",
+      "Story placement shall be performed by clicking or dragging.",
+      "Story placement shall be visually represented as a newspaper edition layout."
+    ]
+  },
+  {
+    "requirement": "A story shall occupy only one placement at a time. Moving it shall remove it from its previous placement. Unfinished, expired, or already duplicated stories shall not be accepted into an invalid slot.",
+    "atomic": [
+      "A story shall occupy only one placement at a time.",
+      "Moving a story shall remove it from its previous placement.",
+      "An unfinished story shall not be accepted into an invalid slot.",
+      "An expired story shall not be accepted into an invalid slot.",
+      "An already duplicated story shall not be accepted into an invalid slot."
+    ]
+  },
+  {
+    "requirement": "Placement shall modify consequences: front-page placement shall provide the greatest readership exposure and amplify reputation effects; inside placement shall provide a moderate effect; buried placement shall provide the least exposure and smallest effect.",
+    "atomic": [
+      "Placement shall modify consequences.",
+      "Front-page placement shall provide the greatest readership exposure.",
+      "Front-page placement shall amplify reputation effects.",
+      "Inside placement shall provide a moderate effect.",
+      "Buried placement shall provide the least readership exposure.",
+      "Buried placement shall provide the smallest effect."
+    ]
+  },
+  {
+    "requirement": "High-impact or high-interest accurate stories shall therefore be capable of producing larger gains when prominently placed, while prominently placed erroneous stories shall be capable of producing larger credibility damage.",
+    "atomic": [
+      "Prominently placed high-impact accurate stories shall be capable of producing larger gains.",
+      "Prominently placed high-interest accurate stories shall be capable of producing larger gains.",
+      "Prominently placed erroneous stories shall be capable of producing larger credibility damage."
+    ]
+  },
+  {
+    "requirement": "The Publish control shall clearly indicate when publication is available. Publishing shall finalize the placed stories, prevent further editing of that edition, and show an animated or illustrated printed edition.",
+    "atomic": [
+      "The Publish control shall clearly indicate when publication is available.",
+      "Publishing shall finalize the placed stories.",
+      "Publishing shall prevent further editing of that edition.",
+      "Publishing shall show an animated or illustrated printed edition."
+    ]
+  },
+  {
+    "requirement": "Publishing no stories shall either be disallowed with a visible explanation or shall produce an explicitly defined empty-edition penalty; it shall never silently behave as a successful normal edition.",
+    "atomic": [
+      "Publishing no stories shall be disallowed with a visible explanation, or it shall produce an explicitly defined empty-edition penalty.",
+      "Publishing no stories shall not silently behave as a successful normal edition."
+    ]
+  },
+  {
+    "requirement": "Publication shall resolve each story as accurate or erroneous and show the outcome to the player.",
+    "atomic": [
+      "Publication shall resolve each story as accurate or erroneous.",
+      "Publication shall show each story outcome to the player."
+    ]
+  },
+  {
+    "requirement": "Accurate, timely stories—especially scoops—shall increase trust/reputation and can increase readership and subscriptions. Erroneous stories shall trigger a visible correction notice and reduce reputation.",
+    "atomic": [
+      "Accurate, timely stories shall increase trust/reputation.",
+      "Accurate, timely stories shall be able to increase readership.",
+      "Accurate, timely stories shall be able to increase subscriptions.",
+      "Scoops shall be able to increase trust/reputation, readership, and subscriptions.",
+      "Erroneous stories shall trigger a visible correction notice.",
+      "Erroneous stories shall reduce reputation."
+    ]
+  },
+  {
+    "requirement": "Readership change shall depend on published story appeal, timeliness, accuracy, and placement. Reputation change shall depend on accuracy and the visibility or impact of the affected story.",
+    "atomic": [
+      "Readership change shall depend on published story appeal.",
+      "Readership change shall depend on published story timeliness.",
+      "Readership change shall depend on published story accuracy.",
+      "Readership change shall depend on published story placement.",
+      "Reputation change shall depend on story accuracy.",
+      "Reputation change shall depend on the visibility of the affected story.",
+      "Reputation change shall depend on the impact of the affected story."
+    ]
+  },
+  {
+    "requirement": "Revenue shall include subscription income and advertiser income. Subscription income shall respond to subscriber/readership performance, and advertisers shall pay more when readership is stronger.",
+    "atomic": [
+      "Revenue shall include subscription income.",
+      "Revenue shall include advertiser income.",
+      "Subscription income shall respond to subscriber/readership performance.",
+      "Advertisers shall pay more when readership is stronger."
+    ]
+  },
+  {
+    "requirement": "The status display shall animate reputation changes and flash or otherwise emphasize financial updates when publication results are applied.",
+    "atomic": [
+      "The status display shall animate reputation changes when publication results are applied.",
+      "The status display shall flash or otherwise emphasize financial updates when publication results are applied."
+    ]
+  },
+  {
+    "requirement": "Calculations shall be internally consistent: displayed changes on the results screen shall reconcile with the resulting persistent reputation, readership, and budget totals.",
+    "atomic": [
+      "Displayed reputation changes on the results screen shall reconcile with the resulting persistent reputation total.",
+      "Displayed readership changes on the results screen shall reconcile with the resulting persistent readership total.",
+      "Displayed budget changes on the results screen shall reconcile with the resulting persistent budget total."
+    ]
+  },
+  {
+    "requirement": "The game shall maintain a persistent budget across editions. Income shall come from subscriptions and advertising; costs shall include reporter salaries and purchased equipment, tools, or expansion investments.",
+    "atomic": [
+      "The game shall maintain a persistent budget across editions.",
+      "Income shall come from subscriptions.",
+      "Income shall come from advertising.",
+      "Costs shall include reporter salaries.",
+      "Costs shall include purchased equipment, tools, or expansion investments."
+    ]
+  },
+  {
+    "requirement": "Reporter salaries shall be charged on a clearly disclosed recurring basis. Purchases shall deduct their displayed price only when the player can afford them.",
+    "atomic": [
+      "Reporter salaries shall be charged on a clearly disclosed recurring basis.",
+      "A purchase shall deduct its displayed price only when the player can afford it."
+    ]
+  },
+  {
+    "requirement": "The interface shall show an edition-level financial breakdown with revenue, costs, and net profit or loss, plus the resulting budget.",
+    "atomic": [
+      "The interface shall show edition-level revenue.",
+      "The interface shall show edition-level costs.",
+      "The interface shall show edition-level net profit or loss.",
+      "The interface shall show the resulting budget."
+    ]
+  },
+  {
+    "requirement": "Money shall constrain play: unaffordable hires or upgrades shall be disabled or rejected with feedback, and sustained losses can cause bankruptcy.",
+    "atomic": [
+      "Unaffordable hires shall be disabled or rejected with feedback.",
+      "Unaffordable upgrades shall be disabled or rejected with feedback.",
+      "Sustained losses shall be able to cause bankruptcy."
+    ]
+  },
+  {
+    "requirement": "Bankruptcy shall occur according to a clearly communicated budget rule and shall end the campaign with a failure summary rather than allowing undefined negative-budget play.",
+    "atomic": [
+      "Bankruptcy shall occur according to a clearly communicated budget rule.",
+      "Bankruptcy shall end the campaign with a failure summary.",
+      "The game shall not allow undefined negative-budget play."
+    ]
+  },
+  {
+    "requirement": "After each edition summary and before the next edition, the player shall be able to manage staff and investments.",
+    "atomic": [
+      "After each edition summary and before the next edition, the player shall be able to manage staff.",
+      "After each edition summary and before the next edition, the player shall be able to manage investments."
+    ]
+  },
+  {
+    "requirement": "The player shall be able to hire available reporters, fire current reporters, invest in fact-checking tools, and expand topic coverage areas.",
+    "atomic": [
+      "The player shall be able to hire available reporters.",
+      "The player shall be able to fire current reporters.",
+      "The player shall be able to invest in fact-checking tools.",
+      "The player shall be able to expand topic coverage areas."
+    ]
+  },
+  {
+    "requirement": "Hiring shall add the selected reporter and their salary obligation to subsequent editions. Firing shall remove the reporter and future salary obligation; a fired reporter shall not remain assignable.",
+    "atomic": [
+      "Hiring shall add the selected reporter to subsequent editions.",
+      "Hiring shall add the selected reporter's salary obligation to subsequent editions.",
+      "Firing shall remove the reporter.",
+      "Firing shall remove the reporter's future salary obligation.",
+      "A fired reporter shall not remain assignable."
+    ]
+  },
+  {
+    "requirement": "Fact-checking investments shall observably reduce future error risk or improve verification performance.",
+    "atomic": [
+      "Fact-checking investments shall observably reduce future error risk or improve verification performance."
+    ]
+  },
+  {
+    "requirement": "Coverage-area expansion shall observably unlock, increase the frequency of, or improve the value of leads in the selected category.",
+    "atomic": [
+      "Coverage-area expansion shall observably unlock leads in the selected category, increase their frequency, or improve their value."
+    ]
+  },
+  {
+    "requirement": "There shall be at least four distinct purchasable upgrade options across fact-checking tools and coverage expansions. Each shall display its price and gameplay effect, use distinct themed art or icons, persist after purchase, and produce an observable change rather than a label-only unlock.",
+    "atomic": [
+      "There shall be at least four distinct purchasable upgrade options across fact-checking tools and coverage expansions.",
+      "Each purchasable upgrade option shall display its price.",
+      "Each purchasable upgrade option shall display its gameplay effect.",
+      "Each purchasable upgrade option shall use distinct themed art or icons.",
+      "Each purchasable upgrade option shall persist after purchase.",
+      "Each purchasable upgrade option shall produce an observable change.",
+      "A purchasable upgrade option shall not be a label-only unlock."
+    ]
+  },
+  {
+    "requirement": "The player shall be able to leave management and begin the next edition without making a purchase, provided the campaign has not ended.",
+    "atomic": [
+      "The player shall be able to leave management without making a purchase, provided the campaign has not ended.",
+      "The player shall be able to begin the next edition without making a purchase, provided the campaign has not ended."
+    ]
+  },
+  {
+    "requirement": "Every completed edition shall end on a dedicated, styled summary screen before between-edition management.",
+    "atomic": [
+      "Every completed edition shall end on a dedicated summary screen before between-edition management.",
+      "Every completed edition summary screen shall be styled."
+    ]
+  },
+  {
+    "requirement": "The summary shall show all of the following: stories published, accuracy rate, readership change, reputation change, revenue and costs, and net profit or loss.",
+    "atomic": [
+      "The summary shall show stories published.",
+      "The summary shall show accuracy rate.",
+      "The summary shall show readership change.",
+      "The summary shall show reputation change.",
+      "The summary shall show revenue.",
+      "The summary shall show costs.",
+      "The summary shall show net profit or loss."
+    ]
+  },
+  {
+    "requirement": "Published stories shall be identifiable on the summary, with their placement and accurate/error result visible. Accuracy rate shall be computed from that edition's published stories and shall handle an edition with no stories without division or display errors.",
+    "atomic": [
+      "Published stories shall be identifiable on the summary.",
+      "Each published story's placement shall be visible on the summary.",
+      "Each published story's accurate/error result shall be visible on the summary.",
+      "Accuracy rate shall be computed from that edition's published stories.",
+      "Accuracy rate shall handle an edition with no stories without division errors.",
+      "Accuracy rate shall handle an edition with no stories without display errors."
+    ]
+  },
+  {
+    "requirement": "Summary values shall correspond to the consequences already applied to persistent campaign state.",
+    "atomic": [
+      "Summary values shall correspond to the consequences already applied to persistent campaign state."
+    ]
+  },
+  {
+    "requirement": "Art direction shall be coherent across the title, newsroom, story cards, reporter portraits, edition pages, management options, correction notices, and summaries, using a consistent newspaper-office palette and illustration or pixel-art style.",
+    "atomic": [
+      "Art direction shall be coherent across the title, newsroom, story cards, reporter portraits, edition pages, management options, correction notices, and summaries.",
+      "Art direction shall use a consistent newspaper-office palette.",
+      "Art direction shall use a consistent illustration or pixel-art style."
+    ]
+  },
+  {
+    "requirement": "Principal visual elements—including reporters, category-specific story cards, edition layouts, office furniture, printing-press imagery, and UI ornaments—shall use authored raster or vector assets. Plain solid rectangles, untextured geometry, and default widgets shall not serve as the finished representation of these elements.",
+    "atomic": [
+      "Principal visual elements shall use authored raster or vector assets.",
+      "Reporters shall use authored raster or vector assets.",
+      "Category-specific story cards shall use authored raster or vector assets.",
+      "Edition layouts shall use authored raster or vector assets.",
+      "Office furniture shall use authored raster or vector assets.",
+      "Printing-press imagery shall use authored raster or vector assets.",
+      "UI ornaments shall use authored raster or vector assets.",
+      "Plain solid rectangles shall not serve as the finished representation of principal visual elements.",
+      "Untextured geometry shall not serve as the finished representation of principal visual elements.",
+      "Default widgets shall not serve as the finished representation of principal visual elements."
+    ]
+  },
+  {
+    "requirement": "The editor view shall depict a recognizable newsroom or editor's desk, including authored office furnishings or props, rather than presenting mechanics on a blank background.",
+    "atomic": [
+      "The editor view shall depict a recognizable newsroom or editor's desk.",
+      "The editor view shall include authored office furnishings or props.",
+      "The editor view shall not present mechanics on a blank background."
+    ]
+  },
+  {
+    "requirement": "Animation shall include reporters working or typing, story progress, an edition printing/publishing sequence, reputation-meter movement, and a deadline countdown warning effect.",
+    "atomic": [
+      "Animation shall include reporters working or typing.",
+      "Animation shall include story progress.",
+      "Animation shall include an edition printing/publishing sequence.",
+      "Animation shall include reputation-meter movement.",
+      "Animation shall include a deadline countdown warning effect."
+    ]
+  },
+  {
+    "requirement": "Assigning a reporter, completing a story, receiving a lead, being scooped, placing a story, publishing, discovering an error, changing reputation, and changing finances shall each provide immediate visible feedback.",
+    "atomic": [
+      "Assigning a reporter shall provide immediate visible feedback.",
+      "Completing a story shall provide immediate visible feedback.",
+      "Receiving a lead shall provide immediate visible feedback.",
+      "Being scooped shall provide immediate visible feedback.",
+      "Placing a story shall provide immediate visible feedback.",
+      "Publishing shall provide immediate visible feedback.",
+      "Discovering an error shall provide immediate visible feedback.",
+      "Changing reputation shall provide immediate visible feedback.",
+      "Changing finances shall provide immediate visible feedback."
+    ]
+  },
+  {
+    "requirement": "Text, icons, meters, and controls shall remain legible and non-overlapping at the project's intended window size. Important state shall not be conveyed solely by color.",
+    "atomic": [
+      "Text shall remain legible at the project's intended window size.",
+      "Icons shall remain legible at the project's intended window size.",
+      "Meters shall remain legible at the project's intended window size.",
+      "Controls shall remain legible at the project's intended window size.",
+      "Text, icons, meters, and controls shall not overlap at the project's intended window size.",
+      "Important state shall not be conveyed solely by color."
+    ]
+  },
+  {
+    "requirement": "The deliverable shall be a Godot 4 project located at `/workspace/game/` and shall launch successfully with `godot --headless --path /workspace/game --quit-after 5`, exit with code 0, and emit no fatal errors.",
+    "atomic": [
+      "The deliverable shall be a Godot 4 project located at `/workspace/game/`.",
+      "`godot --headless --path /workspace/game --quit-after 5` shall launch the project successfully.",
+      "`godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "`godot --headless --path /workspace/game --quit-after 5` shall emit no fatal errors."
+    ]
+  },
+  {
+    "requirement": "A new campaign shall initialize all required state consistently: edition 1, starting roster, starting finances, readership, reputation, upgrades, coverage, and lead-generation progression.",
+    "atomic": [
+      "A new campaign shall initialize at edition 1.",
+      "A new campaign shall initialize a starting roster consistently.",
+      "A new campaign shall initialize starting finances consistently.",
+      "A new campaign shall initialize readership consistently.",
+      "A new campaign shall initialize reputation consistently.",
+      "A new campaign shall initialize upgrades consistently.",
+      "A new campaign shall initialize coverage consistently.",
+      "A new campaign shall initialize lead-generation progression consistently."
+    ]
+  },
+  {
+    "requirement": "State changes within a running campaign shall persist across scene transitions between the editor, results, and management screens.",
+    "atomic": [
+      "State changes within a running campaign shall persist across scene transitions between the editor, results, and management screens."
+    ]
+  },
+  {
+    "requirement": "Repeated button activation or drag/drop events shall not duplicate reporters, stories, charges, rewards, or publication results.",
+    "atomic": [
+      "Repeated button activation or drag/drop events shall not duplicate reporters.",
+      "Repeated button activation or drag/drop events shall not duplicate stories.",
+      "Repeated button activation or drag/drop events shall not duplicate charges.",
+      "Repeated button activation or drag/drop events shall not duplicate rewards.",
+      "Repeated button activation or drag/drop events shall not duplicate publication results."
+    ]
+  },
+  {
+    "requirement": "Launching the project displays a polished **News Editor** title screen with a Start control and authored printing-press or newsroom imagery; Start reaches the editor's desk in the same executable session.",
+    "atomic": [
+      "Launching the project displays a polished **News Editor** title screen.",
+      "The title screen has a Start control.",
+      "The title screen has authored printing-press or newsroom imagery.",
+      "Start reaches the editor's desk in the same executable session."
+    ]
+  },
+  {
+    "requirement": "The editor view simultaneously and legibly presents incoming leads, reporter availability and assignments, the edition layout, budget, readership, reputation, edition number, and deadline.",
+    "atomic": [
+      "The editor view simultaneously and legibly presents incoming leads.",
+      "The editor view simultaneously and legibly presents reporter availability.",
+      "The editor view simultaneously and legibly presents reporter assignments.",
+      "The editor view simultaneously and legibly presents the edition layout.",
+      "The editor view simultaneously and legibly presents budget.",
+      "The editor view simultaneously and legibly presents readership.",
+      "The editor view simultaneously and legibly presents reputation.",
+      "The editor view simultaneously and legibly presents edition number.",
+      "The editor view simultaneously and legibly presents deadline."
+    ]
+  },
+  {
+    "requirement": "At least five visually distinct categories—politics, crime, sports, business, and culture—appear, and their complexity, time sensitivity, impact, and reader-interest behavior affect play.",
+    "atomic": [
+      "At least five visually distinct categories appear.",
+      "Politics appears as a category.",
+      "Crime appears as a category.",
+      "Sports appears as a category.",
+      "Business appears as a category.",
+      "Culture appears as a category.",
+      "Category complexity affects play.",
+      "Category time sensitivity affects play.",
+      "Category impact affects play.",
+      "Category reader-interest behavior affects play."
+    ]
+  },
+  {
+    "requirement": "At least four visually distinct reporter types expose different specialties, skills, reliability, and salary; assigning different reporters to the same kind of lead can change speed, accuracy, or quality.",
+    "atomic": [
+      "At least four visually distinct reporter types expose different specialties.",
+      "At least four visually distinct reporter types expose different skills.",
+      "At least four visually distinct reporter types expose different reliability.",
+      "At least four visually distinct reporter types expose different salary.",
+      "Assigning different reporters to the same kind of lead can change speed, accuracy, or quality."
+    ]
+  },
+  {
+    "requirement": "The player can assign a reporter via click or drag, select Fast Coverage or Deep Investigation, observe work progress, and receive visible completion feedback. Fast Coverage is quicker and riskier; Deep Investigation is slower and safer.",
+    "atomic": [
+      "The player can assign a reporter via click or drag.",
+      "The player can select Fast Coverage.",
+      "The player can select Deep Investigation.",
+      "The player can observe work progress.",
+      "The player receives visible completion feedback.",
+      "Fast Coverage is quicker.",
+      "Fast Coverage is riskier.",
+      "Deep Investigation is slower.",
+      "Deep Investigation is safer."
+    ]
+  },
+  {
+    "requirement": "Completed stories can be moved among Front Page, Inside, and Buried positions. Prominence changes readership impact and amplifies positive or negative reputation consequences.",
+    "atomic": [
+      "Completed stories can be moved among Front Page, Inside, and Buried positions.",
+      "Prominence changes readership impact.",
+      "Prominence amplifies positive reputation consequences.",
+      "Prominence amplifies negative reputation consequences."
+    ]
+  },
+  {
+    "requirement": "Publishing displays the edition and reader response. Accurate scoops can improve reputation, readership, subscriptions, and ad income; errors display correction notices and damage credibility.",
+    "atomic": [
+      "Publishing displays the edition.",
+      "Publishing displays reader response.",
+      "Accurate scoops can improve reputation.",
+      "Accurate scoops can improve readership.",
+      "Accurate scoops can improve subscriptions.",
+      "Accurate scoops can improve ad income.",
+      "Errors display correction notices.",
+      "Errors damage credibility."
+    ]
+  },
+  {
+    "requirement": "Budget visibly changes from subscription and advertising revenue, reporter salaries, and purchases. Unaffordable spending is prevented, and the defined bankruptcy rule can end the campaign.",
+    "atomic": [
+      "Budget visibly changes from subscription revenue.",
+      "Budget visibly changes from advertising revenue.",
+      "Budget visibly changes from reporter salaries.",
+      "Budget visibly changes from purchases.",
+      "Unaffordable spending is prevented.",
+      "The defined bankruptcy rule can end the campaign."
+    ]
+  },
+  {
+    "requirement": "Between editions, the player can hire and fire reporters and buy at least four distinct, persistent options involving fact-checking tools and coverage expansion; each option has a visible price and observable gameplay effect.",
+    "atomic": [
+      "Between editions, the player can hire reporters.",
+      "Between editions, the player can fire reporters.",
+      "Between editions, the player can buy at least four distinct persistent options involving fact-checking tools and coverage expansion.",
+      "Each purchasable option has a visible price.",
+      "Each purchasable option has an observable gameplay effect."
+    ]
+  },
+  {
+    "requirement": "Every edition produces a styled summary listing published stories and placements, accuracy rate, readership change, reputation change, revenue, costs, and profit/loss, with figures that match the updated campaign state.",
+    "atomic": [
+      "Every edition produces a styled summary.",
+      "The summary lists published stories.",
+      "The summary lists placements.",
+      "The summary lists accuracy rate.",
+      "The summary lists readership change.",
+      "The summary lists reputation change.",
+      "The summary lists revenue.",
+      "The summary lists costs.",
+      "The summary lists profit/loss.",
+      "Summary figures match the updated campaign state."
+    ]
+  },
+  {
+    "requirement": "A continuous campaign supports at least 20 editions, with observable increases in story complexity, competitor pressure, and financial targets, followed by a clear campaign success result if the player avoids failure.",
+    "atomic": [
+      "A continuous campaign supports at least 20 editions.",
+      "Story complexity observably increases across the campaign.",
+      "Competitor pressure observably increases across the campaign.",
+      "Financial targets observably increase across the campaign.",
+      "The campaign shows a clear success result if the player avoids failure."
+    ]
+  },
+  {
+    "requirement": "The game uses consistent authored newspaper-office art for primary screens and content, styled rather than default UI, distinct reporter and category artwork, and animations for typing, story progress, printing, reputation movement, and deadline pressure.",
+    "atomic": [
+      "The game uses consistent authored newspaper-office art for primary screens and content.",
+      "The game uses styled rather than default UI.",
+      "The game uses distinct reporter artwork.",
+      "The game uses distinct category artwork.",
+      "The game includes typing animation.",
+      "The game includes story-progress animation.",
+      "The game includes printing animation.",
+      "The game includes reputation-movement animation.",
+      "The game includes deadline-pressure animation."
+    ]
+  },
+  {
+    "requirement": "Invalid assignments, placements, purchases, and repeated inputs do not corrupt or duplicate state and return clear visible feedback.",
+    "atomic": [
+      "Invalid assignments do not corrupt state.",
+      "Invalid placements do not corrupt state.",
+      "Invalid purchases do not corrupt state.",
+      "Repeated inputs do not corrupt or duplicate state.",
+      "Invalid assignments return clear visible feedback.",
+      "Invalid placements return clear visible feedback.",
+      "Invalid purchases return clear visible feedback.",
+      "Repeated inputs return clear visible feedback."
+    ]
+  },
+  {
+    "requirement": "Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with no fatal errors.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` exits successfully.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` emits no fatal errors."
+    ]
+  }
+]

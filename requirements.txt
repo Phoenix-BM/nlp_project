@@ -1,0 +1,8 @@
+# Analysis (tables, figures, audits). Tested with Python 3.9.
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+
+# Only needed to launch new runs or to run the judge again.
+openai>=1.40

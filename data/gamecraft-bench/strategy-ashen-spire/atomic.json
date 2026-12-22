@@ -1,0 +1,254 @@
+[
+  {
+    "requirement": "Ashen Spire is a compact, complete dark-fantasy roguelike deckbuilding card battler implemented in Godot 4. A run follows a cursed-tower ascent from a branching route map through multiple turn-based encounters to a final boss. The player must read telegraphed enemy actions, divide limited energy between offense and defense, and decide whether adding reward cards is worth reducing deck consistency.",
+    "atomic": ["The game shall be implemented in Godot 4.", "The game shall be a dark-fantasy roguelike deckbuilding card battler.", "A run shall begin on a branching route map.", "A run shall contain multiple turn-based encounters.", "A run shall culminate in a final-boss encounter.", "Enemy actions shall be telegraphed.", "The player shall have limited energy to spend on offense or defense.", "Post-combat reward cards shall be optional additions to the run deck.", "Adding reward cards shall reduce deck consistency."]
+  },
+  {
+    "requirement": "The game shall be playable as one uninterrupted application flow: title screen, route map, combat, card reward, continued map progression, boss combat, and a victory or defeat result. It shall present as a polished vertical slice rather than debug scaffolding, using authored pixel-art or illustrated assets, themed controls, readable animation, and a consistent dark-fantasy visual language.",
+    "atomic": ["The uninterrupted application flow shall include title, route map, combat, card reward, continued map progression, boss combat, and a victory or defeat result.", "The presentation shall not use debug scaffolding.", "The presentation shall use authored pixel-art or illustrated assets.", "The presentation shall use themed controls.", "The presentation shall use readable animation.", "The presentation shall use a consistent dark-fantasy visual language."]
+  },
+  {
+    "requirement": "The target presentation resolution is 1280x720. All primary information and controls shall remain visible and non-overlapping at that resolution.",
+    "atomic": ["The target presentation resolution shall be 1280x720.", "All primary information shall remain visible at 1280x720.", "All primary controls shall remain visible at 1280x720.", "Primary information and controls shall not overlap at 1280x720."]
+  },
+  {
+    "requirement": "The player's goal is to guide a named or titled hero to the top of the Ashen Spire and defeat its boss before the hero's health reaches zero. Success depends on selecting a route, responding to visible enemy intent, managing energy and block each turn, and improving the persistent run deck through post-combat card choices. The run ends in victory when the boss is defeated or defeat when player health reaches zero.",
+    "atomic": ["The hero shall have a name or title.", "The player shall guide the hero to the top of the Ashen Spire.", "The player shall defeat the boss before hero health reaches zero.", "The player shall select a route.", "Enemy intent shall be visible to the player.", "The player shall manage energy each turn.", "The player shall manage block each turn.", "The player shall improve the persistent run deck through post-combat card choices.", "The run shall end in victory when the boss is defeated.", "The run shall end in defeat when player health reaches zero."]
+  },
+  {
+    "requirement": "**FR-1.1:** Normal startup shall open a title screen showing the name **Ashen Spire** and a clearly interactive Start or Begin control. Activating it shall initialize a new run and open the route map. [V1, M5]",
+    "atomic": ["Normal startup shall open a title screen.", "The title screen shall show the name Ashen Spire.", "The title screen shall show a clearly interactive Start or Begin control.", "Activating Start or Begin shall initialize a new run.", "Activating Start or Begin shall open the route map."]
+  },
+  {
+    "requirement": "**FR-1.2:** A new run shall initialize player health, the starter deck, route progress, and the named or titled hero identity. The starter deck shall contain basic attack and defense cards plus at least one mechanically role-flavored card or effect beyond generic Strike and Defend. [D4, M4]",
+    "atomic": ["A new run shall initialize player health.", "A new run shall initialize the starter deck.", "A new run shall initialize route progress.", "A new run shall initialize the named or titled hero identity.", "The starter deck shall contain basic attack cards.", "The starter deck shall contain basic defense cards.", "The starter deck shall contain at least one mechanically role-flavored card or effect beyond generic Strike and Defend."]
+  },
+  {
+    "requirement": "**FR-1.3:** The connected run flow shall be title -> route map -> combat -> reward -> route map for each non-boss victory, followed by boss combat -> victory. Player defeat from any combat shall instead lead directly to defeat. No application restart or debug-only navigation shall be required. [M5]",
+    "atomic": ["The run flow shall proceed from title to route map.", "The run flow shall proceed from route map to combat.", "Each non-boss victory shall proceed from combat to reward.", "Each non-boss reward shall proceed to the route map.", "Boss combat victory shall proceed to victory.", "Player defeat from any combat shall lead directly to defeat.", "The run flow shall not require an application restart.", "The run flow shall not require debug-only navigation."]
+  },
+  {
+    "requirement": "**FR-1.4:** Player current health, deck contents, and map progress shall persist across every screen transition within a run. A card selected as a reward shall remain in the deck and be eligible to appear in all later combats. [M5, D5]",
+    "atomic": ["Player current health shall persist across every screen transition within a run.", "Deck contents shall persist across every screen transition within a run.", "Map progress shall persist across every screen transition within a run.", "A selected reward card shall remain in the deck.", "A selected reward card shall be eligible to appear in all later combats."]
+  },
+  {
+    "requirement": "**FR-1.5:** Victory and defeat screens shall stop combat and map interaction beneath them. Each shall provide both a Retry control, which starts a newly initialized run, and a Title control, which returns to the title screen without restarting the application. [V4, M5]",
+    "atomic": ["Victory and defeat screens shall stop combat interaction beneath them.", "Victory and defeat screens shall stop map interaction beneath them.", "Each result screen shall provide a Retry control.", "Retry shall start a newly initialized run.", "Each result screen shall provide a Title control.", "Title shall return to the title screen without restarting the application."]
+  },
+  {
+    "requirement": "**FR-1.6:** The victory screen shall identify that the boss and ascent were completed. The defeat screen shall clearly state the loss and report how far the player progressed, such as the highest floor or last node reached. [V4]",
+    "atomic": ["The victory screen shall identify that the boss was completed.", "The victory screen shall identify that the ascent was completed.", "The defeat screen shall clearly state the loss.", "The defeat screen shall report how far the player progressed."]
+  },
+  {
+    "requirement": "**FR-2.1:** The route map shall display a web of connected encounter nodes progressing upward toward a visually identifiable final boss node. At least one stage shall offer two or more simultaneously available connected nodes, allowing the player to choose one route and skip the alternative. [D1]",
+    "atomic": ["The route map shall display encounter nodes.", "Route-map encounter nodes shall form a connected web.", "The connected node web shall progress upward.", "The route map shall include a visually identifiable final boss node.", "At least one stage shall offer two or more simultaneously available connected nodes.", "The player shall be able to choose one available route node.", "Choosing one available route node shall skip its alternative."]
+  },
+  {
+    "requirement": "**FR-2.2:** Every visible node shall have an unambiguous state: available, unavailable, completed, or current/selected. These states shall use themed visual treatment in addition to any text label. [D1]",
+    "atomic": ["Every visible node shall have an unambiguous state.", "A visible node state shall be available, unavailable, completed, or current/selected.", "Each node state shall use themed visual treatment in addition to any text label."]
+  },
+  {
+    "requirement": "**FR-2.3:** Only available nodes shall accept selection. Selecting one shall provide readable map-travel or selection feedback and then start its assigned encounter. Unavailable or already completed nodes shall not start encounters. [D1, A4]",
+    "atomic": ["Only available nodes shall accept selection.", "Selecting an available node shall provide readable map-travel or selection feedback.", "Selecting an available node shall start its assigned encounter after feedback.", "Unavailable nodes shall not start encounters.", "Completed nodes shall not start encounters."]
+  },
+  {
+    "requirement": "**FR-2.4:** Completing an encounter shall visibly mark its node complete and unlock only the next nodes connected to it. The map shall retain completed and unavailable nodes so the chosen route and remaining progress are legible. [D1, D5]",
+    "atomic": ["Completing an encounter shall visibly mark its node complete.", "Completing an encounter shall unlock its next connected nodes.", "Completing an encounter shall not unlock nodes that are not next connected nodes.", "The map shall retain completed nodes.", "The map shall retain unavailable nodes.", "The chosen route shall be legible on the map.", "Remaining progress shall be legible on the map."]
+  },
+  {
+    "requirement": "**FR-2.5:** The route shall contain enough combat nodes to expose at least three enemy types during a run or across valid route choices before the final result. [D3]",
+    "atomic": ["The route shall expose at least three enemy types before the final result.", "The enemy types shall be exposed during a run or across valid route choices."]
+  },
+  {
+    "requirement": "**FR-3.1:** Entering combat shall instantiate the run's current deck as a draw pile, create a discard pile, display the hero and encounter-specific enemy, draw the opening hand, refill energy to its configured per-turn maximum, and show the enemy's next intent. [M1, M2]",
+    "atomic": ["Entering combat shall instantiate the run's current deck as a draw pile.", "Entering combat shall create a discard pile.", "Entering combat shall display the hero.", "Entering combat shall display the encounter-specific enemy.", "Entering combat shall draw the opening hand.", "Entering combat shall refill energy to its configured per-turn maximum.", "Entering combat shall show the enemy's next intent."]
+  },
+  {
+    "requirement": "**FR-3.2:** The combat HUD shall remain visible throughout actionable combat and continuously show: player current/maximum HP, player block, current/maximum energy, draw-pile count, discard-pile count, enemy current/maximum HP, enemy block, and enemy intent. HUD elements shall not be obscured by the hand or animations. [M3]",
+    "atomic": ["The combat HUD shall remain visible throughout actionable combat.", "The combat HUD shall continuously show player current and maximum HP.", "The combat HUD shall continuously show player block.", "The combat HUD shall continuously show current and maximum energy.", "The combat HUD shall continuously show the draw-pile count.", "The combat HUD shall continuously show the discard-pile count.", "The combat HUD shall continuously show enemy current and maximum HP.", "The combat HUD shall continuously show enemy block.", "The combat HUD shall continuously show enemy intent.", "The hand shall not obscure HUD elements.", "Animations shall not obscure HUD elements."]
+  },
+  {
+    "requirement": "**FR-3.3:** Changes to all HUD values shall be reflected immediately as the corresponding card or enemy action resolves. [M3]",
+    "atomic": ["HUD changes caused by a card action shall be reflected immediately as that action resolves.", "HUD changes caused by an enemy action shall be reflected immediately as that action resolves."]
+  },
+  {
+    "requirement": "**FR-3.4:** The hand shall be compactly arranged and each card shall visibly show its name, energy cost, effect text, and card-specific art or iconography. The card frame, cost indicator, typography, and spacing shall be consistent across cards, while art and visual accents shall make different cards distinguishable. [M1, A2, V5]",
+    "atomic": ["The hand shall be compactly arranged.", "Each card shall visibly show its name.", "Each card shall visibly show its energy cost.", "Each card shall visibly show its effect text.", "Each card shall visibly show card-specific art or iconography.", "Card frames shall be consistent across cards.", "Cost indicators shall be consistent across cards.", "Typography shall be consistent across cards.", "Spacing shall be consistent across cards.", "Card art and visual accents shall make different cards distinguishable."]
+  },
+  {
+    "requirement": "**FR-3.5:** The hero shall have a visible name or title and a distinct visual identity. At least one card's name, art, visual accent, and functioning effect shall reinforce that role. [D4]",
+    "atomic": ["The hero shall have a visible name or title.", "The hero shall have a distinct visual identity.", "At least one card's name shall reinforce the hero role.", "At least one card's art shall reinforce the hero role.", "At least one card's visual accent shall reinforce the hero role.", "At least one card's functioning effect shall reinforce the hero role."]
+  },
+  {
+    "requirement": "**FR-4.1:** A card may be played only during the player's actionable phase and only when current energy is at least its cost. Playing it shall deduct exactly its displayed cost, resolve its displayed effects, remove it from the hand, and place it in the discard pile after resolution. [M1]",
+    "atomic": ["A card may be played only during the player's actionable phase.", "A card may be played only when current energy is at least its cost.", "Playing a card shall deduct exactly its displayed cost.", "Playing a card shall resolve its displayed effects.", "Playing a card shall remove it from the hand.", "Playing a card shall place it in the discard pile after resolution."]
+  },
+  {
+    "requirement": "**FR-4.2:** Cards whose cost exceeds current energy shall be visibly unplayable and shall reject activation without changing energy, piles, health, block, statuses, or hand contents. Cards shall update between playable and unplayable styling whenever energy changes. [M1, V2]",
+    "atomic": ["Cards whose cost exceeds current energy shall be visibly unplayable.", "Activation of cards whose cost exceeds current energy shall be rejected.", "Rejected activation shall not change energy, piles, health, block, statuses, or hand contents.", "Cards shall update between playable and unplayable styling whenever energy changes."]
+  },
+  {
+    "requirement": "**FR-4.3:** Hovering or selecting an otherwise playable card shall visibly lift, scale, glow, or equivalently highlight it. This state shall remain distinct from both the normal playable state and the insufficient-energy state. [V2]",
+    "atomic": ["Hovering an otherwise playable card shall visibly lift, scale, glow, or equivalently highlight it.", "Selecting an otherwise playable card shall visibly lift, scale, glow, or equivalently highlight it.", "The hover or selection state shall be distinct from the normal playable state.", "The hover or selection state shall be distinct from the insufficient-energy state."]
+  },
+  {
+    "requirement": "**FR-4.4:** Attack effects shall reduce enemy block before enemy HP; defense effects shall add the stated amount to player block. Enemy attacks shall reduce player block before player HP. Damage and block shall never reduce HP or block below zero. [M1, M3]",
+    "atomic": ["Attack effects shall reduce enemy block before enemy HP.", "Defense effects shall add the stated amount to player block.", "Enemy attacks shall reduce player block before player HP.", "Damage shall not reduce HP below zero.", "Damage shall not reduce block below zero."]
+  },
+  {
+    "requirement": "**FR-4.5:** The available card set shall include basic attack and defense and at least one functioning tactical effect beyond plain damage or block. Supported examples include a status such as poison, burn, vulnerable, or weak; extra card draw; energy gain; multiple hits; or conditional scaling. The selected effect's rules and duration shall be stated in card text and produce an observable mechanical difference. [M4]",
+    "atomic": ["The available card set shall include basic attack.", "The available card set shall include basic defense.", "The available card set shall include at least one functioning tactical effect beyond plain damage or block.", "The selected tactical effect's rules shall be stated in card text.", "The selected tactical effect's duration shall be stated in card text.", "The selected tactical effect shall produce an observable mechanical difference."]
+  },
+  {
+    "requirement": "**FR-4.6:** Effects shall resolve in the order stated by the card. If a draw effect empties the draw pile while cards remain in discard, the discard pile shall be shuffled into a new draw pile and drawing shall continue. If both piles are empty, no additional card is drawn. [M4, M3]",
+    "atomic": ["Effects shall resolve in the order stated by the card.", "If a draw effect empties the draw pile while cards remain in discard, the discard pile shall be shuffled into a new draw pile.", "If a draw effect empties the draw pile while cards remain in discard, drawing shall continue after shuffling.", "If both piles are empty, no additional card shall be drawn."]
+  },
+  {
+    "requirement": "**FR-4.7:** Playing a card shall produce multi-frame cause-and-effect feedback before input fully resumes: the card moves or pulses, an effect travels or points toward the affected target, the target flashes/reacts, and the resulting damage, block, status, draw, or energy change is visibly communicated. [V3, A4]",
+    "atomic": ["Playing a card shall produce multi-frame cause-and-effect feedback before input fully resumes.", "Card-play feedback shall show the card moving or pulsing.", "Card-play feedback shall show an effect traveling or pointing toward the affected target.", "Card-play feedback shall show the target flashing or reacting.", "Card-play feedback shall visibly communicate resulting damage, block, status, draw, or energy changes."]
+  },
+  {
+    "requirement": "**FR-5.1:** Before the player can end a turn, the enemy's next action shall be telegraphed with its action type and relevant value: attack amount, block amount, buff, or debuff. The intent shall correspond to the action actually performed unless a card explicitly changes it. [M2]",
+    "atomic": ["Before the player can end a turn, the enemy's next action shall be telegraphed.", "The enemy intent shall show its action type.", "Attack intent shall show its attack amount.", "Block intent shall show its block amount.", "Buff or debuff intent shall identify the buff or debuff.", "The displayed intent shall correspond to the action actually performed unless a card explicitly changes it."]
+  },
+  {
+    "requirement": "**FR-5.2:** Activating End Turn shall disable card and End Turn input, discard every remaining hand card, and visibly enter an enemy-action phase. [M2]",
+    "atomic": ["Activating End Turn shall disable card input.", "Activating End Turn shall disable End Turn input.", "Activating End Turn shall discard every remaining hand card.", "Activating End Turn shall visibly enter an enemy-action phase."]
+  },
+  {
+    "requirement": "**FR-5.3:** During the enemy-action phase, the enemy shall perform the previously displayed intent with a readable timed animation and visible state feedback. The action shall update the same HP, block, and status state displayed by the HUD. [M2, A4]",
+    "atomic": ["During the enemy-action phase, the enemy shall perform the previously displayed intent.", "The enemy action shall use a readable timed animation.", "The enemy action shall provide visible state feedback.", "The enemy action shall update the HP state displayed by the HUD.", "The enemy action shall update the block state displayed by the HUD.", "The enemy action shall update the status state displayed by the HUD."]
+  },
+  {
+    "requirement": "**FR-5.4:** If neither combatant has been defeated, enemy resolution shall be followed by a visibly distinct new-turn phase: expire or update turn-based effects, apply the game's block-retention rule consistently, restore player energy to the per-turn maximum, draw a fresh hand from the run deck, choose and display the enemy's next intent, and restore player input. [M2]",
+    "atomic": ["If neither combatant has been defeated, enemy resolution shall be followed by a visibly distinct new-turn phase.", "The new-turn phase shall expire or update turn-based effects.", "The game shall apply its block-retention rule consistently.", "The new-turn phase shall restore player energy to the per-turn maximum.", "The new-turn phase shall draw a fresh hand from the run deck.", "The new-turn phase shall choose the enemy's next intent.", "The new-turn phase shall display the enemy's next intent.", "The new-turn phase shall restore player input."]
+  },
+  {
+    "requirement": "**FR-5.5:** At least three enemy types shall exist across encounters. Each shall have a distinct name, authored sprite or silhouette, palette/visual identity, health profile, and intent sequence or behavior pattern. Differences shall affect play, rather than being name-only variants. [D3, A3]",
+    "atomic": ["At least three enemy types shall exist across encounters.", "Each enemy type shall have a distinct name.", "Each enemy type shall have an authored sprite or silhouette.", "Each enemy type shall have a distinct palette or visual identity.", "Each enemy type shall have a distinct health profile.", "Each enemy type shall have a distinct intent sequence or behavior pattern.", "Enemy-type differences shall affect play.", "Enemy types shall not be name-only variants."]
+  },
+  {
+    "requirement": "**FR-5.6:** Enemy action patterns shall include meaningful variation such as different attack values, defensive turns, buffs, debuffs, or alternating/conditional sequences. Each non-attack behavior shall be represented accurately in intent and produce an observable state change. [D3, M2]",
+    "atomic": ["Enemy action patterns shall include meaningful variation.", "Each non-attack behavior shall be represented accurately in intent.", "Each non-attack behavior shall produce an observable state change."]
+  },
+  {
+    "requirement": "**FR-5.7:** When enemy HP reaches zero, no further enemy action shall occur. A defeated non-boss shall transition through victory feedback to the reward screen; a defeated boss shall transition to the victory result screen. When player HP reaches zero, remaining combat processing shall stop and the defeat result screen shall open. [M5, V4]",
+    "atomic": ["When enemy HP reaches zero, no further enemy action shall occur.", "A defeated non-boss shall transition through victory feedback.", "A defeated non-boss shall transition to the reward screen.", "A defeated boss shall transition to the victory result screen.", "When player HP reaches zero, remaining combat processing shall stop.", "When player HP reaches zero, the defeat result screen shall open."]
+  },
+  {
+    "requirement": "**FR-6.1:** Every non-boss combat victory shall open a reward screen containing at least three simultaneous, distinct card choices. Each choice shall use a designed card presentation and show its name, cost, effect text, and distinct art or visual identity. [D2, A2]",
+    "atomic": ["Every non-boss combat victory shall open a reward screen.", "The reward screen shall contain at least three simultaneous card choices.", "The card choices shall be distinct.", "Each reward choice shall use a designed card presentation.", "Each reward choice shall show its name.", "Each reward choice shall show its cost.", "Each reward choice shall show its effect text.", "Each reward choice shall show distinct art or visual identity."]
+  },
+  {
+    "requirement": "**FR-6.2:** The reward set shall include mechanically distinct choices, not merely renamed cards with identical effects. [D2]",
+    "atomic": ["The reward set shall include mechanically distinct choices.", "Reward choices shall not be merely renamed cards with identical effects."]
+  },
+  {
+    "requirement": "**FR-6.3:** Selecting a reward shall play a selection animation, add exactly one copy to the persistent run deck, visibly update deck size or composition, prevent a second choice from the same reward set, and return the player to the updated route map. [D2, D5, A4]",
+    "atomic": ["Selecting a reward shall play a selection animation.", "Selecting a reward shall add exactly one copy to the persistent run deck.", "Selecting a reward shall visibly update deck size or composition.", "Selecting a reward shall prevent a second choice from the same reward set.", "Selecting a reward shall return the player to the updated route map."]
+  },
+  {
+    "requirement": "**FR-6.4:** A selected reward card shall be included when later combat draw piles are created and shall be drawable and playable according to its displayed rules. [D2, D5]",
+    "atomic": ["A selected reward card shall be included when later combat draw piles are created.", "A selected reward card shall be drawable according to its displayed rules.", "A selected reward card shall be playable according to its displayed rules."]
+  },
+  {
+    "requirement": "**FR-6.5:** Deck size or deck composition shall be inspectable on the reward and/or map screen so the player can verify that the chosen card was retained before entering the next encounter. [D5]",
+    "atomic": ["Deck size or deck composition shall be inspectable on the reward and/or map screen.", "The inspectable deck information shall allow the player to verify that the chosen card was retained before entering the next encounter."]
+  },
+  {
+    "requirement": "**FR-7.1:** Title, map, combat, cards, enemies, HUD, rewards, and results shall share a coherent dark-fantasy style: a limited muted/ashen palette with deliberate high-contrast highlights, consistent ornamental frames and panels, and recurring tower, ember, ash, rune, or card motifs. Default Godot control styling shall not be visible in the shipped presentation. [A1]",
+    "atomic": ["Title, map, combat, cards, enemies, HUD, rewards, and results shall share a coherent dark-fantasy style.", "The shared style shall use a limited muted or ashen palette.", "The shared style shall use deliberate high-contrast highlights.", "The shared style shall use consistent ornamental frames and panels.", "The shared style shall use recurring tower, ember, ash, rune, or card motifs.", "Default Godot control styling shall not be visible in the shipped presentation."]
+  },
+  {
+    "requirement": "**FR-7.2:** The title background shall use authored illustrated or pixel-art assets and include at least two visible atmospheric elements, such as a tower silhouette, torches, drifting mist/ash, runes, card motifs, or particles. It shall not be only text on a flat fill. [V1]",
+    "atomic": ["The title background shall use authored illustrated or pixel-art assets.", "The title background shall include at least two visible atmospheric elements.", "The title background shall not be only text on a flat fill."]
+  },
+  {
+    "requirement": "**FR-7.3:** Hero and enemies shall be recognizable authored pixel characters or illustrated sprites, not primitive geometric placeholders. Enemy sprites shall be large enough to read at 1280x720 and shall retain distinct silhouettes. [A3]",
+    "atomic": ["The hero shall be a recognizable authored pixel character or illustrated sprite.", "Enemies shall be recognizable authored pixel characters or illustrated sprites.", "Hero and enemies shall not be primitive geometric placeholders.", "Enemy sprites shall be large enough to read at 1280x720.", "Enemy sprites shall retain distinct silhouettes."]
+  },
+  {
+    "requirement": "**FR-7.4:** Cards, map nodes, backgrounds, and primary panels shall use authored textures, illustrations, sprites, or pixel-art elements. Programmatic shapes and solid fills may support layout or tinting but shall not constitute the primary visible art. [M1-M5, D1-D5, V1-V5, A1-A4]",
+    "atomic": ["Cards shall use authored textures, illustrations, sprites, or pixel-art elements.", "Map nodes shall use authored textures, illustrations, sprites, or pixel-art elements.", "Backgrounds shall use authored textures, illustrations, sprites, or pixel-art elements.", "Primary panels shall use authored textures, illustrations, sprites, or pixel-art elements.", "Programmatic shapes and solid fills shall not constitute the primary visible art."]
+  },
+  {
+    "requirement": "**FR-7.5:** Important actions shall use smooth timed visual beats: card play, damage and block changes, enemy actions, reward selection, map travel, and scene transitions. Animations shall clarify sequence and cause without preventing completion of a normal interaction flow. [A4]",
+    "atomic": ["Card play shall use smooth timed visual beats.", "Damage and block changes shall use smooth timed visual beats.", "Enemy actions shall use smooth timed visual beats.", "Reward selection shall use smooth timed visual beats.", "Map travel shall use smooth timed visual beats.", "Scene transitions shall use smooth timed visual beats.", "Animations shall clarify sequence and cause.", "Animations shall not prevent completion of a normal interaction flow."]
+  },
+  {
+    "requirement": "**FR-7.6:** Victory and defeat screens shall have distinct themed compositions, prominent result messages, styled navigation controls, and dark-fantasy art or effects consistent with the rest of the game. [V4]",
+    "atomic": ["Victory and defeat screens shall have distinct themed compositions.", "Victory and defeat screens shall have prominent result messages.", "Victory and defeat screens shall have styled navigation controls.", "Victory and defeat screens shall use dark-fantasy art or effects consistent with the rest of the game."]
+  },
+  {
+    "requirement": "**FR-7.7:** At 1280x720, the active hand, complete combat HUD, hero, enemy, intent, End Turn control, map nodes, and relevant panels shall fit without overlap, clipped required text, or large unused regions that make the interface feel sparse. [V5]",
+    "atomic": ["At 1280x720, the active hand, complete combat HUD, hero, enemy, intent, End Turn control, map nodes, and relevant panels shall fit.", "At 1280x720, those elements shall not overlap.", "At 1280x720, required text shall not be clipped.", "At 1280x720, the interface shall not have large unused regions that make it feel sparse."]
+  },
+  {
+    "requirement": "**FR-8.1:** Player and enemy HP shall be clamped between zero and their respective maximums; energy and pile counts shall not become negative. [M3]",
+    "atomic": ["Player HP shall be clamped between zero and the player maximum HP.", "Enemy HP shall be clamped between zero and the enemy maximum HP.", "Energy shall not become negative.", "Pile counts shall not become negative."]
+  },
+  {
+    "requirement": "**FR-8.2:** Input that is invalid for the current phase or screen shall be ignored without mutating run state. Repeated rapid activation shall not play one card twice, choose multiple route nodes, collect multiple rewards, or trigger multiple scene transitions. [M1, M5]",
+    "atomic": ["Input invalid for the current phase or screen shall be ignored.", "Ignoring invalid input shall not mutate run state.", "Repeated rapid activation shall not play one card twice.", "Repeated rapid activation shall not choose multiple route nodes.", "Repeated rapid activation shall not collect multiple rewards.", "Repeated rapid activation shall not trigger multiple scene transitions."]
+  },
+  {
+    "requirement": "**FR-8.3:** A newly started or retried run shall not inherit health, deck additions, map completion, combat statuses, or rewards from the preceding run. Returning to title shall leave the application operational so Start can create a clean run. [M5]",
+    "atomic": ["A newly started or retried run shall not inherit health from the preceding run.", "A newly started or retried run shall not inherit deck additions from the preceding run.", "A newly started or retried run shall not inherit map completion from the preceding run.", "A newly started or retried run shall not inherit combat statuses from the preceding run.", "A newly started or retried run shall not inherit rewards from the preceding run.", "Returning to title shall leave the application operational.", "Start from title shall create a clean run."]
+  },
+  {
+    "requirement": "**FR-8.4:** Combat draw/discard operations shall preserve card count: except for explicit card creation/removal effects, every run-deck card shall exist in exactly one of draw pile, hand, discard pile, or active resolution during combat. [D5]",
+    "atomic": ["Except for explicit card creation or removal effects, combat draw and discard operations shall preserve card count.", "During combat, every run-deck card shall exist in exactly one location: draw pile, hand, discard pile, or active resolution."]
+  },
+  {
+    "requirement": "**FR-8.5:** The Godot 4 project shall launch successfully using `godot --headless --path /workspace/game --quit-after 5`, exit with code 0, and produce no fatal errors. [BUILD]",
+    "atomic": ["The Godot 4 project shall launch successfully using `godot --headless --path /workspace/game --quit-after 5`.", "That launch command shall exit with code 0.", "That launch shall produce no fatal errors."]
+  },
+  {
+    "requirement": "**AC-1 — Startup and styling [BUILD, V1, A1]:** Launching normally shows the styled Ashen Spire title screen at 1280x720. The name and Start/Begin control are obvious, the background contains at least two atmospheric scene elements, authored art is present, and no fatal launch error or default-grey debug presentation appears.",
+    "atomic": ["Normal launch shall show the styled Ashen Spire title screen at 1280x720.", "The title name shall be obvious.", "The Start or Begin control shall be obvious.", "The title background shall contain at least two atmospheric scene elements.", "Authored art shall be present.", "No fatal launch error shall appear.", "No default-grey debug presentation shall appear."]
+  },
+  {
+    "requirement": "**AC-2 — Map choice and progression [D1]:** Starting a run opens a connected upward route with a visible fork and final boss node. Selecting an available branch begins its encounter; unavailable nodes cannot be selected; returning after victory shows the visited node completed and only connected successors available.",
+    "atomic": ["Starting a run shall open a connected upward route.", "The route shall have a visible fork.", "The route shall have a final boss node.", "Selecting an available branch shall begin its encounter.", "Unavailable nodes shall not be selectable.", "Returning after victory shall show the visited node completed.", "Returning after victory shall show only connected successors available."]
+  },
+  {
+    "requirement": "**AC-3 — Complete combat information [M1, M3, A2]:** On entering combat, a hand is visible and every card shows name, cost, effect, and card art. Player HP/block/energy and draw/discard counts plus enemy HP/block/intent remain visible, legible, and update correctly throughout the encounter.",
+    "atomic": ["A hand shall be visible on entering combat.", "Every card shall show its name.", "Every card shall show its cost.", "Every card shall show its effect.", "Every card shall show card art.", "Player HP, block, and energy shall remain visible and legible throughout the encounter.", "Draw and discard counts shall remain visible and legible throughout the encounter.", "Enemy HP, block, and intent shall remain visible and legible throughout the encounter.", "Those combat values shall update correctly throughout the encounter."]
+  },
+  {
+    "requirement": "**AC-4 — Energy and card lifecycle [M1, V2]:** Playing an affordable card deducts its exact cost, applies the printed effect, removes it from hand, and increments discard after resolution. Once energy is insufficient, affected cards visibly become unplayable and clicking them makes no state change. Hover or selection styling is visibly distinct from both states.",
+    "atomic": ["Playing an affordable card shall deduct its exact cost.", "Playing an affordable card shall apply its printed effect.", "Playing an affordable card shall remove it from the hand.", "Playing an affordable card shall increment discard after resolution.", "Once energy is insufficient, affected cards shall visibly become unplayable.", "Clicking an insufficient-energy card shall make no state change.", "Hover or selection styling shall be visibly distinct from the normal playable state.", "Hover or selection styling shall be visibly distinct from the insufficient-energy state."]
+  },
+  {
+    "requirement": "**AC-5 — Tactical effect [M4, D4]:** At least one role-flavored non-basic card can be drawn and played, and its displayed special rule causes an observable result beyond one plain damage or block change.",
+    "atomic": ["At least one role-flavored non-basic card shall be drawable.", "At least one role-flavored non-basic card shall be playable.", "That card's displayed special rule shall cause an observable result beyond one plain damage or block change."]
+  },
+  {
+    "requirement": "**AC-6 — Card feedback [V3, A4]:** A card play is observable over multiple frames and visually connects card, target, and result through movement/flash/effect plus a visible numerical or status change; it does not resolve as an unexplained instant HUD snap.",
+    "atomic": ["A card play shall be observable over multiple frames.", "Card-play feedback shall visually connect the card, target, and result through movement, flash, or effect.", "Card-play feedback shall include a visible numerical or status change.", "Card play shall not resolve as an unexplained instant HUD snap."]
+  },
+  {
+    "requirement": "**AC-7 — Full turn sequence [M2]:** The displayed enemy intent is readable before End Turn. End Turn discards the remaining hand, visibly hands control to the enemy, performs exactly that intent with animation, then—if combat continues—restores energy, draws a fresh hand, presents a new intent, and returns control to the player.",
+    "atomic": ["The displayed enemy intent shall be readable before End Turn.", "End Turn shall discard the remaining hand.", "End Turn shall visibly hand control to the enemy.", "The enemy shall perform exactly the displayed intent with animation.", "If combat continues, the turn sequence shall restore energy.", "If combat continues, the turn sequence shall draw a fresh hand.", "If combat continues, the turn sequence shall present a new intent.", "If combat continues, the turn sequence shall return control to the player."]
+  },
+  {
+    "requirement": "**AC-8 — Enemy variety [D3, A3]:** Across reachable encounters, at least three named enemies have recognizably different authored sprites/silhouettes and mechanically differing intent patterns. Their HP, block, and intent indicators remain visible alongside them.",
+    "atomic": ["Across reachable encounters, at least three named enemies shall exist.", "The enemies shall have recognizably different authored sprites or silhouettes.", "The enemies shall have mechanically differing intent patterns.", "Enemy HP indicators shall remain visible alongside enemies.", "Enemy block indicators shall remain visible alongside enemies.", "Enemy intent indicators shall remain visible alongside enemies."]
+  },
+  {
+    "requirement": "**AC-9 — Rewards and deck persistence [D2, D5]:** A non-boss win presents three designed card choices with distinct names, costs, art, text, and mechanics. Choosing one visibly adds one card to the run deck; deck size/composition confirms the addition; after returning through the map, the added card can appear and function in a later hand while prior HP and route progress remain intact.",
+    "atomic": ["A non-boss win shall present three designed card choices.", "The card choices shall have distinct names, costs, art, text, and mechanics.", "Choosing one reward shall visibly add one card to the run deck.", "Deck size or composition shall confirm the addition.", "After returning through the map, the added card shall be able to appear in a later hand.", "After returning through the map, the added card shall function in a later hand.", "Prior HP shall remain intact after returning through the map.", "Route progress shall remain intact after returning through the map."]
+  },
+  {
+    "requirement": "**AC-10 — Complete run and boss victory [M5, V4]:** It is possible without restarting or using debug controls to traverse title -> map -> combat -> reward -> map -> boss. Killing the boss halts gameplay and displays a themed victory screen with Retry and Title controls; both controls lead to their specified destinations.",
+    "atomic": ["The player shall be able to traverse title -> map -> combat -> reward -> map -> boss without restarting.", "The player shall be able to traverse title -> map -> combat -> reward -> map -> boss without debug controls.", "Killing the boss shall halt gameplay.", "Killing the boss shall display a themed victory screen.", "The victory screen shall provide Retry and Title controls.", "Retry and Title shall lead to their specified destinations."]
+  },
+  {
+    "requirement": "**AC-11 — Defeat and recovery [M5, V4]:** Allowing player HP to reach zero in any combat immediately stops further actions and opens a themed defeat screen that reports ascent progress and offers Retry and Title. Retry creates a clean run, and Title permits starting a clean run without closing the application.",
+    "atomic": ["Player HP reaching zero in any combat shall immediately stop further actions.", "Player HP reaching zero in any combat shall open a themed defeat screen.", "The defeat screen shall report ascent progress.", "The defeat screen shall offer Retry and Title.", "Retry shall create a clean run.", "Title shall permit starting a clean run without closing the application."]
+  },
+  {
+    "requirement": "**AC-12 — Composition and coherence [V5, A1-A4]:** Inspection of title, map, combat, reward, victory, and defeat at 1280x720 finds no overlap or clipped required information, no screen dominated by empty space or raw widgets, consistent borders/palette/motifs, distinct readable card and enemy art, and animated feedback for map travel, card play, enemy action, reward selection, and transitions.",
+    "atomic": ["At 1280x720, title, map, combat, reward, victory, and defeat screens shall have no overlap or clipped required information.", "No screen shall be dominated by empty space.", "No screen shall be dominated by raw widgets.", "Borders, palette, and motifs shall be consistent.", "Card art shall be distinct and readable.", "Enemy art shall be distinct and readable.", "Map travel shall have animated feedback.", "Card play shall have animated feedback.", "Enemy action shall have animated feedback.", "Reward selection shall have animated feedback.", "Transitions shall have animated feedback."]
+  }
+]

@@ -1,0 +1,310 @@
+[
+  {
+    "requirement": "Horror Lighthouse is a complete Godot 4 micro-game about a lone lighthouse keeper protecting ships during an endless storm while an ocean creature attempts to extinguish the light. The game shall combine resource management, location-based maintenance, ship guidance, escalating supernatural interference, and a success-or-failure climax in one uninterrupted playable session.",
+    "atomic": [
+      "Horror Lighthouse shall be a complete Godot 4 micro-game.",
+      "The game shall feature a lone lighthouse keeper protecting ships during an endless storm.",
+      "The game shall feature an ocean creature attempting to extinguish the light.",
+      "The game shall include resource management.",
+      "The game shall include location-based maintenance.",
+      "The game shall include ship guidance.",
+      "The game shall include escalating supernatural interference.",
+      "The game shall include a success-or-failure climax.",
+      "The combined gameplay shall occur in one uninterrupted playable session."
+    ]
+  },
+  {
+    "requirement": "The presentation shall use a coherent dark maritime style: stormy blues and greys for the sea, sky, lighthouse, and interface, contrasted by warm light from the lamp. The mood shall communicate isolation, duty, worsening weather, and cosmic dread. Lighthouse architecture, ocean effects, ships, creature elements, and interface graphics shall be finished and recognisable rather than unthemed placeholder geometry or default Godot controls.",
+    "atomic": [
+      "The presentation shall use a coherent dark maritime style.",
+      "The sea shall use stormy blues and greys.",
+      "The sky shall use stormy blues and greys.",
+      "The lighthouse shall use stormy blues and greys.",
+      "The interface shall use stormy blues and greys.",
+      "The lamp shall provide contrasting warm light.",
+      "The mood shall communicate isolation.",
+      "The mood shall communicate duty.",
+      "The mood shall communicate worsening weather.",
+      "The mood shall communicate cosmic dread.",
+      "Lighthouse architecture shall be finished and recognisable.",
+      "Ocean effects shall be finished and recognisable.",
+      "Ships shall be finished and recognisable.",
+      "Creature elements shall be finished and recognisable.",
+      "Interface graphics shall be finished and recognisable.",
+      "The presentation shall not use unthemed placeholder geometry.",
+      "The presentation shall not use default Godot controls."
+    ]
+  },
+  {
+    "requirement": "The player's goal is to keep the lighthouse operational long enough to warn approaching ships away from the rocks. To do so, the player must ration limited fuel, move between lighthouse areas, refuel and maintain the lamp, repair damage, distinguish real ships from the creature's false lights, and survive increasingly dangerous nights. On the final night, the player must withstand a direct assault and guide the last ship to safety. The ending shall reflect whether that final objective succeeds or fails.",
+    "atomic": [
+      "The player's goal shall be to keep the lighthouse operational long enough to warn approaching ships away from the rocks.",
+      "The player shall ration limited fuel.",
+      "The player shall move between lighthouse areas.",
+      "The player shall refuel the lamp.",
+      "The player shall maintain the lamp.",
+      "The player shall repair damage.",
+      "The player shall distinguish real ships from the creature's false lights.",
+      "The player shall survive increasingly dangerous nights.",
+      "On the final night, the player shall withstand a direct assault.",
+      "On the final night, the player shall guide the last ship to safety.",
+      "The ending shall reflect whether the final objective succeeds or fails."
+    ]
+  },
+  {
+    "requirement": "The project shall be implemented for Godot 4 and launch without fatal errors using the declared headless build command.",
+    "atomic": ["The project shall be implemented for Godot 4.", "The project shall launch without fatal errors using the declared headless build command."]
+  },
+  {
+    "requirement": "The first interactive screen shall be a title screen rather than gameplay.",
+    "atomic": ["The first interactive screen shall be a title screen rather than gameplay."]
+  },
+  {
+    "requirement": "The title screen shall show the name **Horror Lighthouse** in a weathered serif treatment, an interactive Play button, and a non-solid illustrated stormy coastal background with a lighthouse beam sweeping through visible rain.",
+    "atomic": ["The title screen shall show the name **Horror Lighthouse**.", "The game name shall use a weathered serif treatment.", "The title screen shall show an interactive Play button.", "The title screen shall show a non-solid illustrated stormy coastal background.", "The title-screen background shall show a lighthouse beam sweeping through visible rain."]
+  },
+  {
+    "requirement": "Activating Play shall begin the first night through a brief fade transition. The Play control and other primary interface elements shall use themed graphics and states rather than raw Godot default styling.",
+    "atomic": ["Activating Play shall begin the first night.", "The transition to the first night shall use a brief fade.", "The Play control shall use themed graphics and states.", "Other primary interface elements shall use themed graphics and states.", "Primary interface elements shall not use raw Godot default styling."]
+  },
+  {
+    "requirement": "Gameplay shall use a readable cross-section view of the lighthouse and adjacent dark ocean.",
+    "atomic": ["Gameplay shall use a readable cross-section view of the lighthouse.", "The gameplay view shall include the adjacent dark ocean."]
+  },
+  {
+    "requirement": "The lighthouse shall contain at least three accessible floors:\n  - **Lamp room (top):** contains the lamp, lens, rotation mechanism, brightness control, and their maintenance interactions.\n  - **Living quarters (middle):** provides a visually distinct interior and at least one usable interaction associated with resisting or monitoring creature interference.\n  - **Fuel storage (bottom):** contains the limited reserve and an interaction for collecting fuel to carry to the lamp.",
+    "atomic": ["The lighthouse shall contain at least three accessible floors.", "The top floor shall be the lamp room.", "The lamp room shall contain the lamp.", "The lamp room shall contain the lens.", "The lamp room shall contain the rotation mechanism.", "The lamp room shall contain the brightness control.", "The lamp room shall contain maintenance interactions for its equipment.", "The middle floor shall be the living quarters.", "The living quarters shall have a visually distinct interior.", "The living quarters shall have at least one usable interaction for resisting or monitoring creature interference.", "The bottom floor shall be fuel storage.", "Fuel storage shall contain the limited reserve.", "Fuel storage shall provide an interaction for collecting fuel to carry to the lamp."]
+  },
+  {
+    "requirement": "The dock and ocean shall be visibly represented outside the lighthouse. The dock shall be the site of tentacle interference and associated repair or defence interactions.",
+    "atomic": ["The dock shall be visibly represented outside the lighthouse.", "The ocean shall be visibly represented outside the lighthouse.", "Tentacle interference shall occur at the dock.", "The dock shall provide repair or defence interactions associated with tentacle interference."]
+  },
+  {
+    "requirement": "The player shall be able to move between all three lighthouse floors during every gameplay night. Current player location and interactable objects shall be visually clear.",
+    "atomic": ["The player shall be able to move between all three lighthouse floors during every gameplay night.", "The player's current location shall be visually clear.", "Interactable objects shall be visually clear."]
+  },
+  {
+    "requirement": "Each floor shall have distinct illustrated surfaces, props, lighting, and at least one functional interactive element; no floor may exist solely as decoration.",
+    "atomic": ["Each floor shall have distinct illustrated surfaces.", "Each floor shall have distinct props.", "Each floor shall have distinct lighting.", "Each floor shall have at least one functional interactive element.", "No floor shall exist solely as decoration."]
+  },
+  {
+    "requirement": "The lighthouse lamp shall consume fuel continuously while lit. A persistent, clearly labelled gauge shall show the remaining usable fuel.",
+    "atomic": ["The lighthouse lamp shall consume fuel continuously while lit.", "A persistent gauge shall show the remaining usable fuel.", "The fuel gauge shall be clearly labelled."]
+  },
+  {
+    "requirement": "Fuel shall be finite. The lamp shall not continue operating at zero fuel, and a refuel action shall require fuel obtained from the bottom-floor storage.",
+    "atomic": ["Fuel shall be finite.", "The lamp shall not continue operating at zero fuel.", "A refuel action shall require fuel obtained from the bottom-floor storage."]
+  },
+  {
+    "requirement": "Refuelling shall be an observable player interaction, such as clicking or holding an indicated control, and shall animate the lamp's fuel level increasing rather than changing without feedback.",
+    "atomic": ["Refuelling shall require an observable player interaction.", "The refuelling control shall be indicated.", "Refuelling shall animate the lamp's fuel level increasing.", "The fuel level shall not change during refuelling without feedback."]
+  },
+  {
+    "requirement": "The player shall be able to switch between two operating modes:\n  - **Full brightness:** consumes fuel faster and provides the reliable/safest warning to real ships when the lamp is otherwise functional.\n  - **Dim mode:** consumes fuel more slowly, but ships exposed only to the dim beam shall have a non-zero risk of failing to see the warning and crashing.",
+    "atomic": ["The player shall be able to switch between two operating modes.", "One operating mode shall be **Full brightness**.", "Full brightness shall consume fuel faster than dim mode.", "Full brightness shall provide the reliable/safest warning to real ships when the lamp is otherwise functional.", "One operating mode shall be **Dim mode**.", "Dim mode shall consume fuel more slowly than full brightness.", "Ships exposed only to the dim beam shall have a non-zero risk of failing to see the warning.", "Ships that fail to see a dim-beam warning shall be capable of crashing."]
+  },
+  {
+    "requirement": "The active brightness mode and its relative fuel-consumption consequence shall be visible in the interface and in the beam's appearance.",
+    "atomic": ["The active brightness mode shall be visible in the interface.", "The active brightness mode shall be visible in the beam's appearance.", "The relative fuel-consumption consequence shall be visible in the interface.", "The relative fuel-consumption consequence shall be visible in the beam's appearance."]
+  },
+  {
+    "requirement": "Supply boats shall arrive periodically during the multi-night run and replenish the finite fuel reserve when they successfully arrive. Storm delays shall make their arrival timing less reliable, and later-night scarcity shall reduce the fuel available to the player through delayed and/or smaller replenishment.",
+    "atomic": ["Supply boats shall arrive periodically during the multi-night run.", "Successfully arriving supply boats shall replenish the finite fuel reserve.", "Storm delays shall make supply-boat arrival timing less reliable.", "Later-night scarcity shall reduce the fuel available to the player through delayed replenishment, smaller replenishment, or both."]
+  },
+  {
+    "requirement": "Fuel values shall remain within their defined minimum and maximum bounds. Refuelling at maximum capacity shall not exceed the maximum, and attempting to use an empty reserve shall not create fuel.",
+    "atomic": ["Fuel values shall not fall below their defined minimum.", "Fuel values shall not exceed their defined maximum.", "Refuelling at maximum capacity shall not exceed the maximum.", "Attempting to use an empty reserve shall not create fuel."]
+  },
+  {
+    "requirement": "The lamp shall periodically require attention in addition to fuel:\n  - Sea spray shall coat the lens and reduce beam effectiveness until the player performs a visible cleaning interaction.\n  - The rotation mechanism shall jam and stop or impair beam rotation until the player performs a visible repair interaction.\n  - Creature attacks shall damage lighthouse or dock systems, requiring a separate visible repair interaction.",
+    "atomic": ["The lamp shall periodically require attention in addition to fuel.", "Sea spray shall coat the lens.", "A coated lens shall reduce beam effectiveness until cleaned.", "The player shall be able to perform a visible lens-cleaning interaction.", "The rotation mechanism shall jam.", "A jam shall stop or impair beam rotation until repaired.", "The player shall be able to perform a visible rotation-repair interaction.", "Creature attacks shall damage lighthouse or dock systems.", "Creature-attack damage shall require a separate visible repair interaction."]
+  },
+  {
+    "requirement": "Every maintenance task shall have a clear problem indicator, a player-performed clicking, holding, or mini-game interaction, visible progress or animation, and a visible restored state when completed.",
+    "atomic": ["Every maintenance task shall have a clear problem indicator.", "Every maintenance task shall require a player-performed clicking, holding, or mini-game interaction.", "Every maintenance task shall show visible progress or animation.", "Every completed maintenance task shall show a visible restored state."]
+  },
+  {
+    "requirement": "Lens cleaning shall use a smooth multi-frame wipe/clearing effect. Rotation repair and creature-damage repair shall show progressive repair feedback rather than resolving in a single frame.",
+    "atomic": ["Lens cleaning shall use a smooth multi-frame wipe/clearing effect.", "Rotation repair shall show progressive repair feedback.", "Creature-damage repair shall show progressive repair feedback.", "Rotation repair shall not resolve in a single frame.", "Creature-damage repair shall not resolve in a single frame."]
+  },
+  {
+    "requirement": "The lamp beam shall rotate smoothly whenever the mechanism is operational. Fuel depletion, a jam, an unclean lens, structural damage, and the chosen brightness mode shall visibly affect lamp or beam operation.",
+    "atomic": ["The lamp beam shall rotate smoothly whenever the mechanism is operational.", "Fuel depletion shall visibly affect lamp or beam operation.", "A jam shall visibly affect lamp or beam operation.", "An unclean lens shall visibly affect lamp or beam operation.", "Structural damage shall visibly affect lamp or beam operation.", "The chosen brightness mode shall visibly affect lamp or beam operation."]
+  },
+  {
+    "requirement": "If fuel reaches zero or damage extinguishes the lamp, the lamp and beam shall visibly go dark. An approaching ship that is not warned because of the failed light shall be able to crash; the game shall not treat an extinguished lamp as effective.",
+    "atomic": ["The lamp shall visibly go dark if fuel reaches zero or damage extinguishes it.", "The beam shall visibly go dark if fuel reaches zero or damage extinguishes the lamp.", "An approaching ship not warned because of a failed light shall be able to crash.", "The game shall not treat an extinguished lamp as effective."]
+  },
+  {
+    "requirement": "Real ships shall appear on the dark ocean as recognisable distant vessel lights or silhouettes moving toward a hazardous rock route.",
+    "atomic": ["Real ships shall appear on the dark ocean.", "Real ships shall appear as recognisable distant vessel lights or silhouettes.", "Real ships shall move toward a hazardous rock route."]
+  },
+  {
+    "requirement": "Ship motion shall be continuous and animated. Ships shall approach often enough for the player to observe both the warning window and the outcome.",
+    "atomic": ["Ship motion shall be continuous.", "Ship motion shall be animated.", "Ships shall approach often enough for the player to observe the warning window.", "Ships shall approach often enough for the player to observe the outcome."]
+  },
+  {
+    "requirement": "A real ship receiving an effective rotating beam warning shall visibly change to a safe course and pass the rocks.",
+    "atomic": ["A real ship receiving an effective rotating beam warning shall visibly change to a safe course.", "A real ship receiving an effective rotating beam warning shall pass the rocks."]
+  },
+  {
+    "requirement": "A real ship that receives no effective warning—because the lamp is out, jammed, obscured, damaged, or missed due to dim operation—shall be capable of striking the rocks.",
+    "atomic": ["A real ship that receives no effective warning shall be capable of striking the rocks.", "An out lamp shall be a possible cause of no effective warning.", "A jammed lamp shall be a possible cause of no effective warning.", "An obscured lamp shall be a possible cause of no effective warning.", "A damaged lamp shall be a possible cause of no effective warning.", "A warning missed due to dim operation shall be a possible cause of no effective warning."]
+  },
+  {
+    "requirement": "A crash shall be visibly communicated and shall add persistent visible wreckage to the coast or water for the remainder of the run. The game shall also communicate the keeper's guilt through themed visual or textual feedback.",
+    "atomic": ["A crash shall be visibly communicated.", "A crash shall add visible wreckage to the coast or water.", "Crash wreckage shall persist for the remainder of the run.", "The game shall communicate the keeper's guilt.", "The keeper's guilt shall be communicated through themed visual or textual feedback."]
+  },
+  {
+    "requirement": "Successful passage and crashes shall have distinguishable feedback and update a visible record or status so the player can understand the consequence of lamp maintenance.",
+    "atomic": ["Successful passage shall have feedback distinguishable from crash feedback.", "Crashes shall have feedback distinguishable from successful-passage feedback.", "Successful passage shall update a visible record or status.", "Crashes shall update a visible record or status.", "The feedback and record shall enable the player to understand the consequence of lamp maintenance."]
+  },
+  {
+    "requirement": "False bioluminescent lures shall be visually similar enough to distant ship lights to demand player attention, while still supporting a learnable distinction through motion, timing, colour nuance, or behaviour. False lures shall not count as rescued ships.",
+    "atomic": ["False bioluminescent lures shall be visually similar enough to distant ship lights to demand player attention.", "False lures shall support a learnable distinction from ship lights through motion, timing, colour nuance, or behaviour.", "False lures shall not count as rescued ships."]
+  },
+  {
+    "requirement": "The water creature shall be recognisable through animated tentacles, bioluminescent elements, silhouettes, or other consistent maritime-horror imagery, and its actions shall have direct gameplay effects.",
+    "atomic": ["The water creature shall be recognisable through animated tentacles, bioluminescent elements, silhouettes, or other consistent maritime-horror imagery.", "The water creature's actions shall have direct gameplay effects."]
+  },
+  {
+    "requirement": "Across the game the creature shall perform at least these three distinct actions:\n  1. Animated tentacles reach from the water toward the dock and damage the dock or lighthouse if not repelled or addressed.\n  2. Bioluminescent lures mimic distant ship lights and attempt to confuse the player about which contacts require guidance.\n  3. Whispers urge the keeper to extinguish the lamp and interfere with play through a visible/audible pressure state that the player can resist using a clear interaction.",
+    "atomic": ["Across the game, the creature shall perform at least three distinct actions.", "Animated tentacles shall reach from the water toward the dock.", "Unrepelled or unaddressed tentacles shall damage the dock or lighthouse.", "Bioluminescent lures shall mimic distant ship lights.", "Bioluminescent lures shall attempt to confuse the player about which contacts require guidance.", "Whispers shall urge the keeper to extinguish the lamp.", "Whispers shall interfere with play through a visible or audible pressure state.", "The player shall be able to resist the whisper pressure state using a clear interaction."]
+  },
+  {
+    "requirement": "Creature-inflicted damage shall degrade a relevant system until repaired. The damaged system, required response, repair progress, and recovery shall all be visible.",
+    "atomic": ["Creature-inflicted damage shall degrade a relevant system until repaired.", "The damaged system shall be visible.", "The required response shall be visible.", "Repair progress shall be visible.", "Recovery shall be visible."]
+  },
+  {
+    "requirement": "Resisting creature interference and fending off tentacles shall require deliberate player input; ignoring the creature shall produce a gameplay consequence rather than only cosmetic animation.",
+    "atomic": ["Resisting creature interference shall require deliberate player input.", "Fending off tentacles shall require deliberate player input.", "Ignoring the creature shall produce a gameplay consequence.", "Ignoring the creature shall not produce only cosmetic animation."]
+  },
+  {
+    "requirement": "On the final night, the creature shall directly assault the lighthouse with visibly more forceful and frequent attacks while the last ship is approaching.",
+    "atomic": ["On the final night, the creature shall directly assault the lighthouse while the last ship is approaching.", "Final-night creature attacks shall be visibly more forceful.", "Final-night creature attacks shall be visibly more frequent."]
+  },
+  {
+    "requirement": "The game shall contain at least three sequential nights in one run. Night 3 or the last configured night shall be the final climax.",
+    "atomic": ["The game shall contain at least three sequential nights in one run.", "Night 3 or the last configured night shall be the final climax."]
+  },
+  {
+    "requirement": "Each night shall begin with a clear night identifier and shall end at dawn after its survival interval and required ship events are resolved. Night and dawn transitions shall use brief fades or smoothly changing light, not hard cuts.",
+    "atomic": ["Each night shall begin with a clear night identifier.", "Each night shall end at dawn after its survival interval is complete.", "Each night shall end only after its required ship events are resolved.", "Night transitions shall use brief fades or smoothly changing light.", "Dawn transitions shall use brief fades or smoothly changing light.", "Night and dawn transitions shall not use hard cuts."]
+  },
+  {
+    "requirement": "Escalation from one night to the next shall be perceptible in all of the following ways:\n  - Rain and wind become visibly more intense.\n  - Fuel becomes scarcer through supply delays, reduced replenishment, increased pressure on consumption, or a combination of these.\n  - Ships arrive more frequently.\n  - Creature interference becomes more frequent, damaging, persistent, or difficult to resist.",
+    "atomic": ["Escalation from one night to the next shall be perceptible.", "Rain shall become visibly more intense on later nights.", "Wind shall become visibly more intense on later nights.", "Fuel shall become scarcer on later nights through supply delays, reduced replenishment, increased consumption pressure, or a combination of these.", "Ships shall arrive more frequently on later nights.", "Creature interference shall become more frequent, damaging, persistent, or difficult to resist on later nights."]
+  },
+  {
+    "requirement": "The final night shall combine direct creature assault, ongoing lamp upkeep, and a designated last ship that must be guided to safety.",
+    "atomic": ["The final night shall include a direct creature assault.", "The final night shall require ongoing lamp upkeep.", "The final night shall include a designated last ship.", "The designated last ship shall have to be guided to safety."]
+  },
+  {
+    "requirement": "The successful ending shall occur when the player keeps or restores an effective light, guides the last ship safely past the rocks, and reaches dawn.",
+    "atomic": ["A successful ending shall require the player to keep or restore an effective light.", "A successful ending shall require the player to guide the last ship safely past the rocks.", "A successful ending shall require the player to reach dawn.", "The successful ending shall occur when all success conditions are met."]
+  },
+  {
+    "requirement": "The failure ending shall occur if the final ship crashes or the final-night objective otherwise becomes impossible because the light is not restored in time. The ending shall clearly communicate the outcome.",
+    "atomic": ["The failure ending shall occur if the final ship crashes.", "The failure ending shall occur if the final-night objective becomes impossible because the light is not restored in time.", "The ending shall clearly communicate the outcome."]
+  },
+  {
+    "requirement": "From either ending, the game shall provide a clear way to return to the title screen or begin a new run.",
+    "atomic": ["From the success ending, the game shall provide a clear way to return to the title screen or begin a new run.", "From the failure ending, the game shall provide a clear way to return to the title screen or begin a new run."]
+  },
+  {
+    "requirement": "The entire sequence—title screen, Night 1, maintenance and guidance, dawn, later nights, final assault, and outcome—shall be reachable without closing or restarting the application.",
+    "atomic": ["The title screen shall be reachable without closing or restarting the application.", "Night 1 shall be reachable from the title screen without closing or restarting the application.", "Maintenance and guidance shall be reachable without closing or restarting the application.", "Dawn shall be reachable without closing or restarting the application.", "Later nights shall be reachable without closing or restarting the application.", "The final assault shall be reachable without closing or restarting the application.", "An outcome shall be reachable without closing or restarting the application."]
+  },
+  {
+    "requirement": "During gameplay, the interface shall show at minimum: current night, lamp fuel, stored fuel or supply status, brightness mode, lamp/lens/rotation condition, and actionable creature or structural damage states.",
+    "atomic": ["During gameplay, the interface shall show the current night.", "During gameplay, the interface shall show lamp fuel.", "During gameplay, the interface shall show stored fuel or supply status.", "During gameplay, the interface shall show brightness mode.", "During gameplay, the interface shall show lamp condition.", "During gameplay, the interface shall show lens condition.", "During gameplay, the interface shall show rotation condition.", "During gameplay, the interface shall show actionable creature damage states.", "During gameplay, the interface shall show actionable structural damage states."]
+  },
+  {
+    "requirement": "Prompts shall identify the available interaction and shall change or disappear when the associated task is completed or out of range.",
+    "atomic": ["Prompts shall identify the available interaction.", "Prompts shall change or disappear when the associated task is completed.", "Prompts shall change or disappear when the associated task is out of range."]
+  },
+  {
+    "requirement": "The environment shall include animated ocean waves and storm effects. The ocean shall not be a flat, static rectangle, and the lighthouse shall use detailed illustrated surfaces rather than a uniform fill.",
+    "atomic": ["The environment shall include animated ocean waves.", "The environment shall include storm effects.", "The ocean shall not be a flat, static rectangle.", "The lighthouse shall use detailed illustrated surfaces.", "The lighthouse shall not use a uniform fill."]
+  },
+  {
+    "requirement": "Ships and the creature shall use recognisable, stylistically compatible art. All visible game elements shall remain within a unified palette of stormy blues/greys and warm lamp highlights, without unrelated or clashing assets.",
+    "atomic": ["Ships shall use recognisable art.", "The creature shall use recognisable art.", "Ship and creature art shall be stylistically compatible.", "All visible game elements shall use a unified palette of stormy blues/greys and warm lamp highlights.", "The game shall not include unrelated or clashing visible assets."]
+  },
+  {
+    "requirement": "Lamp rotation, rain/wind, waves, ships, tentacles, fuel-gauge depletion, lens cleaning, and night transitions shall each use continuous multi-frame animation or tweening. State changes that represent these actions shall not visibly snap in one frame.",
+    "atomic": ["Lamp rotation shall use continuous multi-frame animation or tweening.", "Rain and wind shall use continuous multi-frame animation or tweening.", "Waves shall use continuous multi-frame animation or tweening.", "Ships shall use continuous multi-frame animation or tweening.", "Tentacles shall use continuous multi-frame animation or tweening.", "Fuel-gauge depletion shall use continuous multi-frame animation or tweening.", "Lens cleaning shall use continuous multi-frame animation or tweening.", "Night transitions shall use continuous multi-frame animation or tweening.", "State changes representing the listed actions shall not visibly snap in one frame."]
+  },
+  {
+    "requirement": "Important events—maintenance becoming necessary, successful repairs, supply arrival or delay, effective ship warning, ship crash, creature attack, and night completion—shall have immediate, distinguishable visual feedback; sound may reinforce but shall not be the sole feedback channel.",
+    "atomic": ["Maintenance becoming necessary shall have immediate, distinguishable visual feedback.", "Successful repairs shall have immediate, distinguishable visual feedback.", "Supply arrival shall have immediate, distinguishable visual feedback.", "Supply delay shall have immediate, distinguishable visual feedback.", "An effective ship warning shall have immediate, distinguishable visual feedback.", "A ship crash shall have immediate, distinguishable visual feedback.", "A creature attack shall have immediate, distinguishable visual feedback.", "Night completion shall have immediate, distinguishable visual feedback.", "Sound may reinforce important-event feedback.", "Sound shall not be the sole feedback channel for important events."]
+  },
+  {
+    "requirement": "The playable maintenance loop shall connect all of the following actions and consequences: monitor fuel, obtain stored fuel, refuel the lamp, select brightness, clean the lens, repair the rotation mechanism or creature damage, keep the beam rotating, guide real ships, identify creature lures, and fend off or resist the creature.",
+    "atomic": ["The playable maintenance loop shall connect monitoring fuel to its actions and consequences.", "The playable maintenance loop shall connect obtaining stored fuel to its actions and consequences.", "The playable maintenance loop shall connect refuelling the lamp to its actions and consequences.", "The playable maintenance loop shall connect selecting brightness to its actions and consequences.", "The playable maintenance loop shall connect cleaning the lens to its actions and consequences.", "The playable maintenance loop shall connect repairing the rotation mechanism to its actions and consequences.", "The playable maintenance loop shall connect repairing creature damage to its actions and consequences.", "The playable maintenance loop shall connect keeping the beam rotating to its actions and consequences.", "The playable maintenance loop shall connect guiding real ships to its actions and consequences.", "The playable maintenance loop shall connect identifying creature lures to its actions and consequences.", "The playable maintenance loop shall connect fending off or resisting the creature to its actions and consequences."]
+  },
+  {
+    "requirement": "Each action in the loop shall modify visible game state, and each degraded lamp state shall influence the probability or certainty of ship survival as specified above.",
+    "atomic": ["Each action in the maintenance loop shall modify visible game state.", "Each degraded lamp state shall influence the probability or certainty of ship survival as specified above."]
+  },
+  {
+    "requirement": "Required events shall remain completable when their corresponding interaction is available; overlapping attacks and maintenance needs shall not permanently block access to a necessary floor or control.",
+    "atomic": ["Required events shall remain completable when their corresponding interaction is available.", "Overlapping attacks and maintenance needs shall not permanently block access to a necessary floor.", "Overlapping attacks and maintenance needs shall not permanently block access to a necessary control."]
+  },
+  {
+    "requirement": "**BUILD:** Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with code 0 and no fatal error.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal error."]
+  },
+  {
+    "requirement": "**M1 — Lamp maintenance:** During play, fuel visibly decreases; the player can fetch fuel and visibly refuel, clean an obscured lens, and repair a jammed rotation mechanism through explicit interactions. An extinguished or ineffective light can visibly cause an unwarned ship to crash.",
+    "atomic": ["During play, fuel shall visibly decrease.", "The player shall be able to fetch fuel through an explicit interaction.", "The player shall be able to visibly refuel through an explicit interaction.", "The player shall be able to clean an obscured lens through an explicit interaction.", "The player shall be able to repair a jammed rotation mechanism through an explicit interaction.", "An extinguished or ineffective light shall be able to visibly cause an unwarned ship to crash."]
+  },
+  {
+    "requirement": "**M2 — Fuel management:** Fuel is limited and shown on a gauge. Full brightness visibly consumes it faster than dim mode; dim mode conserves fuel but can miss a ship. Periodic supply boats replenish fuel and can be delayed by the storm.",
+    "atomic": ["Fuel shall be limited.", "Fuel shall be shown on a gauge.", "Full brightness shall visibly consume fuel faster than dim mode.", "Dim mode shall conserve fuel relative to full brightness.", "Dim mode shall be capable of missing a ship.", "Periodic supply boats shall replenish fuel.", "Supply boats shall be capable of being delayed by the storm."]
+  },
+  {
+    "requirement": "**M3 — Ship guidance:** Animated ships approach visible rocks. An effective rotating beam causes ships to take a safe route, while failed warnings can cause crashes that leave visible persistent wreckage. Changing lamp condition demonstrably changes ship outcomes.",
+    "atomic": ["Ships shall be animated.", "Ships shall approach visible rocks.", "An effective rotating beam shall cause ships to take a safe route.", "Failed warnings shall be capable of causing crashes.", "Crashes shall leave visible wreckage.", "Crash wreckage shall persist.", "Changing lamp condition shall demonstrably change ship outcomes."]
+  },
+  {
+    "requirement": "**D1 — Lighthouse areas:** The player can move among the visually distinct lamp room, living quarters, and fuel storage. Each area contains at least one working, context-relevant interaction.",
+    "atomic": ["The player shall be able to move among the lamp room, living quarters, and fuel storage.", "The lamp room, living quarters, and fuel storage shall be visually distinct.", "Each lighthouse area shall contain at least one working interaction.", "Each lighthouse-area interaction shall be context-relevant."]
+  },
+  {
+    "requirement": "**D2 — Creature:** Gameplay demonstrates animated dock-reaching tentacles, false bioluminescent ship lures, and coercive whispers. These are three distinct consequential actions; damage can be repaired and interference can be resisted or repelled.",
+    "atomic": ["Gameplay shall demonstrate animated dock-reaching tentacles.", "Gameplay shall demonstrate false bioluminescent ship lures.", "Gameplay shall demonstrate coercive whispers.", "Tentacles, lures, and whispers shall be three distinct actions.", "Tentacles, lures, and whispers shall have gameplay consequences.", "Creature damage shall be repairable.", "Creature interference shall be resistible or repellable."]
+  },
+  {
+    "requirement": "**D3 — Escalation:** A single uninterrupted run includes at least three nights. Later nights visibly intensify rain/wind, make fuel scarcer, increase ship frequency, and increase creature aggression.",
+    "atomic": ["A single uninterrupted run shall include at least three nights.", "Later nights shall visibly intensify rain and wind.", "Later nights shall make fuel scarcer.", "Later nights shall increase ship frequency.", "Later nights shall increase creature aggression."]
+  },
+  {
+    "requirement": "**D4 — Climax and ending:** The final night includes a direct assault during the last ship's approach. Saving that ship and reaching dawn produces a success ending; failing to guide it produces a clearly different failure ending.",
+    "atomic": ["The final night shall include a direct assault during the last ship's approach.", "Saving the last ship and reaching dawn shall produce a success ending.", "Failing to guide the last ship shall produce a failure ending.", "The failure ending shall be clearly different from the success ending."]
+  },
+  {
+    "requirement": "**V1 — Maintenance-loop continuity:** The player can, as relevant state changes occur, monitor fuel, refuel, clean the lens, repair damage, guide ships, and fend off the creature. Each step provides visible state feedback and no required link is decorative or disconnected.",
+    "atomic": ["The player shall be able to monitor fuel as relevant state changes occur.", "The player shall be able to refuel as relevant state changes occur.", "The player shall be able to clean the lens as relevant state changes occur.", "The player shall be able to repair damage as relevant state changes occur.", "The player shall be able to guide ships as relevant state changes occur.", "The player shall be able to fend off the creature as relevant state changes occur.", "Each maintenance-loop step shall provide visible state feedback.", "No required maintenance-loop link shall be decorative.", "No required maintenance-loop link shall be disconnected."]
+  },
+  {
+    "requirement": "**V2 — Full-loop continuity:** Without restarting the application, the player can use the title-screen Play button, begin and finish successive nights, maintain the lighthouse, guide ships, resist the creature, reach the final assault, and receive an ending.",
+    "atomic": ["Without restarting the application, the player shall be able to use the title-screen Play button.", "Without restarting the application, the player shall be able to begin successive nights.", "Without restarting the application, the player shall be able to finish successive nights.", "Without restarting the application, the player shall be able to maintain the lighthouse.", "Without restarting the application, the player shall be able to guide ships.", "Without restarting the application, the player shall be able to resist the creature.", "Without restarting the application, the player shall be able to reach the final assault.", "Without restarting the application, the player shall be able to receive an ending."]
+  },
+  {
+    "requirement": "**A1 — Title presentation:** The initial screen includes the game title in a weathered serif style, a functional themed Play button, and an animated stormy-coast/lighthouse-beam background rather than a default or solid-colour screen.",
+    "atomic": ["The initial screen shall include the game title.", "The game title shall use a weathered serif style.", "The initial screen shall include a functional Play button.", "The Play button shall be themed.", "The initial screen shall include an animated stormy-coast/lighthouse-beam background.", "The initial screen shall not use a default screen treatment.", "The initial screen shall not be a solid-colour screen."]
+  },
+  {
+    "requirement": "**A2 — Art coherence:** Lighthouse, ocean, ships, creature, storm effects, and UI share a dark maritime visual language based on blue/grey storm colours and warm lamp light, with no conspicuously unrelated assets or placeholder treatment.",
+    "atomic": ["The lighthouse, ocean, ships, creature, storm effects, and UI shall share a dark maritime visual language.", "The shared visual language shall use blue/grey storm colours.", "The shared visual language shall use warm lamp light.", "The game shall contain no conspicuously unrelated assets.", "The game shall contain no conspicuous placeholder treatment."]
+  },
+  {
+    "requirement": "**A3 — Asset and UI quality:** The lighthouse has illustrated surface detail, the ocean has waves and storm treatment, ship and creature forms are recognisable, and primary controls and gauges are custom styled rather than default Godot widgets.",
+    "atomic": ["The lighthouse shall have illustrated surface detail.", "The ocean shall have waves.", "The ocean shall have storm treatment.", "Ship forms shall be recognisable.", "Creature forms shall be recognisable.", "Primary controls shall be custom styled.", "Gauges shall be custom styled.", "Primary controls and gauges shall not use default Godot widgets."]
+  },
+  {
+    "requirement": "**A4 — Animation polish:** Beam rotation, weather, ship movement, tentacles, fuel depletion, lens cleaning, and night/scene transitions are visibly smooth multi-frame animations or tweens; scene changes use fades and none of the listed moments is presented as an instantaneous snap.",
+    "atomic": ["Beam rotation shall be a visibly smooth multi-frame animation or tween.", "Weather shall use visibly smooth multi-frame animation or tweening.", "Ship movement shall use visibly smooth multi-frame animation or tweening.", "Tentacles shall use visibly smooth multi-frame animation or tweening.", "Fuel depletion shall use visibly smooth multi-frame animation or tweening.", "Lens cleaning shall use visibly smooth multi-frame animation or tweening.", "Night and scene transitions shall use visibly smooth multi-frame animation or tweening.", "Scene changes shall use fades.", "None of the listed moments shall be presented as an instantaneous snap."]
+  }
+]

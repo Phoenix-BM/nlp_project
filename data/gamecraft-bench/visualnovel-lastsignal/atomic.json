@@ -1,0 +1,290 @@
+[
+  {
+    "requirement": "**Last Signal** is a complete, shippable micro visual novel for Godot 4. It is set during one night at a powered radio station in a post-apocalyptic world. The player is the station's night watch operator and must respond to survivor calls while managing scarce resources and deciding whom to trust.",
+    "atomic": ["Last Signal shall be a complete, shippable micro visual novel for Godot 4.", "The game shall be set during one night.", "The setting shall be a powered radio station in a post-apocalyptic world.", "The player shall be the station's night watch operator.", "The player shall respond to survivor calls.", "The player shall manage scarce resources.", "The player shall decide whom to trust."]
+  },
+  {
+    "requirement": "The playable flow is: styled title screen → authored opening → a sequence of distinct radio calls and decisions → a state-dependent ending → replay or return to title. Dialogue is player-paced, decisions have visible costs and consequences, and choices made early in the night affect later options, returning callers, and the ending. The game must feel like a polished survival drama rather than a linear script, prototype, or debug interface.",
+    "atomic": ["The playable flow shall begin with a styled title screen.", "The playable flow shall include an authored opening after the title screen.", "The playable flow shall include a sequence of distinct radio calls and decisions after the opening.", "The playable flow shall reach a state-dependent ending after calls and decisions.", "The playable flow shall allow replay or return to title after an ending.", "Dialogue shall be player-paced.", "Decisions shall have visible costs.", "Decisions shall have visible consequences.", "Choices made early in the night shall affect later options.", "Choices made early in the night shall affect returning callers.", "Choices made early in the night shall affect the ending.", "The game shall feel like a polished survival drama.", "The game shall not feel like a linear script, prototype, or debug interface."]
+  },
+  {
+    "requirement": "The game shall deliver the fantasy of maintaining a fragile lifeline while it runs out. Its core loop is **listen, weigh, decide, live with it**:",
+    "atomic": ["The game shall deliver the fantasy of maintaining a fragile lifeline while it runs out.", "The core loop shall be listen, weigh, decide, and live with it."]
+  },
+  {
+    "requirement": "1. Listen to an authored plea from a distinct caller.",
+    "atomic": ["The player shall listen to an authored plea from a distinct caller."]
+  },
+  {
+    "requirement": "2. Compare the caller's needs and credibility with the station's remaining resources.",
+    "atomic": ["The player shall be able to compare the caller's needs with the station's remaining resources.", "The player shall be able to compare the caller's credibility with the station's remaining resources."]
+  },
+  {
+    "requirement": "3. Select a materially different response, such as helping, refusing, questioning, talking the caller down, or opening the station.",
+    "atomic": ["The player shall be able to select materially different responses.", "Responses shall include helping, refusing, questioning, talking the caller down, opening the station, or equivalent actions."]
+  },
+  {
+    "requirement": "4. See the response, resource cost, and narrative consequence register immediately.",
+    "atomic": ["The selected response shall register immediately.", "The resource cost of the selected response shall register immediately.", "The narrative consequence of the selected response shall register immediately."]
+  },
+  {
+    "requirement": "5. Carry the resulting resource and decision state into subsequent calls and the conclusion at dawn.",
+    "atomic": ["Resulting resource state shall carry into subsequent calls.", "Resulting decision state shall carry into subsequent calls.", "Resulting resource state shall carry into the conclusion at dawn.", "Resulting decision state shall carry into the conclusion at dawn."]
+  },
+  {
+    "requirement": "The intended emotional outcome is sustained tension between generosity and survival. Helping can exhaust the station; refusing can preserve it while harming others; investigation or trust can expose danger or reveal a darker truth. The final outcome must reflect the player's accumulated conduct.",
+    "atomic": ["The intended emotional outcome shall be sustained tension between generosity and survival.", "Helping can exhaust the station.", "Refusing can preserve the station while harming others.", "Investigation or trust can expose danger or reveal a darker truth.", "The final outcome shall reflect the player's accumulated conduct."]
+  },
+  {
+    "requirement": "- **FR-1.1:** The game shall be implemented as a Godot 4 project that launches successfully from `/workspace/game/` using `godot --headless --path /workspace/game --quit-after 5` without fatal errors.",
+    "atomic": ["The game shall be a Godot 4 project.", "The project shall launch from `/workspace/game/` with `godot --headless --path /workspace/game --quit-after 5`.", "The launch command shall complete without fatal errors."]
+  },
+  {
+    "requirement": "- **FR-1.2:** On launch, the game shall display a styled title screen identifying the game as **Last Signal** and providing an in-game control to begin the night watch.",
+    "atomic": ["On launch, the game shall display a styled title screen.", "The title screen shall identify the game as Last Signal.", "The title screen shall provide an in-game control to begin the night watch."]
+  },
+  {
+    "requirement": "- **FR-1.3:** Beginning a watch shall initialize all resources, decision flags, caller states, and narrative progress to their starting values, then transition into an authored opening that establishes the radio station, the silent world outside, and the resources under the player's care.",
+    "atomic": ["Beginning a watch shall initialize resources to their starting values.", "Beginning a watch shall initialize decision flags to their starting values.", "Beginning a watch shall initialize caller states to their starting values.", "Beginning a watch shall initialize narrative progress to its starting value.", "Beginning a watch shall transition into an authored opening.", "The opening shall establish the radio station.", "The opening shall establish the silent world outside.", "The opening shall establish the resources under the player's care."]
+  },
+  {
+    "requirement": "- **FR-1.4:** The complete loop shall be connected through in-game controls without requiring the executable to restart: title → opening → calls and decisions → ending → take the watch again or return to title.",
+    "atomic": ["In-game controls shall connect the title to the opening.", "In-game controls shall connect the opening to calls and decisions.", "In-game controls shall connect calls and decisions to an ending.", "In-game controls shall allow the player to take the watch again from an ending.", "In-game controls shall allow the player to return to title from an ending.", "The complete loop shall not require restarting the executable."]
+  },
+  {
+    "requirement": "- **FR-1.5:** Narrative progression shall eventually reach an ending for every valid play path. Once an ending is reached, normal dialogue/call progression shall halt until the player chooses replay or return to title.",
+    "atomic": ["Every valid play path shall eventually reach an ending.", "Normal dialogue progression shall halt when an ending is reached.", "Normal call progression shall halt when an ending is reached.", "Dialogue and call progression shall remain halted until the player chooses replay or return to title."]
+  },
+  {
+    "requirement": "- **FR-1.6:** Starting a replay shall reset the night fully so the player can make different choices and reach different content.",
+    "atomic": ["Starting a replay shall fully reset the night.", "After a replay reset, the player shall be able to make different choices.", "After a replay reset, the player shall be able to reach different content."]
+  },
+  {
+    "requirement": "- **FR-2.1:** Opening narration, call dialogue, consequence text, and inter-call narration shall be presented as paced, readable units rather than an entire scene dumped at once or an uncontrolled auto-scroll.",
+    "atomic": ["Opening narration shall be presented as paced, readable units.", "Call dialogue shall be presented as paced, readable units.", "Consequence text shall be presented as paced, readable units.", "Inter-call narration shall be presented as paced, readable units.", "The game shall not dump an entire scene at once.", "The game shall not use uncontrolled auto-scroll for these narrative content types."]
+  },
+  {
+    "requirement": "- **FR-2.2:** The player shall advance to the next narrative unit with a visible click target and/or a documented keyboard control.",
+    "atomic": ["The player shall be able to advance to the next narrative unit with a visible click target or a documented keyboard control."]
+  },
+  {
+    "requirement": "- **FR-2.3:** Each dialogue unit shall identify its speaker or clearly identify it as narration. Callers shall use stable, distinguishable names or call signs.",
+    "atomic": ["Each dialogue unit shall identify its speaker or clearly identify itself as narration.", "Callers shall use stable names or call signs.", "Caller names or call signs shall be distinguishable from one another."]
+  },
+  {
+    "requirement": "- **FR-2.4:** Text shall reveal progressively. If the player activates advance while a line is still revealing, the current line shall complete; a subsequent activation shall advance the story.",
+    "atomic": ["Text shall reveal progressively.", "Activating advance while a line is revealing shall complete the current line.", "A subsequent advance activation after completing a line shall advance the story."]
+  },
+  {
+    "requirement": "- **FR-2.5:** Advancing a line shall create visible feedback by changing at least one of the dialogue text, speaker, portrait/radio state, scene treatment, resource state, or available choices.",
+    "atomic": ["Advancing a line shall create visible feedback.", "The feedback shall change at least one of dialogue text, speaker, portrait/radio state, scene treatment, resource state, or available choices."]
+  },
+  {
+    "requirement": "- **FR-2.6:** The station and calls shall remain visually grounded in recognizable radio-station imagery; the experience shall not consist only of an empty background and dialogue box.",
+    "atomic": ["The station shall be visually grounded in recognizable radio-station imagery.", "Calls shall be visually grounded in recognizable radio-station imagery.", "The experience shall not consist only of an empty background and dialogue box."]
+  },
+  {
+    "requirement": "- **FR-3.1:** The night shall contain several distinct calls or chapters, not a repeated version of one encounter.",
+    "atomic": ["The night shall contain several calls or chapters.", "Calls or chapters shall be distinct from one another.", "The night shall not consist of repeated versions of one encounter."]
+  },
+  {
+    "requirement": "- **FR-3.2:** Callers shall differ in voice, circumstances, requested help, credibility, and dilemma. The authored cast shall cover the described dramatic roles: a family obstructed at a roadblock, a stranger with suspicious knowledge, and a voice that may be bait, or clearly equivalent situations.",
+    "atomic": ["Callers shall differ in voice.", "Callers shall differ in circumstances.", "Callers shall differ in requested help.", "Callers shall differ in credibility.", "Callers shall differ in dilemma.", "The cast shall include a family obstructed at a roadblock or a clearly equivalent situation.", "The cast shall include a stranger with suspicious knowledge or a clearly equivalent situation.", "The cast shall include a voice that may be bait or a clearly equivalent situation."]
+  },
+  {
+    "requirement": "- **FR-3.3:** At least one character shall recur or call back, and the content or availability of that return shall depend on a prior player decision.",
+    "atomic": ["At least one character shall recur or call back.", "A prior player decision shall determine the content or availability of that character's return."]
+  },
+  {
+    "requirement": "- **FR-3.4:** Each principal call shall culminate in a choice among at least two distinct responses. Across the night, available response types shall include equivalents of sending supplies, opening the door, talking someone down, refusing assistance, and probing for the truth.",
+    "atomic": ["Each principal call shall culminate in a choice.", "Each principal-call choice shall offer at least two distinct responses.", "Responses across the night shall include sending supplies or an equivalent action.", "Responses across the night shall include opening the door or an equivalent action.", "Responses across the night shall include talking someone down or an equivalent action.", "Responses across the night shall include refusing assistance or an equivalent action.", "Responses across the night shall include probing for the truth or an equivalent action."]
+  },
+  {
+    "requirement": "- **FR-3.5:** Choice labels shall communicate the intended action. Any resource cost shall be shown on or adjacent to the option before selection.",
+    "atomic": ["Choice labels shall communicate their intended action.", "Any resource cost shall be shown on or adjacent to its option before selection."]
+  },
+  {
+    "requirement": "- **FR-3.6:** Selecting a choice shall visibly highlight or otherwise acknowledge the selected option before or during the resulting transition.",
+    "atomic": ["Selecting a choice shall visibly highlight or otherwise acknowledge the selected option before or during the resulting transition."]
+  },
+  {
+    "requirement": "- **FR-3.7:** Distinct choices shall lead to distinct authored consequences observable through caller reaction, consequence dialogue, resource changes, later content, or ending eligibility. Choices shall not all converge immediately to identical content and state.",
+    "atomic": ["Distinct choices shall lead to distinct authored consequences.", "Distinct-choice consequences shall be observable through caller reaction, consequence dialogue, resource changes, later content, or ending eligibility.", "Choices shall not all immediately converge to identical content and state."]
+  },
+  {
+    "requirement": "- **FR-3.8:** The writing shall sustain a survival-drama tone through scene texture, pressure, escalating stakes, moral uncertainty, and explicit consequences. Helping, refusing, risky trust, and cruelty shall be felt in subsequent prose rather than represented only as numerical changes.",
+    "atomic": ["Writing shall sustain a survival-drama tone through scene texture.", "Writing shall sustain a survival-drama tone through pressure.", "Writing shall sustain a survival-drama tone through escalating stakes.", "Writing shall sustain a survival-drama tone through moral uncertainty.", "Writing shall sustain a survival-drama tone through explicit consequences.", "Subsequent prose shall convey the effects of helping, refusing, risky trust, and cruelty.", "Helping, refusing, risky trust, and cruelty shall not be represented only as numerical changes."]
+  },
+  {
+    "requirement": "- **FR-4.1:** The player shall manage at least two limited resources representing supplies, generator power, station trust, or equivalent constraints. Resource names and units shall remain consistent throughout the game.",
+    "atomic": ["The player shall manage at least two limited resources.", "Each managed resource shall represent supplies, generator power, station trust, or an equivalent constraint.", "Resource names shall remain consistent throughout the game.", "Resource units shall remain consistent throughout the game."]
+  },
+  {
+    "requirement": "- **FR-4.2:** Current resource totals shall remain readable throughout active gameplay, including dialogue and choice phases.",
+    "atomic": ["Current resource totals shall remain readable throughout active gameplay.", "Current resource totals shall remain readable during dialogue phases.", "Current resource totals shall remain readable during choice phases."]
+  },
+  {
+    "requirement": "- **FR-4.3:** Choices shall change resources according to defined costs or consequences. Helping shall cost a relevant resource, and totals shall never silently remain unchanged when a displayed cost is paid.",
+    "atomic": ["Choices shall change resources according to defined costs or consequences.", "Helping shall cost a relevant resource.", "Paying a displayed cost shall change the applicable resource total.", "A displayed paid cost shall not leave the resource total silently unchanged."]
+  },
+  {
+    "requirement": "- **FR-4.4:** A resource change shall be communicated immediately through an animated meter or counting value and a visible indication of the amount gained or lost.",
+    "atomic": ["A resource change shall be communicated immediately.", "A resource change shall be communicated through an animated meter or counting value.", "A resource change shall include a visible indication of the amount gained or lost."]
+  },
+  {
+    "requirement": "- **FR-4.5:** Resource values shall obey defined bounds. A costly action shall never reduce a resource below its minimum or be performed for free.",
+    "atomic": ["Resource values shall obey defined bounds.", "A costly action shall not reduce a resource below its minimum.", "A costly action shall not be performed for free."]
+  },
+  {
+    "requirement": "- **FR-4.6:** If the player cannot afford an action, that option shall be disabled or the attempted action shall produce a clear explanation that it is unavailable; its promised outcome shall not occur.",
+    "atomic": ["If the player cannot afford an action, its option shall be disabled or an attempted action shall clearly explain that it is unavailable.", "The promised outcome of an unaffordable action shall not occur."]
+  },
+  {
+    "requirement": "- **FR-4.7:** The game shall persist resource totals, consequential decision flags, and relevant caller states for the duration of the watch.",
+    "atomic": ["The game shall persist resource totals for the duration of the watch.", "The game shall persist consequential decision flags for the duration of the watch.", "The game shall persist relevant caller states for the duration of the watch."]
+  },
+  {
+    "requirement": "- **FR-4.8:** Later content shall inspect accumulated state, not merely the immediately preceding choice. State shall gate at least two observable later outcomes among response availability, altered dialogue/scene beats, caller returns, rescue possibilities, or endings.",
+    "atomic": ["Later content shall inspect accumulated state.", "Later content shall not inspect only the immediately preceding choice.", "State shall gate at least two observable later outcomes.", "Gated later outcomes shall be response availability, altered dialogue or scene beats, caller returns, rescue possibilities, endings, or a combination of these."]
+  },
+  {
+    "requirement": "- **FR-4.9:** Low resources shall materially restrict what the player can do. A generous, depleted path and a cautious, well-stocked path shall diverge by more than one substituted sentence.",
+    "atomic": ["Low resources shall materially restrict player actions.", "A generous, depleted path shall diverge from a cautious, well-stocked path by more than one substituted sentence."]
+  },
+  {
+    "requirement": "- **FR-4.10:** At least one early decision shall have an explicit, visible consequence later in the night, such as a changed callback, newly enabled or blocked action, changed reputation, or ending condition.",
+    "atomic": ["At least one early decision shall have an explicit consequence later in the night.", "The later consequence of that decision shall be visible.", "The consequence shall be a changed callback, newly enabled or blocked action, changed reputation, ending condition, or equivalent later effect."]
+  },
+  {
+    "requirement": "- **FR-5.1:** The narrative shall visibly progress through the night toward dawn, using framed inter-call transitions, chapter/call identifiers, time cues, or equivalent presentation.",
+    "atomic": ["The narrative shall visibly progress through the night toward dawn.", "The progression shall use framed inter-call transitions, chapter/call identifiers, time cues, or equivalent presentation."]
+  },
+  {
+    "requirement": "- **FR-5.2:** The game shall implement multiple materially distinct authored endings determined by accumulated resources and decisions. At minimum, two different endings must be reachable through ordinary play; the target content set should represent the source outcomes of a beacon that saved many, a cold survivor who outlasted others, a station that gave until nothing remained, and a darker truth uncovered.",
+    "atomic": ["The game shall implement multiple materially distinct authored endings.", "Accumulated resources and decisions shall determine endings.", "At least two different endings shall be reachable through ordinary play.", "The target ending set should include an outcome of a beacon that saved many.", "The target ending set should include an outcome of a cold survivor who outlasted others.", "The target ending set should include an outcome of a station that gave until nothing remained.", "The target ending set should include an outcome of a darker truth uncovered."]
+  },
+  {
+    "requirement": "- **FR-5.3:** Ending selection shall evaluate the full watch state and apply unambiguous conditions or priorities so every reachable state resolves to exactly one ending.",
+    "atomic": ["Ending selection shall evaluate the full watch state.", "Ending selection shall apply unambiguous conditions or priorities.", "Every reachable state shall resolve to exactly one ending."]
+  },
+  {
+    "requirement": "- **FR-5.4:** Each ending shall have its own conclusion text and outcome, name what the player's watch became, and explain the fate or legacy produced by the player's conduct. Endings shall not be the same conclusion with only a different title.",
+    "atomic": ["Each ending shall have its own conclusion text.", "Each ending shall have its own outcome.", "Each ending shall name what the player's watch became.", "Each ending shall explain the fate or legacy produced by the player's conduct.", "Endings shall not be the same conclusion with only different titles."]
+  },
+  {
+    "requirement": "- **FR-5.5:** Endings shall appear on a dedicated, styled result screen that is unmistakably different from an active call and includes controls to take the watch again and/or return to title.",
+    "atomic": ["Endings shall appear on a dedicated, styled result screen.", "The result screen shall be unmistakably different from an active call.", "The result screen shall include a control to take the watch again or return to title."]
+  },
+  {
+    "requirement": "- **FR-6.1:** At a 1280×720 viewport, all dialogue/narration, speaker identification, choice options, resource totals, and navigation controls shall be legible, fully visible, and free of critical overlap or clipping.",
+    "atomic": ["At a 1280×720 viewport, dialogue and narration shall be legible and fully visible without critical overlap or clipping.", "At a 1280×720 viewport, speaker identification shall be legible and fully visible without critical overlap or clipping.", "At a 1280×720 viewport, choice options shall be legible and fully visible without critical overlap or clipping.", "At a 1280×720 viewport, resource totals shall be legible and fully visible without critical overlap or clipping.", "At a 1280×720 viewport, navigation controls shall be legible and fully visible without critical overlap or clipping."]
+  },
+  {
+    "requirement": "- **FR-6.2:** The interface shall make the current phase unambiguous: title, opening/narration, active call, decision, inter-call transition, or ending.",
+    "atomic": ["The interface shall make the title phase unambiguous.", "The interface shall make the opening/narration phase unambiguous.", "The interface shall make the active-call phase unambiguous.", "The interface shall make the decision phase unambiguous.", "The interface shall make the inter-call transition phase unambiguous.", "The interface shall make the ending phase unambiguous."]
+  },
+  {
+    "requirement": "- **FR-6.3:** Title, opening, calls, choices, transitions, and endings shall share a coherent tense post-apocalyptic art direction using a deliberate muted palette, consistent typography, and weathered emergency-radio framing.",
+    "atomic": ["Title, opening, calls, choices, transitions, and endings shall share a coherent tense post-apocalyptic art direction.", "The art direction shall use a deliberate muted palette.", "The art direction shall use consistent typography.", "The art direction shall use weathered emergency-radio framing."]
+  },
+  {
+    "requirement": "- **FR-6.4:** The station and narrative scenes shall use authored illustrated or pixel-art backdrops. Callers shall be evoked through portraits, atmospheric scene imagery, and/or a visually emphasized radio presence. Flat primitives, empty backgrounds, bare waveform lines, or untextured rectangles shall not serve as the primary scene art.",
+    "atomic": ["The station shall use authored illustrated or pixel-art backdrops.", "Narrative scenes shall use authored illustrated or pixel-art backdrops.", "Callers shall be evoked through portraits, atmospheric scene imagery, or a visually emphasized radio presence.", "Flat primitives shall not serve as the primary scene art.", "Empty backgrounds shall not serve as the primary scene art.", "Bare waveform lines shall not serve as the primary scene art.", "Untextured rectangles shall not serve as the primary scene art."]
+  },
+  {
+    "requirement": "- **FR-6.5:** Dialogue frames, speaker name plates, resource meters/readouts, choice controls, title treatment, and ending panels shall use a consistent custom theme with illustrated/weathered frames, fitting icons or gauges, and styled typography. Raw default Godot controls shall not be visibly used as the primary interface.",
+    "atomic": ["Dialogue frames, speaker name plates, resource meters/readouts, choice controls, title treatment, and ending panels shall use a consistent custom theme.", "The theme shall use illustrated or weathered frames.", "The theme shall use fitting icons or gauges.", "The theme shall use styled typography.", "Raw default Godot controls shall not be visibly used as the primary interface."]
+  },
+  {
+    "requirement": "- **FR-6.6:** Scene and call changes shall use atmospheric transitions such as fades, radio-static interference, or signal tuning rather than only instantaneous hard cuts.",
+    "atomic": ["Scene changes shall use atmospheric transitions.", "Call changes shall use atmospheric transitions.", "Atmospheric transitions shall use fades, radio-static interference, signal tuning, or equivalent effects.", "Scene and call changes shall not use only instantaneous hard cuts."]
+  },
+  {
+    "requirement": "- **FR-6.7:** Active scenes shall include restrained ambient motion beyond text reveal, such as flickering station light, drifting static/noise, or a pulsing signal indicator.",
+    "atomic": ["Active scenes shall include restrained ambient motion beyond text reveal.", "Ambient motion shall include flickering station light, drifting static/noise, a pulsing signal indicator, or an equivalent effect."]
+  },
+  {
+    "requirement": "- **FR-6.8:** Motion and effects shall preserve text readability and shall not obscure choices, resource values, or navigation controls.",
+    "atomic": ["Motion and effects shall preserve text readability.", "Motion and effects shall not obscure choices.", "Motion and effects shall not obscure resource values.", "Motion and effects shall not obscure navigation controls."]
+  },
+  {
+    "requirement": "- **FR-7.1:** During narrative text, only progression input shall advance the current narrative unit; during a decision, progression shall pause until the player selects an enabled choice.",
+    "atomic": ["During narrative text, only progression input shall advance the current narrative unit.", "During a decision, progression shall pause until the player selects an enabled choice."]
+  },
+  {
+    "requirement": "- **FR-7.2:** Repeated input shall not apply a choice or its resource cost more than once.",
+    "atomic": ["Repeated input shall not apply a choice more than once.", "Repeated input shall not apply a choice's resource cost more than once."]
+  },
+  {
+    "requirement": "- **FR-7.3:** After a choice is committed, the choice controls shall become inactive while the consequence is presented.",
+    "atomic": ["After a choice is committed, choice controls shall become inactive while the consequence is presented."]
+  },
+  {
+    "requirement": "- **FR-7.4:** A transition between calls shall clearly acknowledge the previous consequence and establish the next call, preventing an unexplained jump between speakers or scenes.",
+    "atomic": ["A transition between calls shall clearly acknowledge the previous consequence.", "A transition between calls shall establish the next call.", "Transitions between calls shall prevent unexplained jumps between speakers or scenes."]
+  },
+  {
+    "requirement": "- **FR-7.5:** All interactive controls shall have clear normal, hover/focus, pressed/selected, and disabled states as applicable, with sufficient visual distinction to make input results apparent.",
+    "atomic": ["Interactive controls shall have a clear normal state where applicable.", "Interactive controls shall have a clear hover or focus state where applicable.", "Interactive controls shall have a clear pressed or selected state where applicable.", "Interactive controls shall have a clear disabled state where applicable.", "Control states shall be visually distinct enough to make input results apparent."]
+  },
+  {
+    "requirement": "- **AC-1 (BUILD; FR-1.1):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal errors."]
+  },
+  {
+    "requirement": "- **AC-2 (M5; FR-1.2–FR-1.6, FR-5.5):** A tester can use only in-game controls to start at the title, begin the watch, complete all calls, reach a halted ending screen, and replay or return to title without relaunching.",
+    "atomic": ["A tester shall be able to use only in-game controls to start at the title.", "A tester shall be able to use only in-game controls to begin the watch.", "A tester shall be able to use only in-game controls to complete all calls.", "A tester shall be able to use only in-game controls to reach a halted ending screen.", "A tester shall be able to use only in-game controls to replay or return to title without relaunching."]
+  },
+  {
+    "requirement": "- **AC-3 (M1; FR-2.1–FR-2.6):** Dialogue and narration appear in player-paced units over recognizable radio-station presentation; the player controls advancement, text reveals progressively, and every unit has a readable speaker or narration identity.",
+    "atomic": ["Dialogue shall appear in player-paced units.", "Narration shall appear in player-paced units.", "Dialogue and narration shall appear over recognizable radio-station presentation.", "The player shall control advancement.", "Text shall reveal progressively.", "Every unit shall have a readable speaker or narration identity."]
+  },
+  {
+    "requirement": "- **AC-4 (M2; FR-3.4–FR-3.7):** During calls, a tester is offered distinct responses. Selecting different responses produces visibly different authored consequences in dialogue, caller reaction, resources, later content, or ending path.",
+    "atomic": ["During calls, a tester shall be offered distinct responses.", "Selecting different responses shall produce visibly different authored consequences.", "Distinct-response consequences shall be observable in dialogue, caller reaction, resources, later content, or ending path."]
+  },
+  {
+    "requirement": "- **AC-5 (M3; FR-4.1–FR-4.6):** Limited resources are continuously visible, costly choices visibly deduct their displayed costs, and an unaffordable choice is disabled or clearly rejected without applying its outcome or taking a value below the allowed minimum.",
+    "atomic": ["Limited resources shall be continuously visible.", "Costly choices shall visibly deduct their displayed costs.", "An unaffordable choice shall be disabled or clearly rejected.", "An unaffordable choice shall not apply its outcome.", "An unaffordable choice shall not reduce a value below its allowed minimum."]
+  },
+  {
+    "requirement": "- **AC-6 (M4, D2; FR-3.3, FR-4.7–FR-4.10):** In two playthroughs using different early decisions and spending patterns, at least two later differences can be observed in available options, dialogue/scenes, returning callers, rescue possibilities, or endings. At least one difference depends on state accumulated before the immediately preceding choice.",
+    "atomic": ["Two playthroughs using different early decisions and spending patterns shall reveal at least two later observable differences.", "Later differences shall occur in available options, dialogue/scenes, returning callers, rescue possibilities, endings, or a combination of these.", "At least one later difference shall depend on state accumulated before the immediately preceding choice."]
+  },
+  {
+    "requirement": "- **AC-7 (D1, D4; FR-3.1–FR-3.3):** One completed watch contains several calls/chapters with distinct voices and dilemmas, including the family-at-a-roadblock, suspiciously informed stranger, and possible-bait roles or clear equivalents, plus at least one state-dependent returning character.",
+    "atomic": ["One completed watch shall contain several calls or chapters.", "Calls or chapters shall have distinct voices.", "Calls or chapters shall have distinct dilemmas.", "The watch shall include a family-at-a-roadblock role or a clear equivalent.", "The watch shall include a suspiciously informed stranger role or a clear equivalent.", "The watch shall include a possible-bait role or a clear equivalent.", "The watch shall include at least one state-dependent returning character."]
+  },
+  {
+    "requirement": "- **AC-8 (D3; FR-5.2–FR-5.4):** At least two ordinary play paths reach endings with materially different named outcomes and conclusion prose. The endings are selected from accumulated choices/resources and are not debug-only screens or retitled copies.",
+    "atomic": ["At least two ordinary play paths shall reach endings.", "The reached endings shall have materially different named outcomes.", "The reached endings shall have materially different conclusion prose.", "Accumulated choices and resources shall select endings.", "Endings shall not be debug-only screens.", "Endings shall not be retitled copies."]
+  },
+  {
+    "requirement": "- **AC-9 (D5; FR-3.8, FR-5.4):** Across the opening, calls, consequences, and endings, authored prose establishes the setting, differentiates caller voices, escalates pressure, and explicitly conveys the human cost of helping, refusing, trusting, or exploiting callers; no placeholder prose remains.",
+    "atomic": ["Across the opening, calls, consequences, and endings, authored prose shall establish the setting.", "Across the opening, calls, consequences, and endings, authored prose shall differentiate caller voices.", "Across the opening, calls, consequences, and endings, authored prose shall escalate pressure.", "Across the opening, calls, consequences, and endings, authored prose shall explicitly convey the human cost of helping, refusing, trusting, or exploiting callers.", "No placeholder prose shall remain."]
+  },
+  {
+    "requirement": "- **AC-10 (V1; FR-6.1):** At 1280×720, speaker names, dialogue, choices, resource readouts, and required controls remain readable, distinguishable, unclipped, and non-overlapping in every phase.",
+    "atomic": ["At 1280×720 in every phase, speaker names shall be readable, distinguishable, unclipped, and non-overlapping.", "At 1280×720 in every phase, dialogue shall be readable, distinguishable, unclipped, and non-overlapping.", "At 1280×720 in every phase, choices shall be readable, distinguishable, unclipped, and non-overlapping.", "At 1280×720 in every phase, resource readouts shall be readable, distinguishable, unclipped, and non-overlapping.", "At 1280×720 in every phase, required controls shall be readable, distinguishable, unclipped, and non-overlapping."]
+  },
+  {
+    "requirement": "- **AC-11 (V2; FR-2.4–FR-2.5, FR-3.6, FR-4.4, FR-7.2–FR-7.5):** Advancing text changes the presentation; selecting a response gives an immediate selected/acknowledged state; resource changes animate visibly; controls expose hover/focus/pressed/disabled states; and a choice cannot be charged twice.",
+    "atomic": ["Advancing text shall change the presentation.", "Selecting a response shall give an immediate selected or acknowledged state.", "Resource changes shall animate visibly.", "Controls shall expose hover, focus, pressed, and disabled states as applicable.", "A choice shall not be charged twice."]
+  },
+  {
+    "requirement": "- **AC-12 (V3; FR-5.1, FR-5.5, FR-6.2, FR-7.4):** Title, calls, decisions, inter-call transitions, and endings are visually distinguishable, and the player can identify the current phase and progression toward dawn without relying on external instructions.",
+    "atomic": ["Title, calls, decisions, inter-call transitions, and endings shall be visually distinguishable from one another.", "The player shall be able to identify the current phase without external instructions.", "The player shall be able to identify progression toward dawn without external instructions."]
+  },
+  {
+    "requirement": "- **AC-13 (A1–A3; FR-6.3–FR-6.5):** All phases use a coherent muted post-apocalyptic visual language, real illustrated or pixel-art scene assets, atmospheric caller representation, and a custom themed interface. The presentation is not dominated by default widgets, flat primitive shapes, empty panels, or placeholder art.",
+    "atomic": ["All phases shall use a coherent muted post-apocalyptic visual language.", "All phases shall use real illustrated or pixel-art scene assets.", "All phases shall use atmospheric caller representation.", "All phases shall use a custom themed interface.", "The presentation shall not be dominated by default widgets.", "The presentation shall not be dominated by flat primitive shapes.", "The presentation shall not be dominated by empty panels.", "The presentation shall not be dominated by placeholder art."]
+  },
+  {
+    "requirement": "- **AC-14 (A4; FR-2.4, FR-4.4, FR-6.6–FR-6.8):** A normal playthrough visibly demonstrates progressive text reveal, animated resource updates, atmospheric scene/call transitions, and persistent ambient motion, without compromising readability.",
+    "atomic": ["A normal playthrough shall visibly demonstrate progressive text reveal.", "A normal playthrough shall visibly demonstrate animated resource updates.", "A normal playthrough shall visibly demonstrate atmospheric scene and call transitions.", "A normal playthrough shall visibly demonstrate persistent ambient motion.", "These demonstrations shall not compromise readability."]
+  },
+  {
+    "requirement": "- **AC-15 (Traceability/completeness):** Every rubric criterion is covered by at least one acceptance criterion: BUILD→AC-1; M1→AC-3; M2→AC-4; M3→AC-5; M4→AC-6; M5→AC-2; D1→AC-7; D2→AC-6; D3→AC-8; D4→AC-7; D5→AC-9; V1→AC-10; V2→AC-11; V3→AC-12; A1–A3→AC-13; A4→AC-14.",
+    "atomic": ["BUILD shall be covered by AC-1.", "M1 shall be covered by AC-3.", "M2 shall be covered by AC-4.", "M3 shall be covered by AC-5.", "M4 shall be covered by AC-6.", "M5 shall be covered by AC-2.", "D1 shall be covered by AC-7.", "D2 shall be covered by AC-6.", "D3 shall be covered by AC-8.", "D4 shall be covered by AC-7.", "D5 shall be covered by AC-9.", "V1 shall be covered by AC-10.", "V2 shall be covered by AC-11.", "V3 shall be covered by AC-12.", "A1–A3 shall be covered by AC-13.", "A4 shall be covered by AC-14."]
+  }
+]

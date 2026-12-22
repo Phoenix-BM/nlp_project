@@ -1,0 +1,568 @@
+[
+  {
+    "requirement": "- **FR-1.1 [M5]** The game shall open on a visually authored title screen that offers starting a fresh camp and continuing an existing saved camp. Continue shall be unavailable or clearly rejected when no valid save exists.",
+    "atomic": [
+      "The game shall open on a visually authored title screen.",
+      "The title screen shall offer starting a fresh camp.",
+      "The title screen shall offer continuing an existing saved camp.",
+      "Continue shall be unavailable or clearly rejected when no valid save exists."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.2 [M5]** Starting or continuing shall enter the playable outpost without requiring an application relaunch. From there, the economy shall remain playable before, during, and after season transitions.",
+    "atomic": [
+      "Starting a fresh camp shall enter the playable outpost without requiring an application relaunch.",
+      "Continuing a saved camp shall enter the playable outpost without requiring an application relaunch.",
+      "The economy shall be playable before season transitions.",
+      "The economy shall be playable during season transitions.",
+      "The economy shall be playable after season transitions."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.3 [M5]** The game shall persist progress to local storage. At minimum, the save shall preserve cash, current season and progress within that season, inventories, industry and ecological state, purchased buildings/upgrades/capacity, and the corresponding outpost/map progression.",
+    "atomic": [
+      "The game shall persist progress to local storage.",
+      "A save shall preserve cash.",
+      "A save shall preserve the current season.",
+      "A save shall preserve progress within the current season.",
+      "A save shall preserve inventories.",
+      "A save shall preserve industry state.",
+      "A save shall preserve ecological state.",
+      "A save shall preserve purchased buildings.",
+      "A save shall preserve purchased upgrades.",
+      "A save shall preserve purchased capacity.",
+      "A save shall preserve the corresponding outpost/map progression."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.4 [M5]** Loading shall reconstruct the same functional and visible outpost state rather than resetting the player to a generic starting camp.",
+    "atomic": [
+      "Loading shall reconstruct the saved functional outpost state.",
+      "Loading shall reconstruct the saved visible outpost state.",
+      "Loading shall not reset the player to a generic starting camp."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.5 [BUILD]** The delivered Godot 4 project shall launch successfully from `/workspace/game/` using `godot --headless --path /workspace/game --quit-after 5`, exit with code 0, and produce no fatal errors.",
+    "atomic": [
+      "The delivered Godot 4 project shall launch successfully from `/workspace/game/` using `godot --headless --path /workspace/game --quit-after 5`.",
+      "The command `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "The launch shall produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.1 [D1, V3, A2]** The main scene shall present recognizable, spatially distinct forest/logging, field/farming, and lake/fishing zones, plus shore, paths, and the camp/building area. Textured or illustrated terrain shall visually distinguish these zones.",
+    "atomic": [
+      "The main scene shall present a recognizable forest/logging zone.",
+      "The main scene shall present a recognizable field/farming zone.",
+      "The main scene shall present a recognizable lake/fishing zone.",
+      "The forest/logging, field/farming, and lake/fishing zones shall be spatially distinct.",
+      "The main scene shall present a shore.",
+      "The main scene shall present paths.",
+      "The main scene shall present a camp/building area.",
+      "Textured or illustrated terrain shall visually distinguish the zones."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.2 [V3]** Interactive resources, production facilities, workers/tools, wildlife, and terrain shall be visually distinguishable at normal play scale. HUD frames shall remain separate from the play area and shall not obscure essential map interactions.",
+    "atomic": [
+      "Interactive resources shall be visually distinguishable at normal play scale.",
+      "Production facilities shall be visually distinguishable at normal play scale.",
+      "Workers/tools shall be visually distinguishable at normal play scale.",
+      "Wildlife shall be visually distinguishable at normal play scale.",
+      "Terrain shall be visually distinguishable at normal play scale.",
+      "HUD frames shall remain separate from the play area.",
+      "HUD frames shall not obscure essential map interactions."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.3 [A1, A3]** Terrain, buildings, workers/tools, animals, goods icons, and UI shall use real authored sprite or illustrated assets in one coherent style and palette. Primary game objects shall not be represented by solid rectangles, default primitives, or debug placeholders.",
+    "atomic": [
+      "Terrain shall use real authored sprite or illustrated assets.",
+      "Buildings shall use real authored sprite or illustrated assets.",
+      "Workers/tools shall use real authored sprite or illustrated assets.",
+      "Animals shall use real authored sprite or illustrated assets.",
+      "Goods icons shall use real authored sprite or illustrated assets.",
+      "UI shall use real authored sprite or illustrated assets.",
+      "Terrain, buildings, workers/tools, animals, goods icons, and UI shall use one coherent style and palette.",
+      "Primary game objects shall not be represented by solid rectangles.",
+      "Primary game objects shall not be represented by default primitives.",
+      "Primary game objects shall not be represented by debug placeholders."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.4 [A3, M3]** Construction and upgrades shall visibly add to or improve facilities on the map, making the camp look larger, more substantial, or busier as the operation advances.",
+    "atomic": [
+      "Construction shall visibly add to or improve facilities on the map.",
+      "Upgrades shall visibly add to or improve facilities on the map.",
+      "As the operation advances, the camp shall look larger, more substantial, or busier."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.5 [A5]** The active outpost shall include ambient motion such as swaying vegetation, rippling water, or moving workers. Production, construction, season transitions, weather, and animal activity shall animate over time rather than only snap between static states.",
+    "atomic": [
+      "The active outpost shall include ambient motion.",
+      "Production shall animate over time rather than only snap between static states.",
+      "Construction shall animate over time rather than only snap between static states.",
+      "Season transitions shall animate over time rather than only snap between static states.",
+      "Weather shall animate over time rather than only snap between static states.",
+      "Animal activity shall animate over time rather than only snap between static states."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.1 [V1]** A permanently visible, non-overlapping HUD shall show current cash, current season, progress toward the next season, stock counts for tradeable and processable goods, and the health or productivity status of logging, farming, and fishing.",
+    "atomic": [
+      "A HUD shall be permanently visible.",
+      "The HUD shall not overlap itself or other required HUD information.",
+      "The HUD shall show current cash.",
+      "The HUD shall show the current season.",
+      "The HUD shall show progress toward the next season.",
+      "The HUD shall show stock counts for tradeable goods.",
+      "The HUD shall show stock counts for processable goods.",
+      "The HUD shall show the health or productivity status of logging.",
+      "The HUD shall show the health or productivity status of farming.",
+      "The HUD shall show the health or productivity status of fishing."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.2 [V1, A4]** The HUD, industry controls, build/upgrade menus, sale controls, and event notices shall use themed panels, frames, icons, buttons, and styled typography consistent with the frontier setting; they shall not appear as unstyled default Godot widgets.",
+    "atomic": [
+      "The HUD shall use themed panels, frames, icons, buttons, and styled typography consistent with the frontier setting.",
+      "Industry controls shall use themed panels, frames, icons, buttons, and styled typography consistent with the frontier setting.",
+      "Build/upgrade menus shall use themed panels, frames, icons, buttons, and styled typography consistent with the frontier setting.",
+      "Sale controls shall use themed panels, frames, icons, buttons, and styled typography consistent with the frontier setting.",
+      "Event notices shall use themed panels, frames, icons, buttons, and styled typography consistent with the frontier setting.",
+      "The HUD, industry controls, build/upgrade menus, sale controls, and event notices shall not appear as unstyled default Godot widgets."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.3 [V2]** Every gather/harvest action shall provide visible feedback in its map zone and update the relevant stock display. Every sale or purchase shall visibly update both cash and affected stock or facility state.",
+    "atomic": [
+      "Every gather/harvest action shall provide visible feedback in its map zone.",
+      "Every gather/harvest action shall update the relevant stock display.",
+      "Every sale shall visibly update cash.",
+      "Every sale shall visibly update affected stock or facility state.",
+      "Every purchase shall visibly update cash.",
+      "Every purchase shall visibly update affected stock or facility state."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.4 [V2]** Construction/upgrades, season changes, weather events, and animal raids shall each produce an obvious visual cue such as an animation, sprite/state change, overlay, particles, or an illustrated notice in addition to any explanatory text.",
+    "atomic": [
+      "Construction/upgrades shall produce an obvious visual cue in addition to any explanatory text.",
+      "Season changes shall produce an obvious visual cue in addition to any explanatory text.",
+      "Weather events shall produce an obvious visual cue in addition to any explanatory text.",
+      "Animal raids shall produce an obvious visual cue in addition to any explanatory text."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.5 [M2]** An unaffordable purchase shall not change cash, inventory, capacity, or the map. The game shall visibly communicate the rejection through a disabled control, message, and/or rejection animation.",
+    "atomic": [
+      "An unaffordable purchase shall not change cash.",
+      "An unaffordable purchase shall not change inventory.",
+      "An unaffordable purchase shall not change capacity.",
+      "An unaffordable purchase shall not change the map.",
+      "The game shall visibly communicate rejection of an unaffordable purchase."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.1 [D1]** Logging, farming, and fishing shall each have its own player action, raw resource, map zone, visual assets, availability conditions, and economic role. Their interactions shall not be identical controls with labels merely changed.",
+    "atomic": [
+      "Logging shall have its own player action, raw resource, map zone, visual assets, availability conditions, and economic role.",
+      "Farming shall have its own player action, raw resource, map zone, visual assets, availability conditions, and economic role.",
+      "Fishing shall have its own player action, raw resource, map zone, visual assets, availability conditions, and economic role.",
+      "Logging, farming, and fishing interactions shall not be identical controls with labels merely changed."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.2 [M1]** At least one complete gather-to-sale loop shall work end to end: the player initiates work; visible work unfolds for a perceptible duration; the map resource or result visibly changes (for example, a tree falls, a crop is harvested, or a fish is caught); the corresponding stock rises; and selling that stock deducts the goods and adds cash.",
+    "atomic": [
+      "At least one complete gather-to-sale loop shall allow the player to initiate work.",
+      "In that gather-to-sale loop, visible work shall unfold for a perceptible duration.",
+      "In that gather-to-sale loop, the map resource or result shall visibly change.",
+      "In that gather-to-sale loop, the corresponding stock shall rise.",
+      "In that gather-to-sale loop, selling the stock shall deduct the goods.",
+      "In that gather-to-sale loop, selling the stock shall add cash."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.3 [M1, D1]** Logging shall allow the player to fell visible trees and receive timber/log stock. Felled trees shall change or disappear on the forest map rather than only changing a counter.",
+    "atomic": [
+      "Logging shall allow the player to fell visible trees.",
+      "Felling visible trees through logging shall provide timber/log stock.",
+      "Felled trees shall change or disappear on the forest map.",
+      "Felling trees shall not only change a counter."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.4 [M1, D1]** Farming shall allow the player to plant and harvest a visible field or row. The field shall show its production state, and harvesting shall yield crop stock.",
+    "atomic": [
+      "Farming shall allow the player to plant a visible field or row.",
+      "Farming shall allow the player to harvest a visible field or row.",
+      "The field shall show its production state.",
+      "Harvesting shall yield crop stock."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.5 [M1, D1]** Fishing shall allow the player to cast/work the visible lake and receive fish stock, with a visible catch or fishing animation.",
+    "atomic": [
+      "Fishing shall allow the player to cast or work the visible lake.",
+      "Fishing shall provide fish stock.",
+      "Fishing shall show a visible catch or fishing animation."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.6 [M2]** Goods shall be sold through an explicit, understandable sale interaction. Goods shall have defined sale values, and a completed sale shall permanently increase cash while reducing the sold stock.",
+    "atomic": [
+      "Goods shall be sold through an explicit, understandable sale interaction.",
+      "Goods shall have defined sale values.",
+      "A completed sale shall permanently increase cash.",
+      "A completed sale shall reduce the sold stock."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.7 [D2]** The economy shall contain several visually and economically distinct goods with different values. At least one industry shall implement a multi-stage chain—for example logs to planks to furniture, or crops to a processed product—rather than making every good directly gathered and sold.",
+    "atomic": [
+      "The economy shall contain several visually distinct goods.",
+      "The economy shall contain several economically distinct goods.",
+      "The goods shall have different values.",
+      "At least one industry shall implement a multi-stage production chain.",
+      "Not every good shall be directly gathered and sold."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.8 [D2]** Each processing stage shall require a visible facility on the map, consume its stated input stock, produce a distinct output stock over time, and show the facility or product working visually.",
+    "atomic": [
+      "Each processing stage shall require a visible facility on the map.",
+      "Each processing stage shall consume its stated input stock.",
+      "Each processing stage shall produce a distinct output stock over time.",
+      "Each processing stage shall show the facility or product working visually."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.9 [D2, M2]** A processing attempt lacking required inputs or capacity shall not create output and shall visibly explain the constraint.",
+    "atomic": [
+      "A processing attempt lacking required inputs shall not create output.",
+      "A processing attempt lacking capacity shall not create output.",
+      "A processing attempt lacking required inputs or capacity shall visibly explain the constraint."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.1 [M2]** Cash shall constrain progression: buildings, tools, defenses, processing facilities, capacity increases, and/or upgrades shall have meaningful costs deducted at purchase.",
+    "atomic": [
+      "Cash shall constrain progression.",
+      "Buildings shall have meaningful costs deducted at purchase.",
+      "Tools shall have meaningful costs deducted at purchase.",
+      "Defenses shall have meaningful costs deducted at purchase.",
+      "Processing facilities shall have meaningful costs deducted at purchase.",
+      "Capacity increases shall have meaningful costs deducted at purchase.",
+      "Upgrades shall have meaningful costs deducted at purchase."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.2 [M3]** The player shall be able to buy at least one building or upgrade that produces a visible map change and has a functional consequence: increasing storage or production capacity, improving output, improving resilience, enabling processing, or unlocking a new capability.",
+    "atomic": [
+      "The player shall be able to buy at least one building or upgrade.",
+      "At least one purchasable building or upgrade shall produce a visible map change.",
+      "At least one purchasable building or upgrade shall have a functional consequence.",
+      "The functional consequence shall be increasing storage or production capacity, improving output, improving resilience, enabling processing, or unlocking a new capability."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.3 [M3]** Upgrade effects shall be observable in subsequent play and shall not be limited to changing a descriptive stat label. Capacity increases shall permit additional stock or throughput; output improvements shall change actual yields or timing; unlocks shall expose a usable action.",
+    "atomic": [
+      "Upgrade effects shall be observable in subsequent play.",
+      "Upgrade effects shall not be limited to changing a descriptive stat label.",
+      "Capacity increases shall permit additional stock or throughput.",
+      "Output improvements shall change actual yields or timing.",
+      "Unlocks shall expose a usable action."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.4 [M2]** Successful purchases shall deduct their displayed cost exactly once. A purchase shall never succeed without the deduction, and repeatable purchases shall respect any stated level or capacity limit.",
+    "atomic": [
+      "Successful purchases shall deduct their displayed cost exactly once.",
+      "A purchase shall not succeed without the cost deduction.",
+      "Repeatable purchases shall respect any stated level limit.",
+      "Repeatable purchases shall respect any stated capacity limit."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.1 [M4]** A visible clock shall advance automatically through a repeating seasonal cycle. A transition shall identify the new season and allow play to continue immediately afterward.",
+    "atomic": [
+      "A visible clock shall advance automatically through a repeating seasonal cycle.",
+      "A season transition shall identify the new season.",
+      "A season transition shall allow play to continue immediately afterward."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.2 [M4, A2, A5]** Every season transition shall visibly restyle the environment with authored seasonal treatment, such as autumn foliage, snow, frozen water, dried/dormant fields, or corresponding terrain variants. A season label change alone is insufficient.",
+    "atomic": [
+      "Every season transition shall visibly restyle the environment with authored seasonal treatment.",
+      "A season label change alone shall not satisfy the season-transition presentation requirement."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.3 [M4, D6]** Seasons shall modify actual economic conditions, including some combination of production availability, output, timing, and sale prices. The currently applicable effects shall be readable to the player.",
+    "atomic": [
+      "Seasons shall modify actual economic conditions.",
+      "Seasonal economic conditions shall modify at least one of production availability, output, timing, or sale prices.",
+      "The currently applicable seasonal effects shall be readable to the player."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.4 [D6]** Different seasons shall favor and stall different industries. Warm periods shall favor crops; cold conditions shall make fields dormant and/or freeze or halt lake fishing; timber demand or value shall shift. No single industry shall retain equally strong earnings throughout the entire seasonal cycle.",
+    "atomic": [
+      "Different seasons shall favor different industries.",
+      "Different seasons shall stall different industries.",
+      "Warm periods shall favor crops.",
+      "Cold conditions shall make fields dormant and/or freeze or halt lake fishing.",
+      "Timber demand or value shall shift across seasons.",
+      "No single industry shall retain equally strong earnings throughout the entire seasonal cycle."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.5 [D6]** Inventory shall carry across seasons so the player can stockpile goods, process them later, or sell into a more favorable market. Seasonal differences shall be large enough that diversification and advance planning have an observable advantage over relying exclusively on one industry.",
+    "atomic": [
+      "Inventory shall carry across seasons.",
+      "The player shall be able to stockpile goods across seasons.",
+      "The player shall be able to process stockpiled goods later.",
+      "The player shall be able to sell stockpiled goods into a more favorable market.",
+      "Seasonal differences shall give diversification an observable advantage over relying exclusively on one industry.",
+      "Seasonal differences shall give advance planning an observable advantage over relying exclusively on one industry."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.1 [D3]** During normal play, disruptive natural events such as storms, droughts, or cold snaps shall occur without requiring a scripted menu selection. Each event shall affect the economy by reducing output, damaging/destroying stock, or temporarily halting an industry.",
+    "atomic": [
+      "During normal play, disruptive natural events shall occur without requiring a scripted menu selection.",
+      "Each natural event shall reduce output, damage or destroy stock, or temporarily halt an industry."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.2 [D3, V2, A5]** Natural events shall be staged on the scene with a recognizable animated weather effect, overlay, particles, or illustrated environmental state. The affected industry and consequence shall also be communicated; a HUD text label by itself is insufficient.",
+    "atomic": [
+      "Natural events shall be staged on the scene with a recognizable non-text visual presentation.",
+      "Natural events shall communicate the affected industry.",
+      "Natural events shall communicate the consequence.",
+      "A HUD text label by itself shall not satisfy the natural-event presentation requirement."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.3 [D4]** Wild animals shall enter or appear within an affected map zone as recognizable animated sprites and disrupt an industry by raiding timber/stores, trampling crops, stealing fish, or an equivalent visible loss.",
+    "atomic": [
+      "Wild animals shall enter or appear within an affected map zone.",
+      "Wild animals shall appear as recognizable animated sprites.",
+      "Wild animals shall disrupt an industry through a visible loss."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.4 [D4]** The player shall have an actionable response to wildlife, such as defending, building a fence, or scaring the animals away. A successful response shall visibly remove/repel the animals or prevent/reduce the loss, and the relevant state shall update.",
+    "atomic": [
+      "The player shall have an actionable response to wildlife.",
+      "A successful wildlife response shall visibly remove or repel the animals, or prevent or reduce the loss.",
+      "A successful wildlife response shall update the relevant state."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.5 [D4]** If the player does not respond successfully, the raid consequence shall be applied and visibly reflected in stock, industry condition, and/or the affected map zone.",
+    "atomic": [
+      "If the player does not respond successfully, the raid consequence shall be applied.",
+      "If the player does not respond successfully, the raid consequence shall be visibly reflected in stock, industry condition, and/or the affected map zone."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.1 [D5]** The three industries shall share at least one explicit cause-and-effect system. Clearing forest shall be able to open usable farmland, while excessive logging shall degrade soil and/or muddy the watershed, reducing farming productivity and/or fishing catch.",
+    "atomic": [
+      "Logging, farming, and fishing shall share at least one explicit cause-and-effect system.",
+      "Clearing forest shall be able to open usable farmland.",
+      "Excessive logging shall degrade soil and/or muddy the watershed.",
+      "Soil degradation and/or a muddy watershed from excessive logging shall reduce farming productivity and/or fishing catch."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.2 [D5]** Cross-industry effects shall be exposed numerically in the HUD or industry panels as a health/productivity value or modifier, and the affected map shall change visually—for example, reduced tree cover, eroded/dry soil, or murkier water.",
+    "atomic": [
+      "Cross-industry effects shall be exposed numerically in the HUD or industry panels.",
+      "Cross-industry effects shall be shown as a health/productivity value or modifier.",
+      "The map affected by cross-industry effects shall change visually."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.3 [D5]** Ecological changes shall result from player actions and affect subsequent production; they shall not be purely cosmetic, random, or hidden multipliers.",
+    "atomic": [
+      "Ecological changes shall result from player actions.",
+      "Ecological changes shall affect subsequent production.",
+      "Ecological changes shall not be purely cosmetic.",
+      "Ecological changes shall not be random.",
+      "Ecological changes shall not be hidden multipliers."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.4 [D5, D6]** Balanced use of logging, farming, and fishing shall maintain better combined multi-season output than repeatedly exploiting only one industry. The game shall give the player enough visible information to connect the harmful action to the later production penalty.",
+    "atomic": [
+      "Balanced use of logging, farming, and fishing shall maintain better combined multi-season output than repeatedly exploiting only one industry.",
+      "The game shall give the player enough visible information to connect a harmful action to a later production penalty."
+    ]
+  },
+  {
+    "requirement": "- **AC-1 [BUILD]** Given the delivered project, when the evaluator runs `godot --headless --path /workspace/game --quit-after 5`, then the project exits successfully with no fatal error.",
+    "atomic": [
+      "When the evaluator runs `godot --headless --path /workspace/game --quit-after 5` on the delivered project, the project shall exit successfully.",
+      "When the evaluator runs `godot --headless --path /workspace/game --quit-after 5` on the delivered project, the project shall produce no fatal error."
+    ]
+  },
+  {
+    "requirement": "- **AC-2 [M5]** Given no save, the title screen permits a new camp and does not falsely continue one. Given a progressed saved camp, restarting and choosing Continue restores its cash, season progress, stocks, upgrades, industry/ecology state, and visible map progression.",
+    "atomic": [
+      "Given no save, the title screen shall permit a new camp.",
+      "Given no save, the title screen shall not falsely continue a saved camp.",
+      "Given a progressed saved camp, restarting and choosing Continue shall restore cash.",
+      "Given a progressed saved camp, restarting and choosing Continue shall restore season progress.",
+      "Given a progressed saved camp, restarting and choosing Continue shall restore stocks.",
+      "Given a progressed saved camp, restarting and choosing Continue shall restore upgrades.",
+      "Given a progressed saved camp, restarting and choosing Continue shall restore industry/ecology state.",
+      "Given a progressed saved camp, restarting and choosing Continue shall restore visible map progression."
+    ]
+  },
+  {
+    "requirement": "- **AC-3 [M1, V2]** When the player completes a logging, farming, or fishing action, work is visibly paced and animated, the relevant map sprite/state changes, the corresponding stock increases, and selling that stock reduces it while increasing the permanent cash readout.",
+    "atomic": [
+      "When the player completes a logging, farming, or fishing action, work shall be visibly paced and animated.",
+      "When the player completes a logging, farming, or fishing action, the relevant map sprite/state shall change.",
+      "When the player completes a logging, farming, or fishing action, the corresponding stock shall increase.",
+      "Selling the corresponding stock shall reduce it.",
+      "Selling the corresponding stock shall increase the permanent cash readout."
+    ]
+  },
+  {
+    "requirement": "- **AC-4 [D1]** The evaluator can independently perform logging in an illustrated forest, farming in illustrated fields, and fishing on an illustrated lake; each produces a distinct resource through a distinct interaction and visual result.",
+    "atomic": [
+      "The evaluator shall be able to independently perform logging in an illustrated forest.",
+      "The evaluator shall be able to independently perform farming in illustrated fields.",
+      "The evaluator shall be able to independently perform fishing on an illustrated lake.",
+      "Logging, farming, and fishing shall each produce a distinct resource.",
+      "Logging, farming, and fishing shall each use a distinct interaction.",
+      "Logging, farming, and fishing shall each have a distinct visual result."
+    ]
+  },
+  {
+    "requirement": "- **AC-5 [M2]** Cash remains visible during play. A funded purchase deducts its displayed cost and applies its result; the same purchase attempted without enough cash is rejected with visible feedback and causes no state change.",
+    "atomic": [
+      "Cash shall remain visible during play.",
+      "A funded purchase shall deduct its displayed cost.",
+      "A funded purchase shall apply its result.",
+      "The same purchase attempted without enough cash shall be rejected with visible feedback.",
+      "The same purchase attempted without enough cash shall cause no state change."
+    ]
+  },
+  {
+    "requirement": "- **AC-6 [M3]** After a building or upgrade purchase, a new or improved authored facility appears on the map and at least one real capability, capacity, resilience, throughput, or output changes in subsequent play.",
+    "atomic": [
+      "After a building or upgrade purchase, a new or improved authored facility shall appear on the map.",
+      "After a building or upgrade purchase, at least one real capability, capacity, resilience, throughput, or output shall change in subsequent play."
+    ]
+  },
+  {
+    "requirement": "- **AC-7 [D2]** The evaluator can gather a raw input, process it over time at a visible facility into a visually distinct higher-tier good, and sell that good at a value distinct from other goods. Processing cannot create goods without inputs.",
+    "atomic": [
+      "The evaluator shall be able to gather a raw input.",
+      "The evaluator shall be able to process a raw input over time at a visible facility.",
+      "Processing shall produce a visually distinct higher-tier good.",
+      "The evaluator shall be able to sell the higher-tier good.",
+      "The higher-tier good shall have a value distinct from other goods.",
+      "Processing shall not create goods without inputs."
+    ]
+  },
+  {
+    "requirement": "- **AC-8 [M4]** Without restarting, the visible seasonal clock reaches a new season; the map receives an unmistakable seasonal art change and at least one industry’s availability, yield, timing, or price changes.",
+    "atomic": [
+      "Without restarting, the visible seasonal clock shall reach a new season.",
+      "When the seasonal clock reaches a new season, the map shall receive an unmistakable seasonal art change.",
+      "When the seasonal clock reaches a new season, at least one industry's availability, yield, timing, or price shall change."
+    ]
+  },
+  {
+    "requirement": "- **AC-9 [D6]** Across the seasonal cycle, at least two different industries experience different favorable or stalled periods, inventories persist for stockpiling, and no one industry maintains unchanged year-round earning conditions.",
+    "atomic": [
+      "Across the seasonal cycle, at least two different industries shall experience different favorable or stalled periods.",
+      "Inventories shall persist for stockpiling across the seasonal cycle.",
+      "No one industry shall maintain unchanged year-round earning conditions."
+    ]
+  },
+  {
+    "requirement": "- **AC-10 [D3]** During a natural event, a non-text visual effect appears and a stated economic consequence is applied to stock, output, or availability; normal play remains functional after the event.",
+    "atomic": [
+      "During a natural event, a non-text visual effect shall appear.",
+      "During a natural event, a stated economic consequence shall be applied to stock, output, or availability.",
+      "Normal play shall remain functional after a natural event."
+    ]
+  },
+  {
+    "requirement": "- **AC-11 [D4]** During an animal raid, an animal sprite visibly enters/occupies the affected zone. Using the available defense visibly repels or mitigates it; failing to do so produces the communicated loss.",
+    "atomic": [
+      "During an animal raid, an animal sprite shall visibly enter or occupy the affected zone.",
+      "Using the available defense shall visibly repel or mitigate the animal raid.",
+      "Failing to use the available defense shall produce the communicated loss."
+    ]
+  },
+  {
+    "requirement": "- **AC-12 [D5]** Repeated logging visibly reduces forest cover and changes a displayed cross-industry condition; the linked field or lake also changes visually and its later production is measurably affected. Clearing within sustainable limits can visibly provide additional farmland.",
+    "atomic": [
+      "Repeated logging shall visibly reduce forest cover.",
+      "Repeated logging shall change a displayed cross-industry condition.",
+      "The field or lake linked to repeated logging shall also change visually.",
+      "The later production of the field or lake linked to repeated logging shall be measurably affected.",
+      "Clearing within sustainable limits shall be able to visibly provide additional farmland."
+    ]
+  },
+  {
+    "requirement": "- **AC-13 [V1, V3]** At normal play resolution, cash, season/clock, all relevant stocks, and three industry health states are readable without overlap; forest, field, lake, buildings, and animals are distinguishable; framed HUD regions do not bleed into essential play space.",
+    "atomic": [
+      "At normal play resolution, cash shall be readable without overlap.",
+      "At normal play resolution, the season/clock shall be readable without overlap.",
+      "At normal play resolution, all relevant stocks shall be readable without overlap.",
+      "At normal play resolution, the three industry health states shall be readable without overlap.",
+      "At normal play resolution, forest, field, lake, buildings, and animals shall be distinguishable.",
+      "Framed HUD regions shall not bleed into essential play space."
+    ]
+  },
+  {
+    "requirement": "- **AC-14 [A1, A2, A3, A4]** The primary game view uses coherent authored terrain, seasonal variants, buildings, workers/tools, animals, goods/icons, and themed UI. Default Godot styling, solid-color placeholders, and raw primitives are not used as the main representation of these elements.",
+    "atomic": [
+      "The primary game view shall use coherent authored terrain.",
+      "The primary game view shall use coherent authored seasonal variants.",
+      "The primary game view shall use coherent authored buildings.",
+      "The primary game view shall use coherent authored workers/tools.",
+      "The primary game view shall use coherent authored animals.",
+      "The primary game view shall use coherent authored goods/icons.",
+      "The primary game view shall use coherent themed UI.",
+      "Default Godot styling shall not be used as the main representation of these elements.",
+      "Solid-color placeholders shall not be used as the main representation of these elements.",
+      "Raw primitives shall not be used as the main representation of these elements."
+    ]
+  },
+  {
+    "requirement": "- **AC-15 [A5]** During observation, the outpost contains ambient motion, and gathering, processing, construction/upgrading, season transitions, weather, and animal events show animation, tweening, particles, or staged sprite changes rather than only instantaneous counter updates.",
+    "atomic": [
+      "During observation, the outpost shall contain ambient motion.",
+      "Gathering shall show animation, tweening, particles, or staged sprite changes rather than only instantaneous counter updates.",
+      "Processing shall show animation, tweening, particles, or staged sprite changes rather than only instantaneous counter updates.",
+      "Construction/upgrading shall show animation, tweening, particles, or staged sprite changes rather than only instantaneous counter updates.",
+      "Season transitions shall show animation, tweening, particles, or staged sprite changes rather than only instantaneous counter updates.",
+      "Weather shall show animation, tweening, particles, or staged sprite changes rather than only instantaneous counter updates.",
+      "Animal events shall show animation, tweening, particles, or staged sprite changes rather than only instantaneous counter updates."
+    ]
+  },
+  {
+    "requirement": "- **AC-16 [M5]** A continuous session can progress from title screen to new or loaded outpost, run the economy, cross a season boundary, and continue accepting production, sale, and investment actions without an application restart.",
+    "atomic": [
+      "A continuous session shall progress from the title screen to a new or loaded outpost without an application restart.",
+      "A continuous session shall run the economy without an application restart.",
+      "A continuous session shall cross a season boundary without an application restart.",
+      "After crossing a season boundary, a continuous session shall continue accepting production actions without an application restart.",
+      "After crossing a season boundary, a continuous session shall continue accepting sale actions without an application restart.",
+      "After crossing a season boundary, a continuous session shall continue accepting investment actions without an application restart."
+    ]
+  }
+]

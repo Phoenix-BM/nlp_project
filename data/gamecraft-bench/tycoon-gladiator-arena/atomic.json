@@ -1,0 +1,858 @@
+[
+  {
+    "requirement": "Gladiator Arena is a complete, playable management tycoon micro-game built in Godot 4. The player owns a gladiatorial arena in a fantasy-Roman setting and manages a season by recruiting gladiators, assigning training, scheduling matchups, betting, watching automatic fights, and balancing spectacle against fighter survival and operating costs.",
+    "atomic": [
+      "The game shall be a complete, playable management tycoon micro-game.",
+      "The game shall be built in Godot 4.",
+      "The player shall own a gladiatorial arena in a fantasy-Roman setting.",
+      "The player shall be able to recruit gladiators during a season.",
+      "The player shall be able to assign gladiator training during a season.",
+      "The player shall be able to schedule matchups during a season.",
+      "The player shall be able to bet during a season.",
+      "The player shall be able to watch automatic fights during a season.",
+      "Season management shall require balancing spectacle, fighter survival, and operating costs."
+    ]
+  },
+  {
+    "requirement": "The game shall present a polished vertical slice rather than a prototype. Management and combat shall share a coherent sand-and-steel visual identity, with authored illustrated or pixel-art assets, themed Roman UI, animation, and visible feedback for player actions.",
+    "atomic": [
+      "The game shall present a polished vertical slice.",
+      "Management and combat shall share a coherent sand-and-steel visual identity.",
+      "Management and combat shall use authored illustrated or pixel-art assets.",
+      "Management and combat shall use themed Roman UI.",
+      "Management and combat shall include animation.",
+      "The game shall provide visible feedback for player actions."
+    ]
+  },
+  {
+    "requirement": "The player's goal is to finish an arena season with strong results by earning gold, increasing arena prestige, winning bouts, and developing notable gladiators. Success requires balancing combat effectiveness, crowd appeal, training investment, operating expenses, betting risk, and the possibility that gladiators will be injured or killed.",
+    "atomic": [
+      "The game shall define season success in terms of earning gold.",
+      "The game shall define season success in terms of increasing arena prestige.",
+      "The game shall define season success in terms of winning bouts.",
+      "The game shall define season success in terms of developing notable gladiators.",
+      "The game shall require balancing combat effectiveness and crowd appeal.",
+      "The game shall require balancing training investment and operating expenses.",
+      "The game shall require balancing betting risk and the possibility of gladiator injury or death."
+    ]
+  },
+  {
+    "requirement": "The game shall open on a styled title screen from which the player can start a new arena season.",
+    "atomic": [
+      "The game shall open on a styled title screen.",
+      "The title screen shall allow the player to start a new arena season."
+    ]
+  },
+  {
+    "requirement": "Starting a new season shall initialize the roster, recruitment market, gold, arena prestige, season wins, calendar, and upcoming opponent progression, then open the main arena compound view.",
+    "atomic": [
+      "Starting a new season shall initialize the roster.",
+      "Starting a new season shall initialize the recruitment market.",
+      "Starting a new season shall initialize gold.",
+      "Starting a new season shall initialize arena prestige.",
+      "Starting a new season shall initialize season wins.",
+      "Starting a new season shall initialize the calendar.",
+      "Starting a new season shall initialize upcoming opponent progression.",
+      "Starting a new season shall open the main arena compound view."
+    ]
+  },
+  {
+    "requirement": "Time shall be represented as days grouped into weeks and shall advance toward scheduled fight nights. Advancing time shall progress active training and reach scheduled bouts.",
+    "atomic": [
+      "Time shall be represented as days.",
+      "Days shall be grouped into weeks.",
+      "Time shall advance toward scheduled fight nights.",
+      "Advancing time shall progress active training.",
+      "Advancing time shall reach scheduled bouts."
+    ]
+  },
+  {
+    "requirement": "The playable loop shall support this complete sequence: title screen, new season, recruitment and training, matchup scheduling, fight night, post-fight results, return to management for the next week, and final season results.",
+    "atomic": [
+      "The playable loop shall support a title screen.",
+      "The playable loop shall support starting a new season.",
+      "The playable loop shall support recruitment.",
+      "The playable loop shall support training.",
+      "The playable loop shall support matchup scheduling.",
+      "The playable loop shall support fight night.",
+      "The playable loop shall support post-fight results.",
+      "The playable loop shall return to management for the next week after post-fight results.",
+      "The playable loop shall support final season results."
+    ]
+  },
+  {
+    "requirement": "Gold, arena prestige, and season wins shall persist across management and fight-result transitions during the active season.",
+    "atomic": [
+      "Gold shall persist across management and fight-result transitions during the active season.",
+      "Arena prestige shall persist across management and fight-result transitions during the active season.",
+      "Season wins shall persist across management and fight-result transitions during the active season."
+    ]
+  },
+  {
+    "requirement": "The season shall have a defined ending. At that point, the game shall show a styled result screen containing final season statistics and champion-gladiator highlights.",
+    "atomic": [
+      "The season shall have a defined ending.",
+      "At the season ending, the game shall show a styled result screen.",
+      "The season result screen shall contain final season statistics.",
+      "The season result screen shall contain champion-gladiator highlights."
+    ]
+  },
+  {
+    "requirement": "The main management view shall depict the training grounds, barracks, arena floor, and management office as visually distinct, recognizable parts of one arena compound.",
+    "atomic": [
+      "The main management view shall depict training grounds as a visually distinct, recognizable part of the arena compound.",
+      "The main management view shall depict barracks as a visually distinct, recognizable part of the arena compound.",
+      "The main management view shall depict an arena floor as a visually distinct, recognizable part of the arena compound.",
+      "The main management view shall depict a management office as a visually distinct, recognizable part of the arena compound."
+    ]
+  },
+  {
+    "requirement": "The player shall be able to reach roster/recruitment, training, scheduling, and arena-management functions from the compound view.",
+    "atomic": [
+      "The player shall be able to reach roster and recruitment functions from the compound view.",
+      "The player shall be able to reach training functions from the compound view.",
+      "The player shall be able to reach scheduling functions from the compound view.",
+      "The player shall be able to reach arena-management functions from the compound view."
+    ]
+  },
+  {
+    "requirement": "Management views and fight-night views shall be visually distinct: management shall emphasize the compound and planning UI, while combat shall emphasize the arena floor, fighters, and crowd.",
+    "atomic": [
+      "Management views and fight-night views shall be visually distinct.",
+      "Management views shall emphasize the compound.",
+      "Management views shall emphasize planning UI.",
+      "Fight-night views shall emphasize the arena floor.",
+      "Fight-night views shall emphasize fighters.",
+      "Fight-night views shall emphasize the crowd."
+    ]
+  },
+  {
+    "requirement": "A non-overlapping management HUD shall keep the current gold and arena prestige permanently visible and shall also present a roster summary and calendar or fight schedule.",
+    "atomic": [
+      "The management HUD shall be non-overlapping.",
+      "The management HUD shall keep current gold permanently visible.",
+      "The management HUD shall keep arena prestige permanently visible.",
+      "The management HUD shall present a roster summary.",
+      "The management HUD shall present a calendar or fight schedule."
+    ]
+  },
+  {
+    "requirement": "The recruitment interface shall offer gladiators from a slave market or free-fighter pool. Each offer shall display its gold cost before purchase.",
+    "atomic": [
+      "The recruitment interface shall offer gladiators from a slave market or free-fighter pool.",
+      "Each recruitment offer shall display its gold cost before purchase."
+    ]
+  },
+  {
+    "requirement": "Every gladiator shall have, at minimum, a name or identifier, strength, speed, defense, weapon preference/fighting style, crowd appeal, health/status, and recruitment cost.",
+    "atomic": [
+      "Every gladiator shall have a name or identifier.",
+      "Every gladiator shall have strength.",
+      "Every gladiator shall have speed.",
+      "Every gladiator shall have defense.",
+      "Every gladiator shall have a weapon preference or fighting style.",
+      "Every gladiator shall have crowd appeal.",
+      "Every gladiator shall have health or status.",
+      "Every gladiator shall have a recruitment cost."
+    ]
+  },
+  {
+    "requirement": "Recruiting shall be allowed only when the player has enough gold. A successful recruitment shall deduct the displayed cost, remove or update the market offer, add the gladiator to the player's roster, and visibly confirm that the gladiator joined.",
+    "atomic": [
+      "Recruiting shall be allowed only when the player has enough gold.",
+      "A successful recruitment shall deduct the displayed cost.",
+      "A successful recruitment shall remove or update the market offer.",
+      "A successful recruitment shall add the gladiator to the player's roster.",
+      "A successful recruitment shall visibly confirm that the gladiator joined."
+    ]
+  },
+  {
+    "requirement": "If the player lacks sufficient gold, recruitment shall not change gold or roster state and shall show an insufficient-funds response.",
+    "atomic": [
+      "If the player lacks sufficient gold, recruitment shall not change gold.",
+      "If the player lacks sufficient gold, recruitment shall not change roster state.",
+      "If the player lacks sufficient gold, recruitment shall show an insufficient-funds response."
+    ]
+  },
+  {
+    "requirement": "The roster shall distinguish fighters who are available, training, injured, scheduled, or dead. Dead gladiators shall no longer be selectable for training or future matchups; injured gladiators shall be unavailable until the implemented recovery condition is met.",
+    "atomic": [
+      "The roster shall distinguish available fighters.",
+      "The roster shall distinguish fighters in training.",
+      "The roster shall distinguish injured fighters.",
+      "The roster shall distinguish scheduled fighters.",
+      "The roster shall distinguish dead fighters.",
+      "Dead gladiators shall not be selectable for training.",
+      "Dead gladiators shall not be selectable for future matchups.",
+      "Injured gladiators shall be unavailable until the implemented recovery condition is met."
+    ]
+  },
+  {
+    "requirement": "At least four visually and mechanically distinct weapon styles shall exist:\n  - sword and shield;\n  - trident and net;\n  - dual blades;\n  - heavy mace.",
+    "atomic": [
+      "The game shall include a visually and mechanically distinct sword-and-shield weapon style.",
+      "The game shall include a visually and mechanically distinct trident-and-net weapon style.",
+      "The game shall include a visually and mechanically distinct dual-blade weapon style.",
+      "The game shall include a visually and mechanically distinct heavy-mace weapon style."
+    ]
+  },
+  {
+    "requirement": "Weapon styles shall affect automatic combat behavior or performance and crowd response; they shall not differ only by their text labels. Each style shall use distinct authored warrior artwork, armor/weapon details, and silhouette.",
+    "atomic": [
+      "Weapon styles shall affect automatic combat behavior or performance.",
+      "Weapon styles shall affect crowd response.",
+      "Weapon styles shall not differ only by text labels.",
+      "Each weapon style shall use distinct authored warrior artwork.",
+      "Each weapon style shall use distinct armor and weapon details.",
+      "Each weapon style shall use a distinct silhouette."
+    ]
+  },
+  {
+    "requirement": "Gladiators may differ in personality or audience role. In particular, the roster shall permit high-appeal crowd favorites and lower-appeal efficient combatants so that combat strength and spectacle are not always the same choice.",
+    "atomic": [
+      "Gladiators may differ in personality or audience role.",
+      "The roster shall permit high-appeal crowd favorites.",
+      "The roster shall permit lower-appeal efficient combatants.",
+      "Combat strength and spectacle shall not always be the same choice."
+    ]
+  },
+  {
+    "requirement": "Between fights, the player shall be able to assign an eligible roster gladiator one of at least three regimens: strength drills, sparring, or showmanship practice.",
+    "atomic": [
+      "Between fights, the player shall be able to assign an eligible roster gladiator strength drills.",
+      "Between fights, the player shall be able to assign an eligible roster gladiator sparring.",
+      "Between fights, the player shall be able to assign an eligible roster gladiator showmanship practice."
+    ]
+  },
+  {
+    "requirement": "The regimens shall have different stat priorities: strength drills shall improve strength, sparring shall improve combat-oriented capability through a different stat effect, and showmanship shall improve crowd appeal. The three choices shall not produce identical changes.",
+    "atomic": [
+      "Strength drills shall improve strength.",
+      "Sparring shall improve combat-oriented capability through a stat effect different from strength drills.",
+      "Showmanship practice shall improve crowd appeal.",
+      "The three training choices shall not produce identical changes."
+    ]
+  },
+  {
+    "requirement": "Assigning or completing training shall cost gold, representing trainer fees and related upkeep. Training shall never provide its stat benefit for free.",
+    "atomic": [
+      "Assigning or completing training shall cost gold.",
+      "Training shall never provide its stat benefit for free."
+    ]
+  },
+  {
+    "requirement": "Training benefits shall be applied over advancing in-game days rather than instantaneously at no time cost.",
+    "atomic": [
+      "Training benefits shall be applied over advancing in-game days.",
+      "Training benefits shall not be applied instantaneously at no time cost."
+    ]
+  },
+  {
+    "requirement": "The interface shall show the selected regimen, its cost, duration/progress, and affected statistic before confirmation.",
+    "atomic": [
+      "Before confirmation, the interface shall show the selected regimen.",
+      "Before confirmation, the interface shall show the regimen cost.",
+      "Before confirmation, the interface shall show the regimen duration or progress.",
+      "Before confirmation, the interface shall show the affected statistic."
+    ]
+  },
+  {
+    "requirement": "On training progress or completion, the game shall visibly show movement in the training area and clearly report the resulting stat changes.",
+    "atomic": [
+      "On training progress or completion, the game shall visibly show movement in the training area.",
+      "On training progress or completion, the game shall clearly report the resulting stat changes."
+    ]
+  },
+  {
+    "requirement": "The player shall be prevented from starting a regimen when the fighter is ineligible or the player cannot pay its cost, with the reason shown and no unintended state change.",
+    "atomic": [
+      "The player shall be prevented from starting a regimen when the fighter is ineligible.",
+      "The player shall be prevented from starting a regimen when the player cannot pay its cost.",
+      "When regimen start is prevented, the reason shall be shown.",
+      "When regimen start is prevented, no unintended state change shall occur."
+    ]
+  },
+  {
+    "requirement": "A calendar shall display available or upcoming fight nights and any scheduled matchup.",
+    "atomic": [
+      "A calendar shall display available or upcoming fight nights.",
+      "A calendar shall display any scheduled matchup."
+    ]
+  },
+  {
+    "requirement": "Before a fight night, the player shall select an eligible owned gladiator and an available opponent, then confirm the matchup for a calendar slot.",
+    "atomic": [
+      "Before a fight night, the player shall be able to select an eligible owned gladiator.",
+      "Before a fight night, the player shall be able to select an available opponent.",
+      "Before a fight night, the player shall be able to confirm the matchup for a calendar slot."
+    ]
+  },
+  {
+    "requirement": "The same gladiator shall not be placed in conflicting matchups, and dead or otherwise unavailable gladiators shall not be selectable.",
+    "atomic": [
+      "The same gladiator shall not be placed in conflicting matchups.",
+      "Dead gladiators shall not be selectable for matchups.",
+      "Otherwise unavailable gladiators shall not be selectable for matchups."
+    ]
+  },
+  {
+    "requirement": "Opponents shall include both visiting challengers and rival-arena fighters.",
+    "atomic": [
+      "Opponents shall include visiting challengers.",
+      "Opponents shall include rival-arena fighters."
+    ]
+  },
+  {
+    "requirement": "Opponents shall vary in strength, speed, defense, weapon style, crowd appeal or fighting approach, and overall difficulty. They shall use visually distinct authored variants rather than identical presentation with text-only differences.",
+    "atomic": [
+      "Opponents shall vary in strength.",
+      "Opponents shall vary in speed.",
+      "Opponents shall vary in defense.",
+      "Opponents shall vary in weapon style.",
+      "Opponents shall vary in crowd appeal or fighting approach.",
+      "Opponents shall vary in overall difficulty.",
+      "Opponents shall use visually distinct authored variants.",
+      "Opponent variants shall not use identical presentation with text-only differences."
+    ]
+  },
+  {
+    "requirement": "Opponent difficulty shall escalate later in the season while retaining variation in style; later opponents shall, overall, pose a greater combat challenge than early opponents.",
+    "atomic": [
+      "Opponent difficulty shall escalate later in the season.",
+      "Opponents shall retain variation in style later in the season.",
+      "Later opponents shall overall pose a greater combat challenge than early opponents."
+    ]
+  },
+  {
+    "requirement": "Before combat begins, the player shall be able to wager an affordable amount of gold on a fight outcome, including backing the player's selected fighter.",
+    "atomic": [
+      "Before combat begins, the player shall be able to wager an affordable amount of gold on a fight outcome.",
+      "Before combat begins, the player shall be able to back the player's selected fighter with a wager."
+    ]
+  },
+  {
+    "requirement": "The betting interface shall show the wager, selected outcome, and potential return before confirmation.",
+    "atomic": [
+      "Before confirmation, the betting interface shall show the wager.",
+      "Before confirmation, the betting interface shall show the selected outcome.",
+      "Before confirmation, the betting interface shall show the potential return."
+    ]
+  },
+  {
+    "requirement": "Confirming a wager shall reserve or deduct the wager from available gold. A correct prediction shall pay a return greater than the stake; an incorrect prediction shall lose the stake.",
+    "atomic": [
+      "Confirming a wager shall reserve or deduct the wager from available gold.",
+      "A correct prediction shall pay a return greater than the stake.",
+      "An incorrect prediction shall lose the stake."
+    ]
+  },
+  {
+    "requirement": "A wager greater than available gold or otherwise invalid shall be rejected without changing game state.",
+    "atomic": [
+      "A wager greater than available gold shall be rejected.",
+      "An otherwise invalid wager shall be rejected.",
+      "Rejecting an invalid wager shall not change game state."
+    ]
+  },
+  {
+    "requirement": "Fight outcomes shall not be predetermined solely by the player's selection or higher displayed rating. Stats and styles shall influence the result, but controlled randomness shall permit credible upsets, making betting a genuine risk/reward choice.",
+    "atomic": [
+      "Fight outcomes shall not be predetermined solely by the player's selection.",
+      "Fight outcomes shall not be predetermined solely by a higher displayed rating.",
+      "Fighter stats shall influence fight results.",
+      "Weapon styles shall influence fight results.",
+      "Controlled randomness shall permit credible upsets.",
+      "Betting shall be a genuine risk/reward choice."
+    ]
+  },
+  {
+    "requirement": "When the scheduled date is reached, the game shall transition to a dedicated fight-night scene showing the textured arena floor, both gladiators, surrounding colosseum architecture, visible spectators, and fight HUD.",
+    "atomic": [
+      "When the scheduled date is reached, the game shall transition to a dedicated fight-night scene.",
+      "The fight-night scene shall show a textured arena floor.",
+      "The fight-night scene shall show both gladiators.",
+      "The fight-night scene shall show surrounding colosseum architecture.",
+      "The fight-night scene shall show visible spectators.",
+      "The fight-night scene shall show a fight HUD."
+    ]
+  },
+  {
+    "requirement": "Once a fight begins, both gladiators shall battle automatically. The player may watch but shall have no direct control over attacks, defense, movement, or the outcome.",
+    "atomic": [
+      "Once a fight begins, both gladiators shall battle automatically.",
+      "The player shall be able to watch a fight.",
+      "The player shall have no direct control over attacks during a fight.",
+      "The player shall have no direct control over defense during a fight.",
+      "The player shall have no direct control over movement during a fight.",
+      "The player shall have no direct control over the fight outcome."
+    ]
+  },
+  {
+    "requirement": "Combat resolution shall use fighter stats and weapon style, together with bounded randomness, to determine attack timing/effectiveness, damage, and the winner.",
+    "atomic": [
+      "Combat resolution shall use fighter stats.",
+      "Combat resolution shall use weapon style.",
+      "Combat resolution shall use bounded randomness.",
+      "Combat resolution shall determine attack timing or effectiveness.",
+      "Combat resolution shall determine damage.",
+      "Combat resolution shall determine the winner."
+    ]
+  },
+  {
+    "requirement": "The fight HUD shall show each gladiator's identity and current health and shall show a visible crowd-excitement meter throughout the fight.",
+    "atomic": [
+      "The fight HUD shall show each gladiator's identity.",
+      "The fight HUD shall show each gladiator's current health.",
+      "The fight HUD shall show a visible crowd-excitement meter throughout the fight."
+    ]
+  },
+  {
+    "requirement": "Dramatic events—including near-death states, comebacks, strong exchanges, and finishing moves—shall visibly increase or otherwise affect crowd excitement and trigger crowd reactions.",
+    "atomic": [
+      "Near-death states shall visibly increase or otherwise affect crowd excitement.",
+      "Comebacks shall visibly increase or otherwise affect crowd excitement.",
+      "Strong exchanges shall visibly increase or otherwise affect crowd excitement.",
+      "Finishing moves shall visibly increase or otherwise affect crowd excitement.",
+      "Dramatic events shall trigger crowd reactions."
+    ]
+  },
+  {
+    "requirement": "Combat shall include visible hit feedback, attack animation, health loss, fighter reactions, and blood or spark effects. The fight shall end when its resolution condition is met and shall not leave the game in an unresolved state.",
+    "atomic": [
+      "Combat shall include visible hit feedback.",
+      "Combat shall include attack animation.",
+      "Combat shall include visible health loss.",
+      "Combat shall include fighter reactions.",
+      "Combat shall include blood or spark effects.",
+      "The fight shall end when its resolution condition is met.",
+      "The fight shall not leave the game in an unresolved state."
+    ]
+  },
+  {
+    "requirement": "The winner shall earn prize gold for the player's arena when applicable, and a player-owned winner shall increment season wins.",
+    "atomic": [
+      "The winner shall earn prize gold for the player's arena when applicable.",
+      "A player-owned winner shall increment season wins."
+    ]
+  },
+  {
+    "requirement": "A losing player-owned gladiator shall face a resolved consequence: survival without injury, injury requiring medical treatment/recovery, or death. The outcome shall not be purely cosmetic.",
+    "atomic": [
+      "A losing player-owned gladiator shall have a resolved consequence.",
+      "A losing player-owned gladiator may survive without injury.",
+      "A losing player-owned gladiator may be injured and require medical treatment or recovery.",
+      "A losing player-owned gladiator may die.",
+      "The losing player-owned gladiator's outcome shall not be purely cosmetic."
+    ]
+  },
+  {
+    "requirement": "Injury shall generate a visible status and medical bill; paying or applying that bill shall reduce gold as part of post-fight accounting. Death shall visibly identify the deceased fighter and permanently remove that fighter from future availability.",
+    "atomic": [
+      "Injury shall generate a visible status.",
+      "Injury shall generate a medical bill.",
+      "Paying or applying an injury medical bill shall reduce gold as part of post-fight accounting.",
+      "Death shall visibly identify the deceased fighter.",
+      "Death shall permanently remove the deceased fighter from future availability."
+    ]
+  },
+  {
+    "requirement": "The post-fight results view shall show the winner, prize and betting result, crowd response/excitement, injuries or death, gold changes, prestige changes, and updated season wins before allowing the player to proceed.",
+    "atomic": [
+      "Before allowing the player to proceed, the post-fight results view shall show the winner.",
+      "Before allowing the player to proceed, the post-fight results view shall show the prize and betting result.",
+      "Before allowing the player to proceed, the post-fight results view shall show crowd response or excitement.",
+      "Before allowing the player to proceed, the post-fight results view shall show injuries or death.",
+      "Before allowing the player to proceed, the post-fight results view shall show gold changes.",
+      "Before allowing the player to proceed, the post-fight results view shall show prestige changes.",
+      "Before allowing the player to proceed, the post-fight results view shall show updated season wins."
+    ]
+  },
+  {
+    "requirement": "Gold shall be the spendable currency and its current value shall remain visible throughout management play.",
+    "atomic": [
+      "Gold shall be the spendable currency.",
+      "The current gold value shall remain visible throughout management play."
+    ]
+  },
+  {
+    "requirement": "Revenue shall include ticket sales based on crowd size, sponsor income based on arena prestige, fight prize gold, and successful betting returns.",
+    "atomic": [
+      "Revenue shall include ticket sales based on crowd size.",
+      "Revenue shall include sponsor income based on arena prestige.",
+      "Revenue shall include fight prize gold.",
+      "Revenue shall include successful betting returns."
+    ]
+  },
+  {
+    "requirement": "Expenses shall include recruitment, training, gladiator upkeep, arena maintenance, and medical bills for injured fighters.",
+    "atomic": [
+      "Expenses shall include recruitment.",
+      "Expenses shall include training.",
+      "Expenses shall include gladiator upkeep.",
+      "Expenses shall include arena maintenance.",
+      "Expenses shall include medical bills for injured fighters."
+    ]
+  },
+  {
+    "requirement": "At each accounting event, the game shall visibly itemize or summarize income, expenses, and the resulting gold balance so changes are traceable.",
+    "atomic": [
+      "At each accounting event, the game shall visibly itemize or summarize income.",
+      "At each accounting event, the game shall visibly itemize or summarize expenses.",
+      "At each accounting event, the game shall visibly itemize or summarize the resulting gold balance.",
+      "Accounting changes shall be traceable."
+    ]
+  },
+  {
+    "requirement": "The game shall not permit a purchase, training assignment, or wager whose required upfront cost exceeds available gold.",
+    "atomic": [
+      "The game shall not permit a purchase whose required upfront cost exceeds available gold.",
+      "The game shall not permit a training assignment whose required upfront cost exceeds available gold.",
+      "The game shall not permit a wager whose required upfront cost exceeds available gold."
+    ]
+  },
+  {
+    "requirement": "Arena prestige shall be a tracked value that can grow through exciting fights and famous/high-appeal gladiators.",
+    "atomic": [
+      "Arena prestige shall be a tracked value.",
+      "Arena prestige shall be able to grow through exciting fights.",
+      "Arena prestige shall be able to grow through famous or high-appeal gladiators."
+    ]
+  },
+  {
+    "requirement": "Higher prestige shall produce an observable economic benefit by attracting larger crowds and/or richer sponsor deals; prestige therefore shall affect ticket or sponsor revenue rather than acting only as a score display.",
+    "atomic": [
+      "Higher prestige shall produce an observable economic benefit.",
+      "Higher prestige shall attract larger crowds and/or richer sponsor deals.",
+      "Prestige shall affect ticket or sponsor revenue.",
+      "Prestige shall not act only as a score display."
+    ]
+  },
+  {
+    "requirement": "Crowd size and ticket revenue shall reflect relevant spectacle factors such as prestige, gladiator appeal, and fight excitement.",
+    "atomic": [
+      "Crowd size shall reflect relevant spectacle factors including prestige, gladiator appeal, and fight excitement.",
+      "Ticket revenue shall reflect relevant spectacle factors including prestige, gladiator appeal, and fight excitement."
+    ]
+  },
+  {
+    "requirement": "Arena upgrades shall be purchasable with gold and shall improve an arena-related capacity or economic effect, supporting the goal of attracting larger crowds or richer sponsors. Upgrade state and benefit shall persist for the remainder of the season.",
+    "atomic": [
+      "Arena upgrades shall be purchasable with gold.",
+      "Arena upgrades shall improve an arena-related capacity or economic effect.",
+      "Arena upgrades shall support attracting larger crowds or richer sponsors.",
+      "Upgrade state shall persist for the remainder of the season.",
+      "Upgrade benefit shall persist for the remainder of the season."
+    ]
+  },
+  {
+    "requirement": "Regular progression shall account for gladiator upkeep and arena maintenance, preventing income from being disconnected from operating costs.",
+    "atomic": [
+      "Regular progression shall account for gladiator upkeep.",
+      "Regular progression shall account for arena maintenance.",
+      "Income shall not be disconnected from operating costs."
+    ]
+  },
+  {
+    "requirement": "All screens shall use a consistent Roman-fantasy sand-and-steel art direction. Primary gameplay presentation shall use authored illustrated or pixel-art assets rather than plain programmatic shapes, flat untextured areas, or default Godot controls.",
+    "atomic": [
+      "All screens shall use a consistent Roman-fantasy sand-and-steel art direction.",
+      "Primary gameplay presentation shall use authored illustrated or pixel-art assets.",
+      "Primary gameplay presentation shall not use plain programmatic shapes.",
+      "Primary gameplay presentation shall not use flat untextured areas.",
+      "Primary gameplay presentation shall not use default Godot controls."
+    ]
+  },
+  {
+    "requirement": "The arena floor shall use textured sand with visible blood stains and weapon marks. Illustrated colosseum architecture and crowd seating shall surround it.",
+    "atomic": [
+      "The arena floor shall use textured sand.",
+      "The arena floor shall have visible blood stains.",
+      "The arena floor shall have visible weapon marks.",
+      "Illustrated colosseum architecture shall surround the arena floor.",
+      "Crowd seating shall surround the arena floor."
+    ]
+  },
+  {
+    "requirement": "Themed UI shall use Roman chrome: scroll/tablet-styled gladiator cards, coin motifs for gold, and stone-and-iron menu and panel backgrounds.",
+    "atomic": [
+      "Themed UI shall use scroll or tablet-styled gladiator cards.",
+      "Themed UI shall use coin motifs for gold.",
+      "Themed UI shall use stone-and-iron menu backgrounds.",
+      "Themed UI shall use stone-and-iron panel backgrounds."
+    ]
+  },
+  {
+    "requirement": "Recruitment, training, scheduling, betting, combat, and results controls shall remain readable and non-overlapping at the game's supported window size. Enabled, disabled, selected, and unaffordable states shall be visually distinguishable.",
+    "atomic": [
+      "Recruitment controls shall remain readable and non-overlapping at the game's supported window size.",
+      "Training controls shall remain readable and non-overlapping at the game's supported window size.",
+      "Scheduling controls shall remain readable and non-overlapping at the game's supported window size.",
+      "Betting controls shall remain readable and non-overlapping at the game's supported window size.",
+      "Combat controls shall remain readable and non-overlapping at the game's supported window size.",
+      "Results controls shall remain readable and non-overlapping at the game's supported window size.",
+      "Enabled states shall be visually distinguishable.",
+      "Disabled states shall be visually distinguishable.",
+      "Selected states shall be visually distinguishable.",
+      "Unaffordable states shall be visually distinguishable."
+    ]
+  },
+  {
+    "requirement": "The compound and fight scenes shall include ambient motion, including torch flicker or dust motes. Training shall show movement; fighters shall animate attacks and reactions; spectators shall cheer or react during dramatic moments.",
+    "atomic": [
+      "The compound and fight scenes shall include ambient motion.",
+      "Ambient motion shall include torch flicker or dust motes.",
+      "Training shall show movement.",
+      "Fighters shall animate attacks.",
+      "Fighters shall animate reactions.",
+      "Spectators shall cheer or react during dramatic moments."
+    ]
+  },
+  {
+    "requirement": "Audio shall reinforce the arena setting with crowd ambience/reactions and combat impact feedback for weapon clashes and hits.",
+    "atomic": [
+      "Audio shall reinforce the arena setting with crowd ambience or reactions.",
+      "Audio shall provide combat impact feedback for weapon clashes.",
+      "Audio shall provide combat impact feedback for hits."
+    ]
+  },
+  {
+    "requirement": "Every confirmed player action shall produce immediate visible feedback. Actions that cannot be completed shall explain why and shall not silently consume resources or alter state.",
+    "atomic": [
+      "Every confirmed player action shall produce immediate visible feedback.",
+      "Actions that cannot be completed shall explain why.",
+      "Actions that cannot be completed shall not silently consume resources.",
+      "Actions that cannot be completed shall not silently alter state."
+    ]
+  },
+  {
+    "requirement": "The Godot 4 project shall launch successfully from `/workspace/game/` using the required headless build command and shall produce no fatal startup errors.",
+    "atomic": [
+      "The Godot 4 project shall launch successfully from `/workspace/game/` using the required headless build command.",
+      "The Godot 4 project shall produce no fatal startup errors."
+    ]
+  },
+  {
+    "requirement": "Scene transitions shall preserve all active-season state needed by the next scene, including roster statuses and stats, finances, prestige, wins, schedule, training, bets, and upgrades.",
+    "atomic": [
+      "Scene transitions shall preserve roster statuses needed by the next scene during the active season.",
+      "Scene transitions shall preserve roster stats needed by the next scene during the active season.",
+      "Scene transitions shall preserve finances needed by the next scene during the active season.",
+      "Scene transitions shall preserve prestige needed by the next scene during the active season.",
+      "Scene transitions shall preserve wins needed by the next scene during the active season.",
+      "Scene transitions shall preserve the schedule needed by the next scene during the active season.",
+      "Scene transitions shall preserve training needed by the next scene during the active season.",
+      "Scene transitions shall preserve bets needed by the next scene during the active season.",
+      "Scene transitions shall preserve upgrades needed by the next scene during the active season."
+    ]
+  },
+  {
+    "requirement": "Repeated confirmation input shall not charge a cost, recruit a fighter, place a wager, schedule a matchup, or award a result more than once.",
+    "atomic": [
+      "Repeated confirmation input shall not charge a cost more than once.",
+      "Repeated confirmation input shall not recruit a fighter more than once.",
+      "Repeated confirmation input shall not place a wager more than once.",
+      "Repeated confirmation input shall not schedule a matchup more than once.",
+      "Repeated confirmation input shall not award a result more than once."
+    ]
+  },
+  {
+    "requirement": "If no eligible fighter, opponent, or affordable action is available, the interface shall remain operable and communicate the blocking condition rather than entering an invalid or unwinnable UI state.",
+    "atomic": [
+      "If no eligible fighter is available, the interface shall remain operable.",
+      "If no opponent is available, the interface shall remain operable.",
+      "If no affordable action is available, the interface shall remain operable.",
+      "When no eligible fighter, opponent, or affordable action is available, the interface shall communicate the blocking condition.",
+      "When no eligible fighter, opponent, or affordable action is available, the interface shall not enter an invalid or unwinnable UI state."
+    ]
+  },
+  {
+    "requirement": "**AC-01 — Build gate:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal errors. (BUILD)",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "**AC-02 — Recruitment:** From a new season, the player can inspect a market candidate with strength, speed, defense, weapon preference, crowd appeal, and price; purchasing deducts gold and adds that candidate to the roster. An unaffordable purchase is rejected. The interaction uses authored themed visuals. (M1, V3, A2, A4)",
+    "atomic": [
+      "From a new season, the player shall be able to inspect a market candidate's strength.",
+      "From a new season, the player shall be able to inspect a market candidate's speed.",
+      "From a new season, the player shall be able to inspect a market candidate's defense.",
+      "From a new season, the player shall be able to inspect a market candidate's weapon preference.",
+      "From a new season, the player shall be able to inspect a market candidate's crowd appeal.",
+      "From a new season, the player shall be able to inspect a market candidate's price.",
+      "Purchasing a market candidate shall deduct gold.",
+      "Purchasing a market candidate shall add that candidate to the roster.",
+      "An unaffordable purchase shall be rejected.",
+      "The recruitment interaction shall use authored themed visuals."
+    ]
+  },
+  {
+    "requirement": "**AC-03 — Training:** The player can assign strength drills, sparring, and showmanship to eligible gladiators. Each costs gold and time, produces a different stat effect, and visibly reports progress and stat changes. (M2, D2, V3, A5)",
+    "atomic": [
+      "The player shall be able to assign strength drills to eligible gladiators.",
+      "The player shall be able to assign sparring to eligible gladiators.",
+      "The player shall be able to assign showmanship to eligible gladiators.",
+      "Each training regimen shall cost gold.",
+      "Each training regimen shall cost time.",
+      "Each training regimen shall produce a stat effect different from the others.",
+      "Training shall visibly report progress.",
+      "Training shall visibly report stat changes."
+    ]
+  },
+  {
+    "requirement": "**AC-04 — Scheduling and combat:** The player can schedule an eligible roster gladiator against an available opponent. On the scheduled fight night, combat resolves automatically from stats, style, and randomness; health, hits, crowd excitement, and reactions are visible. (M3, V1, V2, V3)",
+    "atomic": [
+      "The player shall be able to schedule an eligible roster gladiator against an available opponent.",
+      "On the scheduled fight night, combat shall resolve automatically.",
+      "Combat resolution shall use stats.",
+      "Combat resolution shall use style.",
+      "Combat resolution shall use randomness.",
+      "Fight health shall be visible.",
+      "Fight hits shall be visible.",
+      "Fight crowd excitement shall be visible.",
+      "Fight reactions shall be visible."
+    ]
+  },
+  {
+    "requirement": "**AC-05 — Fight consequences:** A completed fight declares a winner, awards applicable prize gold, resolves the bet, and can injure or kill the losing owned gladiator. Injury produces a medical cost and unavailable status; death permanently prevents later selection. (M3, M4, D5, V3)",
+    "atomic": [
+      "A completed fight shall declare a winner.",
+      "A completed fight shall award applicable prize gold.",
+      "A completed fight shall resolve the bet.",
+      "A completed fight can injure the losing owned gladiator.",
+      "A completed fight can kill the losing owned gladiator.",
+      "Injury shall produce a medical cost.",
+      "Injury shall produce an unavailable status.",
+      "Death shall permanently prevent later selection."
+    ]
+  },
+  {
+    "requirement": "**AC-06 — Economy:** Gold is always visible in management play. At least one completed management/fight cycle demonstrates revenue from tickets and sponsors and expenses from recruitment, training, upkeep, maintenance, or medical treatment, with changes presented to the player. (M4, V1)",
+    "atomic": [
+      "Gold shall always be visible in management play.",
+      "At least one completed management/fight cycle shall demonstrate revenue from tickets.",
+      "At least one completed management/fight cycle shall demonstrate revenue from sponsors.",
+      "At least one completed management/fight cycle shall demonstrate expenses from recruitment, training, upkeep, maintenance, or medical treatment.",
+      "The completed management/fight cycle shall present changes to the player."
+    ]
+  },
+  {
+    "requirement": "**AC-07 — Full season loop:** A playthrough can move from title to a new season, through recruit/train/schedule and fight results, into a subsequent week, and eventually to a season-end screen showing statistics and champion highlights. Prestige and season wins update and persist. (M5)",
+    "atomic": [
+      "A playthrough shall be able to move from the title screen to a new season.",
+      "A playthrough shall support recruitment, training, and scheduling before fight results.",
+      "A playthrough shall be able to move into a subsequent week after fight results.",
+      "A playthrough shall eventually reach a season-end screen.",
+      "The season-end screen shall show statistics.",
+      "The season-end screen shall show champion highlights.",
+      "Prestige shall update and persist.",
+      "Season wins shall update and persist."
+    ]
+  },
+  {
+    "requirement": "**AC-08 — Weapon-style depth:** The game contains sword-and-shield, trident-and-net, dual-blade, and heavy-mace gladiators. Their authored sprites have different silhouettes and equipment, and their combat behavior/performance or crowd response differs in play. (D1, A2)",
+    "atomic": [
+      "The game shall contain sword-and-shield gladiators.",
+      "The game shall contain trident-and-net gladiators.",
+      "The game shall contain dual-blade gladiators.",
+      "The game shall contain heavy-mace gladiators.",
+      "The authored sprites for weapon styles shall have different silhouettes.",
+      "The authored sprites for weapon styles shall have different equipment.",
+      "Weapon styles' combat behavior or performance shall differ in play.",
+      "Weapon styles' crowd response shall differ in play."
+    ]
+  },
+  {
+    "requirement": "**AC-09 — Opponent depth:** Visiting challengers and rival-arena fighters have differing stats and approaches, use visually distinct authored variants, and later-season opposition is demonstrably stronger overall than early-season opposition. (D3)",
+    "atomic": [
+      "Visiting challengers and rival-arena fighters shall have differing stats.",
+      "Visiting challengers and rival-arena fighters shall have differing approaches.",
+      "Visiting challengers and rival-arena fighters shall use visually distinct authored variants.",
+      "Later-season opposition shall be demonstrably stronger overall than early-season opposition."
+    ]
+  },
+  {
+    "requirement": "**AC-10 — Prestige:** Exciting fights and high-appeal/famous gladiators can raise prestige; a higher prestige value produces a larger crowd, richer sponsor income, or otherwise visibly increased revenue. (D4, M4)",
+    "atomic": [
+      "Exciting fights can raise prestige.",
+      "High-appeal or famous gladiators can raise prestige.",
+      "A higher prestige value shall produce a larger crowd, richer sponsor income, or otherwise visibly increased revenue."
+    ]
+  },
+  {
+    "requirement": "**AC-11 — Betting risk:** The player can place an affordable pre-fight wager, see its potential return, win extra gold on a correct result, and lose the stake on an incorrect result. Repeated fights permit stat-driven but non-guaranteed outcomes, including upsets. (D5)",
+    "atomic": [
+      "The player shall be able to place an affordable pre-fight wager.",
+      "The player shall be able to see a pre-fight wager's potential return.",
+      "A correct bet result shall win extra gold.",
+      "An incorrect bet result shall lose the stake.",
+      "Repeated fights shall permit stat-driven but non-guaranteed outcomes.",
+      "Repeated fights shall permit upsets."
+    ]
+  },
+  {
+    "requirement": "**AC-12 — Information layout:** The management HUD has clear, non-overlapping regions for gold, prestige, roster summary, and calendar/schedule. The fight HUD clearly shows both fighters' health and crowd excitement. (V1, A4)",
+    "atomic": [
+      "The management HUD shall have a clear, non-overlapping region for gold.",
+      "The management HUD shall have a clear, non-overlapping region for prestige.",
+      "The management HUD shall have a clear, non-overlapping region for roster summary.",
+      "The management HUD shall have a clear, non-overlapping region for calendar or schedule.",
+      "The fight HUD shall clearly show both fighters' health.",
+      "The fight HUD shall clearly show crowd excitement."
+    ]
+  },
+  {
+    "requirement": "**AC-13 — Distinct environments:** The compound visibly separates training grounds, barracks, arena floor, and management office. Combat occurs in a separate visual presentation containing both gladiators and a visible crowd. (V2)",
+    "atomic": [
+      "The compound shall visibly separate training grounds.",
+      "The compound shall visibly separate barracks.",
+      "The compound shall visibly separate the arena floor.",
+      "The compound shall visibly separate the management office.",
+      "Combat shall occur in a separate visual presentation.",
+      "The combat presentation shall contain both gladiators.",
+      "The combat presentation shall contain a visible crowd."
+    ]
+  },
+  {
+    "requirement": "**AC-14 — Authored arena art:** The playable arena uses textured sand, blood stains, weapon marks, illustrated colosseum architecture, and crowd seating; it is not a flat colored field. (A1, A3)",
+    "atomic": [
+      "The playable arena shall use textured sand.",
+      "The playable arena shall use blood stains.",
+      "The playable arena shall use weapon marks.",
+      "The playable arena shall use illustrated colosseum architecture.",
+      "The playable arena shall use crowd seating.",
+      "The playable arena shall not be a flat colored field."
+    ]
+  },
+  {
+    "requirement": "**AC-15 — Themed UI:** Menus and HUD use coherent stone, iron, scroll/tablet, and coin artwork and styled controls, with no reliance on unstyled default Godot widgets as the primary presentation. (A1, A4)",
+    "atomic": [
+      "Menus and HUD shall use coherent stone artwork.",
+      "Menus and HUD shall use coherent iron artwork.",
+      "Menus and HUD shall use coherent scroll or tablet artwork.",
+      "Menus and HUD shall use coherent coin artwork.",
+      "Menus and HUD shall use styled controls.",
+      "Menus and HUD shall not rely on unstyled default Godot widgets as the primary presentation."
+    ]
+  },
+  {
+    "requirement": "**AC-16 — Animation and atmosphere:** A fight visibly includes attack and reaction animation, crowd reactions, blood or sparks, and ambient torch flicker or dust; training includes visible movement. (A5)",
+    "atomic": [
+      "A fight shall visibly include attack animation.",
+      "A fight shall visibly include reaction animation.",
+      "A fight shall visibly include crowd reactions.",
+      "A fight shall visibly include blood or sparks.",
+      "A fight shall visibly include ambient torch flicker or dust.",
+      "Training shall include visible movement."
+    ]
+  },
+  {
+    "requirement": "**AC-17 — State safety:** Invalid or repeated inputs cannot create duplicate transactions or selections, and season state remains consistent across management, combat, results, and next-week transitions.",
+    "atomic": [
+      "Invalid or repeated inputs shall not create duplicate transactions.",
+      "Invalid or repeated inputs shall not create duplicate selections.",
+      "Season state shall remain consistent across management, combat, results, and next-week transitions."
+    ]
+  }
+]

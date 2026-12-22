@@ -1,0 +1,206 @@
+[
+  {
+    "requirement": "Keepsake is a complete, shippable micro visual novel for Godot 4. The player sorts the belongings of a deceased stranger and reconstructs that person's life from memories attached to keepsakes. The experience must be quiet, tender, and melancholy, and must allow the player to form more than one defensible understanding of the deceased person's ambiguous choices and buried secret.",
+    "atomic": ["Keepsake shall be a complete, shippable micro visual novel for Godot 4.", "The player shall sort the belongings of a deceased stranger.", "The player shall reconstruct the deceased person's life from memories attached to keepsakes.", "The experience shall have a quiet tone.", "The experience shall have a tender tone.", "The experience shall have a melancholy tone.", "The game shall allow more than one defensible understanding of the deceased person's ambiguous choices.", "The game shall allow more than one defensible understanding of the deceased person's buried secret."]
+  },
+  {
+    "requirement": "The core loop is: select a keepsake, examine it, reveal a paced memory, record the resulting fragment, connect that fragment with earlier discoveries, make an interpretation, and reach a closing understanding. Keepsakes may be examined in a player-chosen order; the game must not behave like a fixed slideshow.",
+    "atomic": ["The player shall be able to select a keepsake.", "The player shall be able to examine a selected keepsake.", "Examining a keepsake shall reveal a player-paced memory.", "The game shall record a fragment resulting from an examined keepsake.", "The game shall connect a resulting fragment with earlier discoveries when applicable.", "The player shall be able to make an interpretation.", "The player shall be able to reach a closing understanding.", "The player shall be able to examine keepsakes in a player-chosen order.", "The game shall not enforce a fixed slideshow order for keepsake examination."]
+  },
+  {
+    "requirement": "The game is designed for a 1280×720 viewport and must provide a continuous in-game flow from title through an ending and into replay without requiring the executable to be restarted.",
+    "atomic": ["The game shall be designed for a 1280×720 viewport.", "The game shall provide an in-game flow from the title to an ending.", "The game shall provide an in-game flow from an ending into replay.", "Replay shall not require restarting the executable."]
+  },
+  {
+    "requirement": "The game must make the player feel that they are piecing together a life from the physical things it left behind. Its authored narrative must reveal multiple episodes or relationships from the deceased person's life, build toward a consequential secret, and let the player's discoveries and interpretations determine how that life is ultimately remembered.",
+    "atomic": ["The game shall convey that the player is piecing together a life from physical belongings left behind.", "The authored narrative shall reveal multiple episodes or relationships from the deceased person's life.", "The authored narrative shall build toward a consequential secret.", "The player's discoveries shall determine how the deceased person's life is ultimately remembered.", "The player's interpretations shall determine how the deceased person's life is ultimately remembered."]
+  },
+  {
+    "requirement": "**FR-1.1 — Title:** On launch, show a styled title screen identifying the game as **Keepsake** and offering an obvious control to begin. The title must use the same memorial visual language as the rest of the game. [Source: Authored Opening; Rubric: M5, V3, A1, A3]",
+    "atomic": ["On launch, the game shall show a styled title screen.", "The title screen shall identify the game as Keepsake.", "The title screen shall offer an obvious control to begin.", "The title screen shall use the same memorial visual language as the rest of the game."]
+  },
+  {
+    "requirement": "**FR-1.2 — Opening:** Beginning the game must present an authored illustrated room scene and player-paced narration establishing that someone has died, the player has been asked to sort their belongings, and a box or room of objects remains. [Source: Authored Opening; Rubric: M1, M5, D5]",
+    "atomic": ["Beginning the game shall present an authored illustrated room scene.", "Beginning the game shall present player-paced narration.", "The opening narration shall establish that someone has died.", "The opening narration shall establish that the player has been asked to sort the deceased person's belongings.", "The opening narration shall establish that a box or room of objects remains."]
+  },
+  {
+    "requirement": "**FR-1.3 — Selection state:** After the opening, show the room or belongings box with several recognizable keepsakes placed within the scene. The player must be able to select any currently available keepsake directly from this visually grounded arrangement. [Source: Examining the Keepsakes; Rubric: M2, D1, V1, A2]",
+    "atomic": ["After the opening, the game shall show a room or belongings box.", "The room or belongings box shall contain several recognizable keepsakes.", "The keepsakes shall be placed within the displayed scene.", "The player shall be able to directly select any currently available keepsake from the displayed arrangement."]
+  },
+  {
+    "requirement": "**FR-1.4 — Examination state:** Selecting a keepsake must transition to a distinct examination view that prominently illustrates the selected object and presents its associated narration or memory. A return control must take the player back to the selection state after the examination sequence. [Source: Examining the Keepsakes; Rubric: M2, V2, V3]",
+    "atomic": ["Selecting a keepsake shall transition to a distinct examination view.", "The examination view shall prominently illustrate the selected object.", "The examination view shall present the selected object's associated narration or memory.", "A return control shall take the player to the selection state after the examination sequence."]
+  },
+  {
+    "requirement": "**FR-1.5 — Interpretation state:** Once the implemented discovery condition for a decision point is met, present a distinct interpretation-choice state. Each offered choice must express a materially different reading of the deceased person's conduct, secret, or responsibility. [Source: Choice of Understanding; Rubric: M4, D4, V3]",
+    "atomic": ["When a decision point's implemented discovery condition is met, the game shall present a distinct interpretation-choice state.", "Each offered interpretation choice shall express a materially different reading from every other offered choice.", "Each interpretation choice shall concern the deceased person's conduct, secret, or responsibility."]
+  },
+  {
+    "requirement": "**FR-1.6 — Ending state:** A completed path must stop on a styled conclusion screen that clearly names the player's closing understanding and provides authored reflective prose explaining that reading of the life. No normal story advancement may continue beyond this screen. [Source: More Than One Way to Remember; Rubric: M5, D3, V3]",
+    "atomic": ["A completed path shall stop on a styled conclusion screen.", "The conclusion screen shall clearly name the player's closing understanding.", "The conclusion screen shall provide authored reflective prose.", "The reflective prose shall explain the player's reading of the life.", "Normal story advancement shall not continue beyond the conclusion screen."]
+  },
+  {
+    "requirement": "**FR-1.7 — Replay:** Every ending must offer an in-game action to begin again or return to the title. Replay must reset run-specific examined-object, fragment, choice, and ending state so a different discovery order and ending can be pursued without relaunching the application. [Source: More Than One Way to Remember; Rubric: M5]",
+    "atomic": ["Every ending shall offer an in-game action to begin again or return to the title.", "Replay shall reset run-specific examined-object state.", "Replay shall reset run-specific fragment state.", "Replay shall reset run-specific choice state.", "Replay shall reset run-specific ending state.", "Replay shall allow a different discovery order to be pursued without relaunching the application.", "Replay shall allow a different ending to be pursued without relaunching the application."]
+  },
+  {
+    "requirement": "**FR-2.1:** Opening narration, object memories, connective reflections, and ending prose must be divided into readable lines or short passages. Clicking or pressing a supported advance key must reveal or advance the current passage; the game must neither dump an entire sequence at once nor auto-scroll it beyond the player's control. [Source: Core Vision, Authored Opening; Rubric: M1]",
+    "atomic": ["Opening narration shall be divided into readable lines or short passages.", "Object memories shall be divided into readable lines or short passages.", "Connective reflections shall be divided into readable lines or short passages.", "Ending prose shall be divided into readable lines or short passages.", "Clicking shall reveal or advance the current passage.", "Pressing a supported advance key shall reveal or advance the current passage.", "The game shall not dump an entire narrative sequence at once.", "The game shall not auto-scroll narrative text beyond the player's control."]
+  },
+  {
+    "requirement": "**FR-2.2:** Text must reveal progressively. An advance input while a passage is still revealing must complete that passage; a subsequent advance input must move to the next passage. [Rubric: M1, A4]",
+    "atomic": ["Text shall reveal progressively.", "An advance input while a passage is revealing shall complete that passage.", "An advance input after the current passage is complete shall move to the next passage."]
+  },
+  {
+    "requirement": "**FR-2.3:** Each text advance must create an immediate visible change in the text, illustrated scene, object presentation, or recorded-fragment state. [Rubric: V2]",
+    "atomic": ["Each text advance shall create an immediate visible change.", "The visible change from a text advance shall affect text, the illustrated scene, object presentation, or recorded-fragment state."]
+  },
+  {
+    "requirement": "**FR-2.4:** Narrative text must remain over or alongside recognizable room, object, or memory imagery. The primary story experience must not reduce to an empty screen containing only a text box. [Rubric: M1, A1, A2]",
+    "atomic": ["Narrative text shall remain over or alongside recognizable room, object, or memory imagery.", "The primary story experience shall not be an empty screen containing only a text box."]
+  },
+  {
+    "requirement": "**FR-3.1:** Include at least four distinct keepsakes, including the source-described categories of a faded photograph, folded letter, worn ring, and diary with a torn-out page. Each must have a visibly distinct illustration and its own specific memory content rather than a renamed or recolored generic item. [Source: Core Vision; Rubric: D1, A2]",
+    "atomic": ["The game shall include at least four distinct keepsakes.", "The keepsakes shall include a faded photograph.", "The keepsakes shall include a folded letter.", "The keepsakes shall include a worn ring.", "The keepsakes shall include a diary with a torn-out page.", "Each keepsake shall have a visibly distinct illustration.", "Each keepsake shall have its own specific memory content.", "Keepsakes shall not be renamed or recolored versions of a generic item."]
+  },
+  {
+    "requirement": "**FR-3.2:** From the selection state, the player must control which unexamined keepsake to inspect next. Examining one object must not force the next object or lock the run into a fixed examination order. [Source: Examining the Keepsakes; Rubric: M2]",
+    "atomic": ["From the selection state, the player shall control which unexamined keepsake to inspect next.", "Examining one object shall not force the next object to examine.", "Examining one object shall not lock the run into a fixed examination order."]
+  },
+  {
+    "requirement": "**FR-3.3:** Selecting an object must visibly lift, fade, or softly zoom that object into its examination presentation before or as its memory begins. [Rubric: V2, A4]",
+    "atomic": ["Selecting an object shall visibly lift, fade, or softly zoom it into its examination presentation.", "The examination presentation transition shall occur before or as the object's memory begins."]
+  },
+  {
+    "requirement": "**FR-3.4:** The selection scene must visibly distinguish examined from unexamined keepsakes while keeping the player's remaining options understandable. Previously examined content may be revisited, but revisiting it must not duplicate its fragment or corrupt progression. [Source: room worked through at player's pace; Rubric: M3, V1]",
+    "atomic": ["The selection scene shall visibly distinguish examined keepsakes from unexamined keepsakes.", "The selection scene shall keep the player's remaining options understandable.", "Previously examined content may be revisited.", "Revisiting examined content shall not duplicate its fragment.", "Revisiting examined content shall not corrupt progression."]
+  },
+  {
+    "requirement": "**FR-3.5:** Every keepsake memory must contain specific authored details about a different episode, relationship, or period in the deceased person's life. Across the collection, the text must cover more than one of youth, love, estrangement, regret, grief, or reconciliation and must build emotional escalation toward the buried secret. [Source: Core Vision; Rubric: D4, D5]",
+    "atomic": ["Every keepsake memory shall contain specific authored details.", "Each keepsake memory shall concern a different episode, relationship, or period in the deceased person's life.", "Across the keepsake collection, the text shall cover more than one of youth, love, estrangement, regret, grief, or reconciliation.", "Across the keepsake collection, the text shall build emotional escalation toward the buried secret."]
+  },
+  {
+    "requirement": "**FR-4.1:** Completing a keepsake's memory for the first time must permanently mark that object examined for the current run and add one corresponding fragment to the player's gathered knowledge. [Source: Fragments That Connect; Rubric: M3]",
+    "atomic": ["Completing a keepsake's memory for the first time shall mark that object examined for the current run.", "The examined mark shall persist for the current run.", "Completing a keepsake's memory for the first time shall add one corresponding fragment to the player's gathered knowledge."]
+  },
+  {
+    "requirement": "**FR-4.2:** Provide an always-accessible or clearly accessible journal/memory-board view listing every gathered fragment in readable form. The display must visibly grow when a fragment is added and make the distinction between found and not-yet-found knowledge clear. Undiscovered entries must not reveal their story content. [Rubric: M3, V1]",
+    "atomic": ["The game shall provide an always-accessible or clearly accessible journal/memory-board view.", "The journal/memory-board shall list every gathered fragment in readable form.", "The journal/memory-board display shall visibly grow when a fragment is added.", "The journal/memory-board shall clearly distinguish found knowledge from not-yet-found knowledge.", "Undiscovered entries shall not reveal their story content."]
+  },
+  {
+    "requirement": "**FR-4.3:** Adding a fragment must produce immediate confirmation through a quiet visual flourish, such as a fade-in, placement animation, highlight, or equivalent themed acknowledgement. [Rubric: V2, A4]",
+    "atomic": ["Adding a fragment shall produce immediate confirmation.", "Fragment-addition confirmation shall use a quiet visual flourish."]
+  },
+  {
+    "requirement": "**FR-4.4:** At least one pair of fragments must explicitly connect so that the later-discovered fragment recontextualizes an earlier object or resolves a prior question—for example, a date explaining a photograph or an absence answering a claim. The resulting narration must acknowledge the connection rather than leaving it as two unrelated facts. [Source: Fragments That Connect; Rubric: D2]",
+    "atomic": ["At least one pair of fragments shall explicitly connect.", "For an explicitly connected pair, the later-discovered fragment shall recontextualize an earlier object or resolve a prior question.", "The resulting narration shall acknowledge the fragment connection."]
+  },
+  {
+    "requirement": "**FR-4.5:** Connection text must be state-aware: when a newly examined fragment relates to one already gathered, show connective or revised reflection appropriate to that combination. If the objects are discovered in the opposite order, the acknowledgement must still make narrative sense and must not refer to knowledge the player has not obtained. [Source: order and existing knowledge color new pieces; Rubric: M4, D2]",
+    "atomic": ["Connection text shall be state-aware.", "When a newly examined fragment relates to a gathered fragment, the game shall show connective or revised reflection appropriate to that combination.", "When related objects are discovered in the opposite order, the acknowledgement shall still make narrative sense.", "Connection acknowledgement shall not refer to knowledge the player has not obtained."]
+  },
+  {
+    "requirement": "**FR-5.1:** The game must remember each interpretation choice for the duration of the run and provide immediate visible acknowledgement of the selected option before continuing. [Source: Choice of Understanding; Rubric: V2]",
+    "atomic": ["The game shall remember each interpretation choice for the duration of the run.", "The game shall provide immediate visible acknowledgement of a selected interpretation option.", "The acknowledgement shall occur before the game continues."]
+  },
+  {
+    "requirement": "**FR-5.2:** Fragment state must gate later content. At least one interpretation option, line of reflection, or ending route must be available only when a defined prerequisite fragment or fragment combination has been gathered. Locked knowledge must not be presented as though discovered. [Source: Choice of Understanding; Rubric: M4]",
+    "atomic": ["Fragment state shall gate later content.", "At least one interpretation option, line of reflection, or ending route shall require a defined prerequisite fragment or fragment combination.", "Locked knowledge shall not be presented as though discovered."]
+  },
+  {
+    "requirement": "**FR-5.3:** Interpretation options must ask the player to take genuinely different positions, such as judging versus forgiving an ambiguous decision, believing versus doubting an account, or preserving versus exposing a secret. Options must not be cosmetic paraphrases leading through identical prose. [Source: Choice of Understanding; Rubric: D4]",
+    "atomic": ["Interpretation options shall ask the player to take genuinely different positions.", "Interpretation options shall not be cosmetic paraphrases.", "Interpretation options shall not lead through identical prose."]
+  },
+  {
+    "requirement": "**FR-5.4:** Provide at least two meaningfully distinct authored endings. Each ending must differ in its explanation and emotional understanding of the deceased person's life, not merely in title, and must be determined by both gathered-fragment conditions and at least one remembered interpretation choice. [Source: More Than One Way to Remember; Rubric: M4, D3]",
+    "atomic": ["The game shall provide at least two meaningfully distinct authored endings.", "Each ending shall differ from the others in its explanation of the deceased person's life.", "Each ending shall differ from the others in its emotional understanding of the deceased person's life.", "Endings shall not differ merely in title.", "Each ending shall be determined by gathered-fragment conditions.", "Each ending shall be determined by at least one remembered interpretation choice."]
+  },
+  {
+    "requirement": "**FR-5.5:** A player taking a different valid discovery path and interpretation on replay must be able to reach a different ending. All endings must be reachable through normal in-game actions rather than debug controls. [Source: More Than One Way to Remember; Rubric: D3, M5]",
+    "atomic": ["A player using a different valid discovery path and interpretation on replay shall be able to reach a different ending.", "All endings shall be reachable through normal in-game actions.", "No ending shall require debug controls to reach."]
+  },
+  {
+    "requirement": "**FR-6.1:** At 1280×720, narration, keepsake targets, navigation controls, choice text, and fragment entries must be fully visible, legible, and non-overlapping. No critical content or control may be clipped. [Rubric: V1]",
+    "atomic": ["At 1280×720, narration shall be fully visible, legible, and non-overlapping.", "At 1280×720, keepsake targets shall be fully visible, legible, and non-overlapping.", "At 1280×720, navigation controls shall be fully visible, legible, and non-overlapping.", "At 1280×720, choice text shall be fully visible, legible, and non-overlapping.", "At 1280×720, fragment entries shall be fully visible, legible, and non-overlapping.", "At 1280×720, no critical content or control shall be clipped."]
+  },
+  {
+    "requirement": "**FR-6.2:** Title, opening, selection, examination, interpretation, journal, and ending states must each have a recognizable layout or heading so the player's current phase is unambiguous. [Rubric: V3]",
+    "atomic": ["The title state shall have a recognizable layout or heading.", "The opening state shall have a recognizable layout or heading.", "The selection state shall have a recognizable layout or heading.", "The examination state shall have a recognizable layout or heading.", "The interpretation state shall have a recognizable layout or heading.", "The journal state shall have a recognizable layout or heading.", "The ending state shall have a recognizable layout or heading.", "The player's current phase shall be unambiguous."]
+  },
+  {
+    "requirement": "**FR-6.3:** Use a coherent quiet memorial art direction throughout: a deliberate muted palette, gentle readable typography, soft illustrated framing, and consistent treatment of panels and controls. Primary UI must be themed and must not visibly use raw default Godot widgets. [Source: Core Vision; Rubric: A1, A3]",
+    "atomic": ["The game shall use a coherent quiet memorial art direction throughout.", "The art direction shall use a deliberate muted palette.", "The art direction shall use gentle readable typography.", "The art direction shall use soft illustrated framing.", "Panels and controls shall receive consistent visual treatment.", "Primary UI shall be themed.", "Primary UI shall not visibly use raw default Godot widgets."]
+  },
+  {
+    "requirement": "**FR-6.4:** Use authored illustrated or pixel-art assets for the room/box background and for every selectable keepsake. Objects must be recognizable from their imagery rather than relying on text labels or primitive geometric placeholders. [Rubric: A1, A2]",
+    "atomic": ["The room/box background shall use authored illustrated or pixel-art assets.", "Every selectable keepsake shall use authored illustrated or pixel-art assets.", "Objects shall be recognizable from their imagery.", "Objects shall not rely on text labels for recognition.", "Objects shall not use primitive geometric placeholders for recognition."]
+  },
+  {
+    "requirement": "**FR-6.5:** Style the narration frame, fragment journal/board, object-selection interface, interpretation choices, title, and endings as parts of the same intimate memory interface. Controls must have visible normal, hover/focus, and selected states where applicable. [Rubric: A3, V2]",
+    "atomic": ["The narration frame shall be styled as part of the same intimate memory interface.", "The fragment journal/board shall be styled as part of the same intimate memory interface.", "The object-selection interface shall be styled as part of the same intimate memory interface.", "Interpretation choices shall be styled as part of the same intimate memory interface.", "The title shall be styled as part of the same intimate memory interface.", "Endings shall be styled as part of the same intimate memory interface.", "Controls shall have visible normal states where applicable.", "Controls shall have visible hover or focus states where applicable.", "Controls shall have visible selected states where applicable."]
+  },
+  {
+    "requirement": "**FR-6.6:** Use soft fades between major states and gentle atmospheric motion such as drifting dust or shifting warm light. State changes must be unhurried but must leave controls responsive and make the result of input immediately apparent. [Rubric: V2, V3, A4]",
+    "atomic": ["The game shall use soft fades between major states.", "The game shall use gentle atmospheric motion.", "State changes shall be unhurried.", "Controls shall remain responsive during state changes.", "The result of input shall be immediately apparent."]
+  },
+  {
+    "requirement": "**FR-7.1:** The delivered Godot 4 project must launch at `/workspace/game/` using `godot --headless --path /workspace/game --quit-after 5`, exit successfully, and produce no fatal errors. [Rubric: BUILD]",
+    "atomic": ["The delivered Godot 4 project shall launch at /workspace/game/ using godot --headless --path /workspace/game --quit-after 5.", "The launch command shall exit successfully.", "The launch command shall produce no fatal errors."]
+  },
+  {
+    "requirement": "**FR-7.2:** The player must not enter an interpretation or ending before its configured prerequisites are satisfied, become stranded without a usable navigation/advance control, or lose gathered fragments while moving among the room, examination, and journal views. [Rubric: M3, M4, M5]",
+    "atomic": ["The player shall not enter an interpretation before its configured prerequisites are satisfied.", "The player shall not enter an ending before its configured prerequisites are satisfied.", "The player shall not become stranded without a usable navigation or advance control.", "The player shall not lose gathered fragments while moving among the room, examination, and journal views."]
+  },
+  {
+    "requirement": "**FR-7.3:** Repeated input during text reveal or transitions must not skip an interpretation without selection, add duplicate fragments, trigger multiple simultaneous transitions, or bypass the ending state. [Derived boundary condition for M3, M5, V2]",
+    "atomic": ["Repeated input during text reveal or transitions shall not skip an interpretation without selection.", "Repeated input during text reveal or transitions shall not add duplicate fragments.", "Repeated input during text reveal or transitions shall not trigger multiple simultaneous transitions.", "Repeated input during text reveal or transitions shall not bypass the ending state."]
+  },
+  {
+    "requirement": "**AC-1 (BUILD):** Running `godot --headless --path /workspace/game --quit-after 5` returns exit code 0 with no fatal errors. [FR-7.1]",
+    "atomic": ["Running godot --headless --path /workspace/game --quit-after 5 shall return exit code 0.", "Running godot --headless --path /workspace/game --quit-after 5 shall produce no fatal errors."]
+  },
+  {
+    "requirement": "**AC-2 (M1):** Starting a run displays an illustrated opening with progressively revealed narration. A player can complete the current line and advance subsequent lines by click or supported key; the sequence does not dump or auto-scroll all prose. [FR-1.2, FR-2.1–FR-2.4]",
+    "atomic": ["Starting a run shall display an illustrated opening.", "The opening narration shall reveal progressively.", "The player shall be able to complete the current line by click or supported key.", "The player shall be able to advance subsequent lines by click or supported key.", "The sequence shall not dump all prose at once.", "The sequence shall not auto-scroll all prose."]
+  },
+  {
+    "requirement": "**AC-3 (M2, D1, A2):** In the room/box scene, at least the photograph, letter, ring, and torn-page diary appear as distinct recognizable illustrated objects. The player can choose any available object, see it presented in an examination view with its unique memory, return, and choose another in a different order. [FR-1.3–FR-1.4, FR-3.1–FR-3.3]",
+    "atomic": ["The room/box scene shall contain a distinct recognizable illustrated photograph.", "The room/box scene shall contain a distinct recognizable illustrated letter.", "The room/box scene shall contain a distinct recognizable illustrated ring.", "The room/box scene shall contain a distinct recognizable illustrated torn-page diary.", "The player shall be able to choose any available object.", "A selected object shall be presented in an examination view.", "The examination view shall present the selected object's unique memory.", "The player shall be able to return from examination.", "The player shall be able to choose another object in a different order."]
+  },
+  {
+    "requirement": "**AC-4 (M3):** Completing an object's memory marks it examined and adds exactly one readable entry to the journal/memory board. The entry persists through other examinations; revisiting the same object does not duplicate it; undiscovered story text remains hidden. [FR-3.4, FR-4.1–FR-4.3]",
+    "atomic": ["Completing an object's memory shall mark the object examined.", "Completing an object's memory shall add exactly one readable entry to the journal/memory board.", "A journal/memory-board entry shall persist through other examinations.", "Revisiting the same object shall not duplicate its journal/memory-board entry.", "Undiscovered story text shall remain hidden."]
+  },
+  {
+    "requirement": "**AC-5 (M4, D2):** Following two different examination orders demonstrates state-aware connective prose, and at least one later option, line, or route appears only after its required fragment combination has been gathered. No branch refers to an unfound fact. [FR-4.4–FR-4.5, FR-5.2]",
+    "atomic": ["Following two different examination orders shall demonstrate state-aware connective prose.", "At least one later option, line, or route shall appear only after its required fragment combination has been gathered.", "No branch shall refer to an unfound fact."]
+  },
+  {
+    "requirement": "**AC-6 (D4, D5):** Reading all object memories reveals multiple distinct life episodes or relationships, an emotionally consequential secret, and sustained authored prose with specific details, escalation, and reflection. Interpretation options articulate meaningfully different judgments of the deceased person's actions. [FR-3.5, FR-5.3]",
+    "atomic": ["Reading all object memories shall reveal multiple distinct life episodes or relationships.", "Reading all object memories shall reveal an emotionally consequential secret.", "Object memories shall provide sustained authored prose with specific details.", "Object memories shall provide sustained authored prose with escalation.", "Object memories shall provide sustained authored prose with reflection.", "Interpretation options shall articulate meaningfully different judgments of the deceased person's actions."]
+  },
+  {
+    "requirement": "**AC-7 (D3):** Two normal playthroughs using different discoveries and interpretations can reach at least two endings whose titles and conclusion prose express genuinely different understandings. Each route depends on both fragment state and a remembered interpretation choice. [FR-5.1, FR-5.4–FR-5.5]",
+    "atomic": ["Two normal playthroughs using different discoveries and interpretations shall be able to reach at least two endings.", "The titles of the endings shall express genuinely different understandings.", "The conclusion prose of the endings shall express genuinely different understandings.", "Each ending route shall depend on fragment state.", "Each ending route shall depend on a remembered interpretation choice."]
+  },
+  {
+    "requirement": "**AC-8 (M5):** One uninterrupted session can traverse title → opening → free-order selection/examination → interpretation → styled ending → title or new run. The ending halts ordinary advancement, and replay resets run state without relaunching the game. [FR-1.1–FR-1.7]",
+    "atomic": ["One uninterrupted session shall be able to traverse title, opening, free-order selection/examination, interpretation, styled ending, and title or new run.", "The ending shall halt ordinary advancement.", "Replay shall reset run state without relaunching the game."]
+  },
+  {
+    "requirement": "**AC-9 (V1, V3):** At 1280×720, all critical text and controls are readable, non-overlapping, and unclipped. Title, selection, examination, interpretation, journal, and ending states are visually distinguishable, and the ending is unmistakable. [FR-6.1–FR-6.2]",
+    "atomic": ["At 1280×720, all critical text shall be readable, non-overlapping, and unclipped.", "At 1280×720, all critical controls shall be readable, non-overlapping, and unclipped.", "Title, selection, examination, interpretation, journal, and ending states shall be visually distinguishable.", "The ending shall be unmistakable."]
+  },
+  {
+    "requirement": "**AC-10 (V2, A3, A4):** Object selection, fragment acquisition, choice selection, text advancement, and state transitions each produce immediate visible feedback. The interface uses themed frames and controls, progressive text, object lift/fade/zoom, fragment flourish, soft scene fades, and gentle atmospheric motion rather than default widgets and hard cuts. [FR-3.3, FR-4.3, FR-6.3–FR-6.6]",
+    "atomic": ["Object selection shall produce immediate visible feedback.", "Fragment acquisition shall produce immediate visible feedback.", "Choice selection shall produce immediate visible feedback.", "Text advancement shall produce immediate visible feedback.", "State transitions shall produce immediate visible feedback.", "The interface shall use themed frames and controls.", "The interface shall use progressive text.", "The interface shall use object lift, fade, or zoom.", "The interface shall use a fragment flourish.", "The interface shall use soft scene fades.", "The interface shall use gentle atmospheric motion.", "The interface shall not use default widgets.", "The interface shall not use hard cuts."]
+  },
+  {
+    "requirement": "**AC-11 (A1, A2):** Title, room, objects, and endings share a coherent muted illustrated or pixel-art style. The room and all keepsakes use recognizable authored imagery and are not predominantly flat primitives, bare labels, or placeholder geometry. [FR-6.3–FR-6.5]",
+    "atomic": ["The title, room, objects, and endings shall share a coherent muted illustrated or pixel-art style.", "The room shall use recognizable authored imagery.", "All keepsakes shall use recognizable authored imagery.", "The room and keepsakes shall not be predominantly flat primitives.", "The room and keepsakes shall not be predominantly bare labels.", "The room and keepsakes shall not be predominantly placeholder geometry."]
+  },
+  {
+    "requirement": "**AC-12 (State integrity):** Rapid or repeated advance/selection input does not duplicate fragments, skip an unmade decision, initiate overlapping transitions, strand the player, erase current-run knowledge, or continue the story past its ending. [FR-7.2–FR-7.3]",
+    "atomic": ["Rapid or repeated advance/selection input shall not duplicate fragments.", "Rapid or repeated advance/selection input shall not skip an unmade decision.", "Rapid or repeated advance/selection input shall not initiate overlapping transitions.", "Rapid or repeated advance/selection input shall not strand the player.", "Rapid or repeated advance/selection input shall not erase current-run knowledge.", "Rapid or repeated advance/selection input shall not continue the story past its ending."]
+  }
+]

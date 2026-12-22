@@ -1,0 +1,218 @@
+[
+  {
+    "requirement": "- The title screen shall identify the game as **Submarine Pressure Rescue** and include themed submarine hull artwork, an emergency-signal treatment, and a clear control for starting the mission flow.",
+    "atomic": ["The title screen identifies the game as **Submarine Pressure Rescue**.", "The title screen includes themed submarine hull artwork.", "The title screen includes an emergency-signal treatment.", "The title screen includes a clear control for starting the mission flow."]
+  },
+  {
+    "requirement": "- Starting from the title shall open a mission briefing before active play. The briefing shall state the rescue objective, introduce the crew roster, summarize the initial damage state, and provide a clear control to begin the mission.",
+    "atomic": ["Starting from the title opens a mission briefing before active play.", "The briefing states the rescue objective.", "The briefing introduces the crew roster.", "The briefing summarizes the initial damage state.", "The briefing provides a clear control to begin the mission."]
+  },
+  {
+    "requirement": "- Beginning the mission shall enter the active damage-control view. The simulation shall not require the player to infer that it has started: mission status and live indicators shall visibly update.",
+    "atomic": ["Beginning the mission enters the active damage-control view.", "Mission status visibly updates when the simulation starts.", "Live indicators visibly update when the simulation starts."]
+  },
+  {
+    "requirement": "- The active mission shall end in exactly one of two outcome classes: rescue success or defeat. Success occurs after the vessel reaches the beacon and is stabilized. Defeat occurs after hull collapse, oxygen depletion, or failed evacuation.",
+    "atomic": ["The active mission ends in exactly one outcome class.", "A rescue-success outcome class is available.", "A defeat outcome class is available.", "Rescue success occurs only after the vessel reaches the beacon.", "Rescue success occurs only after the vessel is stabilized.", "Defeat occurs after hull collapse.", "Defeat occurs after oxygen depletion.", "Defeat occurs after failed evacuation."]
+  },
+  {
+    "requirement": "- Both result types shall be styled consistently with the rest of the game and shall provide working navigation to retry the mission or return to the title screen.",
+    "atomic": ["The rescue-success result is styled consistently with the rest of the game.", "The defeat result is styled consistently with the rest of the game.", "Each result type provides working navigation to retry the mission.", "Each result type provides working navigation to return to the title screen."]
+  },
+  {
+    "requirement": "- The primary play view shall depict an authored side-on or cutaway submarine interior with connected compartments, bulkheads, operable doors, pipes, lights, meters, and room-specific machinery. It shall read spatially as a working submarine rather than as an empty grid or list of labels.",
+    "atomic": ["The primary play view depicts an authored side-on or cutaway submarine interior.", "The depicted submarine interior has connected compartments.", "The depicted submarine interior has bulkheads.", "The depicted submarine interior has operable doors.", "The depicted submarine interior has pipes.", "The depicted submarine interior has lights.", "The depicted submarine interior has meters.", "The depicted submarine interior has room-specific machinery.", "The primary play view reads spatially as a working submarine."]
+  },
+  {
+    "requirement": "- At least five mechanically distinct compartments or vessel systems shall be present. They shall draw from roles such as bridge, engine or reactor, pump room, med bay, ballast, sonar, and airlock. Each represented role shall differ in function, hazards, available orders, or consequences when disabled; labels alone do not satisfy this distinction.",
+    "atomic": ["At least five mechanically distinct compartments or vessel systems are present.", "Represented compartments or systems use roles drawn from bridge, engine or reactor, pump room, med bay, ballast, sonar, or airlock.", "Each represented role differs from the others in function, hazards, available orders, or consequences when disabled.", "Role labels alone do not establish mechanical distinction."]
+  },
+  {
+    "requirement": "- Every compartment shall expose its relevant live state, including water level, pressure, oxygen, and damage or hull condition. Where a value does not apply to a room, the interface shall clearly communicate that rather than showing a misleading value.",
+    "atomic": ["Every compartment exposes its relevant live water level.", "Every compartment exposes its relevant live pressure.", "Every compartment exposes its relevant live oxygen state.", "Every compartment exposes its relevant live damage or hull condition.", "The interface clearly communicates when a value does not apply to a room.", "The interface does not show a misleading value when that value does not apply to a room."]
+  },
+  {
+    "requirement": "- The HUD shall show vessel-wide hull integrity, oxygen, available or allocated power, mission status, and rescue-beacon progress. Crew location, condition, and current assignment shall also be visible.",
+    "atomic": ["The HUD shows vessel-wide hull integrity.", "The HUD shows vessel-wide oxygen.", "The HUD shows available or allocated power.", "The HUD shows mission status.", "The HUD shows rescue-beacon progress.", "Crew location is visible.", "Crew condition is visible.", "Crew current assignment is visible."]
+  },
+  {
+    "requirement": "- A sonar or navigation panel shall visibly ping or sweep, show the changing distance or progress to the rescue beacon, and reveal or communicate route hazards that affect player priorities. Beacon progress shall be tied to mission progress rather than being a decorative animation.",
+    "atomic": ["A sonar or navigation panel visibly pings or sweeps.", "A sonar or navigation panel shows changing distance or progress to the rescue beacon.", "A sonar or navigation panel reveals or communicates route hazards that affect player priorities.", "Beacon progress is tied to mission progress.", "Beacon progress is not merely decorative animation."]
+  },
+  {
+    "requirement": "- All critical damage-control information—compartments, crew assignments, flooding, pressure, oxygen, power, and sonar/navigation—shall remain simultaneously legible without overlap at a 1280×720 viewport.",
+    "atomic": ["At a 1280×720 viewport, compartment information is legible without overlap.", "At a 1280×720 viewport, crew-assignment information is legible without overlap.", "At a 1280×720 viewport, flooding information is legible without overlap.", "At a 1280×720 viewport, pressure information is legible without overlap.", "At a 1280×720 viewport, oxygen information is legible without overlap.", "At a 1280×720 viewport, power information is legible without overlap.", "At a 1280×720 viewport, sonar or navigation information is legible without overlap."]
+  },
+  {
+    "requirement": "- The player shall be able to select or otherwise designate an available crew member and issue room or system orders. The supported order set shall include the applicable actions needed to repair leaks or hull breaches, operate pumps, close or reopen bulkhead doors, route power, and operate mission systems.",
+    "atomic": ["The player can select or otherwise designate an available crew member.", "The player can issue room or system orders to a designated available crew member.", "The supported orders include applicable actions to repair leaks or hull breaches.", "The supported orders include applicable actions to operate pumps.", "The supported orders include applicable actions to close bulkhead doors.", "The supported orders include applicable actions to reopen bulkhead doors.", "The supported orders include applicable actions to route power.", "The supported orders include applicable actions to operate mission systems."]
+  },
+  {
+    "requirement": "- Issuing a crew order shall visibly mark the selected crew member, destination or assignment, and current task. Crew movement or a comparably clear assignment transition shall be shown in the vessel view.",
+    "atomic": ["Issuing a crew order visibly marks the selected crew member.", "Issuing a crew order visibly marks the destination or assignment.", "Issuing a crew order visibly marks the current task.", "The vessel view shows crew movement or a comparably clear assignment transition."]
+  },
+  {
+    "requirement": "- Tasks that take time shall show visible progress. Completion shall change the relevant compartment or system state; interruption, loss of access, injury, lack of power, or another failure condition shall visibly stop or fail the task and explain the cause.",
+    "atomic": ["Tasks that take time show visible progress.", "Task completion changes the relevant compartment or system state.", "Task interruption visibly stops or fails the task and explains the cause.", "Loss of access visibly stops or fails the task and explains the cause.", "Injury visibly stops or fails the task and explains the cause.", "Lack of power visibly stops or fails the task and explains the cause.", "Another failure condition visibly stops or fails the task and explains the cause."]
+  },
+  {
+    "requirement": "- Repairing a leak or breach shall reduce or stop its water ingress and improve the affected room's damage state. Operating a powered pump shall visibly reduce water in the room or connected section. Closing or opening a door shall immediately change the depicted door state and the connectivity of adjacent compartments.",
+    "atomic": ["Repairing a leak or breach reduces or stops its water ingress.", "Repairing a leak or breach improves the affected room's damage state.", "Operating a powered pump visibly reduces water in the room or connected section.", "Closing or opening a door immediately changes its depicted state.", "Closing or opening a door immediately changes connectivity of adjacent compartments."]
+  },
+  {
+    "requirement": "- Power-routing controls shall show available capacity and each powered system's online/offline state. The grid shall have insufficient capacity to keep every desirable system online during stressed conditions, requiring the player to choose allocations.",
+    "atomic": ["Power-routing controls show available capacity.", "Power-routing controls show each powered system's online or offline state.", "During stressed conditions, the grid has insufficient capacity to keep every desirable system online.", "Insufficient grid capacity requires the player to choose power allocations."]
+  },
+  {
+    "requirement": "- Player input shall always receive immediate on-screen feedback beyond a text log: assignment markers shall change, doors shall visibly move or change state, powered machinery shall activate or stop, and affected gauges or room visuals shall respond.",
+    "atomic": ["Player input always receives immediate on-screen feedback beyond a text log.", "Player input changes assignment markers.", "Player input causes doors to visibly move or change state.", "Player input causes powered machinery to activate or stop.", "Player input causes affected gauges or room visuals to respond."]
+  },
+  {
+    "requirement": "- Flooding shall evolve over time in breached compartments. Active leaks increase water; working pumps decrease it; repaired breaches stop or reduce further ingress; and closed bulkhead doors slow or prevent spread between connected rooms.",
+    "atomic": ["Flooding evolves over time in breached compartments.", "Active leaks increase water.", "Working pumps decrease water.", "Repaired breaches stop or reduce further water ingress.", "Closed bulkhead doors slow or prevent flooding spread between connected rooms."]
+  },
+  {
+    "requirement": "- Water, damage, pressure, oxygen, power, doors, and crew shall be coupled systems rather than independent meters. State changes shall be continuous or occur in readable increments during play, and their effects shall be visible in both room visuals and indicators.",
+    "atomic": ["Water, damage, pressure, oxygen, power, doors, and crew are coupled systems rather than independent meters.", "State changes are continuous or occur in readable increments during play.", "State-change effects are visible in room visuals.", "State-change effects are visible in indicators."]
+  },
+  {
+    "requirement": "- Closing a bulkhead shall control flooding but may isolate any crew inside, prevent movement through that connection, and allow oxygen in the sealed section to fall. Reopening the connection shall restore passage while again permitting relevant environmental spread.",
+    "atomic": ["Closing a bulkhead controls flooding.", "Closing a bulkhead can isolate crew inside.", "Closing a bulkhead prevents movement through that connection.", "Closing a bulkhead allows oxygen in the sealed section to fall.", "Reopening the connection restores passage.", "Reopening the connection again permits relevant environmental spread."]
+  },
+  {
+    "requirement": "- Routing power to pumps shall enable pumping but consume capacity that could keep sonar or another system online. An unpowered sonar shall stop supplying useful current navigation information until power is restored; an unpowered pump shall not remove water.",
+    "atomic": ["Routing power to pumps enables pumping.", "Routing power to pumps consumes capacity that could keep sonar or another system online.", "An unpowered sonar stops supplying useful current navigation information until power is restored.", "An unpowered pump does not remove water."]
+  },
+  {
+    "requirement": "- Sealing or sacrificing a section shall protect the remaining vessel from at least one hazard while abandoning, isolating, or endangering crew and equipment within that section. The resulting benefit and cost shall both be observable in the play view.",
+    "atomic": ["Sealing or sacrificing a section protects the remaining vessel from at least one hazard.", "Sealing or sacrificing a section abandons, isolates, or endangers crew and equipment within that section.", "The resulting benefit is observable in the play view.", "The resulting cost is observable in the play view."]
+  },
+  {
+    "requirement": "- Crew are finite resources. A crew member assigned to one task shall not simultaneously perform another. Trapped or injured crew shall have reduced availability, and the med bay or an equivalent response shall matter mechanically to injury management.",
+    "atomic": ["Crew are finite resources.", "A crew member assigned to one task cannot simultaneously perform another task.", "Trapped crew have reduced availability.", "Injured crew have reduced availability.", "The med bay or an equivalent response matters mechanically to injury management."]
+  },
+  {
+    "requirement": "- Pressure shall increase as the submarine descends or the mission advances. Rising pressure and accumulated hull damage shall increase the threat of collapse and shall be communicated through moving gauges and escalating warnings.",
+    "atomic": ["Pressure increases as the submarine descends or the mission advances.", "Rising pressure increases the threat of collapse.", "Accumulated hull damage increases the threat of collapse.", "Rising pressure and accumulated hull damage are communicated through moving gauges.", "Rising pressure and accumulated hull damage are communicated through escalating warnings."]
+  },
+  {
+    "requirement": "- Oxygen shall decrease over time, with sealed or compromised sections capable of becoming locally dangerous. Oxygen depletion must affect survival and can cause defeat rather than serving only as a score display.",
+    "atomic": ["Oxygen decreases over time.", "Sealed or compromised sections can become locally dangerous.", "Oxygen depletion affects survival.", "Oxygen depletion can cause defeat.", "Oxygen is not only a score display."]
+  },
+  {
+    "requirement": "- The mission shall begin with a manageable initial incident: one active leak and one immediately assignable crew response. This opening shall teach the cycle of finding a threat, assigning crew, observing task progress, and checking beacon distance through play and visible feedback.",
+    "atomic": ["The mission begins with a manageable initial incident.", "The initial incident has one active leak.", "The initial incident has one immediately assignable crew response.", "The opening teaches finding a threat through play and visible feedback.", "The opening teaches assigning crew through play and visible feedback.", "The opening teaches observing task progress through play and visible feedback.", "The opening teaches checking beacon distance through play and visible feedback."]
+  },
+  {
+    "requirement": "- Multiple emergency types with distinct consequences and responses shall occur during a mission. The set shall include flooding from leaks or hull breaches, power loss or shortage, trapped or injured crew, rising pressure, and oxygen loss; additional fire, blocked-door, or route-hazard events may be used where they have their own response.",
+    "atomic": ["Multiple emergency types with distinct consequences and responses occur during a mission.", "Emergency types include flooding from leaks or hull breaches.", "Emergency types include power loss or shortage.", "Emergency types include trapped or injured crew.", "Emergency types include rising pressure.", "Emergency types include oxygen loss.", "Any additional fire, blocked-door, or route-hazard event has its own response."]
+  },
+  {
+    "requirement": "- Distinct emergencies shall not all be solved by the same generic action. Examples of required differentiation include repairing a breach to halt ingress, pumping to remove existing water, changing door state to control spread or free access, rerouting power to restore a system, and assigning appropriate crew or medical attention to an injury.",
+    "atomic": ["Distinct emergencies are not all solved by the same generic action.", "Repairing a breach halts ingress.", "Pumping removes existing water.", "Changing door state controls spread or frees access.", "Rerouting power restores a system.", "Assigning appropriate crew or medical attention responds to an injury."]
+  },
+  {
+    "requirement": "- Progression shall escalate from the initial incident to overlapping failures. During the middle phase, a second breach shall be able to occur while the first room is still being pumped, power shall drop or become more constrained, oxygen shall fall in sealed sections, and crew may become trapped or injured.",
+    "atomic": ["Progression escalates from the initial incident to overlapping failures.", "During the middle phase, a second breach can occur while the first room is still being pumped.", "During the middle phase, power drops or becomes more constrained.", "During the middle phase, oxygen falls in sealed sections.", "During the middle phase, crew can become trapped or injured."]
+  },
+  {
+    "requirement": "- The final stretch near the beacon shall present simultaneous critical failures that force rapid tradeoffs among compartment sacrifice, remaining power, pumping, crew safety, and hull survival. Escalation shall alter the player's available choices or risk, not merely change narrative text or visuals.",
+    "atomic": ["The final stretch near the beacon presents simultaneous critical failures.", "The final stretch forces rapid tradeoffs among compartment sacrifice, remaining power, pumping, crew safety, and hull survival.", "Escalation alters the player's available choices or risk.", "Escalation does not merely change narrative text or visuals."]
+  },
+  {
+    "requirement": "- Ongoing leaks, water movement, repairs, pump activity, door operation, alarms, sonar pings, pressure changes, crew movement, and impacts shall be communicated across frames through animation, indicator motion, effects, or meaningful color/state changes. A text log may supplement but shall not be the sole feedback.",
+    "atomic": ["Ongoing leaks are communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Water movement is communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Repairs are communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Pump activity is communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Door operation is communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Alarms are communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Sonar pings are communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Pressure changes are communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Crew movement is communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "Impacts are communicated across frames through animation, indicator motion, effects, or meaningful color or state changes.", "A text log is not the sole feedback."]
+  },
+  {
+    "requirement": "- Stable, warning, and critical states shall use visibly distinct treatments. Critical rooms and systems shall be identifiable at a glance through prominent color, pulsing warning lights, icons, animation, or other non-numeric cues.",
+    "atomic": ["Stable, warning, and critical states use visibly distinct treatments.", "Critical rooms are identifiable at a glance through prominent color, pulsing warning lights, icons, animation, or other non-numeric cues.", "Critical systems are identifiable at a glance through prominent color, pulsing warning lights, icons, animation, or other non-numeric cues."]
+  },
+  {
+    "requirement": "- Emergency atmosphere shall intensify with the simulated danger through warning lighting, water effects, alarm behavior, pressure feedback, sonar animation, crew motion, and/or impact transitions. Effects shall correspond to gameplay state rather than play as disconnected decoration.",
+    "atomic": ["Emergency atmosphere intensifies with simulated danger.", "Emergency-atmosphere effects use warning lighting, water effects, alarm behavior, pressure feedback, sonar animation, crew motion, or impact transitions.", "Effects correspond to gameplay state.", "Effects do not play as disconnected decoration."]
+  },
+  {
+    "requirement": "- Reaching the beacon alone shall not instantly award success; the vessel must also satisfy a clearly displayed stabilization condition based on its active threats and/or required final rescue action.",
+    "atomic": ["Reaching the beacon alone does not instantly award success.", "The vessel must satisfy a stabilization condition to receive success.", "The stabilization condition is clearly displayed.", "The stabilization condition is based on active threats and/or required final rescue action."]
+  },
+  {
+    "requirement": "- The success result shall indicate that rescue was achieved. Each defeat result shall identify whether the immediate cause was hull collapse, oxygen depletion, or failed evacuation.",
+    "atomic": ["The success result indicates that rescue was achieved.", "Each defeat result identifies whether its immediate cause was hull collapse, oxygen depletion, or failed evacuation."]
+  },
+  {
+    "requirement": "- Result screens shall report metrics derived from the completed run. These shall include at least crew saved or survivors evacuated and at least two of: hull integrity, oxygen remaining, compartments lost, or other directly simulated survival measures.",
+    "atomic": ["Result screens report metrics derived from the completed run.", "Result screens report crew saved or survivors evacuated.", "Result screens report at least two of hull integrity, oxygen remaining, compartments lost, or other directly simulated survival measures."]
+  },
+  {
+    "requirement": "- Reported metrics shall reflect actual prior actions and final state. Different player performance shall be capable of producing different metric values, including among successful runs and among failed runs.",
+    "atomic": ["Reported metrics reflect actual prior actions.", "Reported metrics reflect final state.", "Different player performance can produce different metric values among successful runs.", "Different player performance can produce different metric values among failed runs."]
+  },
+  {
+    "requirement": "1. **Build and launch:** The Godot 4 project at `/workspace/game/` launches with `godot --headless --path /workspace/game --quit-after 5`, exits with code 0, and produces no fatal errors.",
+    "atomic": ["The Godot 4 project is located at `/workspace/game/`.", "`godot --headless --path /workspace/game --quit-after 5` launches the project.", "The launch command exits with code 0.", "The launch produces no fatal errors."]
+  },
+  {
+    "requirement": "2. **M1 — Live compartment state:** During active play, a readable submarine layout contains rooms whose water, pressure, oxygen, and damage indicators visibly evolve in response to time, events, and player actions.",
+    "atomic": ["During active play, a readable submarine layout contains rooms.", "Room water indicators visibly evolve in response to time, events, and player actions.", "Room pressure indicators visibly evolve in response to time, events, and player actions.", "Room oxygen indicators visibly evolve in response to time, events, and player actions.", "Room damage indicators visibly evolve in response to time, events, and player actions."]
+  },
+  {
+    "requirement": "3. **M2 — Effective player orders:** The evaluator can assign crew and issue repair, pump, door, power, or system orders; each order shows progress or failure and at least one completed order observably changes the affected compartment.",
+    "atomic": ["The evaluator can assign crew.", "The evaluator can issue repair orders.", "The evaluator can issue pump orders.", "The evaluator can issue door orders.", "The evaluator can issue power orders.", "The evaluator can issue system orders.", "Each order shows progress or failure.", "At least one completed order observably changes the affected compartment."]
+  },
+  {
+    "requirement": "4. **M3 — Visible tradeoffs:** At least one coupled cause-and-effect chain is demonstrable in the interface—for example, closing a door slows flooding while trapping crew, or powering pumps disables sonar. Both the benefit and adverse consequence are visible in live state.",
+    "atomic": ["At least one coupled cause-and-effect chain is demonstrable in the interface.", "The coupled chain has a visible benefit in live state.", "The coupled chain has a visible adverse consequence in live state."]
+  },
+  {
+    "requirement": "5. **M4 — Gameplay-connected navigation:** Sonar or navigation visibly changes over time, communicates beacon progress and/or route hazards, and has a functional connection to player priorities and mission completion. Disabling it has a meaningful gameplay effect.",
+    "atomic": ["Sonar or navigation visibly changes over time.", "Sonar or navigation communicates beacon progress and/or route hazards.", "Sonar or navigation has a functional connection to player priorities.", "Sonar or navigation has a functional connection to mission completion.", "Disabling sonar or navigation has a meaningful gameplay effect."]
+  },
+  {
+    "requirement": "6. **D1 — Mechanical variety:** At least five named compartments or systems have distinct, observable roles that change possible orders, hazards, or failure consequences.",
+    "atomic": ["At least five named compartments or systems are present.", "Each named compartment or system has a distinct observable role.", "The distinct roles change possible orders, hazards, or failure consequences."]
+  },
+  {
+    "requirement": "7. **D2 — Emergency variety:** Multiple different emergency types occur and require visibly different responses rather than a single universal repair action.",
+    "atomic": ["Multiple different emergency types occur.", "Different emergency types require visibly different responses.", "Emergency responses are not a single universal repair action."]
+  },
+  {
+    "requirement": "8. **D3 — Escalation:** A played mission progresses from one manageable leak to overlapping failures, tighter crew/power/oxygen constraints, and a higher-risk final stretch. The escalation materially changes choices or danger.",
+    "atomic": ["A played mission begins with one manageable leak.", "A played mission progresses to overlapping failures.", "A played mission progresses to tighter crew, power, and oxygen constraints.", "A played mission progresses to a higher-risk final stretch.", "Escalation materially changes choices or danger."]
+  },
+  {
+    "requirement": "9. **D4 — Outcomes:** Both rescue success and each specified defeat cause are reachable. The result screen displays run-derived survival metrics whose values vary with player performance.",
+    "atomic": ["Rescue success is reachable.", "Each specified defeat cause is reachable.", "The result screen displays run-derived survival metrics.", "Run-derived survival metric values vary with player performance."]
+  },
+  {
+    "requirement": "10. **V1 — Readability:** At 1280×720, compartment state, assignments, flooding, pressure, oxygen, power, and sonar/navigation are concurrently readable and do not overlap.",
+    "atomic": ["At 1280×720, compartment state is readable without overlap.", "At 1280×720, assignments are readable without overlap.", "At 1280×720, flooding is readable without overlap.", "At 1280×720, pressure is readable without overlap.", "At 1280×720, oxygen is readable without overlap.", "At 1280×720, power is readable without overlap.", "At 1280×720, sonar or navigation is readable without overlap."]
+  },
+  {
+    "requirement": "11. **V2 — Immediate feedback:** Crew assignment, door operation, pump activation, power routing, and repairs cause immediate visual feedback in the world or HUD; feedback is not limited to log text or small numeric changes.",
+    "atomic": ["Crew assignment causes immediate visual feedback in the world or HUD.", "Door operation causes immediate visual feedback in the world or HUD.", "Pump activation causes immediate visual feedback in the world or HUD.", "Power routing causes immediate visual feedback in the world or HUD.", "Repairs cause immediate visual feedback in the world or HUD.", "Feedback is not limited to log text or small numeric changes."]
+  },
+  {
+    "requirement": "12. **V3 — Activity over time:** Leaks, repair work, pumping, alarms, doors, sonar pings, pressure, and crew activity use animation or changing visual indicators so ongoing activity is understandable without reading a log.",
+    "atomic": ["Leaks use animation or changing visual indicators.", "Repair work uses animation or changing visual indicators.", "Pumping uses animation or changing visual indicators.", "Alarms use animation or changing visual indicators.", "Doors use animation or changing visual indicators.", "Sonar pings use animation or changing visual indicators.", "Pressure uses animation or changing visual indicators.", "Crew activity uses animation or changing visual indicators.", "Ongoing activity is understandable without reading a log."]
+  },
+  {
+    "requirement": "13. **V4 — Scanable danger:** Stable, warning, and critical compartments are visually distinguishable without reading their numbers, and the most urgent threat can be found at a glance.",
+    "atomic": ["Stable, warning, and critical compartments are visually distinguishable without reading their numbers.", "The most urgent threat can be found at a glance."]
+  },
+  {
+    "requirement": "14. **A1 — Coherent art direction:** Vessel, rooms, crew, water, alarms, sonar, HUD, and result presentation share a deliberate palette, typography, icon language, spacing system, and hierarchy suitable for a polished vertical slice, using authored illustrated or pixel-art assets rather than primarily primitive shapes.",
+    "atomic": ["Vessel, rooms, crew, water, alarms, sonar, HUD, and result presentation share a deliberate palette.", "Vessel, rooms, crew, water, alarms, sonar, HUD, and result presentation share deliberate typography.", "Vessel, rooms, crew, water, alarms, sonar, HUD, and result presentation share a deliberate icon language.", "Vessel, rooms, crew, water, alarms, sonar, HUD, and result presentation share a deliberate spacing system.", "Vessel, rooms, crew, water, alarms, sonar, HUD, and result presentation share a deliberate hierarchy suitable for a polished vertical slice.", "The presentation uses authored illustrated or pixel-art assets rather than primarily primitive shapes."]
+  },
+  {
+    "requirement": "15. **A2 — Authored vessel:** The cross-section includes visibly integrated bulkheads, doors, pipes, meters, lights, and role-specific machinery and reads as an engineered submarine interior rather than generic boxes.",
+    "atomic": ["The cross-section includes visibly integrated bulkheads.", "The cross-section includes visibly integrated doors.", "The cross-section includes visibly integrated pipes.", "The cross-section includes visibly integrated meters.", "The cross-section includes visibly integrated lights.", "The cross-section includes visibly integrated role-specific machinery.", "The cross-section reads as an engineered submarine interior rather than generic boxes."]
+  },
+  {
+    "requirement": "16. **A3 — Crisis atmosphere:** State-linked warning lights, water and impact effects, sonar sweeps, crew motion, and pressure/alarm feedback visibly reinforce increasing danger.",
+    "atomic": ["State-linked warning lights visibly reinforce increasing danger.", "Water and impact effects visibly reinforce increasing danger.", "Sonar sweeps visibly reinforce increasing danger.", "Crew motion visibly reinforces increasing danger.", "Pressure or alarm feedback visibly reinforces increasing danger."]
+  },
+  {
+    "requirement": "17. **A4 — Complete presentation:** Title, briefing, gameplay transitions, success, and defeat screens are themed consistently, visually polished, and connected by functioning navigation without exposing default unstyled controls.",
+    "atomic": ["Title, briefing, gameplay transitions, success, and defeat screens are themed consistently.", "Title, briefing, gameplay transitions, success, and defeat screens are visually polished.", "Title, briefing, gameplay transitions, success, and defeat screens are connected by functioning navigation.", "Default unstyled controls are not exposed."]
+  }
+]

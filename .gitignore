@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.env
+.env.*
+.venv/
+raw/
+runs/
+evaluation/logs/
+evaluation/.model-cache/

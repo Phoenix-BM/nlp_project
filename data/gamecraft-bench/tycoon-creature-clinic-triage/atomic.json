@@ -1,0 +1,318 @@
+[
+  {
+    "requirement": "teach the inspect-decide-route loop through straightforward early cases;",
+    "atomic": ["The game shall teach the inspect-decide-route loop.", "The game shall teach the inspect-decide-route loop through straightforward early cases."]
+  },
+  {
+    "requirement": "require symptom-based diagnosis rather than random or automatic treatment;",
+    "atomic": ["The game shall require symptom-based diagnosis.", "The game shall not use random treatment.", "The game shall not use automatic treatment."]
+  },
+  {
+    "requirement": "create consequential choices among at least three simultaneously waiting patients;",
+    "atomic": ["The game shall create choices among at least three simultaneously waiting patients.", "Choices among simultaneously waiting patients shall be consequential."]
+  },
+  {
+    "requirement": "introduce meaningful mechanical variety through multiple conditions, creature identities, and stations;",
+    "atomic": ["The game shall introduce meaningful mechanical variety through multiple conditions.", "The game shall introduce meaningful mechanical variety through multiple creature identities.", "The game shall introduce meaningful mechanical variety through multiple stations."]
+  },
+  {
+    "requirement": "escalate pressure during the shift; and",
+    "atomic": ["The game shall escalate pressure during the shift."]
+  },
+  {
+    "requirement": "end with a summary derived from the player's actual performance, including meaningfully different success and failure outcomes.",
+    "atomic": ["The game shall end with a summary derived from the player's actual performance.", "The game summary shall include meaningfully different success outcomes.", "The game summary shall include meaningfully different failure outcomes."]
+  },
+  {
+    "requirement": "The game shall open on a themed clinic entrance/title screen bearing the game title and an obvious control that begins a shift. [Trace: A4]",
+    "atomic": ["The game shall open on a themed clinic entrance/title screen.", "The clinic entrance/title screen shall display the game title.", "The clinic entrance/title screen shall provide an obvious control that begins a shift."]
+  },
+  {
+    "requirement": "Starting a shift shall initialize the queue, shift timer or equivalent finite progression state, clinic reputation, patient outcome counters, station state, and supplies. It shall then transition smoothly to the clinic floor. [Trace: D3, D4, A4]",
+    "atomic": ["Starting a shift shall initialize the queue.", "Starting a shift shall initialize a shift timer or equivalent finite progression state.", "Starting a shift shall initialize clinic reputation.", "Starting a shift shall initialize patient outcome counters.", "Starting a shift shall initialize station state.", "Starting a shift shall initialize supplies.", "Starting a shift shall transition smoothly to the clinic floor."]
+  },
+  {
+    "requirement": "The shift shall have a definite ending condition, such as expiration of a visible shift clock or completion of a finite scheduled arrival sequence. The player shall be able to reach this ending through normal play. [Trace: D3, D4]",
+    "atomic": ["The shift shall have a definite ending condition.", "The shift ending condition shall be based on expiration of a visible shift clock or completion of a finite scheduled arrival sequence.", "The player shall be able to reach the shift ending through normal play."]
+  },
+  {
+    "requirement": "At shift end, active play and new arrivals shall stop and a results screen shall appear. [Trace: D4, A4]",
+    "atomic": ["At shift end, active play shall stop.", "At shift end, new arrivals shall stop.", "At shift end, a results screen shall appear."]
+  },
+  {
+    "requirement": "The results screen shall offer an obvious way to start another shift or return to the title screen, with navigation styled consistently with the rest of the game. [Trace: A4]",
+    "atomic": ["The results screen shall offer an obvious way to start another shift.", "The results screen shall offer an obvious way to return to the title screen.", "Results-screen navigation shall be styled consistently with the rest of the game."]
+  },
+  {
+    "requirement": "The clinic floor shall be presented as an authored fantasy infirmary with a recognizable entrance or queue area, treatment stations, tools, furnishings, and ambient clinic props. It shall not read as a spreadsheet, debug screen, or generic control grid. [Trace: A1, A3]",
+    "atomic": ["The clinic floor shall be presented as an authored fantasy infirmary.", "The clinic floor shall include a recognizable entrance or queue area.", "The clinic floor shall include treatment stations.", "The clinic floor shall include tools.", "The clinic floor shall include furnishings.", "The clinic floor shall include ambient clinic props.", "The clinic floor shall not read as a spreadsheet.", "The clinic floor shall not read as a debug screen.", "The clinic floor shall not read as a generic control grid."]
+  },
+  {
+    "requirement": "Patients shall arrive over time and join a visible waiting queue. Queue membership and order shall change as patients arrive, are assigned, recover, or are lost. [Trace: M1]",
+    "atomic": ["Patients shall arrive over time.", "Arriving patients shall join a visible waiting queue.", "Queue membership shall change as patients arrive.", "Queue order shall change as patients arrive.", "Queue membership shall change as patients are assigned.", "Queue order shall change as patients are assigned.", "Queue membership shall change as patients recover.", "Queue order shall change as patients recover.", "Queue membership shall change as patients are lost.", "Queue order shall change as patients are lost."]
+  },
+  {
+    "requirement": "Normal play shall produce moments with at least three patients waiting simultaneously, each available for player selection, so the player must choose whom to attend first. [Trace: M1]",
+    "atomic": ["Normal play shall produce moments with at least three patients waiting simultaneously.", "Each simultaneously waiting patient shall be available for player selection.", "When at least three patients wait simultaneously, the player shall choose which patient to attend first."]
+  },
+  {
+    "requirement": "Every queued patient shall visibly expose its creature identity, symptom clues, current health or condition, and urgency tier. These data shall update as the patient's state changes. [Trace: M1, V1]",
+    "atomic": ["Every queued patient shall visibly expose its creature identity.", "Every queued patient shall visibly expose symptom clues.", "Every queued patient shall visibly expose its current health or condition.", "Every queued patient shall visibly expose its urgency tier.", "Queued patient identity shall update as the patient's state changes.", "Queued patient symptom clues shall update as the patient's state changes.", "Queued patient health or condition shall update as the patient's state changes.", "Queued patient urgency tier shall update as the patient's state changes."]
+  },
+  {
+    "requirement": "Patient identity shall be communicated with authored illustrated or pixel-art creature assets, including distinct silhouettes, portraits, expressions, colors, or condition overlays. Plain text rows, identical rectangles, primitive shapes, and recolors alone shall not be the primary patient representation. [Trace: M1, A1, A2]",
+    "atomic": ["Patient identity shall be communicated with authored illustrated or pixel-art creature assets.", "Patient assets shall include distinct silhouettes, portraits, expressions, colors, or condition overlays.", "Plain text rows shall not be the primary patient representation.", "Identical rectangles shall not be the primary patient representation.", "Primitive shapes shall not be the primary patient representation.", "Recolors alone shall not be the primary patient representation."]
+  },
+  {
+    "requirement": "Selecting a patient shall create an immediate and unmistakable highlight on that patient and populate or focus an inspection view. Only one patient may be the active routing target at a time. [Trace: V1, V2]",
+    "atomic": ["Selecting a patient shall create an immediate highlight on that patient.", "The selected-patient highlight shall be unmistakable.", "Selecting a patient shall populate or focus an inspection view.", "Only one patient may be the active routing target at a time."]
+  },
+  {
+    "requirement": "When the selected patient leaves the queue, the selection shall clear or move only through an explicit, visible rule; a station assignment must never silently apply to a different patient. [Trace: V1, V2]",
+    "atomic": ["When the selected patient leaves the queue, the selection shall clear or move only through an explicit, visible rule.", "A station assignment shall never silently apply to a different patient."]
+  },
+  {
+    "requirement": "The game shall implement at least four mechanically distinct patient conditions or patient archetypes. Each shall differ in symptom presentation, treatment need, and at least one decision-relevant property such as deterioration rate, initial urgency, treatment duration, required station sequence, or response to an incorrect station. [Trace: D1]",
+    "atomic": ["The game shall implement at least four mechanically distinct patient conditions or patient archetypes.", "Each condition or archetype shall differ in symptom presentation.", "Each condition or archetype shall differ in treatment need.", "Each condition or archetype shall differ in at least one decision-relevant property.", "A decision-relevant property may be deterioration rate, initial urgency, treatment duration, required station sequence, or response to an incorrect station."]
+  },
+  {
+    "requirement": "Each condition shall have one or more visible symptom clues on the creature or patient card, such as frost, sparks, spores, wounds, fever effects, status icons, or altered expression. Clues shall consistently map to the appropriate treatment need so that the player can learn and reason from them. [Trace: M2, D1, A2]",
+    "atomic": ["Each condition shall have one or more visible symptom clues on the creature or patient card.", "Visible symptom clues may include frost, sparks, spores, wounds, fever effects, status icons, or altered expression.", "Symptom clues shall consistently map to the appropriate treatment need.", "Symptom clues shall enable the player to learn and reason about the appropriate treatment need."]
+  },
+  {
+    "requirement": "Early-shift cases shall have one clear condition and an obvious matching destination. Later cases shall introduce unfamiliar creature/condition combinations, more severe cases, or compound symptoms that alter the correct treatment choice or sequence. [Trace: D3]",
+    "atomic": ["Early-shift cases shall have one clear condition.", "Early-shift cases shall have an obvious matching destination.", "Later cases shall introduce unfamiliar creature/condition combinations, more severe cases, or compound symptoms.", "Later-case unfamiliar creature/condition combinations, severe cases, or compound symptoms shall alter the correct treatment choice or sequence."]
+  },
+  {
+    "requirement": "Inspecting a patient shall reveal or emphasize actionable diagnostic information, including its symptom clues and enough information to choose among stations. Inspection shall not automatically resolve the case. [Trace: M2]",
+    "atomic": ["Inspecting a patient shall reveal or emphasize actionable diagnostic information.", "Inspection shall reveal or emphasize the patient's symptom clues.", "Inspection shall reveal or emphasize enough information to choose among stations.", "Inspection shall not automatically resolve the case."]
+  },
+  {
+    "requirement": "The diagnosis mechanic shall materially affect routing: choosing a station that matches the clues shall provide a beneficial treatment path, while a mismatch shall impose an observable penalty. Treatment must not be selected randomly or completed automatically without a player routing decision. [Trace: M2, M3]",
+    "atomic": ["The diagnosis mechanic shall materially affect routing.", "Choosing a station that matches the clues shall provide a beneficial treatment path.", "Choosing a mismatched station shall impose an observable penalty.", "Treatment shall not be selected randomly.", "Treatment shall not complete automatically without a player routing decision."]
+  },
+  {
+    "requirement": "For compound cases, the interface shall make the multiple symptoms observable, and the required station choice or treatment order shall differ from a corresponding single-condition case. [Trace: D1, D3]",
+    "atomic": ["For compound cases, the interface shall make the multiple symptoms observable.", "For compound cases, the required station choice or treatment order shall differ from a corresponding single-condition case."]
+  },
+  {
+    "requirement": "The clinic shall contain at least four visually and mechanically distinct treatment stations or tools. Each station shall have its own named purpose and authored visual identity. [Trace: D2, A1, A3]",
+    "atomic": ["The clinic shall contain at least four visually distinct treatment stations or tools.", "The clinic shall contain at least four mechanically distinct treatment stations or tools.", "Each station shall have its own named purpose.", "Each station shall have its own authored visual identity."]
+  },
+  {
+    "requirement": "Stations shall differ in one or more consequential rules: which conditions they treat, treatment duration, available capacity, cooldown, supply consumption, stabilization effect, or place in a multi-step treatment sequence. Cosmetic differences alone are insufficient. [Trace: D2]",
+    "atomic": ["Stations shall differ in one or more consequential rules.", "Consequential station rules may cover treated conditions, treatment duration, available capacity, cooldown, supply consumption, stabilization effect, or place in a multi-step treatment sequence.", "Cosmetic station differences alone are insufficient."]
+  },
+  {
+    "requirement": "After selecting and inspecting a patient, the player shall be able to assign that patient to a chosen station through a clear direct interaction, such as clicking the station or using an associated routing control. [Trace: M3, V2]",
+    "atomic": ["After selecting and inspecting a patient, the player shall be able to assign that patient to a chosen station.", "Patient-to-station assignment shall use a clear direct interaction.", "A clear direct interaction may be clicking the station or using an associated routing control."]
+  },
+  {
+    "requirement": "A successful assignment shall visibly move or animate the patient from the queue to the selected station, mark that station occupied, and show treatment progress. [Trace: M3, V1, V2]",
+    "atomic": ["A successful assignment shall visibly move or animate the patient from the queue to the selected station.", "A successful assignment shall mark the selected station occupied.", "A successful assignment shall show treatment progress."]
+  },
+  {
+    "requirement": "Each capacity-limited station shall reject or visibly queue an assignment when full; it shall never accept overlapping patients invisibly. Occupancy and remaining capacity shall be readable before the player commits a route. [Trace: M4, V1]",
+    "atomic": ["Each capacity-limited station shall reject or visibly queue an assignment when full.", "A capacity-limited station shall never accept overlapping patients invisibly.", "Station occupancy shall be readable before the player commits a route.", "Station remaining capacity shall be readable before the player commits a route."]
+  },
+  {
+    "requirement": "If a required supply is exhausted or a station is cooling down, the station shall visibly indicate that it is unavailable and the attempted assignment shall not silently consume or lose the patient. [Trace: M4, D2, V1]",
+    "atomic": ["When a required supply is exhausted, the station shall visibly indicate that it is unavailable.", "When a station is cooling down, the station shall visibly indicate that it is unavailable.", "An assignment attempted with an exhausted required supply shall not silently consume or lose the patient.", "An assignment attempted while a station is cooling down shall not silently consume or lose the patient."]
+  },
+  {
+    "requirement": "Correct routing shall improve health or condition and, when treatment completes, produce a healed outcome and a reputation benefit. Wrong routing shall waste treatment time and visibly worsen health/status, consume a relevant resource, reduce reputation, or otherwise make the case harder. [Trace: M3, M4]",
+    "atomic": ["Correct routing shall improve health or condition.", "When correctly routed treatment completes, it shall produce a healed outcome.", "When correctly routed treatment completes, it shall provide a reputation benefit.", "Wrong routing shall waste treatment time.", "Wrong routing shall visibly worsen health or status, consume a relevant resource, reduce reputation, or otherwise make the case harder."]
+  },
+  {
+    "requirement": "A wrong route shall return the surviving patient to a decision state or require corrective treatment; it shall not behave identically to correct treatment. [Trace: M2, M3]",
+    "atomic": ["A wrong route shall return the surviving patient to a decision state or require corrective treatment.", "A wrong route shall not behave identically to correct treatment."]
+  },
+  {
+    "requirement": "Time shall continue to advance while the player is choosing among patients and while stations are treating them. Patients waiting in the queue shall deteriorate over time. [Trace: M4]",
+    "atomic": ["Time shall continue to advance while the player is choosing among patients.", "Time shall continue to advance while stations are treating patients.", "Patients waiting in the queue shall deteriorate over time."]
+  },
+  {
+    "requirement": "Deterioration shall reduce a visible health/condition measure and may raise urgency. When health reaches its failure threshold before successful treatment, the patient shall be counted as lost or failed and removed with clear visual feedback. [Trace: M4, D4, V3, V4]",
+    "atomic": ["Deterioration shall reduce a visible health or condition measure.", "Deterioration may raise urgency.", "When health reaches its failure threshold before successful treatment, the patient shall be counted as lost or failed.", "When health reaches its failure threshold before successful treatment, the patient shall be removed.", "Patient removal at the failure threshold shall have clear visual feedback."]
+  },
+  {
+    "requirement": "Urgency shall have clearly distinct stable, concerning, and critical presentations. Critical patients shall be recognizable at a glance through prominent color, pulsing, warning icons, animation, or expression changes; urgency shall not rely only on small text or numbers. [Trace: V4]",
+    "atomic": ["Urgency shall have a clearly distinct stable presentation.", "Urgency shall have a clearly distinct concerning presentation.", "Urgency shall have a clearly distinct critical presentation.", "Critical patients shall be recognizable at a glance.", "Critical-patient recognition shall use prominent color, pulsing, warning icons, animation, or expression changes.", "Urgency shall not rely only on small text or numbers."]
+  },
+  {
+    "requirement": "The current urgency, health, queue state, station occupancy, treatment progress, selected patient/action, shift progress, reputation, and relevant supply state shall be simultaneously legible at 1280x720 without overlap. [Trace: V1]",
+    "atomic": ["At 1280x720, current urgency shall be legible without overlap.", "At 1280x720, health shall be legible without overlap.", "At 1280x720, queue state shall be legible without overlap.", "At 1280x720, station occupancy shall be legible without overlap.", "At 1280x720, treatment progress shall be legible without overlap.", "At 1280x720, the selected patient or action shall be legible without overlap.", "At 1280x720, shift progress shall be legible without overlap.", "At 1280x720, reputation shall be legible without overlap.", "At 1280x720, relevant supply state shall be legible without overlap."]
+  },
+  {
+    "requirement": "At least one station shall have limited capacity, cooldown, or consumable supplies, and depletion or occupancy shall force the player to select another action or wait. These constraints shall affect actual routing decisions rather than serving as flavor text. [Trace: M4, D2]",
+    "atomic": ["At least one station shall have limited capacity, cooldown, or consumable supplies.", "Station depletion or occupancy shall force the player to select another action or wait.", "Station constraints shall affect actual routing decisions.", "Station constraints shall not serve only as flavor text."]
+  },
+  {
+    "requirement": "Delay, wrong routing, and capacity mismanagement shall each be capable of producing a visible gameplay cost, such as worsened health, increased urgency, a lost patient, reduced reputation, or unavailable treatment capacity. [Trace: M3, M4]",
+    "atomic": ["Delay shall be capable of producing a visible gameplay cost.", "Wrong routing shall be capable of producing a visible gameplay cost.", "Capacity mismanagement shall be capable of producing a visible gameplay cost.", "A visible gameplay cost may be worsened health, increased urgency, a lost patient, reduced reputation, or unavailable treatment capacity."]
+  },
+  {
+    "requirement": "The game shall avoid unwinnable ambiguity: symptom-to-treatment relationships and station availability shall be readable before assignment, even though limited time and resources may prevent a perfect outcome. [Trace: M2, V1]",
+    "atomic": ["The game shall avoid unwinnable ambiguity.", "Symptom-to-treatment relationships shall be readable before assignment.", "Station availability shall be readable before assignment.", "Limited time and resources may prevent a perfect outcome."]
+  },
+  {
+    "requirement": "The active shift shall progress through discernible early, middle, and late phases without requiring the player to load separate showcase scenes. [Trace: D3]",
+    "atomic": ["The active shift shall have a discernible early phase.", "The active shift shall have a discernible middle phase.", "The active shift shall have a discernible late phase.", "The active shift shall progress through the early, middle, and late phases without requiring the player to load separate showcase scenes."]
+  },
+  {
+    "requirement": "The early phase shall use slower arrivals and straightforward single-condition cases to teach the core loop through play. [Trace: D3]",
+    "atomic": ["The early phase shall use slower arrivals.", "The early phase shall use straightforward single-condition cases.", "The early phase shall teach the core loop through play."]
+  },
+  {
+    "requirement": "The middle phase shall increase simultaneous queue pressure and introduce additional condition/creature types, occupied stations, combined symptoms, or tightening supplies. [Trace: D3]",
+    "atomic": ["The middle phase shall increase simultaneous queue pressure.", "The middle phase shall introduce additional condition or creature types, occupied stations, combined symptoms, or tightening supplies."]
+  },
+  {
+    "requirement": "The late phase shall produce peak pressure through emergencies, faster or denser arrivals, critical or compound cases, and meaningful scarcity or capacity contention. The escalation shall alter the player's prioritization decisions, not merely change labels or scenery. [Trace: D3]",
+    "atomic": ["The late phase shall produce peak pressure.", "Late-phase peak pressure shall use emergencies, faster or denser arrivals, critical or compound cases, and meaningful scarcity or capacity contention.", "Late-phase escalation shall alter the player's prioritization decisions.", "Late-phase escalation shall not merely change labels or scenery."]
+  },
+  {
+    "requirement": "Progression parameters shall remain tuned so that the queue can reach at least three simultaneous choices and delays have consequences, while a skilled player can still complete treatments and influence the final outcome. [Trace: M1, M4, D3]",
+    "atomic": ["Progression parameters shall be tuned so that the queue can reach at least three simultaneous choices.", "Progression parameters shall be tuned so that delays have consequences.", "Progression parameters shall allow a skilled player to complete treatments.", "Progression parameters shall allow a skilled player to influence the final outcome."]
+  },
+  {
+    "requirement": "If harder shifts or upgrades are included, their unlock state shall be based on shift results and clearly shown on the results screen. Locked content shall not be presented as unlocked. [Trace: D4]",
+    "atomic": ["If harder shifts or upgrades are included, their unlock state shall be based on shift results.", "If harder shifts or upgrades are included, their unlock state shall be clearly shown on the results screen.", "Locked content shall not be presented as unlocked."]
+  },
+  {
+    "requirement": "The game shall track at minimum the number of creatures healed, the number lost or failed, the number still waiting or unresolved when the shift ends, and reputation earned or final reputation. [Trace: D4]",
+    "atomic": ["The game shall track the number of creatures healed.", "The game shall track the number of creatures lost or failed.", "The game shall track the number of creatures still waiting or unresolved when the shift ends.", "The game shall track reputation earned or final reputation."]
+  },
+  {
+    "requirement": "These metrics shall be updated from actual patient state transitions during the played shift; they shall never be fixed summary text. [Trace: D4]",
+    "atomic": ["Outcome and reputation metrics shall be updated from actual patient state transitions during the played shift.", "Outcome and reputation metrics shall never be fixed summary text."]
+  },
+  {
+    "requirement": "Correct treatment shall improve the outcome metrics and reputation. Wrong treatment, preventable loss, and unresolved cases shall produce worse results than successful care. [Trace: M3, D4]",
+    "atomic": ["Correct treatment shall improve outcome metrics.", "Correct treatment shall improve reputation.", "Wrong treatment shall produce worse results than successful care.", "Preventable loss shall produce worse results than successful care.", "Unresolved cases shall produce worse results than successful care."]
+  },
+  {
+    "requirement": "The results screen shall display the tracked metrics and a performance verdict. It shall support at least one success verdict and one failure verdict, selected by an explicit performance rule based on those metrics. [Trace: D4]",
+    "atomic": ["The results screen shall display the tracked metrics.", "The results screen shall display a performance verdict.", "The results screen shall support at least one success verdict.", "The results screen shall support at least one failure verdict.", "The performance verdict shall be selected by an explicit performance rule based on the tracked metrics."]
+  },
+  {
+    "requirement": "Success and failure shall differ meaningfully through verdict, reputation/result presentation, and any shown unlock or upgrade outcome. Both must be reachable through normal player performance. [Trace: D4]",
+    "atomic": ["Success and failure shall differ meaningfully through verdict.", "Success and failure shall differ meaningfully through reputation or result presentation.", "Success and failure shall differ meaningfully through any shown unlock or upgrade outcome.", "Success shall be reachable through normal player performance.", "Failure shall be reachable through normal player performance."]
+  },
+  {
+    "requirement": "All player inputs shall have immediate visual acknowledgement. Selection shall highlight the patient; a valid assignment shall show movement and occupancy; an invalid assignment shall visibly explain the unavailable or incompatible state without relying solely on a scrolling log. [Trace: V2]",
+    "atomic": ["All player inputs shall have immediate visual acknowledgement.", "Selection shall highlight the patient.", "A valid assignment shall show movement.", "A valid assignment shall show occupancy.", "An invalid assignment shall visibly explain the unavailable or incompatible state.", "Invalid-assignment feedback shall not rely solely on a scrolling log."]
+  },
+  {
+    "requirement": "Treatment in progress shall have a clearly visible progress indicator at the station and a patient animation or state that communicates active care. [Trace: V1, V2]",
+    "atomic": ["Treatment in progress shall have a clearly visible progress indicator at the station.", "Treatment in progress shall have a patient animation or state that communicates active care."]
+  },
+  {
+    "requirement": "Beneficial and harmful outcomes shall be distinguishable without reading prose: healing shall use health increases, relieved expressions, positive particles/icons, or recovery animation; deterioration and mismatches shall use health loss, distressed expressions, warning effects/icons, or adverse animation. [Trace: V3]",
+    "atomic": ["Beneficial and harmful outcomes shall be distinguishable without reading prose.", "Healing shall use health increases, relieved expressions, positive particles or icons, or recovery animation.", "Deterioration and mismatches shall use health loss, distressed expressions, warning effects or icons, or adverse animation."]
+  },
+  {
+    "requirement": "Audio may reinforce selection, routing, warnings, healing, and failure, but no rule or outcome shall be conveyed by audio alone.",
+    "atomic": ["Audio may reinforce selection, routing, warnings, healing, and failure.", "No rule shall be conveyed by audio alone.", "No outcome shall be conveyed by audio alone."]
+  },
+  {
+    "requirement": "The title screen, clinic floor, HUD, patient art, stations, transitions, and results screen shall use a coherent fantasy-clinic palette, typography, icon language, borders, spacing, and visual hierarchy. [Trace: A1, A4]",
+    "atomic": ["The title screen, clinic floor, HUD, patient art, stations, transitions, and results screen shall use a coherent fantasy-clinic palette.", "The title screen, clinic floor, HUD, patient art, stations, transitions, and results screen shall use coherent fantasy-clinic typography.", "The title screen, clinic floor, HUD, patient art, stations, transitions, and results screen shall use a coherent fantasy-clinic icon language.", "The title screen, clinic floor, HUD, patient art, stations, transitions, and results screen shall use coherent fantasy-clinic borders.", "The title screen, clinic floor, HUD, patient art, stations, transitions, and results screen shall use coherent fantasy-clinic spacing.", "The title screen, clinic floor, HUD, patient art, stations, transitions, and results screen shall use a coherent fantasy-clinic visual hierarchy."]
+  },
+  {
+    "requirement": "Primary creatures, stations, clinic background/props, and major menu frames shall use authored raster, vector, or pixel-art assets. Default Godot widgets, untextured geometry, ColorRect panels, or other solid programmatic primitives shall not dominate the presentation. [Trace: M1, A1, A2, A3, A4]",
+    "atomic": ["Primary creatures shall use authored raster, vector, or pixel-art assets.", "Stations shall use authored raster, vector, or pixel-art assets.", "Clinic background and props shall use authored raster, vector, or pixel-art assets.", "Major menu frames shall use authored raster, vector, or pixel-art assets.", "Default Godot widgets shall not dominate the presentation.", "Untextured geometry shall not dominate the presentation.", "ColorRect panels shall not dominate the presentation.", "Other solid programmatic primitives shall not dominate the presentation."]
+  },
+  {
+    "requirement": "The gameplay view shall remain readable at 1280x720: text shall not clip, controls shall not overlap, icons shall have sufficient visual separation, and every interactive station and queued patient shall have a clear hit target. [Trace: V1]",
+    "atomic": ["At 1280x720, gameplay text shall not clip.", "At 1280x720, gameplay controls shall not overlap.", "At 1280x720, gameplay icons shall have sufficient visual separation.", "Every interactive station shall have a clear hit target.", "Every queued patient shall have a clear hit target."]
+  },
+  {
+    "requirement": "Scene changes and major state changes shall use brief, smooth transitions that do not prevent the player from understanding when the shift starts, ends, or returns to a menu. [Trace: A4]",
+    "atomic": ["Scene changes shall use brief, smooth transitions.", "Major state changes shall use brief, smooth transitions.", "Transitions shall not prevent the player from understanding when the shift starts.", "Transitions shall not prevent the player from understanding when the shift ends.", "Transitions shall not prevent the player from understanding when the game returns to a menu."]
+  },
+  {
+    "requirement": "Inputs that are not valid in the current state—including routing with no patient selected, choosing an occupied/unavailable station, or selecting controls after shift end—shall be ignored safely or produce immediate explanatory feedback. They shall not corrupt counters or patient state.",
+    "atomic": ["Inputs that are not valid in the current state shall be ignored safely or produce immediate explanatory feedback.", "Routing with no patient selected shall be ignored safely or produce immediate explanatory feedback.", "Choosing an occupied or unavailable station shall be ignored safely or produce immediate explanatory feedback.", "Selecting controls after shift end shall be ignored safely or produce immediate explanatory feedback.", "Invalid inputs shall not corrupt counters.", "Invalid inputs shall not corrupt patient state."]
+  },
+  {
+    "requirement": "A patient shall exist in exactly one gameplay location/state at a time: waiting, assigned/in treatment, awaiting corrective action, healed, failed/lost, or unresolved at shift end.",
+    "atomic": ["A patient shall exist in exactly one gameplay location or state at a time.", "A patient's gameplay location or state may be waiting, assigned or in treatment, awaiting corrective action, healed, failed or lost, or unresolved at shift end."]
+  },
+  {
+    "requirement": "Treatment completion and patient failure shall each be processed once; repeated input or simultaneous timer events shall not duplicate reputation or results counts.",
+    "atomic": ["Treatment completion shall be processed once.", "Patient failure shall be processed once.", "Repeated input shall not duplicate reputation counts.", "Repeated input shall not duplicate results counts.", "Simultaneous timer events shall not duplicate reputation counts.", "Simultaneous timer events shall not duplicate results counts."]
+  },
+  {
+    "requirement": "When the shift ends, each unfinished patient shall be counted once as unresolved or failed according to a consistent displayed rule.",
+    "atomic": ["When the shift ends, each unfinished patient shall be counted once as unresolved or failed.", "Unfinished-patient classification at shift end shall follow a consistent displayed rule."]
+  },
+  {
+    "requirement": "Restarting a shift shall reset all shift-specific patients, station occupancy, timers, cooldowns, supplies, counters, selection, reputation state, and phase progression.",
+    "atomic": ["Restarting a shift shall reset all shift-specific patients.", "Restarting a shift shall reset station occupancy.", "Restarting a shift shall reset timers.", "Restarting a shift shall reset cooldowns.", "Restarting a shift shall reset supplies.", "Restarting a shift shall reset counters.", "Restarting a shift shall reset selection.", "Restarting a shift shall reset reputation state.", "Restarting a shift shall reset phase progression."]
+  },
+  {
+    "requirement": "The Godot 4 project shall launch from `/workspace/game/` with `godot --headless --path /workspace/game --quit-after 5`, exit successfully, and produce no fatal errors. [Trace: BUILD]",
+    "atomic": ["The Godot 4 project shall launch from `/workspace/game/` with `godot --headless --path /workspace/game --quit-after 5`.", "The prescribed headless launch shall exit successfully.", "The prescribed headless launch shall produce no fatal errors."]
+  },
+  {
+    "requirement": "1. **Build and navigation:** Launching the project with the prescribed headless command exits with code 0 and no fatal error. In an interactive run, a themed title/entrance screen starts a playable shift, the shift reaches a themed results screen, and the player can replay or return to the title screen. [Trace: BUILD, A4]",
+    "atomic": ["Launching the project with the prescribed headless command shall exit with code 0.", "Launching the project with the prescribed headless command shall produce no fatal error.", "In an interactive run, a themed title or entrance screen shall start a playable shift.", "In an interactive run, the shift shall reach a themed results screen.", "In an interactive run, the player shall be able to replay.", "In an interactive run, the player shall be able to return to the title screen."]
+  },
+  {
+    "requirement": "2. **Real queue choice:** During ordinary play, at least three authored creature patients are simultaneously present and selectable in the changing queue. Each visibly communicates identity, symptoms, health/condition, and urgency. [Trace: M1, A2, V1]",
+    "atomic": ["During ordinary play, at least three authored creature patients shall be simultaneously present in the changing queue.", "Each simultaneously present creature patient shall be selectable.", "Each queued creature patient shall visibly communicate identity.", "Each queued creature patient shall visibly communicate symptoms.", "Each queued creature patient shall visibly communicate health or condition.", "Each queued creature patient shall visibly communicate urgency."]
+  },
+  {
+    "requirement": "3. **Consequential inspection:** Selecting a patient immediately highlights it and exposes actionable symptom clues. Those clues consistently identify an appropriate station or treatment sequence; inspection alone does not cure the patient. [Trace: M2, V2]",
+    "atomic": ["Selecting a patient shall immediately highlight it.", "Selecting a patient shall expose actionable symptom clues.", "Symptom clues shall consistently identify an appropriate station or treatment sequence.", "Inspection alone shall not cure the patient."]
+  },
+  {
+    "requirement": "4. **Consequential routing:** A selected patient can be visibly routed to a station. One demonstrated correct route improves and heals the patient, while one demonstrated mismatch wastes time or worsens health/status/reputation and requires a different subsequent response. [Trace: M3, V2, V3]",
+    "atomic": ["A selected patient can be visibly routed to a station.", "A demonstrated correct route shall improve the patient.", "A demonstrated correct route shall heal the patient.", "A demonstrated mismatch shall waste time or worsen health, status, or reputation.", "A demonstrated mismatch shall require a different subsequent response."]
+  },
+  {
+    "requirement": "5. **Actual pressure:** Leaving a patient waiting causes visible deterioration and can lead to loss. At least one station constraint—occupancy, cooldown, capacity, or supplies—prevents an otherwise desired immediate assignment and forces a triage decision. [Trace: M4, V4]",
+    "atomic": ["Leaving a patient waiting shall cause visible deterioration.", "Leaving a patient waiting can lead to loss.", "At least one station constraint shall prevent an otherwise desired immediate assignment.", "A station constraint shall force a triage decision.", "A station constraint may be occupancy, cooldown, capacity, or supplies."]
+  },
+  {
+    "requirement": "6. **Patient depth:** At least four patient conditions or archetypes have distinct visible clues, priorities, treatment needs, and decision-relevant behavior; changing only a name, portrait color, or label does not satisfy this criterion. [Trace: D1]",
+    "atomic": ["At least four patient conditions or archetypes shall have distinct visible clues.", "At least four patient conditions or archetypes shall have distinct priorities.", "At least four patient conditions or archetypes shall have distinct treatment needs.", "At least four patient conditions or archetypes shall have distinct decision-relevant behavior.", "Changing only a name, portrait color, or label shall not satisfy this criterion."]
+  },
+  {
+    "requirement": "7. **Station depth:** At least four visibly distinct stations/tools are usable, and their supported conditions, timing, supplies, capacity, stabilization effect, or sequencing rules cause different routing decisions. [Trace: D2]",
+    "atomic": ["At least four visibly distinct stations or tools shall be usable.", "Station or tool supported conditions, timing, supplies, capacity, stabilization effect, or sequencing rules shall cause different routing decisions."]
+  },
+  {
+    "requirement": "8. **Escalating shift:** A single played shift demonstrably progresses from simple cases to greater queue pressure and then to emergencies, compound cases, faster arrivals, scarcity, or capacity conflict. The later phase requires different prioritization than the early phase. [Trace: D3]",
+    "atomic": ["A single played shift shall demonstrably begin with simple cases.", "A single played shift shall demonstrably progress to greater queue pressure.", "A single played shift shall demonstrably progress to emergencies, compound cases, faster arrivals, scarcity, or capacity conflict.", "The later phase shall require different prioritization than the early phase."]
+  },
+  {
+    "requirement": "9. **Performance-derived ending:** The results screen accurately reports healed, lost/failed, unresolved/waiting, and reputation metrics from that run. Strong and poor runs yield visibly different success/failure verdicts and, if present, different unlock or upgrade results. [Trace: D4]",
+    "atomic": ["The results screen shall accurately report healed metrics from that run.", "The results screen shall accurately report lost or failed metrics from that run.", "The results screen shall accurately report unresolved or waiting metrics from that run.", "The results screen shall accurately report reputation metrics from that run.", "Strong and poor runs shall yield visibly different success or failure verdicts.", "If unlock or upgrade results are present, strong and poor runs shall yield different unlock or upgrade results."]
+  },
+  {
+    "requirement": "10. **Gameplay readability:** At 1280x720, queue details, selection, urgency, health, station occupancy, treatment progress, shift state, reputation, and relevant supplies are legible at the same time without clipping or overlap. [Trace: V1]",
+    "atomic": ["At 1280x720, queue details shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, selection shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, urgency shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, health shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, station occupancy shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, treatment progress shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, shift state shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, reputation shall be legible at the same time as other gameplay status without clipping or overlap.", "At 1280x720, relevant supplies shall be legible at the same time as other gameplay status without clipping or overlap."]
+  },
+  {
+    "requirement": "11. **Immediate feedback:** Clicking a patient visibly selects it; routing visibly transfers it to a station; occupied or unavailable stations visibly reject invalid routing; and treatment progress is visible. No required cause-and-effect is communicated only through log text. [Trace: V2]",
+    "atomic": ["Clicking a patient shall visibly select it.", "Routing shall visibly transfer the patient to a station.", "Occupied stations shall visibly reject invalid routing.", "Unavailable stations shall visibly reject invalid routing.", "Treatment progress shall be visible.", "No required cause-and-effect shall be communicated only through log text."]
+  },
+  {
+    "requirement": "12. **Outcome feedback:** A viewer can distinguish healing, wrong treatment, deterioration, and patient loss from animation, expressions, bars, particles, or icons without reading descriptive logs. [Trace: V3]",
+    "atomic": ["A viewer can distinguish healing without reading descriptive logs.", "A viewer can distinguish wrong treatment without reading descriptive logs.", "A viewer can distinguish deterioration without reading descriptive logs.", "A viewer can distinguish patient loss without reading descriptive logs.", "Healing, wrong treatment, deterioration, and patient loss shall be distinguished through animation, expressions, bars, particles, or icons."]
+  },
+  {
+    "requirement": "13. **Scannable urgency:** Stable, concerning, and critical patients have visually distinct treatments, and a critical patient can be identified at a glance without relying on small text or numeric values. [Trace: V4]",
+    "atomic": ["Stable patients shall have visually distinct treatment.", "Concerning patients shall have visually distinct treatment.", "Critical patients shall have visually distinct treatment.", "A critical patient can be identified at a glance.", "Critical-patient identification shall not rely on small text or numeric values."]
+  },
+  {
+    "requirement": "14. **Cohesive authored art:** Creatures, stations, clinic environment, HUD, title, transitions, and results share a deliberate fantasy-infirmary art direction. Authored illustrated or pixel-art assets carry the presentation; primitive shapes and default engine UI do not dominate it. [Trace: A1, A2, A3, A4]",
+    "atomic": ["Creatures, stations, clinic environment, HUD, title, transitions, and results shall share a deliberate fantasy-infirmary art direction.", "Authored illustrated or pixel-art assets shall carry the presentation.", "Primitive shapes shall not dominate the presentation.", "Default engine UI shall not dominate the presentation."]
+  },
+  {
+    "requirement": "15. **State integrity:** Invalid or repeated inputs do not duplicate patients or result counts; no patient occupies two states at once; shift-end accounting counts every unfinished patient exactly once; and replay resets all shift-specific state.",
+    "atomic": ["Invalid inputs shall not duplicate patients.", "Repeated inputs shall not duplicate patients.", "Invalid inputs shall not duplicate result counts.", "Repeated inputs shall not duplicate result counts.", "No patient shall occupy two states at once.", "Shift-end accounting shall count every unfinished patient exactly once.", "Replay shall reset all shift-specific state."]
+  }
+]

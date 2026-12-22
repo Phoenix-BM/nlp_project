@@ -1,0 +1,1 @@
+Build a 2D newspaper-management game in which the player runs a financially vulnerable newsroom.

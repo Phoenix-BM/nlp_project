@@ -1,0 +1,341 @@
+[
+  {
+    "requirement": "Sports Archery Quest shall be a complete, playable Godot 4 fantasy archery micro-game. The game shall connect a title screen, progressively unlocked world map, varied target and monster stages, area-ending boss encounters, rewards, and a bow-upgrade shop into one continuous session. Its central skill test shall be drawing to the desired power, aiming while accounting for gravity, distance, and changing wind, then releasing a visibly arcing arrow toward targets or creature weak points.",
+    "atomic": [
+      "Sports Archery Quest shall be a complete, playable Godot 4 fantasy archery micro-game.",
+      "The game shall include a title screen.",
+      "The game shall include a progressively unlocked world map.",
+      "The game shall include target stages.",
+      "The game shall include monster stages.",
+      "The game shall include area-ending boss encounters.",
+      "The game shall include rewards.",
+      "The game shall include a bow-upgrade shop.",
+      "The title screen, world map, stages, boss encounters, rewards, and shop shall be connected in one continuous session.",
+      "The player shall be able to draw the bow to a desired power.",
+      "The player shall aim while accounting for gravity.",
+      "The player shall aim while accounting for distance.",
+      "The player shall aim while accounting for changing wind.",
+      "Releasing the bow shall send a visibly arcing arrow toward targets or creature weak points."
+    ]
+  },
+  {
+    "requirement": "The game shall be implemented as a launchable Godot project at `/workspace/game/`. It shall start and remain operable without fatal errors when run with `godot --headless --path /workspace/game --quit-after 5`.",
+    "atomic": [
+      "The game shall be implemented as a launchable Godot project at `/workspace/game/`.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall start the game without fatal errors.",
+      "The game shall remain operable during `godot --headless --path /workspace/game --quit-after 5`."
+    ]
+  },
+  {
+    "requirement": "The player is an archer progressing through fantasy lands by completing precision challenges, hunting approaching monsters, and defeating bosses. The intended experience emphasizes the tension and satisfaction of a well-judged shot: the player must manage draw time, aim, wind, distance, incoming threats, and a limited quiver. Successful play earns gold and unlocks stronger bows and elemental arrow capabilities that visibly and mechanically change combat.",
+    "atomic": [
+      "The player shall progress through fantasy lands.",
+      "The player shall progress by completing precision challenges.",
+      "The player shall progress by hunting approaching monsters.",
+      "The player shall progress by defeating bosses.",
+      "The player shall manage draw time.",
+      "The player shall manage aim.",
+      "The player shall manage wind.",
+      "The player shall manage distance.",
+      "The player shall manage incoming threats.",
+      "The player shall manage a limited quiver.",
+      "Successful play shall earn gold.",
+      "Successful play shall unlock stronger bows.",
+      "Successful play shall unlock elemental arrow capabilities.",
+      "Stronger bows and elemental arrow capabilities shall visibly change combat.",
+      "Stronger bows and elemental arrow capabilities shall mechanically change combat."
+    ]
+  },
+  {
+    "requirement": "- On launch, the game shall display a title screen rather than entering gameplay directly.",
+    "atomic": ["On launch, the game shall display a title screen.", "On launch, the game shall not enter gameplay directly."]
+  },
+  {
+    "requirement": "- The title screen shall show the name **Sports Archery Quest**, use runic- or fantasy-styled title lettering, depict a forest clearing with a target and embedded-arrow imagery, and present an interactive arrowhead-shaped Play button.",
+    "atomic": ["The title screen shall show the name Sports Archery Quest.", "The title lettering shall use a runic or fantasy style.", "The title screen shall depict a forest clearing.", "The title screen shall depict a target.", "The title screen shall depict embedded-arrow imagery.", "The title screen shall present an interactive arrowhead-shaped Play button."]
+  },
+  {
+    "requirement": "- Activating Play shall transition to the world map through a brief fade animation.",
+    "atomic": ["Activating Play shall transition to the world map.", "The Play-to-map transition shall use a brief fade animation."]
+  },
+  {
+    "requirement": "- The world map shall provide selectable stage nodes grouped into four visually identifiable areas: **Forest**, **Canyon**, **Ruins**, and **Dragon's Peak**.",
+    "atomic": ["The world map shall provide selectable stage nodes.", "Stage nodes shall be grouped into a visually identifiable Forest area.", "Stage nodes shall be grouped into a visually identifiable Canyon area.", "Stage nodes shall be grouped into a visually identifiable Ruins area.", "Stage nodes shall be grouped into a visually identifiable Dragon's Peak area."]
+  },
+  {
+    "requirement": "- Each area shall contain multiple stage nodes. The available stages shall include target challenges, monster hunts, and an area-ending boss encounter; challenge details may differ by area.",
+    "atomic": ["Each area shall contain multiple stage nodes.", "Available stages shall include target challenges.", "Available stages shall include monster hunts.", "Available stages shall include an area-ending boss encounter."]
+  },
+  {
+    "requirement": "- At the start of a new game, only the initial Forest progression shall be available. Completing a stage shall unlock its next stage, and completing an area's boss shall unlock the next area. Locked nodes shall be visibly distinguishable and non-selectable.",
+    "atomic": ["At the start of a new game, only the initial Forest progression shall be available.", "Completing a stage shall unlock its next stage.", "Completing an area's boss shall unlock the next area.", "Locked nodes shall be visibly distinguishable.", "Locked nodes shall be non-selectable."]
+  },
+  {
+    "requirement": "- Selecting an unlocked stage shall open that stage. Completing or failing a stage shall provide a result state and a functional route back to the map or to retry, without requiring an application restart.",
+    "atomic": ["Selecting an unlocked stage shall open that stage.", "Completing a stage shall provide a result state.", "Failing a stage shall provide a result state.", "The result state shall provide a functional route back to the map.", "The result state shall provide a functional retry route.", "Returning to the map or retrying shall not require an application restart."]
+  },
+  {
+    "requirement": "- The map and result flow shall provide access to the shop. The player shall be able to traverse the entire loop—title, map, stage, boss, next-area unlock, and shop—within one running session.",
+    "atomic": ["The map shall provide access to the shop.", "The result flow shall provide access to the shop.", "The player shall be able to traverse title, map, stage, boss, next-area unlock, and shop within one running session."]
+  },
+  {
+    "requirement": "- All screen changes, including title-to-map, map-to-stage, stage-to-results, and shop navigation, shall use a brief fade or comparable multi-frame transition rather than a hard cut.",
+    "atomic": ["All screen changes shall use a brief fade or comparable multi-frame transition.", "Title-to-map changes shall use a brief fade or comparable multi-frame transition.", "Map-to-stage changes shall use a brief fade or comparable multi-frame transition.", "Stage-to-results changes shall use a brief fade or comparable multi-frame transition.", "Shop navigation shall use a brief fade or comparable multi-frame transition.", "Screen changes shall not use hard cuts."]
+  },
+  {
+    "requirement": "- During a stage, holding the designated draw input shall begin drawing the bow and continuously fill a visible power meter from minimum toward full power. Releasing the input shall fire one arrow using the power reached at release.",
+    "atomic": ["During a stage, holding the designated draw input shall begin drawing the bow.", "During a stage, holding the designated draw input shall continuously fill a visible power meter from minimum toward full power.", "Releasing the draw input shall fire one arrow.", "The fired arrow shall use the power reached at release."]
+  },
+  {
+    "requirement": "- Directional input shall adjust the player's aiming angle while drawing. The current bow direction shall be visually apparent.",
+    "atomic": ["Directional input shall adjust the player's aiming angle while drawing.", "The current bow direction shall be visually apparent."]
+  },
+  {
+    "requirement": "- Draw power shall affect launch speed and effective range: a more complete draw shall produce a faster, longer shot than a partial draw.",
+    "atomic": ["Draw power shall affect arrow launch speed.", "Draw power shall affect effective arrow range.", "A more complete draw shall produce a faster shot than a partial draw.", "A more complete draw shall produce a longer shot than a partial draw."]
+  },
+  {
+    "requirement": "- Every fired arrow shall appear as a distinct projectile and travel continuously through the scene along a gravity-driven arc. It shall not move as a straight-line or instantaneous hit scan.",
+    "atomic": ["Every fired arrow shall appear as a distinct projectile.", "Every fired arrow shall travel continuously through the scene.", "Every fired arrow shall travel along a gravity-driven arc.", "A fired arrow shall not move in a straight line.", "A fired arrow shall not be an instantaneous hit scan."]
+  },
+  {
+    "requirement": "- Each stage shall have wind with both direction and strength. Wind shall apply a visible lateral influence to arrow flight. Wind may change while the bow is being drawn, requiring the player to reassess the shot.",
+    "atomic": ["Each stage shall have wind direction.", "Each stage shall have wind strength.", "Wind shall apply a visible lateral influence to arrow flight.", "Wind may change while the bow is being drawn."]
+  },
+  {
+    "requirement": "- The HUD shall continuously show wind direction and strength with a themed indicator, and shall update the indicator whenever wind changes.",
+    "atomic": ["The HUD shall continuously show wind direction with a themed indicator.", "The HUD shall continuously show wind strength with a themed indicator.", "The wind indicator shall update whenever wind changes."]
+  },
+  {
+    "requirement": "- Bow drawing, power-meter filling, arrow launch, arrow rotation/flight, and impact shall be animated over multiple frames.",
+    "atomic": ["Bow drawing shall be animated over multiple frames.", "Power-meter filling shall be animated over multiple frames.", "Arrow launch shall be animated over multiple frames.", "Arrow rotation and flight shall be animated over multiple frames.", "Arrow impact shall be animated over multiple frames."]
+  },
+  {
+    "requirement": "- The player shall begin every stage with a finite number of arrows. The remaining arrow count shall be visible in the HUD at all times during play.",
+    "atomic": ["The player shall begin every stage with a finite number of arrows.", "The remaining arrow count shall be visible in the HUD at all times during play."]
+  },
+  {
+    "requirement": "- Firing shall immediately consume one arrow. An arrow that misses or leaves the playable area shall remain spent and shall not automatically return to the quiver.",
+    "atomic": ["Firing shall immediately consume one arrow.", "An arrow that misses shall remain spent.", "An arrow that leaves the playable area shall remain spent.", "A missed arrow shall not automatically return to the quiver.", "An arrow that leaves the playable area shall not automatically return to the quiver."]
+  },
+  {
+    "requirement": "- The player shall be unable to fire at zero arrows. If the stage objective remains incomplete and no recoverable arrows remain, the stage shall enter a failure state.",
+    "atomic": ["The player shall be unable to fire at zero arrows.", "If the stage objective remains incomplete and no recoverable arrows remain, the stage shall enter a failure state."]
+  },
+  {
+    "requirement": "- Defeated monsters may drop recoverable arrows, and target-stage environments shall include or award recoverable arrow pickups. Collecting one shall visibly increase the HUD count, up to the stage's defined quiver capacity.",
+    "atomic": ["Defeated monsters may drop recoverable arrows.", "Target-stage environments shall include or award recoverable arrow pickups.", "Collecting a recoverable arrow pickup shall visibly increase the HUD arrow count.", "Collecting recoverable arrows shall not increase the arrow count beyond the stage's defined quiver capacity."]
+  },
+  {
+    "requirement": "- The game shall contain non-combat target stages in addition to monster and boss stages.",
+    "atomic": ["The game shall contain non-combat target stages.", "The game shall contain monster stages.", "The game shall contain boss stages."]
+  },
+  {
+    "requirement": "- Target content shall implement at least two distinct challenge types, including a moving-target challenge and at least one of the following: bullseyes placed at increasing distances or targets reached by threading arrows through narrow gaps.",
+    "atomic": ["Target content shall implement at least two distinct challenge types.", "Target content shall include a moving-target challenge.", "Target content shall include either bullseyes placed at increasing distances or targets reached by threading arrows through narrow gaps."]
+  },
+  {
+    "requirement": "- Moving targets shall visibly change position during play; target-stage content shall not consist only of stationary targets.",
+    "atomic": ["Moving targets shall visibly change position during play.", "Target-stage content shall not consist only of stationary targets."]
+  },
+  {
+    "requirement": "- A target hit shall be scored by accuracy using its distance from the bullseye or intended impact point. Bullseyes shall yield the highest per-shot accuracy value.",
+    "atomic": ["A target hit shall be scored by accuracy using its distance from the bullseye or intended impact point.", "Bullseyes shall yield the highest per-shot accuracy value."]
+  },
+  {
+    "requirement": "- The stage result shall visibly report the player's accuracy-based score. Time may contribute to the score or a bonus, consistent with the brief's emphasis on accuracy and speed, but shall not replace accuracy scoring.",
+    "atomic": ["The stage result shall visibly report the player's accuracy-based score.", "Time may contribute to the score or a bonus.", "Time shall not replace accuracy scoring."]
+  },
+  {
+    "requirement": "- Each target stage shall define a clear completion condition, such as hitting all required targets or reaching a displayed score within the available arrows, and a clear failure condition.",
+    "atomic": ["Each target stage shall define a clear completion condition.", "Each target stage shall define a clear failure condition."]
+  },
+  {
+    "requirement": "- Monster-hunt stages shall spawn recognizable fantasy monsters from the right side or distant right portion of the play area. Monsters shall move toward the player while the player aims.",
+    "atomic": ["Monster-hunt stages shall spawn recognizable fantasy monsters.", "Monster-hunt stages shall spawn monsters from the right side or distant right portion of the play area.", "Monsters shall move toward the player while the player aims."]
+  },
+  {
+    "requirement": "- The game shall include multiple monster types. At least two monster types shall differ in movement pattern and in the body location of their weak point.",
+    "atomic": ["The game shall include multiple monster types.", "At least two monster types shall differ in movement pattern.", "At least two monster types shall differ in the body location of their weak point."]
+  },
+  {
+    "requirement": "- Every monster shall have a visible glowing weak point. Collision detection shall distinguish weak-point hits from ordinary body hits.",
+    "atomic": ["Every monster shall have a visible glowing weak point.", "Collision detection shall distinguish weak-point hits from ordinary body hits."]
+  },
+  {
+    "requirement": "- A weak-point hit shall deal greater damage than a body hit and shall produce distinct feedback, including a pronounced flash or particle burst. A body hit shall use less intense, visibly different feedback.",
+    "atomic": ["A weak-point hit shall deal greater damage than a body hit.", "A weak-point hit shall produce distinct feedback.", "Weak-point feedback shall include a pronounced flash or particle burst.", "A body hit shall use less intense feedback than a weak-point hit.", "A body hit shall use visibly different feedback from a weak-point hit."]
+  },
+  {
+    "requirement": "- Monster health shall visibly change after a damaging hit. Defeat shall play a multi-frame death animation, grant a visible reward such as gold, and may spawn recoverable arrows.",
+    "atomic": ["Monster health shall visibly change after a damaging hit.", "Monster defeat shall play a multi-frame death animation.", "Monster defeat shall grant a visible reward such as gold.", "Monster defeat may spawn recoverable arrows."]
+  },
+  {
+    "requirement": "- A monster reaching its attack range shall threaten or damage the player. Player health shall be displayed in the themed HUD, and reaching zero health shall fail the stage.",
+    "atomic": ["A monster reaching its attack range shall threaten or damage the player.", "Player health shall be displayed in the themed HUD.", "Reaching zero health shall fail the stage."]
+  },
+  {
+    "requirement": "- A monster-hunt stage shall complete after all required monsters are defeated and rewards are resolved.",
+    "atomic": ["A monster-hunt stage shall complete after all required monsters are defeated and rewards are resolved."]
+  },
+  {
+    "requirement": "- Every area's final stage shall be a boss encounter. The game shall contain at least two mechanically or visually distinct bosses across its areas.",
+    "atomic": ["Every area's final stage shall be a boss encounter.", "The game shall contain at least two mechanically or visually distinct bosses across its areas."]
+  },
+  {
+    "requirement": "- A boss shall be a large creature with multiple individually visible weak points. The weak points shall become valid targets in a defined sequence; striking the currently required point shall advance the sequence, while other hits shall not count as completion of that step.",
+    "atomic": ["A boss shall be a large creature.", "A boss shall have multiple individually visible weak points.", "Boss weak points shall become valid targets in a defined sequence.", "Striking the currently required weak point shall advance the sequence.", "Striking a weak point other than the currently required point shall not complete the current sequence step."]
+  },
+  {
+    "requirement": "- Boss weak points shall have shot windows during which they can be damaged, with visible indication of whether the current point is vulnerable.",
+    "atomic": ["Boss weak points shall have shot windows during which they can be damaged.", "The game shall visibly indicate whether the current boss weak point is vulnerable."]
+  },
+  {
+    "requirement": "- Each boss shall alternate between vulnerable/aiming windows and attack phases. During an attack phase, the boss shall perform an animated attack pattern and the player shall be able to dodge by moving vertically.",
+    "atomic": ["Each boss shall alternate between vulnerable or aiming windows and attack phases.", "During an attack phase, a boss shall perform an animated attack pattern.", "During a boss attack phase, the player shall be able to dodge by moving vertically."]
+  },
+  {
+    "requirement": "- A boss attack that intersects the player shall reduce player health; a successful vertical dodge shall avoid damage.",
+    "atomic": ["A boss attack that intersects the player shall reduce player health.", "A successful vertical dodge shall avoid boss-attack damage."]
+  },
+  {
+    "requirement": "- Boss attacks, weak-point activation, hit reactions, and defeat shall use continuous multi-frame animation. Defeating the boss shall complete the area, award gold, and unlock the next area when one remains.",
+    "atomic": ["Boss attacks shall use continuous multi-frame animation.", "Boss weak-point activation shall use continuous multi-frame animation.", "Boss hit reactions shall use continuous multi-frame animation.", "Boss defeat shall use continuous multi-frame animation.", "Defeating a boss shall complete the area.", "Defeating a boss shall award gold.", "Defeating a boss shall unlock the next area when one remains."]
+  },
+  {
+    "requirement": "- Completed challenges and defeated monsters or bosses shall award gold. The current gold total shall be visible on the map/shop interface, and purchases shall deduct their displayed cost.",
+    "atomic": ["Completed challenges shall award gold.", "Defeated monsters shall award gold.", "Defeated bosses shall award gold.", "The current gold total shall be visible on the map interface.", "The current gold total shall be visible on the shop interface.", "Purchases shall deduct their displayed cost."]
+  },
+  {
+    "requirement": "- The shop shall list available upgrades, purchase state or level, price, and a clear before-versus-after stat comparison for the selected upgrade.",
+    "atomic": ["The shop shall list available upgrades.", "The shop shall list the purchase state or level of each upgrade.", "The shop shall list each upgrade's price.", "The shop shall show a clear before-versus-after stat comparison for the selected upgrade."]
+  },
+  {
+    "requirement": "- The shop shall offer at least these three upgrade categories: longer range or bow power, faster draw speed, and elemental arrows. Purchased upgrades shall persist across subsequent stages during the running game.",
+    "atomic": ["The shop shall offer a longer-range or bow-power upgrade category.", "The shop shall offer a faster-draw-speed upgrade category.", "The shop shall offer an elemental-arrows upgrade category.", "Purchased upgrades shall persist across subsequent stages during the running game."]
+  },
+  {
+    "requirement": "- The range/power upgrade shall measurably increase arrow launch performance or damage. The draw-speed upgrade shall measurably reduce the time required to reach full power.",
+    "atomic": ["The range or power upgrade shall measurably increase arrow launch performance or damage.", "The draw-speed upgrade shall measurably reduce the time required to reach full power."]
+  },
+  {
+    "requirement": "- Elemental arrows shall include **fire**, **ice**, and **lightning**, with a way to select an unlocked arrow type before or during a stage.",
+    "atomic": ["Elemental arrows shall include fire arrows.", "Elemental arrows shall include ice arrows.", "Elemental arrows shall include lightning arrows.", "The player shall be able to select an unlocked arrow type before or during a stage."]
+  },
+  {
+    "requirement": "- Fire arrows shall have a distinct fire visual effect and deal extra damage. Ice arrows shall have a distinct frost visual effect and slow a struck monster for a visible duration. Lightning arrows shall have a distinct electrical visual effect and chain damage from the struck target to another eligible nearby target when one exists.",
+    "atomic": ["Fire arrows shall have a distinct fire visual effect.", "Fire arrows shall deal extra damage.", "Ice arrows shall have a distinct frost visual effect.", "Ice arrows shall slow a struck monster for a visible duration.", "Lightning arrows shall have a distinct electrical visual effect.", "When an eligible nearby target exists, lightning arrows shall chain damage from the struck target to that target."]
+  },
+  {
+    "requirement": "- Locked or unaffordable upgrades shall be visibly identified and shall not be purchasable. A successful purchase shall immediately update gold, displayed stats, and upgrade state.",
+    "atomic": ["Locked upgrades shall be visibly identified.", "Unaffordable upgrades shall be visibly identified.", "Locked upgrades shall not be purchasable.", "Unaffordable upgrades shall not be purchasable.", "A successful purchase shall immediately update gold.", "A successful purchase shall immediately update displayed stats.", "A successful purchase shall immediately update upgrade state."]
+  },
+  {
+    "requirement": "- The gameplay HUD shall continuously display remaining arrows, player health, and wind direction/strength. It shall also display stage-relevant information such as target score, monster/boss health, objective progress, or required boss weak point.",
+    "atomic": ["The gameplay HUD shall continuously display remaining arrows.", "The gameplay HUD shall continuously display player health.", "The gameplay HUD shall continuously display wind direction.", "The gameplay HUD shall continuously display wind strength.", "The gameplay HUD shall display stage-relevant information.", "The gameplay HUD shall display target score when relevant.", "The gameplay HUD shall display monster or boss health when relevant.", "The gameplay HUD shall display objective progress when relevant.", "The gameplay HUD shall display the required boss weak point when relevant."]
+  },
+  {
+    "requirement": "- HUD panels, meters, counters, buttons, and indicators shall be visually styled to match the fantasy setting and shall not appear as raw default Godot controls.",
+    "atomic": ["HUD panels shall be visually styled to match the fantasy setting.", "HUD meters shall be visually styled to match the fantasy setting.", "HUD counters shall be visually styled to match the fantasy setting.", "HUD buttons shall be visually styled to match the fantasy setting.", "HUD indicators shall be visually styled to match the fantasy setting.", "HUD panels, meters, counters, buttons, and indicators shall not appear as raw default Godot controls."]
+  },
+  {
+    "requirement": "- Environments shall use illustrated or textured backgrounds appropriate to their area. Forest, canyon, ruins, and Dragon's Peak shall be visually distinguishable while sharing a coherent natural, adventurous fantasy palette.",
+    "atomic": ["Environments shall use illustrated or textured backgrounds appropriate to their area.", "Forest shall be visually distinguishable from Canyon, Ruins, and Dragon's Peak.", "Canyon shall be visually distinguishable from Forest, Ruins, and Dragon's Peak.", "Ruins shall be visually distinguishable from Forest, Canyon, and Dragon's Peak.", "Dragon's Peak shall be visually distinguishable from Forest, Canyon, and Ruins.", "Forest, Canyon, Ruins, and Dragon's Peak shall share a coherent natural, adventurous fantasy palette."]
+  },
+  {
+    "requirement": "- Monsters and bosses shall be recognizable illustrated or detailed sprites rather than solid-color primitive shapes. The player bow and arrows shall be visually distinct from the environment.",
+    "atomic": ["Monsters shall be recognizable illustrated or detailed sprites.", "Bosses shall be recognizable illustrated or detailed sprites.", "Monsters and bosses shall not be solid-color primitive shapes.", "The player bow shall be visually distinct from the environment.", "The player arrows shall be visually distinct from the environment."]
+  },
+  {
+    "requirement": "- World-map nodes, environments, creatures, effects, and interface elements shall share one coherent fantasy visual language; unrelated photorealistic, neon, or obvious placeholder assets shall not be used.",
+    "atomic": ["World-map nodes, environments, creatures, effects, and interface elements shall share one coherent fantasy visual language.", "Unrelated photorealistic assets shall not be used.", "Unrelated neon assets shall not be used.", "Obvious placeholder assets shall not be used."]
+  },
+  {
+    "requirement": "- The complete shot and reward loop shall communicate every state change visually: draw begins, power rises, aim/wind changes, arrow flies, collision type is shown, health changes, monster dies, and rewards or recovered arrows are collected.",
+    "atomic": ["The game shall visually communicate when drawing begins.", "The game shall visually communicate rising power.", "The game shall visually communicate aim changes.", "The game shall visually communicate wind changes.", "The game shall visually communicate arrow flight.", "The game shall visually communicate collision type.", "The game shall visually communicate health changes.", "The game shall visually communicate monster death.", "The game shall visually communicate collection of rewards.", "The game shall visually communicate collection of recovered arrows."]
+  },
+  {
+    "requirement": "- Weak-point flashes, body-hit reactions, particle impacts, monster death, boss attacks, bow draw, and transitions shall use tweened or sprite-based multi-frame animation; these events shall not snap from start to finish in one frame.",
+    "atomic": ["Weak-point flashes shall use tweened or sprite-based multi-frame animation.", "Body-hit reactions shall use tweened or sprite-based multi-frame animation.", "Particle impacts shall use tweened or sprite-based multi-frame animation.", "Monster death shall use tweened or sprite-based multi-frame animation.", "Boss attacks shall use tweened or sprite-based multi-frame animation.", "Bow draw shall use tweened or sprite-based multi-frame animation.", "Transitions shall use tweened or sprite-based multi-frame animation.", "Required animated events shall not snap from start to finish in one frame."]
+  },
+  {
+    "requirement": "- Input shall only affect controls valid for the current screen and state; for example, firing shall be disabled on menus, during fades, after stage completion, and while the player has no arrows.",
+    "atomic": ["Input shall only affect controls valid for the current screen and state.", "Firing shall be disabled on menus.", "Firing shall be disabled during fades.", "Firing shall be disabled after stage completion.", "Firing shall be disabled while the player has no arrows."]
+  },
+  {
+    "requirement": "- One release of a completed or partial draw shall create at most one arrow and consume exactly one arrow.",
+    "atomic": ["One release of a completed or partial draw shall create at most one arrow.", "One release of a completed or partial draw shall consume exactly one arrow."]
+  },
+  {
+    "requirement": "- A projectile shall resolve at most one primary impact. Its damage, score, and reward effects shall not be applied repeatedly after resolution.",
+    "atomic": ["A projectile shall resolve at most one primary impact.", "A resolved projectile's damage effects shall not be applied repeatedly.", "A resolved projectile's score effects shall not be applied repeatedly.", "A resolved projectile's reward effects shall not be applied repeatedly."]
+  },
+  {
+    "requirement": "- Stage completion and failure shall be mutually exclusive and shall stop active monster movement, attacks, scoring, and firing before the result interface appears.",
+    "atomic": ["Stage completion and failure shall be mutually exclusive.", "Stage completion or failure shall stop active monster movement before the result interface appears.", "Stage completion or failure shall stop active attacks before the result interface appears.", "Stage completion or failure shall stop active scoring before the result interface appears.", "Stage completion or failure shall stop firing before the result interface appears."]
+  },
+  {
+    "requirement": "- Gold, purchased upgrades, completed stages, and unlocked areas shall remain consistent while navigating among the title flow, map, shop, and stages in the same session.",
+    "atomic": ["Gold shall remain consistent while navigating among title flow, map, shop, and stages in the same session.", "Purchased upgrades shall remain consistent while navigating among title flow, map, shop, and stages in the same session.", "Completed stages shall remain consistent while navigating among title flow, map, shop, and stages in the same session.", "Unlocked areas shall remain consistent while navigating among title flow, map, shop, and stages in the same session."]
+  },
+  {
+    "requirement": "- All interactive controls shall provide visible hover/focus/pressed or selected feedback and shall remain operable with the game's declared input method.",
+    "atomic": ["All interactive controls shall provide visible hover, focus, pressed, or selected feedback.", "All interactive controls shall remain operable with the game's declared input method."]
+  },
+  {
+    "requirement": "1. **Build and launch (BUILD):** Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with code 0 and produces no fatal error; normal launch begins at the styled title screen.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit successfully with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal error.", "A normal launch shall begin at the styled title screen."]
+  },
+  {
+    "requirement": "2. **Draw, trajectory, and wind (M1):** In a playable stage, holding draw visibly fills the power meter, directional input changes aim, and release consumes one arrow and launches a visible projectile on a gravity arc. Changing wind is displayed by direction and strength and measurably changes arrow flight.",
+    "atomic": ["In a playable stage, holding draw shall visibly fill the power meter.", "In a playable stage, directional input shall change aim.", "In a playable stage, releasing draw shall consume one arrow.", "In a playable stage, releasing draw shall launch a visible projectile on a gravity arc.", "Changing wind shall be displayed by direction.", "Changing wind shall be displayed by strength.", "Changing wind shall measurably change arrow flight."]
+  },
+  {
+    "requirement": "3. **Monster weak points (M2):** At least two monster types approach from the right with different movement and weak-point placement. A weak-point hit deals more damage and produces stronger distinct visual feedback than a body hit.",
+    "atomic": ["At least two monster types shall approach from the right.", "At least two monster types shall have different movement.", "At least two monster types shall have different weak-point placement.", "A weak-point hit shall deal more damage than a body hit.", "A weak-point hit shall produce stronger distinct visual feedback than a body hit."]
+  },
+  {
+    "requirement": "4. **Limited arrows (M3):** The HUD always shows a finite arrow count; every shot reduces it, misses remain spent, zero arrows prevents firing and can cause failure, and collecting an environmental pickup or defeated-monster drop restores arrows.",
+    "atomic": ["The HUD shall always show a finite arrow count.", "Every shot shall reduce the arrow count.", "Missed arrows shall remain spent.", "Zero arrows shall prevent firing.", "Zero arrows can cause failure.", "Collecting an environmental pickup shall restore arrows.", "Collecting a defeated-monster drop shall restore arrows."]
+  },
+  {
+    "requirement": "5. **Progressive world map (D1):** The map visibly contains Forest, Canyon, Ruins, and Dragon's Peak, each with multiple stages. Later stages/areas begin locked, completed stages unlock the next node, and an area boss unlocks the following area.",
+    "atomic": ["The map shall visibly contain Forest with multiple stages.", "The map shall visibly contain Canyon with multiple stages.", "The map shall visibly contain Ruins with multiple stages.", "The map shall visibly contain Dragon's Peak with multiple stages.", "Later stages shall begin locked.", "Later areas shall begin locked.", "Completed stages shall unlock the next node.", "An area boss shall unlock the following area."]
+  },
+  {
+    "requirement": "6. **Target variety and scoring (D2):** Dedicated target stages include moving targets plus at least one other challenge type—distance bullseyes or narrow gaps. Hits receive an accuracy value, bullseyes score best, and results display an accuracy-based score.",
+    "atomic": ["Dedicated target stages shall include moving targets.", "Dedicated target stages shall include distance bullseyes or narrow gaps as another challenge type.", "Target hits shall receive an accuracy value.", "Bullseyes shall receive the best score.", "Results shall display an accuracy-based score."]
+  },
+  {
+    "requirement": "7. **Boss depth (D3):** At least two distinct bosses are playable. Each has multiple visible weak points that must be hit in sequence, alternates shot windows with animated attacks, and lets the player avoid those attacks through vertical movement.",
+    "atomic": ["At least two distinct bosses shall be playable.", "Each boss shall have multiple visible weak points.", "Boss weak points shall be hit in sequence.", "Each boss shall alternate shot windows with animated attacks.", "The player shall be able to avoid boss attacks through vertical movement."]
+  },
+  {
+    "requirement": "8. **Upgrade system (D4):** Earned gold purchases range/power, draw-speed, and elemental upgrades through a shop showing price and before/after stats. Fire, ice, and lightning arrows have distinct visuals and respectively provide extra damage, slowing, and eligible-target chain damage.",
+    "atomic": ["Earned gold shall purchase range or power upgrades.", "Earned gold shall purchase draw-speed upgrades.", "Earned gold shall purchase elemental upgrades.", "The shop shall show upgrade price.", "The shop shall show before-and-after upgrade stats.", "Fire arrows shall have distinct visuals and provide extra damage.", "Ice arrows shall have distinct visuals and provide slowing.", "Lightning arrows shall have distinct visuals and provide eligible-target chain damage."]
+  },
+  {
+    "requirement": "9. **Connected combat loop (V1):** Without leaving the active session, the player can draw, aim against wind, release an arcing arrow, hit a weak point, defeat a monster, see its death animation, and collect displayed gold or arrow rewards; every step visibly updates state.",
+    "atomic": ["Without leaving the active session, the player shall be able to draw.", "Without leaving the active session, the player shall be able to aim against wind.", "Without leaving the active session, the player shall be able to release an arcing arrow.", "Without leaving the active session, the player shall be able to hit a weak point.", "Without leaving the active session, the player shall be able to defeat a monster.", "Without leaving the active session, the player shall be able to see monster death animation.", "Without leaving the active session, the player shall be able to collect displayed gold or arrow rewards.", "Every combat-loop step shall visibly update state."]
+  },
+  {
+    "requirement": "10. **Connected game loop (V2):** Without restarting, the player can use the title Play button, select an unlocked map stage, complete challenges, defeat an area boss, observe the next area unlock, enter the shop, buy an upgrade, and use its effect in a later stage.",
+    "atomic": ["Without restarting, the player shall be able to use the title Play button.", "Without restarting, the player shall be able to select an unlocked map stage.", "Without restarting, the player shall be able to complete challenges.", "Without restarting, the player shall be able to defeat an area boss.", "Without restarting, the player shall be able to observe the next area unlock.", "Without restarting, the player shall be able to enter the shop.", "Without restarting, the player shall be able to buy an upgrade.", "Without restarting, the player shall be able to use an upgrade's effect in a later stage."]
+  },
+  {
+    "requirement": "11. **Title presentation (A1):** The title shows the game name in fantasy/runic styling over a non-default forest-clearing scene with target/arrow imagery; its arrowhead-shaped Play button is interactive and transitions to the map.",
+    "atomic": ["The title shall show the game name in fantasy or runic styling.", "The title shall show the game name over a non-default forest-clearing scene.", "The title scene shall include target or arrow imagery.", "The arrowhead-shaped Play button shall be interactive.", "The Play button shall transition to the map."]
+  },
+  {
+    "requirement": "12. **Coherent visual language (A2):** Environments, creatures, projectiles, world map, and interface consistently use a natural, adventurous fantasy style, with no incompatible asset styles or obvious unthemed placeholder geometry.",
+    "atomic": ["Environments, creatures, projectiles, world map, and interface shall consistently use a natural, adventurous fantasy style.", "The game shall not use incompatible asset styles.", "The game shall not use obvious unthemed placeholder geometry."]
+  },
+  {
+    "requirement": "13. **Art and UI quality (A3):** Backgrounds are illustrated or textured; monsters are recognizable detailed sprites; bow and arrows are distinct; and wind, arrows, health, score, and other primary HUD elements use styled themed widgets rather than default controls.",
+    "atomic": ["Backgrounds shall be illustrated or textured.", "Monsters shall be recognizable detailed sprites.", "The bow shall be distinct.", "Arrows shall be distinct.", "Wind, arrows, health, score, and other primary HUD elements shall use styled themed widgets.", "Primary HUD elements shall not use default controls."]
+  },
+  {
+    "requirement": "14. **Animation polish (A4):** Bow draw, arrow arc, hit impact, weak-point flash, monster death, boss attacks, and screen transitions can each be observed progressing across multiple frames. Navigation uses fades and none of these required moments occurs as an instantaneous visual snap.",
+    "atomic": ["Bow draw shall be observable progressing across multiple frames.", "Arrow arc shall be observable progressing across multiple frames.", "Hit impact shall be observable progressing across multiple frames.", "Weak-point flash shall be observable progressing across multiple frames.", "Monster death shall be observable progressing across multiple frames.", "Boss attacks shall be observable progressing across multiple frames.", "Screen transitions shall be observable progressing across multiple frames.", "Navigation shall use fades.", "Required animated moments shall not occur as instantaneous visual snaps."]
+  }
+]

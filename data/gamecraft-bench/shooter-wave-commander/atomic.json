@@ -1,0 +1,290 @@
+[
+  {
+    "requirement": "**FR-1.1 — Startup:** Normal startup must open a styled, military-themed title screen displaying the name **Wave Commander**, military imagery, difficulty choices, and a deploy/start control. It must not start directly in combat.",
+    "atomic": ["Normal startup opens a styled, military-themed title screen.", "The title screen displays the name **Wave Commander**.", "The title screen displays military imagery.", "The title screen displays difficulty choices.", "The title screen provides a deploy/start control.", "Normal startup does not start directly in combat."]
+  },
+  {
+    "requirement": "**FR-1.2 — Difficulty selection:** The player must select a difficulty before deployment. Difficulty choices must produce an observable gameplay difference through documented balance parameters such as enemy durability, enemy damage, enemy count, or earned currency; the selected difficulty applies for the complete run.",
+    "atomic": ["The player must select a difficulty before deployment.", "Each difficulty choice has an observable gameplay difference.", "The balance parameters that differ by difficulty are documented.", "The selected difficulty applies for the complete run."]
+  },
+  {
+    "requirement": "**FR-1.3 — Continuous flow:** Without restarting the executable, the game must progress through title screen, wave announcement, combat, between-wave shop, subsequent regular or boss waves, and results. Transitions must preserve run statistics, currency, upgrades, health/shield state, consumables, and selected difficulty.",
+    "atomic": ["Without restarting the executable, the game progresses from the title screen to a wave announcement.", "Without restarting the executable, the game progresses from a wave announcement to combat.", "Without restarting the executable, the game progresses from combat to a between-wave shop.", "Without restarting the executable, the game progresses from the shop to subsequent regular or boss waves.", "Without restarting the executable, the game progresses to results.", "State transitions preserve run statistics.", "State transitions preserve currency.", "State transitions preserve upgrades.", "State transitions preserve health/shield state.", "State transitions preserve consumables.", "State transitions preserve the selected difficulty."]
+  },
+  {
+    "requirement": "**FR-1.4 — Run completion:** Clearing wave 20 must end the run in victory. Depleting player health/shield at any point must end the run in defeat. Both outcomes must open the results screen.",
+    "atomic": ["Clearing wave 20 ends the run in victory.", "Depleting player health/shield ends the run in defeat.", "Victory opens the results screen.", "Defeat opens the results screen."]
+  },
+  {
+    "requirement": "**FR-1.5 — Replay:** The results screen must offer a clear way to begin another run and a way to return to the title screen; starting a new run must reset run-specific combat, economy, upgrade, and statistics state.",
+    "atomic": ["The results screen offers a clear way to begin another run.", "The results screen offers a way to return to the title screen.", "Starting a new run resets run-specific combat state.", "Starting a new run resets run-specific economy state.", "Starting a new run resets run-specific upgrade state.", "Starting a new run resets run-specific statistics state."]
+  },
+  {
+    "requirement": "**FR-2.1 — Movement:** During combat, WASD input must move the player freely on both axes. Movement must remain within the current playable arena boundary and must allow the player to dodge enemy contact, projectiles, and hazards.",
+    "atomic": ["During combat, WASD input moves the player on the horizontal axis.", "During combat, WASD input moves the player on the vertical axis.", "Player movement remains within the current playable arena boundary.", "Player movement permits dodging enemy contact.", "Player movement permits dodging enemy projectiles.", "Player movement permits dodging hazards."]
+  },
+  {
+    "requirement": "**FR-2.2 — Aiming:** The player's weapon must continuously orient toward the mouse cursor with unrestricted 360-degree aiming; aim must not be quantized to cardinal directions.",
+    "atomic": ["The player's weapon continuously orients toward the mouse cursor.", "The player can aim in 360 degrees.", "Aim is not quantized to cardinal directions."]
+  },
+  {
+    "requirement": "**FR-2.3 — Firing:** Holding or pressing the primary mouse button must fire toward the current cursor direction, subject to the weapon's current fire-rate, damage, and spread values. Player projectiles must collide with valid enemies and apply damage.",
+    "atomic": ["Holding the primary mouse button fires toward the current cursor direction.", "Pressing the primary mouse button fires toward the current cursor direction.", "Firing observes the weapon's current fire-rate value.", "Firing uses the weapon's current damage value.", "Firing uses the weapon's current spread value.", "Player projectiles collide with valid enemies.", "A player projectile collision applies damage to a valid enemy."]
+  },
+  {
+    "requirement": "**FR-2.4 — Combat feedback:** Every shot must have visible muzzle feedback and a visible projectile or trail. Enemy destruction must produce an explosion effect. A successful hit must provide visible target feedback, and player damage must produce a visible hit flash or equivalent unmistakable effect.",
+    "atomic": ["Every shot has visible muzzle feedback.", "Every shot has a visible projectile or trail.", "Enemy destruction produces an explosion effect.", "A successful hit provides visible target feedback.", "Player damage produces a visible hit flash or equivalent unmistakable effect."]
+  },
+  {
+    "requirement": "**FR-2.5 — Observable upgrades:** Fire-rate upgrades must shorten the delay between shots, damage upgrades must increase damage dealt, and spread upgrades must visibly alter the projectile pattern. Weapon appearance and/or firing effects must visibly reflect acquired weapon upgrades.",
+    "atomic": ["A fire-rate upgrade shortens the delay between shots.", "A damage upgrade increases damage dealt.", "A spread upgrade visibly alters the projectile pattern.", "Weapon appearance and/or firing effects visibly reflect acquired weapon upgrades."]
+  },
+  {
+    "requirement": "**FR-2.6 — Player survivability:** The player must have a finite, HUD-visible health or shield pool. Enemy attacks, enemy projectiles, contact, and active hazards must reduce it as applicable. It must never fall below zero, and reaching zero must immediately stop active combat and transition to defeat results.",
+    "atomic": ["The player has a finite health or shield pool.", "The player's health or shield pool is visible in the HUD.", "Applicable enemy attacks reduce the player's health or shield pool.", "Applicable enemy projectiles reduce the player's health or shield pool.", "Applicable enemy contact reduces the player's health or shield pool.", "Applicable active hazards reduce the player's health or shield pool.", "The player's health or shield pool never falls below zero.", "Reaching zero health/shield immediately stops active combat.", "Reaching zero health/shield transitions to defeat results."]
+  },
+  {
+    "requirement": "**FR-3.1 — Structured waves:** Enemies must spawn as finite, authored wave groups. A combat wave is cleared only after its scheduled enemies have spawned and all remaining enemies from that wave have been destroyed or otherwise removed by player combat abilities.",
+    "atomic": ["Enemies spawn as finite, authored wave groups.", "A combat wave cannot clear before all its scheduled enemies have spawned.", "A combat wave cannot clear while an enemy from that wave remains.", "A combat wave clears when all scheduled enemies have spawned and all enemies from that wave have been destroyed or otherwise removed by player combat abilities."]
+  },
+  {
+    "requirement": "**FR-3.2 — Announcement:** Before each combat wave becomes active, a prominent animated announcement must identify the wave number and identify boss waves. The player must have a brief opportunity to perceive the announcement before enemies engage.",
+    "atomic": ["Before each combat wave becomes active, a prominent animated announcement is shown.", "Each wave announcement identifies the wave number.", "Each boss-wave announcement identifies the wave as a boss wave.", "The player has a brief opportunity to perceive the announcement before enemies engage."]
+  },
+  {
+    "requirement": "**FR-3.3 — Escalation:** Across waves, enemy count, enemy-role variety, and formation complexity must trend upward. Later waves must not merely repeat wave 1 with different labels.",
+    "atomic": ["Enemy count trends upward across waves.", "Enemy-role variety trends upward across waves.", "Formation complexity trends upward across waves.", "Later waves do not merely repeat wave 1 with different labels."]
+  },
+  {
+    "requirement": "**FR-3.4 — First wave:** Wave 1 must use simple enemies approaching primarily from one direction, establishing movement, aiming, and firing before complex formations are introduced.",
+    "atomic": ["Wave 1 uses simple enemies.", "Wave 1 enemies approach primarily from one direction.", "Wave 1 establishes player movement before complex formations are introduced.", "Wave 1 establishes player aiming before complex formations are introduced.", "Wave 1 establishes player firing before complex formations are introduced."]
+  },
+  {
+    "requirement": "**FR-3.5 — Formation set:** Across a full run, waves must include all of the following distinguishable patterns: a single-direction rush, a two-sided pincer attack, a simultaneous surrounding swarm, and a shielded column with support units positioned behind the shielded front line.",
+    "atomic": ["A full run includes a distinguishable single-direction rush formation.", "A full run includes a distinguishable two-sided pincer-attack formation.", "A full run includes a distinguishable simultaneous surrounding-swarm formation.", "A full run includes a distinguishable shielded-column formation.", "The shielded-column formation positions support units behind the shielded front line."]
+  },
+  {
+    "requirement": "**FR-3.6 — Multi-direction pressure:** At least some non-boss waves must attack from multiple arena edges or directions simultaneously.",
+    "atomic": ["At least one non-boss wave attacks from multiple arena edges or directions simultaneously."]
+  },
+  {
+    "requirement": "**FR-3.7 — Arena evolution:** Between selected waves, the arena must visibly change through at least one of these authored conditions: added cover, activated hazard zones, or a reduced playable boundary. Any active condition must have clear visual telegraphing, must preserve a navigable area, and must not place the player inside impassable geometry when activated.",
+    "atomic": ["Between selected waves, the arena visibly changes through added cover, activated hazard zones, or a reduced playable boundary.", "Each active arena condition has clear visual telegraphing.", "Each active arena condition preserves a navigable area.", "Activating an arena condition does not place the player inside impassable geometry."]
+  },
+  {
+    "requirement": "**FR-4.1 — Rusher:** Rapidly closes distance and attacks at short range or by contact.",
+    "atomic": ["The rusher rapidly closes distance to the player.", "The rusher attacks at short range or by contact."]
+  },
+  {
+    "requirement": "**FR-4.2 — Ranged shooter:** Attempts to engage from a distance and fires avoidable projectiles toward the player.",
+    "atomic": ["The ranged shooter attempts to engage from a distance.", "The ranged shooter fires projectiles toward the player.", "Ranged-shooter projectiles are avoidable."]
+  },
+  {
+    "requirement": "**FR-4.3 — Shielded tank:** Advances slowly, has substantially greater survivability than basic enemies, and visibly uses shielding or armor to protect itself or enemies behind it.",
+    "atomic": ["The shielded tank advances slowly.", "The shielded tank has substantially greater survivability than basic enemies.", "The shielded tank visibly uses shielding or armor.", "The shielded tank's shielding or armor protects itself or enemies behind it."]
+  },
+  {
+    "requirement": "**FR-4.4 — Splitter:** On destruction, visibly divides into multiple weaker hostile units that remain part of the current wave.",
+    "atomic": ["On destruction, the splitter visibly divides into multiple units.", "Splitter children are weaker hostile units.", "Splitter children remain part of the current wave."]
+  },
+  {
+    "requirement": "**FR-4.5 — Support unit:** Assists nearby enemies through a visible effect such as healing, shielding, or strengthening them, making it a distinct priority target.",
+    "atomic": ["The support unit assists nearby enemies.", "Support-unit assistance uses a visible effect such as healing, shielding, or strengthening.", "The support unit is a distinct priority target."]
+  },
+  {
+    "requirement": "**FR-4.6 — Readability:** Enemy attacks and support effects must be visually telegraphed. Enemy projectiles and harmful effects must be distinguishable from player projectiles and beneficial effects.",
+    "atomic": ["Enemy attacks are visually telegraphed.", "Support effects are visually telegraphed.", "Enemy projectiles are distinguishable from player projectiles.", "Harmful effects are distinguishable from beneficial effects."]
+  },
+  {
+    "requirement": "**FR-5.1 — Schedule:** Waves 5, 10, 15, and 20 must be boss waves.",
+    "atomic": ["Wave 5 is a boss wave.", "Wave 10 is a boss wave.", "Wave 15 is a boss wave.", "Wave 20 is a boss wave."]
+  },
+  {
+    "requirement": "**FR-5.2 — Boss identity:** Each boss wave must include a large, visually distinct boss plus support or escort units. A boss must have greater durability than regular enemies and require sustained focused fire; scaling or variants may increase difficulty on later boss waves.",
+    "atomic": ["Each boss wave includes a large boss.", "Each boss wave's boss is visually distinct.", "Each boss wave includes support or escort units.", "A boss has greater durability than regular enemies.", "A boss requires sustained focused fire to defeat.", "Later boss waves may increase difficulty through scaling or variants."]
+  },
+  {
+    "requirement": "**FR-5.3 — Multiple phases:** Each boss encounter must have at least two behaviorally distinct attack phases. Crossing a defined health threshold must trigger a clearly animated phase transition and change the boss's attack pattern, attack cadence, movement, summoned support, or another observable combat behavior.",
+    "atomic": ["Each boss encounter has at least two behaviorally distinct attack phases.", "Crossing a defined boss health threshold triggers a phase transition.", "A boss phase transition is clearly animated.", "A boss phase transition changes at least one observable combat behavior."]
+  },
+  {
+    "requirement": "**FR-5.4 — Boss clarity:** Boss presence, remaining durability, and phase transition must be readable during combat. Defeating only the boss does not clear the wave while its required escorts or support units remain.",
+    "atomic": ["Boss presence is readable during combat.", "Boss remaining durability is readable during combat.", "Boss phase transitions are readable during combat.", "Defeating only the boss does not clear a wave while required escorts or support units remain."]
+  },
+  {
+    "requirement": "**FR-6.1 — Earnings:** Destroying enemies must award currency, with the updated total visible during combat and in the shop. Currency and purchased upgrades persist for the current run only.",
+    "atomic": ["Destroying an enemy awards currency.", "The updated currency total is visible during combat.", "The updated currency total is visible in the shop.", "Currency persists for the current run only.", "Purchased upgrades persist for the current run only."]
+  },
+  {
+    "requirement": "**FR-6.2 — Shop timing:** Clearing waves 1–19 must enter a brief between-wave shop before the next wave. Combat spawning and hostile attacks must be paused during this phase.",
+    "atomic": ["Clearing each wave from 1 through 19 enters a between-wave shop before the next wave.", "The between-wave shop is brief.", "Combat spawning is paused during the between-wave shop.", "Hostile attacks are paused during the between-wave shop."]
+  },
+  {
+    "requirement": "**FR-6.3 — Shop information:** Each shop option must use a distinct authored icon and display its name, effect, current level or inventory count where relevant, and price. Unaffordable purchases must be visibly disabled or rejected without deducting currency.",
+    "atomic": ["Each shop option uses a distinct authored icon.", "Each shop option displays its name.", "Each shop option displays its effect.", "Each shop option displays its current level or inventory count where relevant.", "Each shop option displays its price.", "An unaffordable purchase is visibly disabled or rejected.", "An unaffordable purchase does not deduct currency."]
+  },
+  {
+    "requirement": "**FR-6.4 — Resource tension:** Prices and rewards must be balanced so the player cannot purchase every offered improvement after every wave, requiring tradeoffs between offense, defense, deployables, and special abilities.",
+    "atomic": ["Prices and rewards are balanced so the player cannot purchase every offered improvement after every wave.", "The shop requires tradeoffs between offense, defense, deployables, and special abilities."]
+  },
+  {
+    "requirement": "**FR-6.5 — Fire-rate upgrade:** A purchasable, stackable weapon upgrade must increase firing frequency in later combat.",
+    "atomic": ["A purchasable weapon upgrade increases firing frequency in later combat.", "The fire-rate weapon upgrade is stackable."]
+  },
+  {
+    "requirement": "**FR-6.6 — Damage upgrade:** A purchasable, stackable weapon upgrade must increase per-hit damage in later combat.",
+    "atomic": ["A purchasable weapon upgrade increases per-hit damage in later combat.", "The damage weapon upgrade is stackable."]
+  },
+  {
+    "requirement": "**FR-6.7 — Spread upgrade:** A purchasable weapon upgrade must add or widen a visible multi-projectile firing pattern in later combat while retaining aiming toward the cursor.",
+    "atomic": ["A purchasable weapon upgrade adds or widens a visible multi-projectile firing pattern in later combat.", "The spread upgrade retains aiming toward the cursor."]
+  },
+  {
+    "requirement": "**FR-6.8 — Shield repair:** A purchasable defense option must immediately restore a stated amount of player health/shield, capped at its maximum.",
+    "atomic": ["A purchasable defense option immediately restores player health/shield.", "The shield-repair option states the amount restored.", "Shield repair cannot raise player health/shield above its maximum."]
+  },
+  {
+    "requirement": "**FR-6.9 — Deployable mines:** A purchasable consumable must add mine inventory. During combat, the player must be able to deploy a mine using an on-screen documented input; it must remain at a valid arena position, visibly arm, and damage or destroy enemies that enter its trigger area. Deployment must consume one mine and be prevented at zero inventory.",
+    "atomic": ["A purchasable consumable adds mine inventory.", "During combat, the player can deploy a mine.", "The mine-deployment input is documented on screen.", "A deployed mine remains at a valid arena position.", "A deployed mine visibly arms.", "An armed mine damages or destroys enemies entering its trigger area.", "Deploying a mine consumes one mine.", "Mine deployment is prevented at zero mine inventory."]
+  },
+  {
+    "requirement": "**FR-6.10 — Airstrike charges:** A purchasable consumable must add limited airstrike charges. The current number of charges and activation input must be shown in the HUD.",
+    "atomic": ["A purchasable consumable adds limited airstrike charges.", "The HUD shows the current airstrike-charge count.", "The HUD shows the airstrike activation input."]
+  },
+  {
+    "requirement": "**FR-6.11 — Purchase tracking:** Every successful upgrade or consumable purchase must increment the run's upgrades-purchased statistic. A purchase must deduct its displayed price exactly once and immediately update all affected UI.",
+    "atomic": ["Every successful upgrade purchase increments the run's upgrades-purchased statistic.", "Every successful consumable purchase increments the run's upgrades-purchased statistic.", "A purchase deducts its displayed price exactly once.", "A purchase immediately updates all affected UI."]
+  },
+  {
+    "requirement": "**FR-6.12 — Continue control:** The player must explicitly leave the shop using a visible continue/deploy control; doing so starts the next wave announcement.",
+    "atomic": ["The shop provides a visible continue/deploy control.", "The player explicitly leaves the shop using the continue/deploy control.", "Using the continue/deploy control starts the next wave announcement."]
+  },
+  {
+    "requirement": "**FR-7.1 — Activation:** During active combat, the player may trigger an airstrike using the input named in the HUD if at least one charge is available. A successful activation must consume exactly one charge; activation at zero charges must not fire the ability.",
+    "atomic": ["During active combat, the player can trigger an airstrike using the input named in the HUD when at least one charge is available.", "A successful airstrike activation consumes exactly one charge.", "Airstrike activation at zero charges does not fire the ability."]
+  },
+  {
+    "requirement": "**FR-7.2 — Effect:** The airstrike must destroy all currently active regular enemies on screen. It must also provide meaningful benefit against a boss without bypassing the intended sustained boss fight; the chosen boss interaction must be consistent and communicated through damage feedback.",
+    "atomic": ["An airstrike destroys all currently active regular enemies on screen.", "An airstrike provides meaningful benefit against a boss.", "An airstrike does not bypass the intended sustained boss fight.", "The airstrike's boss interaction is consistent.", "Damage feedback communicates the airstrike's boss interaction."]
+  },
+  {
+    "requirement": "**FR-7.3 — Presentation:** Activation must produce a dramatic, arena-wide authored visual sequence, such as targeting indicators followed by strike sweeps and explosions. The effect must be clearly more prominent than a normal shot or kill explosion.",
+    "atomic": ["Airstrike activation produces a dramatic, arena-wide authored visual sequence.", "The airstrike visual effect is clearly more prominent than a normal shot.", "The airstrike visual effect is clearly more prominent than a kill explosion."]
+  },
+  {
+    "requirement": "**FR-7.4 — Wave integrity:** Enemies destroyed by the airstrike must count toward destroyed-enemy statistics and wave completion. It must not consume enemies that have not yet spawned or skip required boss phases.",
+    "atomic": ["Enemies destroyed by an airstrike count toward destroyed-enemy statistics.", "Enemies destroyed by an airstrike count toward wave completion.", "An airstrike does not consume enemies that have not yet spawned.", "An airstrike does not skip required boss phases."]
+  },
+  {
+    "requirement": "**FR-8.1 — Required HUD data:** During combat, the HUD must continuously show player health/shield, current wave out of 20, remaining/current-wave enemy count, currency, airstrike charges, and mine inventory where applicable.",
+    "atomic": ["During combat, the HUD continuously shows player health/shield.", "During combat, the HUD continuously shows the current wave out of 20.", "During combat, the HUD continuously shows the remaining/current-wave enemy count.", "During combat, the HUD continuously shows currency.", "During combat, the HUD continuously shows airstrike charges.", "During combat, the HUD continuously shows mine inventory where applicable."]
+  },
+  {
+    "requirement": "**FR-8.2 — Layout:** HUD elements must occupy readable, non-overlapping screen regions and must not obscure the player's immediate combat area. Values must update promptly when their underlying state changes.",
+    "atomic": ["HUD elements occupy readable screen regions.", "HUD elements do not overlap.", "HUD elements do not obscure the player's immediate combat area.", "HUD values update promptly when their underlying state changes."]
+  },
+  {
+    "requirement": "**FR-8.3 — Visual styling:** HUD, shop, title, announcements, and results must use consistently styled military frames, tactical motifs, custom typography and/or authored interface art. Raw default Godot Label, Button, and panel styling is not acceptable for the final presentation.",
+    "atomic": ["The HUD uses consistently styled military frames, tactical motifs, custom typography and/or authored interface art.", "The shop uses consistently styled military frames, tactical motifs, custom typography and/or authored interface art.", "The title screen uses consistently styled military frames, tactical motifs, custom typography and/or authored interface art.", "Wave announcements use consistently styled military frames, tactical motifs, custom typography and/or authored interface art.", "Results use consistently styled military frames, tactical motifs, custom typography and/or authored interface art.", "The final presentation does not use raw default Godot Label, Button, or panel styling."]
+  },
+  {
+    "requirement": "**FR-9.1 — Results content:** The victory or defeat results screen must clearly identify the outcome and show waves survived, total enemies destroyed, total upgrades purchased, and highest wave reached.",
+    "atomic": ["The results screen clearly identifies the victory or defeat outcome.", "The results screen shows waves survived.", "The results screen shows total enemies destroyed.", "The results screen shows total upgrades purchased.", "The results screen shows highest wave reached."]
+  },
+  {
+    "requirement": "**FR-9.2 — Definitions:** “Enemies destroyed” includes regular enemies, spawned splitter children, support units, and bosses credited to the player or an owned ability. “Upgrades purchased” counts every successful shop transaction, including repeat levels and consumable purchases. “Highest wave reached” is the greatest wave whose combat phase began. “Waves survived” is the number of waves fully cleared.",
+    "atomic": ["The enemies-destroyed statistic includes regular enemies credited to the player or an owned ability.", "The enemies-destroyed statistic includes spawned splitter children credited to the player or an owned ability.", "The enemies-destroyed statistic includes support units credited to the player or an owned ability.", "The enemies-destroyed statistic includes bosses credited to the player or an owned ability.", "The upgrades-purchased statistic counts every successful shop transaction.", "The upgrades-purchased statistic includes repeat levels.", "The upgrades-purchased statistic includes consumable purchases.", "Highest wave reached is the greatest wave whose combat phase began.", "Waves survived is the number of waves fully cleared."]
+  },
+  {
+    "requirement": "**FR-9.3 — Persistence:** Highest wave reached must be retained across runs for the current installation and shown on the results screen; the current run's other displayed statistics must reflect only that run.",
+    "atomic": ["Highest wave reached is retained across runs for the current installation.", "The results screen shows retained highest wave reached.", "The current run's other displayed statistics reflect only that run."]
+  },
+  {
+    "requirement": "**FR-10.1 — Coherent art direction:** Title, arena, player, enemies, bosses, projectiles, cover, hazards, HUD, shop, upgrade icons, announcements, and results must share a consistent military-action palette, rendering style, and level of finish.",
+    "atomic": ["Title, arena, player, enemies, bosses, projectiles, cover, hazards, HUD, shop, upgrade icons, announcements, and results share a consistent military-action palette.", "Title, arena, player, enemies, bosses, projectiles, cover, hazards, HUD, shop, upgrade icons, announcements, and results share a consistent rendering style.", "Title, arena, player, enemies, bosses, projectiles, cover, hazards, HUD, shop, upgrade icons, announcements, and results share a consistent level of finish."]
+  },
+  {
+    "requirement": "**FR-10.2 — Authored gameplay assets:** The player, each enemy role, bosses, projectiles, arena elements, and upgrade icons must be represented by real sprite, pixel-art, or illustrated assets with distinct designs. Programmatic shapes may support effects or collision/debugging but must not be the primary visible representation.",
+    "atomic": ["The player is represented by a real sprite, pixel-art, or illustrated asset with a distinct design.", "Each enemy role is represented by a real sprite, pixel-art, or illustrated asset with a distinct design.", "Bosses are represented by real sprite, pixel-art, or illustrated assets with distinct designs.", "Projectiles are represented by real sprite, pixel-art, or illustrated assets with distinct designs.", "Arena elements are represented by real sprite, pixel-art, or illustrated assets with distinct designs.", "Upgrade icons are represented by real sprite, pixel-art, or illustrated assets with distinct designs.", "Programmatic shapes are not the primary visible representation."]
+  },
+  {
+    "requirement": "**FR-10.3 — Animation coverage:** The presentation must include enemy movement animation, projectile trails, explosion particles or animated explosions, animated wave-start effects, player hit feedback, and animated boss phase transitions.",
+    "atomic": ["The presentation includes enemy movement animation.", "The presentation includes projectile trails.", "The presentation includes explosion particles or animated explosions.", "The presentation includes animated wave-start effects.", "The presentation includes player hit feedback.", "The presentation includes animated boss phase transitions."]
+  },
+  {
+    "requirement": "**FR-10.4 — State visibility:** Interactive, selected, unaffordable, damaged, shielded, armed, hazardous, and disabled states must be visually distinguishable wherever those states occur.",
+    "atomic": ["Interactive states are visually distinguishable wherever they occur.", "Selected states are visually distinguishable wherever they occur.", "Unaffordable states are visually distinguishable wherever they occur.", "Damaged states are visually distinguishable wherever they occur.", "Shielded states are visually distinguishable wherever they occur.", "Armed states are visually distinguishable wherever they occur.", "Hazardous states are visually distinguishable wherever they occur.", "Disabled states are visually distinguishable wherever they occur."]
+  },
+  {
+    "requirement": "**FR-11.1 — Bounded entities:** The player must not leave the active arena boundary. Spawn points must not place enemies directly overlapping the player, inside impassable cover, or outside reachable play space.",
+    "atomic": ["The player cannot leave the active arena boundary.", "Spawn points do not place enemies directly overlapping the player.", "Spawn points do not place enemies inside impassable cover.", "Spawn points do not place enemies outside reachable play space."]
+  },
+  {
+    "requirement": "**FR-11.2 — Safe transitions:** Combat inputs must not cause purchases during the shop or activate weapons behind title/results screens. Shop input must not affect combat entities.",
+    "atomic": ["Combat inputs do not cause purchases during the shop.", "Combat inputs do not activate weapons behind title screens.", "Combat inputs do not activate weapons behind results screens.", "Shop input does not affect combat entities."]
+  },
+  {
+    "requirement": "**FR-11.3 — Counter integrity:** Enemy count, currency, consumable inventory, upgrade level, and results totals must never display negative values. Splitter children and summoned support must be included in the remaining-enemy count while alive.",
+    "atomic": ["Enemy count never displays a negative value.", "Currency never displays a negative value.", "Consumable inventory never displays a negative value.", "Upgrade level never displays a negative value.", "Results totals never display negative values.", "Alive splitter children are included in the remaining-enemy count.", "Alive summoned support units are included in the remaining-enemy count."]
+  },
+  {
+    "requirement": "**FR-11.4 — Project viability:** The Godot 4 project at `/workspace/game/` must launch with `godot --headless --path /workspace/game --quit-after 5`, exit successfully, and produce no fatal errors.",
+    "atomic": ["The Godot 4 project at `/workspace/game/` launches with `godot --headless --path /workspace/game --quit-after 5`.", "The specified headless launch command exits successfully.", "The specified headless launch produces no fatal errors."]
+  },
+  {
+    "requirement": "**AC-1 (M1):** From a deployed run, WASD moves the player in any combination of horizontal and vertical directions without leaving the arena; moving the mouse rotates aim continuously through 360 degrees; primary-click fire travels toward the cursor; these mechanics use authored player, weapon, and projectile visuals.",
+    "atomic": ["From a deployed run, WASD moves the player in any combination of horizontal and vertical directions.", "WASD movement does not leave the arena.", "Moving the mouse rotates aim continuously through 360 degrees.", "Primary-click fire travels toward the cursor.", "Movement, aiming, and firing use authored player, weapon, and projectile visuals."]
+  },
+  {
+    "requirement": "**AC-2 (M2, D2):** Observing a run shows a visible announcement before every wave, increasing enemy pressure and variety over time, and all four formation patterns: single-direction rush, pincer, surrounding swarm, and shielded column with support.",
+    "atomic": ["Observing a run shows a visible announcement before every wave.", "Observing a run shows increasing enemy pressure over time.", "Observing a run shows increasing enemy variety over time.", "Observing a run shows a single-direction rush formation.", "Observing a run shows a pincer formation.", "Observing a run shows a surrounding-swarm formation.", "Observing a run shows a shielded-column formation with support."]
+  },
+  {
+    "requirement": "**AC-3 (D1):** The run contains rushers, ranged shooters, shielded tanks, splitters, and support units. Each has both a recognizably different authored visual design and the distinct behavior specified in FR-4.1 through FR-4.5.",
+    "atomic": ["The run contains rushers.", "The run contains ranged shooters.", "The run contains shielded tanks.", "The run contains splitters.", "The run contains support units.", "Each listed enemy type has a recognizably different authored visual design.", "Each listed enemy type exhibits the distinct behavior specified in FR-4.1 through FR-4.5."]
+  },
+  {
+    "requirement": "**AC-4 (M3, D3):** After clearing a non-final wave, a styled shop offers fire rate, damage, spread, shield repair, mines, and airstrike charges with prices and distinct icons. Purchases are currency-gated and their effects or inventory changes are observable in subsequent combat.",
+    "atomic": ["After clearing a non-final wave, a styled shop is offered.", "The shop offers fire rate, damage, spread, shield repair, mines, and airstrike charges.", "Each offered shop item has a price.", "Each offered shop item has a distinct icon.", "Purchases are currency-gated.", "Purchase effects or inventory changes are observable in subsequent combat."]
+  },
+  {
+    "requirement": "**AC-5 (M4):** Purchasing an airstrike charge, entering combat, and activating it decreases the displayed charge count by one, triggers an arena-wide strike effect, and destroys all active regular enemies on screen. With zero charges, the same input does not activate a strike.",
+    "atomic": ["Activating a purchased airstrike in combat decreases the displayed charge count by one.", "Activating a purchased airstrike in combat triggers an arena-wide strike effect.", "Activating a purchased airstrike in combat destroys all active regular enemies on screen.", "With zero charges, the airstrike input does not activate a strike."]
+  },
+  {
+    "requirement": "**AC-6 (M5):** Taking enemy damage visibly flashes or otherwise reacts, lowers the displayed health/shield, and reaching zero ends combat on a defeat results screen.",
+    "atomic": ["Taking enemy damage visibly flashes or otherwise reacts.", "Taking enemy damage lowers the displayed health/shield.", "Reaching zero health/shield ends combat on a defeat results screen."]
+  },
+  {
+    "requirement": "**AC-7 (D4):** Waves 5, 10, 15, and 20 are announced as boss waves and contain a large boss plus support units. Each boss visibly changes attack behavior after a health-based phase transition.",
+    "atomic": ["Waves 5, 10, 15, and 20 are announced as boss waves.", "Waves 5, 10, 15, and 20 contain a large boss plus support units.", "Each boss visibly changes attack behavior after a health-based phase transition."]
+  },
+  {
+    "requirement": "**AC-8 (D5):** Death and completion of wave 20 each open a styled results screen showing waves survived, enemies destroyed, upgrades purchased, and highest wave reached with values consistent with the completed run.",
+    "atomic": ["Death opens a styled results screen.", "Completion of wave 20 opens a styled results screen.", "The results screen shows waves survived.", "The results screen shows enemies destroyed.", "The results screen shows upgrades purchased.", "The results screen shows highest wave reached.", "Displayed results values are consistent with the completed run."]
+  },
+  {
+    "requirement": "**AC-9 (V1, V2):** A normal launch begins on a military-themed title screen with game name and difficulty selection. A tester can proceed through title, combat, shop, boss, and results states without relaunching the executable or encountering a visually broken transition.",
+    "atomic": ["A normal launch begins on a military-themed title screen.", "The title screen includes the game name.", "The title screen includes difficulty selection.", "A tester can proceed through title, combat, shop, boss, and results states without relaunching the executable.", "A tester can proceed through title, combat, shop, boss, and results states without encountering a visually broken transition."]
+  },
+  {
+    "requirement": "**AC-10 (V3):** At a representative busy combat moment, health/shield, wave number, enemy count, currency, and airstrike charges are simultaneously legible, non-overlapping, and update after damage, spawning/destruction, purchases, and ability use.",
+    "atomic": ["At a representative busy combat moment, health/shield is legible.", "At a representative busy combat moment, wave number is legible.", "At a representative busy combat moment, enemy count is legible.", "At a representative busy combat moment, currency is legible.", "At a representative busy combat moment, airstrike charges are legible.", "These HUD elements are non-overlapping at a representative busy combat moment.", "These HUD values update after damage, spawning/destruction, purchases, and ability use."]
+  },
+  {
+    "requirement": "**AC-11 (V4):** Firing produces muzzle/projectile feedback, kills produce explosions, wave start produces an animated announcement, player damage produces a hit effect, and a weapon upgrade visibly changes firing behavior or weapon effects.",
+    "atomic": ["Firing produces muzzle/projectile feedback.", "Kills produce explosions.", "Wave start produces an animated announcement.", "Player damage produces a hit effect.", "A weapon upgrade visibly changes firing behavior or weapon effects."]
+  },
+  {
+    "requirement": "**AC-12 (A1–A4):** Screens and gameplay share a coherent military-action art style; principal game objects and upgrade variants use authored art; combat includes movement, trail, explosion, announcement, and phase-transition animation; and no major screen relies on raw default widgets or plain primitive placeholders as its final presentation.",
+    "atomic": ["Screens and gameplay share a coherent military-action art style.", "Principal game objects use authored art.", "Upgrade variants use authored art.", "Combat includes movement animation.", "Combat includes trail animation.", "Combat includes explosion animation.", "Combat includes announcement animation.", "Combat includes phase-transition animation.", "No major screen relies on raw default widgets as its final presentation.", "No major screen relies on plain primitive placeholders as its final presentation."]
+  },
+  {
+    "requirement": "**AC-13:** Arena changes are clearly telegraphed and leave a navigable, valid player position; cover blocks as designed, hazards visibly indicate danger before applying damage, and any shrinking boundary remains visibly defined.",
+    "atomic": ["Arena changes are clearly telegraphed.", "Arena changes leave a navigable, valid player position.", "Cover blocks as designed.", "Hazards visibly indicate danger before applying damage.", "Any shrinking boundary remains visibly defined."]
+  },
+  {
+    "requirement": "**AC-14:** The headless launch command in FR-11.4 exits with code 0 and reports no fatal errors.",
+    "atomic": ["The headless launch command in FR-11.4 exits with code 0.", "The headless launch command in FR-11.4 reports no fatal errors."]
+  }
+]

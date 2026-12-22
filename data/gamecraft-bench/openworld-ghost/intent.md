@@ -1,0 +1,1 @@
+Build a 2D open-world ghost-hunting game.

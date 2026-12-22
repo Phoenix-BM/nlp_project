@@ -1,0 +1,310 @@
+[
+  {
+    "requirement": "Rogue Joker Poker is a compact, single-player poker-hand roguelite score-chaser built in Godot 4.",
+    "atomic": ["The game shall be built in Godot 4.", "The game shall be single-player.", "The game shall be a poker-hand roguelite score-chaser."]
+  },
+  {
+    "requirement": "A run consists of a connected sequence of increasingly difficult blinds.",
+    "atomic": ["A run shall be a connected sequence of blinds.", "Blind difficulty shall increase through a run."]
+  },
+  {
+    "requirement": "In each blind, the player selects cards to score poker hands or discards cards to improve the hand, while spending limited hands and discards.",
+    "atomic": ["During each blind, the player shall be able to select cards to score poker hands.", "During each blind, the player shall be able to discard cards to improve the hand.", "Hands shall be a limited resource during each blind.", "Discards shall be a limited resource during each blind."]
+  },
+  {
+    "requirement": "Earned money and rewards are spent between non-final blinds on jokers, card or deck modifications, and upgrades that persist for the remainder of the run.",
+    "atomic": ["Earned money and rewards shall be spendable between non-final blinds on jokers.", "Earned money and rewards shall be spendable between non-final blinds on card or deck modifications.", "Earned money and rewards shall be spendable between non-final blinds on upgrades that persist for the remainder of the run."]
+  },
+  {
+    "requirement": "The final challenge is a boss blind with a visible rule that changes normal hand evaluation or resource use.",
+    "atomic": ["The final challenge shall be a boss blind.", "The boss blind shall display a visible rule.", "The boss rule shall change normal hand evaluation or resource use."]
+  },
+  {
+    "requirement": "The game shall be a complete, playable vertical slice rather than a disconnected demonstration.",
+    "atomic": ["The game shall be a complete playable vertical slice."]
+  },
+  {
+    "requirement": "Normal startup shall lead to a title screen, and the entire title-to-result flow shall work without restarting the executable.",
+    "atomic": ["Normal startup shall open a title screen.", "The title-to-result flow shall work without restarting the executable."]
+  },
+  {
+    "requirement": "The game shall run and remain readable at 1280x720.",
+    "atomic": ["The game shall run at 1280x720.", "The game shall remain readable at 1280x720."]
+  },
+  {
+    "requirement": "The presentation shall use an original sleek, surreal casino-arcade identity: a felt-table setting, neon chip or coin motifs, animated playing cards, unusual illustrated joker portraits, compact rule text, and conspicuous score math.",
+    "atomic": ["The presentation shall use an original sleek, surreal casino-arcade identity.", "The presentation shall include a felt-table setting.", "The presentation shall include neon chip or coin motifs.", "Playing cards shall be animated.", "Joker portraits shall be unusually illustrated.", "Rule text shall be compact.", "Score math shall be conspicuous."]
+  },
+  {
+    "requirement": "Title, table, HUD, cards, jokers, shop, boss, and result screens shall share a coherent palette, typography, iconography, framing, and motion language.",
+    "atomic": ["Title, table, HUD, cards, jokers, shop, boss, and result screens shall share a coherent palette.", "Title, table, HUD, cards, jokers, shop, boss, and result screens shall share coherent typography.", "Title, table, HUD, cards, jokers, shop, boss, and result screens shall share coherent iconography.", "Title, table, HUD, cards, jokers, shop, boss, and result screens shall share coherent framing.", "Title, table, HUD, cards, jokers, shop, boss, and result screens shall share a coherent motion language."]
+  },
+  {
+    "requirement": "The game shall not reproduce a named commercial game's exact interface, art, wording, card names, or iconography.",
+    "atomic": ["The game shall not reproduce a named commercial game's exact interface.", "The game shall not reproduce a named commercial game's exact art.", "The game shall not reproduce a named commercial game's exact wording.", "The game shall not reproduce a named commercial game's exact card names.", "The game shall not reproduce a named commercial game's exact iconography."]
+  },
+  {
+    "requirement": "Primary game objects and major interface surfaces shall use authored visual assets such as illustrated or pixel-art backgrounds, card frames, portraits, icons, textures, and decorative frames; default Godot widgets, plain labels, flat untextured rectangles, and programmatic shapes shall not dominate the presentation.",
+    "atomic": ["Primary game objects shall use authored visual assets.", "Major interface surfaces shall use authored visual assets.", "Default Godot widgets shall not dominate the presentation.", "Plain labels shall not dominate the presentation.", "Flat untextured rectangles shall not dominate the presentation.", "Programmatic shapes shall not dominate the presentation."]
+  },
+  {
+    "requirement": "The player's goal is to build and exploit a scoring engine of poker hands, original jokers, and persistent upgrades, reaching each blind's target before exhausting the available hands.",
+    "atomic": ["The player shall be able to build a scoring engine using poker hands.", "The player shall be able to build a scoring engine using original jokers.", "The player shall be able to build a scoring engine using persistent upgrades.", "The player shall need to reach each blind's target before exhausting available hands."]
+  },
+  {
+    "requirement": "The core decisions are which cards to select, which cards to discard, when to accept a weaker scoring hand, and how to play around joker effects and boss rules.",
+    "atomic": ["The player shall choose which cards to select.", "The player shall choose which cards to discard.", "The player shall be able to accept a weaker scoring hand.", "Joker effects shall influence player decisions.", "Boss rules shall influence player decisions."]
+  },
+  {
+    "requirement": "A run ends in victory when the final target is reached and in defeat when no scoring hands remain while the current target has not been reached.",
+    "atomic": ["A run shall end in victory when the final target is reached.", "A run shall end in defeat when no scoring hands remain and the current target has not been reached."]
+  },
+  {
+    "requirement": "- **FR-1.1 [V1, M5]** Normal startup shall display a styled title screen containing the name **Rogue Joker Poker**, a clearly actionable **Start Run** control, a themed casino or card-table background, and at least one visible joker- or deck-identity illustration.",
+    "atomic": ["Normal startup shall display a styled title screen.", "The title screen shall contain the name Rogue Joker Poker.", "The title screen shall contain a clearly actionable Start Run control.", "The title screen shall contain a themed casino or card-table background.", "The title screen shall contain at least one visible joker- or deck-identity illustration."]
+  },
+  {
+    "requirement": "- **FR-1.2 [M5]** Activating **Start Run** shall initialize a new run and proceed through a styled blind-introduction or round-setup state that identifies the current blind, target, reward, and any special rule before dealing the poker round.",
+    "atomic": ["Activating Start Run shall initialize a new run.", "Activating Start Run shall proceed to a styled blind-introduction or round-setup state before dealing the poker round.", "The blind-introduction or round-setup state shall identify the current blind.", "The blind-introduction or round-setup state shall identify the target.", "The blind-introduction or round-setup state shall identify the reward.", "The blind-introduction or round-setup state shall identify any special rule."]
+  },
+  {
+    "requirement": "- **FR-1.3 [M5]** The connected run flow shall be: title -> blind introduction/setup -> poker round -> scoring resolution -> shop/reward after a won non-final blind -> next blind introduction, or result screen after final victory or defeat. No transition shall require restarting the executable or using debug-only controls.",
+    "atomic": ["The run flow shall go from title to blind introduction/setup.", "The run flow shall go from blind introduction/setup to poker round.", "The run flow shall go from poker round to scoring resolution.", "After winning a non-final blind, the run flow shall go from scoring resolution to shop/reward.", "After shop/reward, the run flow shall go to the next blind introduction.", "After final victory, the run flow shall go to a result screen.", "After defeat, the run flow shall go to a result screen.", "No run-flow transition shall require restarting the executable.", "No run-flow transition shall require debug-only controls."]
+  },
+  {
+    "requirement": "- **FR-1.4 [M5, V4]** Victory and defeat shall each open a styled, modal result screen that stops card input, resource consumption, scoring, and other underlying gameplay. Each result screen shall state the outcome and provide working **Retry** and **Return to Title** controls.",
+    "atomic": ["Victory shall open a styled modal result screen.", "Defeat shall open a styled modal result screen.", "A result screen shall stop card input.", "A result screen shall stop resource consumption.", "A result screen shall stop scoring.", "A result screen shall stop other underlying gameplay.", "Each result screen shall state the outcome.", "Each result screen shall provide a working Retry control.", "Each result screen shall provide a working Return to Title control."]
+  },
+  {
+    "requirement": "- **FR-1.5 [M5, V4]** **Retry** shall start a fresh run with initial run state, and **Return to Title** shall return to the normal title screen.",
+    "atomic": ["Retry shall start a fresh run.", "A run started by Retry shall use the initial run state.", "Return to Title shall return to the normal title screen."]
+  },
+  {
+    "requirement": "- **FR-2.1 [M1, A2]** The poker round shall display a hand of designed card objects. Every card shall visibly communicate rank and suit using rank typography, suit marks, and a card frame; red and black suits shall remain distinguishable without relying only on tiny text.",
+    "atomic": ["A poker round shall display a hand of designed card objects.", "Every card shall visibly communicate its rank.", "Every card shall visibly communicate its suit.", "Every card shall use rank typography.", "Every card shall use suit marks.", "Every card shall use a card frame.", "Red and black suits shall be distinguishable without relying only on tiny text."]
+  },
+  {
+    "requirement": "- **FR-2.2 [M1, V2, A2]** Activating a card shall toggle its selection. A selected card shall have an unmistakable persistent state, including a lift and at least one additional treatment such as glow, border, or tint. Deselecting it shall restore the normal state.",
+    "atomic": ["Activating a card shall toggle its selection.", "A selected card shall have an unmistakable persistent visual state.", "A selected card shall have a lift treatment.", "A selected card shall have at least one additional treatment such as glow, border, or tint.", "Deselecting a card shall restore its normal state."]
+  },
+  {
+    "requirement": "- **FR-2.3 [M1]** The player may select no more than five cards. Attempting to select a sixth card shall leave it unselected and provide immediate visible or audible rejection feedback.",
+    "atomic": ["The player shall select no more than five cards.", "Attempting to select a sixth card shall leave that card unselected.", "Attempting to select a sixth card shall provide immediate visible or audible rejection feedback."]
+  },
+  {
+    "requirement": "- **FR-2.4 [M1]** A clearly labeled **Play Hand** or **Score Hand** control shall evaluate exactly the currently selected cards. It shall be disabled, or shall provide a clear no-selection response without consuming a hand, when no cards are selected.",
+    "atomic": ["A clearly labeled Play Hand or Score Hand control shall be available.", "The Play Hand or Score Hand control shall evaluate exactly the currently selected cards.", "When no cards are selected, the Play Hand or Score Hand control shall be disabled or provide a clear no-selection response.", "Using Play Hand or Score Hand with no cards selected shall not consume a hand."]
+  },
+  {
+    "requirement": "- **FR-2.5 [M2]** A clearly labeled **Discard** control shall discard exactly the selected cards, reduce the remaining discard count by one action, and draw the same number of replacements from the run deck, subject to an active boss rule explicitly changing that behavior.",
+    "atomic": ["A clearly labeled Discard control shall be available.", "Discard shall discard exactly the selected cards.", "Discard shall reduce the remaining discard count by one action.", "Discard shall draw the same number of replacement cards from the run deck as cards discarded, unless an active boss rule explicitly changes that behavior."]
+  },
+  {
+    "requirement": "- **FR-2.6 [M2, V2]** A valid discard shall visibly alter hand composition and deck state: discarded cards shall animate out, replacement cards shall animate in, and the deck or draw-pile indicator shall update. Selection shall clear for removed cards.",
+    "atomic": ["A valid discard shall visibly alter hand composition.", "A valid discard shall visibly alter deck state.", "Discarded cards shall animate out.", "Replacement cards shall animate in.", "A valid discard shall update the deck or draw-pile indicator.", "Selection shall clear for removed cards."]
+  },
+  {
+    "requirement": "- **FR-2.7 [M2]** Discard shall be unavailable when no discard actions remain. An attempt to discard no selected cards shall not spend a discard and shall produce a clear no-selection response.",
+    "atomic": ["Discard shall be unavailable when no discard actions remain.", "Attempting to discard with no selected cards shall not spend a discard.", "Attempting to discard with no selected cards shall produce a clear no-selection response."]
+  },
+  {
+    "requirement": "- **FR-2.8 [M1, M2]** After a played hand resolves, played cards shall leave the hand and replacements shall be dealt so that the player can make the next decision, except when the blind ends immediately. The run deck shall govern which ranks, suits, and modified cards can subsequently be drawn.",
+    "atomic": ["After a played hand resolves, played cards shall leave the hand unless the blind ends immediately.", "After a played hand resolves, replacement cards shall be dealt unless the blind ends immediately.", "Replacement dealing shall allow the player to make the next decision.", "The run deck shall govern which ranks can subsequently be drawn.", "The run deck shall govern which suits can subsequently be drawn.", "The run deck shall govern which modified cards can subsequently be drawn."]
+  },
+  {
+    "requirement": "- **FR-3.1 [M3, D1]** Rank and suit shall determine the selected hand's category. The implementation shall recognize and name at least: **High Card**, **Pair**, **Two Pair**, **Straight**, and **Flush**. It may additionally recognize Full House, Four of a Kind, Straight Flush, or other conventional poker categories, provided their precedence is deterministic.",
+    "atomic": ["Rank shall determine the selected hand's category.", "Suit shall determine the selected hand's category.", "The implementation shall recognize and name High Card.", "The implementation shall recognize and name Pair.", "The implementation shall recognize and name Two Pair.", "The implementation shall recognize and name Straight.", "The implementation shall recognize and name Flush.", "The precedence of any additionally recognized poker categories shall be deterministic."]
+  },
+  {
+    "requirement": "- **FR-3.2 [D1]** Each recognized category shall have its own defined base-chip and base-multiplier values. At least four categories shall use observably different chip/multiplier combinations; category names alone shall not be the only difference.",
+    "atomic": ["Each recognized category shall have a defined base-chip value.", "Each recognized category shall have a defined base-multiplier value.", "At least four categories shall use observably different chip/multiplier combinations.", "Category names alone shall not be the only difference between categories."]
+  },
+  {
+    "requirement": "- **FR-3.3 [M3]** Hand evaluation shall be deterministic. Matching ranks shall affect pair-based categories, sequential ranks shall affect straight-based categories, and matching suits shall affect flush-based categories. If a selection qualifies for multiple categories, the highest qualifying category in the game's displayed hand hierarchy shall be used.",
+    "atomic": ["Hand evaluation shall be deterministic.", "Matching ranks shall affect pair-based categories.", "Sequential ranks shall affect straight-based categories.", "Matching suits shall affect flush-based categories.", "When a selection qualifies for multiple categories, the highest qualifying category in the displayed hand hierarchy shall be used."]
+  },
+  {
+    "requirement": "- **FR-3.4 [M3]** Before adding the result to the blind score, the scoring presentation shall identify the detected category and display a readable calculation trail containing base chips, multiplier, each triggered modifier, and the final hand total. The total shall be computed from the displayed post-modifier chip and multiplier values, except for a modifier whose rule text explicitly defines a separate operation.",
+    "atomic": ["Before adding a result to the blind score, the scoring presentation shall identify the detected category.", "Before adding a result to the blind score, the scoring presentation shall display a readable calculation trail.", "The calculation trail shall contain base chips.", "The calculation trail shall contain the multiplier.", "The calculation trail shall contain each triggered modifier.", "The calculation trail shall contain the final hand total.", "The final hand total shall be computed from the displayed post-modifier chip and multiplier values, except where a modifier's rule text explicitly defines a separate operation."]
+  },
+  {
+    "requirement": "- **FR-3.5 [M3, V2, A4]** Scoring shall resolve in a visible sequence: hand identity and base values appear, relevant card contributions resolve, active jokers fire one at a time, final chips and multiplier settle, and the current score animates or counts upward by the hand total toward the target. The calculation shall remain readable long enough to associate each step with its cause.",
+    "atomic": ["Scoring shall visibly show hand identity and base values before later scoring steps.", "Relevant card contributions shall visibly resolve after hand identity and base values appear.", "Active jokers shall visibly fire one at a time after relevant card contributions resolve.", "Final chips and multiplier shall visibly settle after joker resolution.", "The current score shall animate or count upward by the hand total toward the target after final chips and multiplier settle.", "The scoring calculation shall remain readable long enough to associate each step with its cause."]
+  },
+  {
+    "requirement": "- **FR-3.6 [M3]** Playing a valid selected hand shall consume one remaining hand whether or not it reaches the target. Card selection and score controls shall be locked while a scoring sequence is resolving to prevent duplicate submissions.",
+    "atomic": ["Playing a valid selected hand shall consume one remaining hand.", "Playing a valid selected hand shall consume one remaining hand whether or not it reaches the target.", "Card selection shall be locked while a scoring sequence is resolving.", "Score controls shall be locked while a scoring sequence is resolving."]
+  },
+  {
+    "requirement": "- **FR-3.7 [M3, M4]** If the animated score reaches or exceeds the target, the blind shall be won after the scoring sequence completes. Excess score is allowed; the HUD shall show the achieved value rather than clamping it to the target.",
+    "atomic": ["If the animated score reaches or exceeds the target, the blind shall be won after the scoring sequence completes.", "Excess score shall be allowed.", "The HUD shall show the achieved score value rather than clamping it to the target."]
+  },
+  {
+    "requirement": "- **FR-4.1 [D2, A2]** The run shall support an always-visible active-joker row during poker rounds. Each active joker shall be a designed object with an original name, visually distinct portrait or icon, and concise readable rule text available directly on the object or through a compact tooltip/detail treatment.",
+    "atomic": ["Poker rounds shall display an always-visible active-joker row.", "Each active joker shall be a designed object.", "Each active joker shall have an original name.", "Each active joker shall have a visually distinct portrait or icon.", "Each active joker shall have concise readable rule text available directly on the object or through a compact tooltip/detail treatment."]
+  },
+  {
+    "requirement": "- **FR-4.2 [D2]** At least three original active jokers shall be obtainable or present during a run, and at least three shall affect scoring in mechanically distinct ways. The set shall include distinct effect classes such as flat chips, multiplier modification, and a conditional bonus based on suit, rank pattern, hand type, discard history, hand size, or money.",
+    "atomic": ["At least three original active jokers shall be obtainable or present during a run.", "At least three active jokers shall affect scoring in mechanically distinct ways.", "The joker set shall include a flat-chip effect class.", "The joker set shall include a multiplier-modification effect class.", "The joker set shall include a conditional-bonus effect class based on suit, rank pattern, hand type, discard history, hand size, or money."]
+  },
+  {
+    "requirement": "- **FR-4.3 [D2]** Joker effects shall derive from their displayed rule text and shall persist between blinds while the joker remains owned. Jokers shall not be merely decorative, and mechanically different jokers shall not resolve to the same generic bonus.",
+    "atomic": ["Joker effects shall derive from their displayed rule text.", "Joker effects shall persist between blinds while the joker remains owned.", "Jokers shall not be merely decorative.", "Mechanically different jokers shall not resolve to the same generic bonus."]
+  },
+  {
+    "requirement": "- **FR-4.4 [D6, V2, A4]** During scoring, every triggered joker shall highlight or animate in row order. Beside or over that joker, the game shall show its individual numerical or state contribution, such as `+20 chips`, `+2 multiplier`, or `+$1`.",
+    "atomic": ["During scoring, every triggered joker shall highlight or animate.", "Triggered jokers shall highlight or animate in row order.", "For every triggered joker, the game shall show its individual numerical or state contribution beside or over that joker."]
+  },
+  {
+    "requirement": "- **FR-4.5 [D6]** The scoring trail shall list joker contributions in the same resolution order used by the calculation, making the transition from base values to final chips, multiplier, money, and total reproducible from the visible information. Non-triggered conditional jokers shall not falsely display a contribution.",
+    "atomic": ["The scoring trail shall list joker contributions in the same resolution order used by the calculation.", "Visible scoring information shall make the transition from base values to final chips reproducible.", "Visible scoring information shall make the transition from base values to final multiplier reproducible.", "Visible scoring information shall make the transition from base values to final money reproducible.", "Visible scoring information shall make the transition from base values to final total reproducible.", "Non-triggered conditional jokers shall not display a contribution."]
+  },
+  {
+    "requirement": "- **FR-4.6 [D5]** If a boss reverses, disables, or otherwise changes a joker, the affected joker shall display a distinct disabled/reversed state and the scoring trail shall apply the announced boss behavior rather than its normal rule.",
+    "atomic": ["When a boss reverses, disables, or otherwise changes a joker, the affected joker shall display a distinct disabled or reversed state.", "When a boss reverses, disables, or otherwise changes a joker, the scoring trail shall apply the announced boss behavior rather than the joker's normal rule."]
+  },
+  {
+    "requirement": "- **FR-5.1 [M4, V3]** Throughout player-controlled poker play, a permanent HUD shall display: blind name/type, current ante or blind number, current score, target score, hands remaining, discards remaining, money or reward currency, current detected or last-scored hand-type label, chip value, multiplier value, and the active-joker row.",
+    "atomic": ["Throughout player-controlled poker play, a permanent HUD shall display the blind name or type.", "Throughout player-controlled poker play, a permanent HUD shall display the current ante or blind number.", "Throughout player-controlled poker play, a permanent HUD shall display the current score.", "Throughout player-controlled poker play, a permanent HUD shall display the target score.", "Throughout player-controlled poker play, a permanent HUD shall display hands remaining.", "Throughout player-controlled poker play, a permanent HUD shall display discards remaining.", "Throughout player-controlled poker play, a permanent HUD shall display money or reward currency.", "Throughout player-controlled poker play, a permanent HUD shall display the current detected or last-scored hand-type label.", "Throughout player-controlled poker play, a permanent HUD shall display chip value.", "Throughout player-controlled poker play, a permanent HUD shall display multiplier value.", "Throughout player-controlled poker play, a permanent HUD shall display the active-joker row."]
+  },
+  {
+    "requirement": "- **FR-5.2 [M4, V3]** Current score and target shall be visually paired and continuously readable so the remaining gap is evident. Hands and discards shall update immediately when spent. Money shall update when earned or spent.",
+    "atomic": ["Current score and target shall be visually paired.", "Current score and target shall be continuously readable.", "The visual pairing of current score and target shall make the remaining gap evident.", "Hands shall update immediately when spent.", "Discards shall update immediately when spent.", "Money shall update when earned.", "Money shall update when spent."]
+  },
+  {
+    "requirement": "- **FR-5.3 [V3]** At 1280x720, all critical HUD values, the joker row, action controls, and the full playable hand shall fit simultaneously without overlap, clipping, scrolling, hovering, or cards covering required information.",
+    "atomic": ["At 1280x720, all critical HUD values shall fit simultaneously.", "At 1280x720, the joker row shall fit simultaneously with all critical HUD values, action controls, and the full playable hand.", "At 1280x720, action controls shall fit simultaneously with all critical HUD values, the joker row, and the full playable hand.", "At 1280x720, the full playable hand shall fit simultaneously with all critical HUD values, the joker row, and action controls.", "At 1280x720, these elements shall not overlap.", "At 1280x720, these elements shall not clip.", "At 1280x720, these elements shall not require scrolling.", "At 1280x720, these elements shall not require hovering.", "At 1280x720, cards shall not cover required information."]
+  },
+  {
+    "requirement": "- **FR-5.4 [A3]** HUD panels and counters shall use themed frames, iconography, chip/coin motifs, and styled numeric typography consistent with the table. Primary controls and panels shall not appear as unstyled engine defaults.",
+    "atomic": ["HUD panels and counters shall use themed frames consistent with the table.", "HUD panels and counters shall use iconography consistent with the table.", "HUD panels and counters shall use chip or coin motifs consistent with the table.", "HUD panels and counters shall use styled numeric typography consistent with the table.", "Primary controls shall not appear as unstyled engine defaults.", "Primary panels shall not appear as unstyled engine defaults."]
+  },
+  {
+    "requirement": "- **FR-6.1 [D4]** A run shall contain at least three observable difficulty steps, including small, big, and boss/final blind types. Later blinds shall have higher target scores than earlier blinds.",
+    "atomic": ["A run shall contain at least three observable difficulty steps.", "A run shall include a small blind type.", "A run shall include a big blind type.", "A run shall include a boss or final blind type.", "Later blinds shall have higher target scores than earlier blinds."]
+  },
+  {
+    "requirement": "- **FR-6.2 [D4]** Each blind introduction and the in-round HUD shall identify the current challenge. The progression interface shall also show the next challenge, unless the current blind is final, and shall show the reward for winning the current blind.",
+    "atomic": ["Each blind introduction shall identify the current challenge.", "The in-round HUD shall identify the current challenge.", "The progression interface shall show the next challenge when the current blind is not final.", "The progression interface shall show the reward for winning the current blind."]
+  },
+  {
+    "requirement": "- **FR-6.3 [D4]** Blind progression, earned money, owned jokers, purchased card/deck changes, and upgrades shall persist through the connected run. Starting a new run shall reset them to their defined initial state.",
+    "atomic": ["Blind progression shall persist through the connected run.", "Earned money shall persist through the connected run.", "Owned jokers shall persist through the connected run.", "Purchased card or deck changes shall persist through the connected run.", "Upgrades shall persist through the connected run.", "Starting a new run shall reset blind progression to its defined initial state.", "Starting a new run shall reset earned money to its defined initial state.", "Starting a new run shall reset owned jokers to their defined initial state.", "Starting a new run shall reset purchased card or deck changes to their defined initial state.", "Starting a new run shall reset upgrades to their defined initial state."]
+  },
+  {
+    "requirement": "- **FR-6.4 [D5]** The boss/final blind shall have at least one implemented special rule beyond an increased target. The rule shall materially alter hand choice, card availability, joker evaluation, or discard cost—for example a disabled suit, discard tax, hand-size cap, odd-rank rule, or reversed joker.",
+    "atomic": ["The boss or final blind shall have at least one implemented special rule beyond an increased target.", "The boss special rule shall materially alter hand choice, card availability, joker evaluation, or discard cost."]
+  },
+  {
+    "requirement": "- **FR-6.5 [D5]** The exact boss rule and its consequence shall be prominently shown on the boss introduction and remain visible in the poker-round HUD. Any affected cards, controls, counters, or jokers shall show a corresponding visual state, and the announced rule shall have observable gameplay and scoring effects.",
+    "atomic": ["The exact boss rule shall be prominently shown on the boss introduction.", "The consequence of the exact boss rule shall be prominently shown on the boss introduction.", "The exact boss rule shall remain visible in the poker-round HUD.", "The consequence of the exact boss rule shall remain visible in the poker-round HUD.", "Cards affected by the boss rule shall show a corresponding visual state.", "Controls affected by the boss rule shall show a corresponding visual state.", "Counters affected by the boss rule shall show a corresponding visual state.", "Jokers affected by the boss rule shall show a corresponding visual state.", "The announced boss rule shall have observable gameplay effects.", "The announced boss rule shall have observable scoring effects."]
+  },
+  {
+    "requirement": "- **FR-7.1 [D3, M5]** Winning a non-final blind shall lead to a styled shop or reward screen before the next blind. It shall show current money and at least three simultaneous purchasable or selectable choices.",
+    "atomic": ["Winning a non-final blind shall lead to a styled shop or reward screen before the next blind.", "The shop or reward screen shall show current money.", "The shop or reward screen shall show at least three simultaneous purchasable or selectable choices."]
+  },
+  {
+    "requirement": "- **FR-7.2 [D3]** Every such offer set shall contain at least one joker and at least one deck/card modification; the third choice may be another joker, deck/card modification, or persistent upgrade. Each offer shall have a distinct authored icon or illustration, name, concise effect description, and cost or explicit selection condition.",
+    "atomic": ["Every shop or reward offer set shall contain at least one joker.", "Every shop or reward offer set shall contain at least one deck or card modification.", "The third choice may be another joker, deck or card modification, or persistent upgrade.", "Each offer shall have a distinct authored icon or illustration.", "Each offer shall have a name.", "Each offer shall have a concise effect description.", "Each offer shall have a cost or explicit selection condition."]
+  },
+  {
+    "requirement": "- **FR-7.3 [D3]** A purchase shall validate affordability, subtract the displayed cost exactly once, provide a multi-frame confirmation effect, mark or remove the purchased offer, and prevent duplicate purchase unless explicitly sold as repeatable.",
+    "atomic": ["A purchase shall validate affordability.", "A purchase shall subtract the displayed cost exactly once.", "A purchase shall provide a multi-frame confirmation effect.", "A purchase shall mark or remove the purchased offer.", "A purchase shall prevent duplicate purchase unless explicitly sold as repeatable."]
+  },
+  {
+    "requirement": "- **FR-7.4 [D3]** Purchased joker effects shall visibly update the active-joker roster. Purchased deck/card modifications shall alter deck composition or create a visible enhancement on affected cards and shall change later draws or scoring as described. Persistent upgrades shall update the stated resource limit or scoring rule. All purchased effects shall survive transition into later blinds.",
+    "atomic": ["Purchased joker effects shall visibly update the active-joker roster.", "Purchased deck or card modifications shall alter deck composition or create a visible enhancement on affected cards.", "Purchased deck or card modifications shall change later draws or scoring as described.", "Persistent upgrades shall update the stated resource limit or scoring rule.", "All purchased effects shall survive transition into later blinds."]
+  },
+  {
+    "requirement": "- **FR-7.5 [D3, M5]** The shop shall provide a clearly labeled control to continue to the next blind. Unaffordable choices shall be visibly disabled and shall neither change money nor gameplay state when activated.",
+    "atomic": ["The shop shall provide a clearly labeled control to continue to the next blind.", "Unaffordable choices shall be visibly disabled.", "Activating an unaffordable choice shall not change money.", "Activating an unaffordable choice shall not change gameplay state."]
+  },
+  {
+    "requirement": "- **FR-8.1 [M5]** When the target is reached, the game shall stop accepting further hand/discard actions, grant the displayed blind reward once, and transition to the shop/reward screen or, for the final blind, victory.",
+    "atomic": ["When the target is reached, the game shall stop accepting further hand actions.", "When the target is reached, the game shall stop accepting further discard actions.", "When the target is reached, the game shall grant the displayed blind reward once.", "When the target is reached on a non-final blind, the game shall transition to the shop or reward screen.", "When the target is reached on the final blind, the game shall transition to victory."]
+  },
+  {
+    "requirement": "- **FR-8.2 [M5]** When a scoring sequence ends below target with zero hands remaining, the game shall stop accepting hand/discard actions and transition to defeat. Remaining discards shall not prevent defeat because only scoring hands can reach the target.",
+    "atomic": ["When a scoring sequence ends below target with zero hands remaining, the game shall stop accepting hand actions.", "When a scoring sequence ends below target with zero hands remaining, the game shall stop accepting discard actions.", "When a scoring sequence ends below target with zero hands remaining, the game shall transition to defeat.", "Remaining discards shall not prevent defeat when the target has not been reached and zero hands remain."]
+  },
+  {
+    "requirement": "- **FR-8.3 [M2, M3]** During card, discard, draw, blind-transition, purchase, and scoring animations, conflicting controls shall be temporarily locked so cards, resources, purchases, and rewards cannot be consumed twice.",
+    "atomic": ["During card animations, conflicting controls shall be temporarily locked.", "During discard animations, conflicting controls shall be temporarily locked.", "During draw animations, conflicting controls shall be temporarily locked.", "During blind-transition animations, conflicting controls shall be temporarily locked.", "During purchase animations, conflicting controls shall be temporarily locked.", "During scoring animations, conflicting controls shall be temporarily locked.", "Control locking during these animations shall prevent cards, resources, purchases, and rewards from being consumed twice."]
+  },
+  {
+    "requirement": "- **FR-8.4 [M2]** The deck system shall handle depletion deterministically, such as by reshuffling an eligible discard pile when the draw pile lacks enough cards. It shall never leave unresolved empty card slots during an active round unless a prominently displayed boss rule deliberately reduces hand size.",
+    "atomic": ["The deck system shall handle depletion deterministically.", "When the draw pile lacks enough cards, the deck system shall reshuffle an eligible discard pile or use another deterministic depletion behavior.", "The deck system shall not leave unresolved empty card slots during an active round unless a prominently displayed boss rule deliberately reduces hand size."]
+  },
+  {
+    "requirement": "- **FR-9.1 [V2, A4]** Card selection, deselection, discard, replacement draw, scoring increments, joker triggers, shop purchases, blind transitions, and result presentation shall use smooth multi-frame animation, tweening, particles, or comparable effects. Motion shall establish cause and effect and shall not obscure rank, suit, counters, or score math.",
+    "atomic": ["Card selection shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Card deselection shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Discard shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Replacement draw shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Scoring increments shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Joker triggers shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Shop purchases shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Blind transitions shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Result presentation shall use smooth multi-frame animation, tweening, particles, or comparable effects.", "Motion shall establish cause and effect.", "Motion shall not obscure rank, suit, counters, or score math."]
+  },
+  {
+    "requirement": "- **FR-9.2 [V2]** Selection feedback shall occur immediately; discarded and drawn cards shall travel in different directions or use otherwise distinct transitions; chip and multiplier updates shall appear in calculation order rather than snapping simultaneously to the final total.",
+    "atomic": ["Selection feedback shall occur immediately.", "Discarded and drawn cards shall travel in different directions or use otherwise distinct transitions.", "Chip updates shall appear in calculation order rather than snapping simultaneously to the final total.", "Multiplier updates shall appear in calculation order rather than snapping simultaneously to the final total."]
+  },
+  {
+    "requirement": "- **FR-9.3 [A1, A2, A3]** Cards, jokers, table, shop offers, HUD panels, boss-rule treatment, and results shall use distinct authored assets appropriate to their function while retaining the same visual identity. Content variants shall not be communicated solely through label changes or color swaps.",
+    "atomic": ["Cards shall use distinct authored assets appropriate to their function while retaining the same visual identity.", "Jokers shall use distinct authored assets appropriate to their function while retaining the same visual identity.", "The table shall use distinct authored assets appropriate to its function while retaining the same visual identity.", "Shop offers shall use distinct authored assets appropriate to their function while retaining the same visual identity.", "HUD panels shall use distinct authored assets appropriate to their function while retaining the same visual identity.", "Boss-rule treatment shall use distinct authored assets appropriate to its function while retaining the same visual identity.", "Results shall use distinct authored assets appropriate to their function while retaining the same visual identity.", "Content variants shall not be communicated solely through label changes.", "Content variants shall not be communicated solely through color swaps."]
+  },
+  {
+    "requirement": "- **FR-9.4 [A2]** Disabled cards, reversed or disabled jokers, unavailable actions, selected cards, and unaffordable shop offers shall each have a clear visual state distinct from both normal and hover states.",
+    "atomic": ["Disabled cards shall have a clear visual state distinct from normal and hover states.", "Reversed or disabled jokers shall have a clear visual state distinct from normal and hover states.", "Unavailable actions shall have a clear visual state distinct from normal and hover states.", "Selected cards shall have a clear visual state distinct from normal and hover states.", "Unaffordable shop offers shall have a clear visual state distinct from normal and hover states."]
+  },
+  {
+    "requirement": "- **FR-9.5 [A4]** Screen transitions shall use themed fades, wipes, table movements, or comparable treatments; victory and defeat shall enter with outcome-specific effects rather than an abrupt debug popup.",
+    "atomic": ["Screen transitions shall use themed fades, wipes, table movements, or comparable treatments.", "Victory shall enter with an outcome-specific effect rather than an abrupt debug popup.", "Defeat shall enter with an outcome-specific effect rather than an abrupt debug popup."]
+  },
+  {
+    "requirement": "- **AC-1 — Build and startup [BUILD, V1]:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal errors. Normal visual startup shows the styled title, exact game name, Start Run control, themed background, and a joker/deck identity asset.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors.", "Normal visual startup shall show the styled title.", "Normal visual startup shall show the exact game name.", "Normal visual startup shall show the Start Run control.", "Normal visual startup shall show the themed background.", "Normal visual startup shall show a joker or deck identity asset."]
+  },
+  {
+    "requirement": "- **AC-2 — Card interaction [M1, V2, A2]:** In a poker round, every card visibly shows rank and suit. The evaluator can toggle selection, distinguish selected cards at a glance, select at most five, and score exactly those cards through the Play/Score control. Selection uses authored card visuals and multi-frame feedback.",
+    "atomic": ["In a poker round, every card shall visibly show rank.", "In a poker round, every card shall visibly show suit.", "The evaluator shall be able to toggle card selection.", "The evaluator shall be able to distinguish selected cards at a glance.", "The evaluator shall be able to select at most five cards.", "The evaluator shall be able to score exactly the selected cards through the Play or Score control.", "Selection shall use authored card visuals.", "Selection shall use multi-frame feedback."]
+  },
+  {
+    "requirement": "- **AC-3 — Discard and draw [M2, V2]:** Selecting cards and activating Discard reduces the discard counter by one, animates the selected cards out, draws visibly different replacements, updates deck state, and animates replacements in. Empty-selection or zero-resource attempts consume nothing.",
+    "atomic": ["Selecting cards and activating Discard shall reduce the discard counter by one.", "Selecting cards and activating Discard shall animate the selected cards out.", "Selecting cards and activating Discard shall draw visibly different replacements.", "Selecting cards and activating Discard shall update deck state.", "Selecting cards and activating Discard shall animate replacements in.", "An empty-selection discard attempt shall consume nothing.", "A zero-resource discard attempt shall consume nothing."]
+  },
+  {
+    "requirement": "- **AC-4 — Poker scoring [M3, D1]:** Across playable hands or deterministic demo scenarios, at least four named poker categories can be observed with different base-chip/multiplier combinations. Rank sequences, matching ranks, and matching suits affect evaluation. Every scored hand shows category, base chips, multiplier, ordered modifier steps, final hand total, and an animated increase of current score.",
+    "atomic": ["Across playable hands or deterministic demo scenarios, at least four named poker categories shall be observable.", "The observable poker categories shall have different base-chip and multiplier combinations.", "Rank sequences shall affect evaluation.", "Matching ranks shall affect evaluation.", "Matching suits shall affect evaluation.", "Every scored hand shall show its category.", "Every scored hand shall show base chips.", "Every scored hand shall show multiplier.", "Every scored hand shall show ordered modifier steps.", "Every scored hand shall show final hand total.", "Every scored hand shall show an animated increase of current score."]
+  },
+  {
+    "requirement": "- **AC-5 — Persistent round HUD [M4, V3]:** At 1280x720, blind name, ante/blind number, current/target score, hands, discards, money/reward, hand type, chips, multiplier, joker row, cards, and action controls are simultaneously legible with no overlap, clipping, hover requirement, or scrolling.",
+    "atomic": ["At 1280x720, the blind name shall be legible.", "At 1280x720, the ante or blind number shall be legible.", "At 1280x720, current and target score shall be legible.", "At 1280x720, hands shall be legible.", "At 1280x720, discards shall be legible.", "At 1280x720, money or reward shall be legible.", "At 1280x720, hand type shall be legible.", "At 1280x720, chips shall be legible.", "At 1280x720, multiplier shall be legible.", "At 1280x720, the joker row shall be legible.", "At 1280x720, cards shall be legible.", "At 1280x720, action controls shall be legible.", "At 1280x720, these elements shall have no overlap, clipping, hover requirement, or scrolling."]
+  },
+  {
+    "requirement": "- **AC-6 — Connected run [M5]:** Without restarting, the evaluator can navigate title -> blind setup -> round -> scoring -> shop after a non-final win -> later blind -> styled victory, or exhaust hands below target -> styled defeat. Both result types halt play and have functioning Retry and Return to Title controls.",
+    "atomic": ["Without restarting, the evaluator shall be able to navigate from title to blind setup.", "Without restarting, the evaluator shall be able to navigate from blind setup to round.", "Without restarting, the evaluator shall be able to navigate from round to scoring.", "Without restarting, the evaluator shall be able to navigate from a non-final win to shop.", "Without restarting, the evaluator shall be able to navigate from shop to a later blind.", "Without restarting, the evaluator shall be able to navigate to styled victory.", "Exhausting hands below target shall lead to styled defeat.", "Victory shall halt play.", "Defeat shall halt play.", "Victory shall have functioning Retry and Return to Title controls.", "Defeat shall have functioning Retry and Return to Title controls."]
+  },
+  {
+    "requirement": "- **AC-7 — Joker depth [D2, D6]:** At least three original, visually distinct jokers with names, portraits/icons, and readable rules are active or obtainable. At least three use observably different scoring logic. On relevant hands, each triggered joker highlights in sequence and states its individual numerical or state contribution in the score trail.",
+    "atomic": ["At least three original, visually distinct jokers shall be active or obtainable.", "Each of the at least three original jokers shall have a name.", "Each of the at least three original jokers shall have a portrait or icon.", "Each of the at least three original jokers shall have a readable rule.", "At least three jokers shall use observably different scoring logic.", "On relevant hands, each triggered joker shall highlight in sequence.", "On relevant hands, the score trail shall state each triggered joker's individual numerical or state contribution."]
+  },
+  {
+    "requirement": "- **AC-8 — Shop persistence [D3]:** After a non-final win, a styled shop/reward screen presents at least three distinct choices, including a joker and a deck/card modification. A valid purchase changes money and the corresponding roster, deck/card appearance/composition, or upgrade state; that change remains visible and functional in the next round.",
+    "atomic": ["After a non-final win, a styled shop or reward screen shall present at least three distinct choices.", "The shop or reward choices shall include a joker.", "The shop or reward choices shall include a deck or card modification.", "A valid purchase shall change money.", "A valid purchase shall change the corresponding roster, deck or card appearance or composition, or upgrade state.", "The change made by a valid purchase shall remain visible in the next round.", "The change made by a valid purchase shall remain functional in the next round."]
+  },
+  {
+    "requirement": "- **AC-9 — Escalation [D4]:** At least three blind difficulty steps are observable, with increasing targets, displayed rewards, current progression, and a visible next-challenge indicator. Owned upgrades and run resources persist between these steps.",
+    "atomic": ["At least three blind difficulty steps shall be observable.", "Blind targets shall increase across the observable difficulty steps.", "Rewards shall be displayed across the observable difficulty steps.", "Current progression shall be displayed across the observable difficulty steps.", "A next-challenge indicator shall be visible across the observable difficulty steps.", "Owned upgrades shall persist between blind difficulty steps.", "Run resources shall persist between blind difficulty steps."]
+  },
+  {
+    "requirement": "- **AC-10 — Boss behavior [D5]:** The final/boss blind announces a special rule before play and keeps it visible during play. Performing the affected action or scoring an affected hand demonstrates that the rule changes gameplay; the boss is not merely a higher numeric target.",
+    "atomic": ["The final or boss blind shall announce a special rule before play.", "The final or boss blind shall keep its special rule visible during play.", "Performing the affected action or scoring an affected hand shall demonstrate that the boss rule changes gameplay.", "The boss shall not merely be a higher numeric target."]
+  },
+  {
+    "requirement": "- **AC-11 — Outcomes [V4]:** Reaching the final target produces a themed victory panel; exhausting hands below a target produces a themed defeat panel. Gameplay is inert behind both, outcome messaging is unambiguous, and both navigation controls work.",
+    "atomic": ["Reaching the final target shall produce a themed victory panel.", "Exhausting hands below a target shall produce a themed defeat panel.", "Gameplay shall be inert behind the victory panel.", "Gameplay shall be inert behind the defeat panel.", "Victory outcome messaging shall be unambiguous.", "Defeat outcome messaging shall be unambiguous.", "Both result-panel navigation controls shall work."]
+  },
+  {
+    "requirement": "- **AC-12 — Coherent authored presentation [A1, A2, A3]:** Title, table, cards, jokers, HUD, shop, boss, and results share an original palette, typography, iconography, and casino-arcade framing. Cards and jokers are designed illustrated objects, numeric counters are styled, and no primary screen is dominated by default widgets, raw geometry, flat fills, or copied commercial-game presentation.",
+    "atomic": ["Title, table, cards, jokers, HUD, shop, boss, and results shall share an original palette.", "Title, table, cards, jokers, HUD, shop, boss, and results shall share typography.", "Title, table, cards, jokers, HUD, shop, boss, and results shall share iconography.", "Title, table, cards, jokers, HUD, shop, boss, and results shall share casino-arcade framing.", "Cards shall be designed illustrated objects.", "Jokers shall be designed illustrated objects.", "Numeric counters shall be styled.", "No primary screen shall be dominated by default widgets.", "No primary screen shall be dominated by raw geometry.", "No primary screen shall be dominated by flat fills.", "No primary screen shall be dominated by copied commercial-game presentation."]
+  },
+  {
+    "requirement": "- **AC-13 — Motion and causality [A4]:** A complete run visibly demonstrates multi-frame feedback for card selection, discard and draw, score counting, sequential joker triggers, shop purchase, blind transition, and result entry. Controls remain protected against duplicate activation during these sequences, and motion makes the changed state clear.",
+    "atomic": ["A complete run shall visibly demonstrate multi-frame feedback for card selection.", "A complete run shall visibly demonstrate multi-frame feedback for discard and draw.", "A complete run shall visibly demonstrate multi-frame feedback for score counting.", "A complete run shall visibly demonstrate multi-frame feedback for sequential joker triggers.", "A complete run shall visibly demonstrate multi-frame feedback for shop purchase.", "A complete run shall visibly demonstrate multi-frame feedback for blind transition.", "A complete run shall visibly demonstrate multi-frame feedback for result entry.", "Controls shall remain protected against duplicate activation during these sequences.", "Motion shall make the changed state clear."]
+  }
+]

@@ -1,0 +1,278 @@
+[
+  {
+    "requirement": "**FR-1.1** The deliverable shall be a valid Godot 4 project located at `/workspace/game/` and shall start without fatal errors using `godot --headless --path /workspace/game --quit-after 5`.",
+    "atomic": ["The deliverable shall be a valid Godot 4 project.", "The Godot 4 project shall be located at `/workspace/game/`.", "Running `godot --headless --path /workspace/game --quit-after 5` shall start the project without fatal errors."]
+  },
+  {
+    "requirement": "**FR-1.2** Normal startup shall display a styled title screen rather than entering gameplay directly. The title screen shall visibly present the name **Detective Noir**, noir city imagery, rain and shadow atmosphere, and an action that opens the case board.",
+    "atomic": ["Normal startup shall display a styled title screen.", "Normal startup shall not enter gameplay directly.", "The title screen shall visibly present the name Detective Noir.", "The title screen shall display noir city imagery.", "The title screen shall convey rain and shadow atmosphere.", "The title screen shall provide an action that opens the case board."]
+  },
+  {
+    "requirement": "**FR-1.3** The case board shall offer at least two selectable, self-contained cases and display a difficulty level for each case. Selecting a case shall initialize that case's investigation state and open its introductory crime scene.",
+    "atomic": ["The case board shall offer at least two selectable cases.", "Each selectable case shall be self-contained.", "The case board shall display a difficulty level for each case.", "Selecting a case shall initialize that case's investigation state.", "Selecting a case shall open that case's introductory crime scene."]
+  },
+  {
+    "requirement": "**FR-1.4** Each major screen shall identify the current case and phase (case selection, investigation, interview, deduction, accusation, or result) and expose the actions available in that phase.",
+    "atomic": ["Each major screen shall identify the current case.", "Each major screen shall identify the current phase.", "Each major screen shall expose the actions available in the current phase."]
+  },
+  {
+    "requirement": "**FR-1.5** The player shall be able to move through the complete game loop without restarting the application. After either result outcome, the player shall be able to return to the case board and select a case again.",
+    "atomic": ["The player shall be able to move through the complete game loop without restarting the application.", "After a solved result, the player shall be able to return to the case board.", "After a failed result, the player shall be able to return to the case board.", "After returning to the case board, the player shall be able to select a case again."]
+  },
+  {
+    "requirement": "**FR-2.1** Each case shall define a victim or central crime, a culprit, the method or weapon used, the time or time window of the crime, and a motive. These values shall form that case's correct accusation.",
+    "atomic": ["Each case shall define a victim or central crime.", "Each case shall define a culprit.", "Each case shall define the method or weapon used.", "Each case shall define the time or time window of the crime.", "Each case shall define a motive.", "The case's victim or central crime, culprit, method or weapon, crime time, and motive shall form its correct accusation."]
+  },
+  {
+    "requirement": "**FR-2.2** Each case shall contain at least three suspects. Every suspect shall have a distinct name, personality, motive, alibi, relationship to the victim, dialogue content, and illustrated visual appearance; suspects shall not be interchangeable variants of the same content.",
+    "atomic": ["Each case shall contain at least three suspects.", "Every suspect shall have a distinct name.", "Every suspect shall have a distinct personality.", "Every suspect shall have a distinct motive.", "Every suspect shall have a distinct alibi.", "Every suspect shall have a distinct relationship to the victim.", "Every suspect shall have distinct dialogue content.", "Every suspect shall have a distinct illustrated visual appearance.", "Suspects shall not be interchangeable variants of the same content."]
+  },
+  {
+    "requirement": "**FR-2.3** Each case shall contain at least five collectible evidence items spanning physical, testimonial, and documentary evidence. Evidence shall play different roles in the reasoning chain, and at least one item per case shall be a red herring that is not required for the correct solution.",
+    "atomic": ["Each case shall contain at least five collectible evidence items.", "Each case's collectible evidence shall include physical evidence.", "Each case's collectible evidence shall include testimonial evidence.", "Each case's collectible evidence shall include documentary evidence.", "Evidence items shall play different roles in the reasoning chain.", "Each case shall include at least one red-herring evidence item.", "A red-herring evidence item shall not be required for the correct solution."]
+  },
+  {
+    "requirement": "**FR-2.4** Each case shall contain multiple visitable locations, including a crime scene, at least one suspect-associated location such as a home or workplace, and at least one public location. Each location shall have distinct illustrated scenery and unique investigative or interview content.",
+    "atomic": ["Each case shall contain multiple visitable locations.", "Each case shall contain a visitable crime scene.", "Each case shall contain at least one visitable suspect-associated location.", "Each case shall contain at least one visitable public location.", "Each location shall have distinct illustrated scenery.", "Each location shall have unique investigative or interview content."]
+  },
+  {
+    "requirement": "**FR-2.5** Each case's correct conclusion shall require cross-referencing multiple clues. At minimum, the reasoning chain shall require the player to check an alibi against timeline or location evidence and identify a contradiction; neither the culprit nor the full accusation shall be established by one clue alone.",
+    "atomic": ["Each case's correct conclusion shall require cross-referencing multiple clues.", "Each case's reasoning chain shall require checking an alibi against timeline evidence or location evidence.", "Each case's reasoning chain shall require identifying a contradiction.", "No single clue shall establish the culprit.", "No single clue shall establish the full accusation."]
+  },
+  {
+    "requirement": "**FR-2.6** All evidence required to derive the correct accusation shall be obtainable before the player makes an accusation. Misleading statements and red herrings may obscure the solution but shall not make it logically indeterminate.",
+    "atomic": ["All evidence required to derive the correct accusation shall be obtainable before an accusation is made.", "Misleading statements may obscure the solution.", "Red herrings may obscure the solution.", "Misleading statements shall not make the solution logically indeterminate.", "Red herrings shall not make the solution logically indeterminate."]
+  },
+  {
+    "requirement": "**FR-3.1** Every crime scene shall provide at least three clickable hotspots embedded in the illustrated environment. Hotspots shall correspond to visible or contextually placed objects rather than plain menu entries.",
+    "atomic": ["Every crime scene shall provide at least three clickable hotspots.", "Crime-scene hotspots shall be embedded in the illustrated environment.", "Crime-scene hotspots shall correspond to visible or contextually placed objects.", "Crime-scene hotspots shall not be plain menu entries."]
+  },
+  {
+    "requirement": "**FR-3.2** Activating an undiscovered hotspot shall reveal its evidence or investigative observation and provide a visible discovery effect. If it yields evidence, that evidence shall be added persistently to the case notebook.",
+    "atomic": ["Activating an undiscovered hotspot shall reveal its evidence or investigative observation.", "Activating an undiscovered hotspot shall provide a visible discovery effect.", "Evidence yielded by an undiscovered hotspot shall be added to the case notebook.", "Evidence yielded by an undiscovered hotspot shall persist in the case notebook."]
+  },
+  {
+    "requirement": "**FR-3.3** Activating an already discovered hotspot shall show its known information without duplicating the notebook entry.",
+    "atomic": ["Activating an already discovered hotspot shall show its known information.", "Activating an already discovered hotspot shall not duplicate its notebook entry."]
+  },
+  {
+    "requirement": "**FR-3.4** Locations beyond the crime scene shall contain their own discoverable evidence, observations, or characters; changing location shall update the background, available hotspots, and location label.",
+    "atomic": ["Each location beyond the crime scene shall contain its own discoverable evidence, observations, or characters.", "Changing location shall update the background.", "Changing location shall update the available hotspots.", "Changing location shall update the location label."]
+  },
+  {
+    "requirement": "**FR-3.5** The investigation interface shall provide access to the case notebook, available locations, interviews present at the current location, and the deduction board while preserving all discoveries and deductions made during the case.",
+    "atomic": ["The investigation interface shall provide access to the case notebook.", "The investigation interface shall provide access to available locations.", "The investigation interface shall provide access to interviews present at the current location.", "The investigation interface shall provide access to the deduction board.", "Using the investigation interface shall preserve all discoveries made during the case.", "Using the investigation interface shall preserve all deductions made during the case."]
+  },
+  {
+    "requirement": "**FR-4.1** The notebook shall list every evidence item found in the active case and clearly distinguish undiscovered content from discovered content without revealing undiscovered details.",
+    "atomic": ["The notebook shall list every evidence item found in the active case.", "The notebook shall clearly distinguish undiscovered content from discovered content.", "The notebook shall not reveal undiscovered details."]
+  },
+  {
+    "requirement": "**FR-4.2** Selecting discovered evidence shall display its name, evidence type, description, source/location, and relevance or investigative implication.",
+    "atomic": ["Selecting discovered evidence shall display its name.", "Selecting discovered evidence shall display its evidence type.", "Selecting discovered evidence shall display its description.", "Selecting discovered evidence shall display its source or location.", "Selecting discovered evidence shall display its relevance or investigative implication."]
+  },
+  {
+    "requirement": "**FR-4.3** Physical objects shall have illustrated object imagery; evidence variants shall not be represented solely by text labels, color swaps, or geometric placeholders.",
+    "atomic": ["Physical objects shall have illustrated object imagery.", "Evidence variants shall not be represented solely by text labels.", "Evidence variants shall not be represented solely by color swaps.", "Evidence variants shall not be represented solely by geometric placeholders."]
+  },
+  {
+    "requirement": "**FR-4.4** Newly obtained testimonial evidence and contradictions from interviews shall be recorded in the notebook using the same persistent evidence model as scene discoveries.",
+    "atomic": ["Newly obtained testimonial evidence shall be recorded in the notebook.", "Contradictions from interviews shall be recorded in the notebook.", "Testimonial evidence and interview contradictions shall use the same persistent evidence model as scene discoveries."]
+  },
+  {
+    "requirement": "**FR-5.1** Every suspect shall be interviewable and shall present dialogue that supplies case-relevant information about motives, relationships, whereabouts, observations, or evidence.",
+    "atomic": ["Every suspect shall be interviewable.", "Every suspect's dialogue shall supply case-relevant information about motives, relationships, whereabouts, observations, or evidence."]
+  },
+  {
+    "requirement": "**FR-5.2** During an interview, the current speaker, a distinct illustrated portrait, and the current statement shall be visible. Dialogue controls shall allow the player to advance and to press eligible statements.",
+    "atomic": ["During an interview, the current speaker shall be visible.", "During an interview, a distinct illustrated portrait shall be visible.", "During an interview, the current statement shall be visible.", "Dialogue controls shall allow the player to advance dialogue.", "Dialogue controls shall allow the player to press eligible statements."]
+  },
+  {
+    "requirement": "**FR-5.3** Pressing a statement shall produce a meaningful response rather than merely repeat the line. Across each case, pressing shall be able to uncover at least one new evidence item or detail and at least one contradiction relevant to checking testimony.",
+    "atomic": ["Pressing a statement shall produce a meaningful response.", "Pressing a statement shall not merely repeat the statement.", "In each case, pressing statements shall be able to uncover at least one new evidence item or detail.", "In each case, pressing statements shall be able to uncover at least one contradiction relevant to checking testimony."]
+  },
+  {
+    "requirement": "**FR-5.4** When pressing unlocks evidence or a contradiction, the game shall show explicit feedback and add the unlocked information to the notebook. Re-pressing shall not create duplicate evidence.",
+    "atomic": ["When pressing unlocks evidence, the game shall show explicit feedback.", "When pressing unlocks a contradiction, the game shall show explicit feedback.", "When pressing unlocks evidence or a contradiction, the game shall add the unlocked information to the notebook.", "Re-pressing shall not create duplicate evidence."]
+  },
+  {
+    "requirement": "**FR-5.5** Characters may lie, omit information, or mislead, but their statements and reactions shall remain consistent with the case's authored solution and deduction chain.",
+    "atomic": ["Characters may lie, omit information, or mislead.", "Character statements shall remain consistent with the case's authored solution.", "Character reactions shall remain consistent with the case's authored solution.", "Character statements shall remain consistent with the case's deduction chain.", "Character reactions shall remain consistent with the case's deduction chain."]
+  },
+  {
+    "requirement": "**FR-6.1** The deduction board shall display cards for discovered evidence and the case's suspects, timeline facts, and motives. Cards shall use styled case-file presentation and visually distinguish their categories.",
+    "atomic": ["The deduction board shall display cards for discovered evidence.", "The deduction board shall display cards for the case's suspects.", "The deduction board shall display cards for timeline facts.", "The deduction board shall display cards for motives.", "Deduction-board cards shall use a styled case-file presentation.", "Deduction-board cards shall visually distinguish their categories."]
+  },
+  {
+    "requirement": "**FR-6.2** The player shall create a connection by dragging from a valid connection point on one card to a valid connection point on another card. At minimum, discovered evidence shall be linkable to suspects, timelines, and motives.",
+    "atomic": ["The player shall create a connection by dragging from a valid connection point on one card to a valid connection point on another card.", "Discovered evidence shall be linkable to suspects.", "Discovered evidence shall be linkable to timelines.", "Discovered evidence shall be linkable to motives."]
+  },
+  {
+    "requirement": "**FR-6.3** A completed connection shall remain visible when the player leaves and returns to the board and shall persist until the case ends or the player removes/replaces it through an exposed board interaction.",
+    "atomic": ["A completed connection shall remain visible when the player leaves and returns to the board.", "A completed connection shall persist until the case ends unless the player removes or replaces it.", "The player shall be able to remove or replace a completed connection through an exposed board interaction."]
+  },
+  {
+    "requirement": "**FR-6.4** The board shall visibly render links between their endpoints and shall prevent or clearly reject invalid links and exact duplicate links.",
+    "atomic": ["The board shall visibly render links between their endpoints.", "The board shall prevent or clearly reject invalid links.", "The board shall prevent or clearly reject exact duplicate links."]
+  },
+  {
+    "requirement": "**FR-6.5** Authored correct connections shall produce visible confirmation when made. Connections shall be recorded as part of the player's deduction state and shall form the basis of the deduction-accuracy calculation and accusation readiness.",
+    "atomic": ["An authored correct connection shall produce visible confirmation when made.", "Connections shall be recorded as part of the player's deduction state.", "The player's connections shall form the basis of the deduction-accuracy calculation.", "The player's connections shall form the basis of accusation readiness."]
+  },
+  {
+    "requirement": "**FR-6.6** The board shall support genuine reasoning by making the relevant evidence, alibis, timeline facts, contradictions, suspects, and motives simultaneously inspectable or reachable without erasing prior links.",
+    "atomic": ["The board shall make relevant evidence inspectable or reachable without erasing prior links.", "The board shall make alibis inspectable or reachable without erasing prior links.", "The board shall make timeline facts inspectable or reachable without erasing prior links.", "The board shall make contradictions inspectable or reachable without erasing prior links.", "The board shall make suspects inspectable or reachable without erasing prior links.", "The board shall make motives inspectable or reachable without erasing prior links.", "The board shall make these reasoning materials simultaneously inspectable or reachable."]
+  },
+  {
+    "requirement": "**FR-7.1** The active case shall have a visible credibility value. Credibility shall begin above zero and shall persist across investigation, interviews, deductions, and repeated accusation attempts within that case.",
+    "atomic": ["The active case shall have a visible credibility value.", "Credibility shall begin above zero.", "Credibility shall persist across investigation within the active case.", "Credibility shall persist across interviews within the active case.", "Credibility shall persist across deductions within the active case.", "Credibility shall persist across repeated accusation attempts within the active case."]
+  },
+  {
+    "requirement": "**FR-7.2** The accusation interface shall require one selection in each of three categories: **who** committed the crime, **what method or weapon** was used, and **when** it occurred. Submission shall be unavailable until all three selections are made.",
+    "atomic": ["The accusation interface shall require one selection for who committed the crime.", "The accusation interface shall require one selection for what method or weapon was used.", "The accusation interface shall require one selection for when the crime occurred.", "Accusation submission shall be unavailable until all three selections are made."]
+  },
+  {
+    "requirement": "**FR-7.3** An accusation shall be correct only when all three selections match the case's authored solution.",
+    "atomic": ["An accusation shall be correct only when its who selection matches the case's authored solution.", "An accusation shall be correct only when its method or weapon selection matches the case's authored solution.", "An accusation shall be correct only when its when selection matches the case's authored solution."]
+  },
+  {
+    "requirement": "**FR-7.4** A correct accusation shall solve the case and trigger a dramatic, case-specific reveal sequence that explains the culprit, method, time, motive, and the multi-clue reasoning chain before showing the solved result.",
+    "atomic": ["A correct accusation shall solve the case.", "A correct accusation shall trigger a dramatic reveal sequence.", "The reveal sequence shall be case-specific.", "The reveal sequence shall explain the culprit.", "The reveal sequence shall explain the method.", "The reveal sequence shall explain the time.", "The reveal sequence shall explain the motive.", "The reveal sequence shall explain the multi-clue reasoning chain.", "The reveal sequence shall occur before the solved result is shown."]
+  },
+  {
+    "requirement": "**FR-7.5** An incorrect accusation shall show explicit penalty feedback, reduce credibility by a defined positive amount, and allow the player to continue if credibility remains above zero. It shall not disclose the full correct answer.",
+    "atomic": ["An incorrect accusation shall show explicit penalty feedback.", "An incorrect accusation shall reduce credibility by a defined positive amount.", "An incorrect accusation shall allow the player to continue when credibility remains above zero.", "An incorrect accusation shall not disclose the full correct answer."]
+  },
+  {
+    "requirement": "**FR-7.6** When an incorrect accusation reduces credibility to zero, the case shall go cold and transition to the failed result. Both the solved and failed outcomes shall be reachable through normal play.",
+    "atomic": ["When an incorrect accusation reduces credibility to zero, the case shall go cold.", "When an incorrect accusation reduces credibility to zero, the case shall transition to the failed result.", "The solved outcome shall be reachable through normal play.", "The failed outcome shall be reachable through normal play."]
+  },
+  {
+    "requirement": "**FR-7.7** Credibility changes shall be immediately readable, including the amount lost or an equivalent before/after indication.",
+    "atomic": ["Credibility changes shall be immediately readable.", "A credibility change shall show the amount lost or an equivalent before-and-after indication."]
+  },
+  {
+    "requirement": "**FR-8.1** Solved and failed results shall use distinct, case-specific narrative text. The solved result shall conclude the mystery; the failed result shall describe the consequences of the case going cold without presenting a generic failure-only message.",
+    "atomic": ["Solved results shall use case-specific narrative text.", "Failed results shall use case-specific narrative text.", "Solved-result narrative text shall be distinct from failed-result narrative text.", "The solved result shall conclude the mystery.", "The failed result shall describe the consequences of the case going cold.", "The failed result shall not present a generic failure-only message."]
+  },
+  {
+    "requirement": "**FR-8.2** Both outcomes shall summarize evidence found for the active case, showing the number found and the discovered evidence names or equivalent itemized summary.",
+    "atomic": ["The solved outcome shall summarize evidence found for the active case.", "The failed outcome shall summarize evidence found for the active case.", "Each outcome's evidence summary shall show the number of evidence items found.", "Each outcome's evidence summary shall show discovered evidence names or an equivalent itemized summary."]
+  },
+  {
+    "requirement": "**FR-8.3** Both outcomes shall display a deduction-accuracy rating derived from the player's board state by comparing player-created links with the case's authored correct links. The same calculation shall be used for both outcomes, and its result shall be displayed as a percentage, grade, or clearly labeled tier.",
+    "atomic": ["The solved outcome shall display a deduction-accuracy rating.", "The failed outcome shall display a deduction-accuracy rating.", "The deduction-accuracy rating shall be derived from the player's board state.", "The deduction-accuracy rating shall compare player-created links with the case's authored correct links.", "The same deduction-accuracy calculation shall be used for both outcomes.", "The deduction-accuracy result shall be displayed as a percentage, grade, or clearly labeled tier."]
+  },
+  {
+    "requirement": "**FR-8.4** The result screen shall provide a clear action to return to case selection and may also provide a replay action for the completed case.",
+    "atomic": ["The result screen shall provide a clear action to return to case selection.", "The result screen may provide a replay action for the completed case."]
+  },
+  {
+    "requirement": "**FR-9.1** Crime scenes and other locations shall use real illustrated or pixel-art environment assets with atmospheric detail such as shadows, rain streaks, and dim lighting. Flat solid-color backgrounds and untextured geometry shall not be the primary scene art.",
+    "atomic": ["Crime scenes shall use real illustrated or pixel-art environment assets.", "Locations other than crime scenes shall use real illustrated or pixel-art environment assets.", "Environment assets shall include atmospheric detail such as shadows, rain streaks, or dim lighting.", "Flat solid-color backgrounds shall not be the primary scene art.", "Untextured geometry shall not be the primary scene art."]
+  },
+  {
+    "requirement": "**FR-9.2** Each suspect shall use a distinct illustrated or pixel-art portrait/figure and suitable expressions or portrait variants for dialogue reactions. Character designs shall visibly belong to the noir setting through costume, silhouette, pose, or period styling.",
+    "atomic": ["Each suspect shall use a distinct illustrated or pixel-art portrait or figure.", "Each suspect shall have suitable expressions or portrait variants for dialogue reactions.", "Character designs shall visibly belong to the noir setting through costume, silhouette, pose, or period styling."]
+  },
+  {
+    "requirement": "**FR-9.3** The title, case board, notebook, deduction board, dialogue, accusation, and result interfaces shall use a coherent noir visual language. The notebook shall evoke leather binding, evidence cards shall resemble case files, and controls shall not retain default Godot styling.",
+    "atomic": ["The title interface shall use a coherent noir visual language.", "The case-board interface shall use a coherent noir visual language.", "The notebook interface shall use a coherent noir visual language.", "The deduction-board interface shall use a coherent noir visual language.", "The dialogue interface shall use a coherent noir visual language.", "The accusation interface shall use a coherent noir visual language.", "The result interface shall use a coherent noir visual language.", "The notebook shall evoke leather binding.", "Evidence cards shall resemble case files.", "Controls shall not retain default Godot styling."]
+  },
+  {
+    "requirement": "**FR-9.4** Important events shall have visible, authored feedback: evidence discovery, contradiction/evidence unlock, correct deduction connection, invalid connection, wrong-accusation credibility loss, and correct-accusation reveal.",
+    "atomic": ["Evidence discovery shall have visible, authored feedback.", "Contradiction or evidence unlock shall have visible, authored feedback.", "A correct deduction connection shall have visible, authored feedback.", "An invalid connection shall have visible, authored feedback.", "Wrong-accusation credibility loss shall have visible, authored feedback.", "A correct-accusation reveal shall have visible, authored feedback."]
+  },
+  {
+    "requirement": "**FR-9.5** Transitions between major phases shall use dramatic noir staging such as fades to black, spotlight reveals, shadow wipes, or equivalent authored effects. The correct reveal shall be more visually dramatic than routine navigation.",
+    "atomic": ["Transitions between major phases shall use dramatic noir staging.", "Major-phase transition staging shall use fades to black, spotlight reveals, shadow wipes, or equivalent authored effects.", "The correct reveal shall be more visually dramatic than routine navigation."]
+  },
+  {
+    "requirement": "**FR-9.6** Rain ambience and restrained jazz/noir-style music or sound design shall support the atmosphere without obscuring dialogue or evidence text.",
+    "atomic": ["Rain ambience shall support the atmosphere without obscuring dialogue or evidence text.", "Restrained jazz/noir-style music or sound design shall support the atmosphere without obscuring dialogue or evidence text."]
+  },
+  {
+    "requirement": "**FR-9.7** All screens shall remain readable at 1280×720. Evidence details, suspect dialogue, board connections, accusation choices, phase labels, and credibility shall not overlap critically or extend beyond the usable viewport, and available options shall remain selectable.",
+    "atomic": ["All screens shall remain readable at 1280×720.", "At 1280×720, evidence details shall not overlap critically or extend beyond the usable viewport.", "At 1280×720, suspect dialogue shall not overlap critically or extend beyond the usable viewport.", "At 1280×720, board connections shall not overlap critically or extend beyond the usable viewport.", "At 1280×720, accusation choices shall not overlap critically or extend beyond the usable viewport.", "At 1280×720, phase labels shall not overlap critically or extend beyond the usable viewport.", "At 1280×720, credibility shall not overlap critically or extend beyond the usable viewport.", "At 1280×720, available options shall remain selectable."]
+  },
+  {
+    "requirement": "**FR-10.1** State shall be scoped to the active case. Starting or replaying a case shall reset that case's found evidence, dialogue unlocks, board links, accusation selections, credibility, and result state.",
+    "atomic": ["State shall be scoped to the active case.", "Starting or replaying a case shall reset that case's found evidence.", "Starting or replaying a case shall reset that case's dialogue unlocks.", "Starting or replaying a case shall reset that case's board links.", "Starting or replaying a case shall reset that case's accusation selections.", "Starting or replaying a case shall reset that case's credibility.", "Starting or replaying a case shall reset that case's result state."]
+  },
+  {
+    "requirement": "**FR-10.2** Navigation among locations, notebook, interviews, and deduction board shall not lose collected evidence, unlocked contradictions, created links, or current credibility.",
+    "atomic": ["Navigation among locations, the notebook, interviews, and the deduction board shall not lose collected evidence.", "Navigation among locations, the notebook, interviews, and the deduction board shall not lose unlocked contradictions.", "Navigation among locations, the notebook, interviews, and the deduction board shall not lose created links.", "Navigation among locations, the notebook, interviews, and the deduction board shall not lose current credibility."]
+  },
+  {
+    "requirement": "**FR-10.3** Actions that are unavailable because of missing prerequisites shall be visibly disabled or shall return a concise explanation; they shall not silently fail. Examples include linking undiscovered evidence and submitting an incomplete accusation.",
+    "atomic": ["An action unavailable because of missing prerequisites shall be visibly disabled or return a concise explanation.", "An action unavailable because of missing prerequisites shall not silently fail.", "Linking undiscovered evidence shall be visibly disabled or return a concise explanation.", "Submitting an incomplete accusation shall be visibly disabled or return a concise explanation."]
+  },
+  {
+    "requirement": "**FR-10.4** Input during a transition or reveal shall not cause duplicate discoveries, duplicate links, multiple credibility deductions for one submitted accusation, or skipped outcome state.",
+    "atomic": ["Input during a transition or reveal shall not cause duplicate discoveries.", "Input during a transition or reveal shall not cause duplicate links.", "Input during a transition or reveal shall not cause multiple credibility deductions for one submitted accusation.", "Input during a transition or reveal shall not cause a skipped outcome state."]
+  },
+  {
+    "requirement": "**AC-1 (BUILD; FR-1.1):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal errors."]
+  },
+  {
+    "requirement": "**AC-2 (V1; FR-1.2–FR-1.3, FR-9.1, FR-9.3):** Normal startup shows a styled Detective Noir title screen with authored rain, shadow, and city imagery; the player can open a case board containing at least two cases with displayed difficulty levels.",
+    "atomic": ["Normal startup shall show a styled Detective Noir title screen.", "The title screen shall include authored rain, shadow, and city imagery.", "The player shall be able to open the case board.", "The case board shall contain at least two cases.", "The case board shall display a difficulty level for each case."]
+  },
+  {
+    "requirement": "**AC-3 (M5, V2; FR-1.3–FR-1.5, FR-7.4–FR-7.6, FR-8.4):** In one uninterrupted run, a tester can traverse title, case selection, investigation/interview, deduction, accusation, and result, then return. Separate playthroughs can reach both solved and failed results, and every phase is visibly identified.",
+    "atomic": ["In one uninterrupted run, a tester shall be able to traverse title, case selection, investigation or interview, deduction, accusation, and result, then return.", "A playthrough shall be able to reach the solved result.", "A playthrough shall be able to reach the failed result.", "Every phase shall be visibly identified."]
+  },
+  {
+    "requirement": "**AC-4 (M1; FR-3.1–FR-3.3, FR-4.1–FR-4.3, FR-9.4):** A crime scene contains at least three environment hotspots. Clicking each reveals information with a discovery effect, and evidence-producing hotspots create exactly one notebook entry containing description, source, and relevance.",
+    "atomic": ["A crime scene shall contain at least three environment hotspots.", "Clicking each environment hotspot shall reveal information with a discovery effect.", "An evidence-producing hotspot shall create exactly one notebook entry.", "The notebook entry created by an evidence-producing hotspot shall contain a description.", "The notebook entry created by an evidence-producing hotspot shall contain a source.", "The notebook entry created by an evidence-producing hotspot shall contain relevance."]
+  },
+  {
+    "requirement": "**AC-5 (D1; FR-2.3, FR-4.2–FR-4.4):** Inspection of each case confirms at least five collectible items across physical, testimonial, and documentary types, with distinct roles and artwork, including at least one identifiable red herring.",
+    "atomic": ["Each case shall have at least five collectible items.", "Each case's collectible items shall span physical, testimonial, and documentary types.", "Each collectible item shall have a distinct role.", "Each collectible item shall have artwork.", "Each case shall include at least one identifiable red herring."]
+  },
+  {
+    "requirement": "**AC-6 (D2; FR-2.2, FR-5.1–FR-5.2, FR-9.2):** Each case has at least three suspects with different motives, alibis, victim relationships, personalities, dialogue, and visibly distinct authored portraits.",
+    "atomic": ["Each case shall have at least three suspects.", "Suspects in each case shall have different motives.", "Suspects in each case shall have different alibis.", "Suspects in each case shall have different victim relationships.", "Suspects in each case shall have different personalities.", "Suspects in each case shall have different dialogue.", "Suspects in each case shall have visibly distinct authored portraits."]
+  },
+  {
+    "requirement": "**AC-7 (D3; FR-2.4, FR-3.4):** Each case permits visits to a crime scene, a suspect-associated location, and a public location; their illustrated settings and available evidence or characters differ.",
+    "atomic": ["Each case shall permit visits to a crime scene.", "Each case shall permit visits to a suspect-associated location.", "Each case shall permit visits to a public location.", "The illustrated settings of these locations shall differ.", "The available evidence or characters of these locations shall differ."]
+  },
+  {
+    "requirement": "**AC-8 (M4; FR-5.1–FR-5.5):** A tester can interview suspects, advance useful dialogue, and press statements. In each case, pressing can unlock at least one evidence/detail and one contradiction, gives visible feedback, and records each unlock once.",
+    "atomic": ["A tester shall be able to interview suspects.", "A tester shall be able to advance useful dialogue.", "A tester shall be able to press statements.", "In each case, pressing shall be able to unlock at least one evidence item or detail.", "In each case, pressing shall be able to unlock at least one contradiction.", "A pressing unlock shall give visible feedback.", "Each pressing unlock shall be recorded exactly once."]
+  },
+  {
+    "requirement": "**AC-9 (M2; FR-6.1–FR-6.6):** On the deduction board, a tester can drag links from discovered evidence to suspect, timeline, and motive cards. Valid connections remain visible after leaving and returning; invalid and duplicate links are rejected or identified; correct links receive confirmation.",
+    "atomic": ["On the deduction board, a tester shall be able to drag links from discovered evidence to suspect cards.", "On the deduction board, a tester shall be able to drag links from discovered evidence to timeline cards.", "On the deduction board, a tester shall be able to drag links from discovered evidence to motive cards.", "Valid connections shall remain visible after leaving and returning to the board.", "Invalid links shall be rejected or identified.", "Duplicate links shall be rejected or identified.", "Correct links shall receive confirmation."]
+  },
+  {
+    "requirement": "**AC-10 (D4; FR-2.5–FR-2.6, FR-6.6):** Solving each case requires at least one alibi/timeline check, one identified contradiction, and multiple clues. No single clue states the entire correct who/method/when accusation, and all required clues can be obtained before accusation.",
+    "atomic": ["Solving each case shall require at least one alibi or timeline check.", "Solving each case shall require at least one identified contradiction.", "Solving each case shall require multiple clues.", "No single clue shall state the entire correct who, method, and when accusation.", "All required clues shall be obtainable before accusation."]
+  },
+  {
+    "requirement": "**AC-11 (M3; FR-7.1–FR-7.7):** The accusation screen requires who, method/weapon, and when. The exact correct triple triggers a reveal and solved result. A wrong triple visibly reduces credibility without revealing the answer; repeated wrong submissions can reduce credibility to zero and reach failure.",
+    "atomic": ["The accusation screen shall require a who selection.", "The accusation screen shall require a method or weapon selection.", "The accusation screen shall require a when selection.", "The exact correct accusation triple shall trigger a reveal.", "The exact correct accusation triple shall trigger the solved result.", "A wrong accusation triple shall visibly reduce credibility.", "A wrong accusation triple shall not reveal the answer.", "Repeated wrong submissions shall be able to reduce credibility to zero.", "Repeated wrong submissions shall be able to reach failure."]
+  },
+  {
+    "requirement": "**AC-12 (D5; FR-8.1–FR-8.3):** For each case, both solved and failed result screens contain case-specific narrative conclusions, an evidence-found summary, and a deduction-accuracy rating computed from authored correct versus player-created board links.",
+    "atomic": ["For each case, the solved result screen shall contain a case-specific narrative conclusion.", "For each case, the failed result screen shall contain a case-specific narrative conclusion.", "For each case, the solved result screen shall contain an evidence-found summary.", "For each case, the failed result screen shall contain an evidence-found summary.", "For each case, the solved result screen shall contain a deduction-accuracy rating.", "For each case, the failed result screen shall contain a deduction-accuracy rating.", "The deduction-accuracy rating shall be computed from authored correct board links versus player-created board links."]
+  },
+  {
+    "requirement": "**AC-13 (V3; FR-4.2, FR-5.2, FR-6.4, FR-7.1–FR-7.2, FR-9.7):** At 1280×720, notebook details, dialogue, board cards and links, credibility, and accusation options are legible, do not critically overlap, remain inside the viewport, and are selectable.",
+    "atomic": ["At 1280×720, notebook details shall be legible, shall not critically overlap, shall remain inside the viewport, and shall be selectable.", "At 1280×720, dialogue shall be legible, shall not critically overlap, and shall remain inside the viewport.", "At 1280×720, board cards and links shall be legible, shall not critically overlap, and shall remain inside the viewport.", "At 1280×720, credibility shall be legible, shall not critically overlap, and shall remain inside the viewport.", "At 1280×720, accusation options shall be legible, shall not critically overlap, shall remain inside the viewport, and shall be selectable."]
+  },
+  {
+    "requirement": "**AC-14 (V4; FR-3.2, FR-6.5, FR-7.4–FR-7.7, FR-9.4–FR-9.5):** Visible feedback is present for evidence discovery, correct deductions, invalid links, contradiction unlocks, wrong-accusation penalties, and the dramatically staged correct reveal.",
+    "atomic": ["Visible feedback shall be present for evidence discovery.", "Visible feedback shall be present for correct deductions.", "Visible feedback shall be present for invalid links.", "Visible feedback shall be present for contradiction unlocks.", "Visible feedback shall be present for wrong-accusation penalties.", "Visible feedback shall be present for the dramatically staged correct reveal."]
+  },
+  {
+    "requirement": "**AC-15 (A1–A4; FR-9.1–FR-9.5):** Environments, evidence objects, suspects, cards, notebook, UI chrome, and transitions use cohesive authored illustrated or pixel-art assets in a muted noir palette. Primary presentation is not composed of default Godot widgets, flat fills, programmatic shapes, text-only substitutes, or simple color-swap variants.",
+    "atomic": ["Environments shall use cohesive authored illustrated or pixel-art assets in a muted noir palette.", "Evidence objects shall use cohesive authored illustrated or pixel-art assets in a muted noir palette.", "Suspects shall use cohesive authored illustrated or pixel-art assets in a muted noir palette.", "Cards shall use cohesive authored illustrated or pixel-art assets in a muted noir palette.", "The notebook shall use cohesive authored illustrated or pixel-art assets in a muted noir palette.", "UI chrome shall use cohesive authored illustrated or pixel-art assets in a muted noir palette.", "Transitions shall use cohesive authored illustrated or pixel-art assets in a muted noir palette.", "Primary presentation shall not be composed of default Godot widgets.", "Primary presentation shall not be composed of flat fills.", "Primary presentation shall not be composed of programmatic shapes.", "Primary presentation shall not be composed of text-only substitutes.", "Primary presentation shall not be composed of simple color-swap variants."]
+  },
+  {
+    "requirement": "**AC-16 (State integrity; FR-10.1–FR-10.4):** Evidence, unlocks, links, and credibility persist while navigating within a case; replay resets the case; incomplete or unavailable actions explain their prerequisites; repeated input cannot duplicate rewards or penalties.",
+    "atomic": ["Evidence shall persist while navigating within a case.", "Unlocks shall persist while navigating within a case.", "Links shall persist while navigating within a case.", "Credibility shall persist while navigating within a case.", "Replay shall reset the case.", "Incomplete actions shall explain their prerequisites.", "Unavailable actions shall explain their prerequisites.", "Repeated input shall not duplicate rewards.", "Repeated input shall not duplicate penalties."]
+  }
+]

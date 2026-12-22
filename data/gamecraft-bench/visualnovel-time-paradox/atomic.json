@@ -1,0 +1,314 @@
+[
+  {
+    "requirement": "identify at least three different problems in the initial present;",
+    "atomic": ["The player shall be able to identify at least three different problems in the initial present."]
+  },
+  {
+    "requirement": "use a player-controlled time device to visit at least three distinct past moments;",
+    "atomic": ["The player shall be able to use a time device.", "The time device shall be player-controlled.", "The player shall be able to use the time device to visit at least three distinct past moments."]
+  },
+  {
+    "requirement": "make dialogue choices whose effects persist and visibly alter the present;",
+    "atomic": ["The player shall be able to make dialogue choices.", "The effects of dialogue choices shall persist.", "Dialogue-choice effects shall visibly alter the present."]
+  },
+  {
+    "requirement": "use the timeline map and paradox meter to understand incompatible choices;",
+    "atomic": ["The player shall be able to use the timeline map to understand incompatible choices.", "The player shall be able to use the paradox meter to understand incompatible choices."]
+  },
+  {
+    "requirement": "revisit past moments and select alternative paths that satisfy conflicting requirements; and",
+    "atomic": ["The player shall be able to revisit past moments.", "The player shall be able to select alternative paths in revisited past moments.", "Alternative paths shall be able to satisfy conflicting requirements."]
+  },
+  {
+    "requirement": "choose or reach an ending, with the true ending available only when every problem is fixed and every paradox is resolved.",
+    "atomic": ["The player shall be able to choose or reach an ending.", "The true ending shall be available only when every problem is fixed.", "The true ending shall be available only when every paradox is resolved."]
+  },
+  {
+    "requirement": "The deliverable shall be a Godot 4 project that starts at a styled title screen rather than directly in gameplay.",
+    "atomic": ["The deliverable shall be a Godot 4 project.", "The project shall start at a styled title screen.", "The project shall not start directly in gameplay."]
+  },
+  {
+    "requirement": "The title screen shall identify the game as **Time Paradox**, include a clear control to begin, and use authored clock, split-timeline, or related temporal imagery within the same sci-fi mystery art direction as gameplay.",
+    "atomic": ["The title screen shall identify the game as **Time Paradox**.", "The title screen shall include a clear control to begin the game.", "The title screen shall use authored clock, split-timeline, or related temporal imagery.", "The title-screen imagery shall use the same sci-fi mystery art direction as gameplay."]
+  },
+  {
+    "requirement": "Starting the game shall enter the initial present-day scene, where dialogue and scene composition establish at least three unresolved problems.",
+    "atomic": ["Starting the game shall enter the initial present-day scene.", "Dialogue in the initial present-day scene shall establish at least three unresolved problems.", "Scene composition in the initial present-day scene shall establish at least three unresolved problems."]
+  },
+  {
+    "requirement": "A normal playthrough shall proceed without application restarts through: title screen → initial present → player-initiated jump → past choice → return to a changed present → additional past visits and choice revisions → paradox resolution or collapse → result screen.",
+    "atomic": ["A normal playthrough shall proceed from the title screen to the initial present without an application restart.", "A normal playthrough shall proceed from the initial present to a player-initiated jump without an application restart.", "A normal playthrough shall proceed from a player-initiated jump to a past choice without an application restart.", "A normal playthrough shall proceed from a past choice to a changed present without an application restart.", "A normal playthrough shall support additional past visits and choice revisions without an application restart.", "A normal playthrough shall proceed to paradox resolution or collapse without an application restart.", "A normal playthrough shall proceed from paradox resolution or collapse to a result screen without an application restart."]
+  },
+  {
+    "requirement": "Every gameplay view shall display an unambiguous current-period label. Past moments shall have unique names or dates, not a single generic “Past” label.",
+    "atomic": ["Every gameplay view shall display an unambiguous current-period label.", "Each past moment shall have a unique name or date.", "Past moments shall not use a single generic “Past” label."]
+  },
+  {
+    "requirement": "The story shall take place in past and present versions of the same principal location so the player can compare its state across time.",
+    "atomic": ["The story shall take place in a principal location.", "The story shall include past versions of the principal location.", "The story shall include a present version of the principal location.", "The player shall be able to compare the principal location's state across time."]
+  },
+  {
+    "requirement": "The initial present shall contain at least three visibly and narratively different problems, such as a missing person, a destroyed building, and a broken relationship or nonsensical message.",
+    "atomic": ["The initial present shall contain at least three problems.", "The problems in the initial present shall be visibly different from one another.", "The problems in the initial present shall be narratively different from one another."]
+  },
+  {
+    "requirement": "Each problem shall require a different intervention in a past moment; one repeated choice or action shall not solve all problems.",
+    "atomic": ["Each problem shall require an intervention in a past moment.", "Each problem shall require a different intervention from the interventions required by the other problems.", "One repeated choice or action shall not solve all problems."]
+  },
+  {
+    "requirement": "Each problem shall have a tracked state that can be inspected through the scene, dialogue, and/or timeline map.",
+    "atomic": ["Each problem shall have a tracked state.", "Each problem's tracked state shall be inspectable through the scene, dialogue, and/or timeline map."]
+  },
+  {
+    "requirement": "Changing a tracked problem shall affect the present through at least one authored visual difference—such as a character appearing or disappearing, a repaired or destroyed environment, or an object being moved—and through contextually matching dialogue.",
+    "atomic": ["Changing a tracked problem shall affect the present through at least one authored visual difference.", "Changing a tracked problem shall affect the present through contextually matching dialogue."]
+  },
+  {
+    "requirement": "The game shall contain sufficient dialogue to establish the mystery, explain the stakes of each past decision, identify contradictions, reveal alternative paths, and distinguish the endings.",
+    "atomic": ["The game shall contain dialogue that establishes the mystery.", "The game shall contain dialogue that explains the stakes of each past decision.", "The game shall contain dialogue that identifies contradictions.", "The game shall contain dialogue that reveals alternative paths.", "The game shall contain dialogue that distinguishes the endings."]
+  },
+  {
+    "requirement": "A visible time-device control shall allow the player to initiate jumps between the present and unlocked past moments. Time jumps shall not occur solely as automatic story transitions.",
+    "atomic": ["A visible time-device control shall be provided.", "The visible time-device control shall allow the player to initiate jumps between the present and unlocked past moments.", "Time jumps shall not occur solely as automatic story transitions."]
+  },
+  {
+    "requirement": "At least three distinct past moments shall be visitable. Each shall use a visibly different authored scene variant and shall contain a different character encounter and a different set of dialogue choices.",
+    "atomic": ["At least three distinct past moments shall be visitable.", "Each visitable past moment shall use a visibly different authored scene variant.", "Each visitable past moment shall contain a different character encounter.", "Each visitable past moment shall contain a different set of dialogue choices."]
+  },
+  {
+    "requirement": "The past and present versions of the location shall be distinguishable using meaningful illustrated differences in environment condition, props, character presence, and/or color treatment. A label or flat color swap alone is insufficient.",
+    "atomic": ["Past and present versions of the location shall be distinguishable using meaningful illustrated differences in environment condition, props, character presence, and/or color treatment.", "A label alone shall not be sufficient to distinguish past and present versions of the location.", "A flat color swap alone shall not be sufficient to distinguish past and present versions of the location."]
+  },
+  {
+    "requirement": "After making a past choice, the player shall be able to return to the present and immediately observe at least one resulting change in character presence, objects/environment, or available dialogue.",
+    "atomic": ["After making a past choice, the player shall be able to return to the present.", "After returning to the present from a past choice, the player shall immediately be able to observe at least one resulting change in character presence, objects/environment, or available dialogue."]
+  },
+  {
+    "requirement": "At least two separate past choices shall produce observable and materially different present-day consequences.",
+    "atomic": ["At least two separate past choices shall produce observable present-day consequences.", "The present-day consequences of at least two separate past choices shall be materially different."]
+  },
+  {
+    "requirement": "Once a past moment has been visited, the player shall be able to revisit it from the timeline map and replace or adjust the choice made there. Replacing a choice shall recompute all dependent present problems, contradictions, dialogue, and visuals.",
+    "atomic": ["Once a past moment has been visited, the player shall be able to revisit it from the timeline map.", "When revisiting a visited past moment, the player shall be able to replace or adjust the choice made there.", "Replacing a choice shall recompute all dependent present problems.", "Replacing a choice shall recompute all dependent contradictions.", "Replacing a choice shall recompute all dependent dialogue.", "Replacing a choice shall recompute all dependent visuals."]
+  },
+  {
+    "requirement": "Dialogue shall show the current speaker, readable dialogue text, and an illustrated portrait when a character is speaking.",
+    "atomic": ["Dialogue shall show the current speaker.", "Dialogue shall show readable dialogue text.", "Dialogue shall show an illustrated portrait when a character is speaking."]
+  },
+  {
+    "requirement": "Choice prompts shall present clearly labeled, selectable options in styled futuristic controls. Selecting an option shall record the decision, advance the scene, and update the causal state.",
+    "atomic": ["Choice prompts shall present clearly labeled options.", "Choice-prompt options shall be selectable.", "Choice-prompt options shall use styled futuristic controls.", "Selecting an option shall record the decision.", "Selecting an option shall advance the scene.", "Selecting an option shall update the causal state."]
+  },
+  {
+    "requirement": "A choice with resource or dependency consequences shall communicate enough narrative information for the player to infer what person, object, or opportunity it uses or preserves.",
+    "atomic": ["A choice with resource or dependency consequences shall communicate enough narrative information for the player to infer which person it uses or preserves.", "A choice with resource or dependency consequences shall communicate enough narrative information for the player to infer which object it uses or preserves.", "A choice with resource or dependency consequences shall communicate enough narrative information for the player to infer which opportunity it uses or preserves."]
+  },
+  {
+    "requirement": "Revisiting a past moment shall make the currently recorded choice identifiable and allow the player to choose an alternative rather than being locked into the first selection.",
+    "atomic": ["Revisiting a past moment shall make the currently recorded choice identifiable.", "Revisiting a past moment shall allow the player to choose an alternative.", "Revisiting a past moment shall not lock the player into the first selection."]
+  },
+  {
+    "requirement": "Controls shall prevent accidental multiple submissions while a transition or consequence update is playing.",
+    "atomic": ["Controls shall prevent accidental multiple submissions while a transition is playing.", "Controls shall prevent accidental multiple submissions while a consequence update is playing."]
+  },
+  {
+    "requirement": "The game shall evaluate the combined effects of all recorded past choices rather than treating each scene as an isolated branch.",
+    "atomic": ["The game shall evaluate the combined effects of all recorded past choices.", "The game shall not treat each scene as an isolated branch."]
+  },
+  {
+    "requirement": "A paradox shall arise from a named, specific incompatibility between choices—for example, one rescue requires an object that another rescue consumed—not merely from accumulating an arbitrary penalty.",
+    "atomic": ["A paradox shall arise from a named incompatibility between choices.", "A paradox shall arise from a specific incompatibility between choices.", "A paradox shall not arise merely from accumulating an arbitrary penalty."]
+  },
+  {
+    "requirement": "The game shall implement at least two distinct paradox situations. The situations shall involve different conflicting dependencies and have different alternative resolution paths.",
+    "atomic": ["The game shall implement at least two distinct paradox situations.", "The paradox situations shall involve different conflicting dependencies.", "The paradox situations shall have different alternative resolution paths."]
+  },
+  {
+    "requirement": "Each paradox shall identify the conflicting choices or requirements in the timeline interface so the player can decide which past moment to revisit.",
+    "atomic": ["Each paradox shall identify the conflicting choices or requirements in the timeline interface.", "The timeline interface shall enable the player to decide which past moment to revisit for each paradox."]
+  },
+  {
+    "requirement": "Activating a contradiction shall visibly add an active paradox and increase the paradox meter by a deterministic amount. Removing the contradiction through a compatible alternative shall remove that paradox and lower the meter accordingly.",
+    "atomic": ["Activating a contradiction shall visibly add an active paradox.", "Activating a contradiction shall increase the paradox meter by a deterministic amount.", "Removing a contradiction through a compatible alternative shall remove its paradox.", "Removing a contradiction through a compatible alternative shall lower the paradox meter accordingly."]
+  },
+  {
+    "requirement": "Each paradox shall have at least one alternative combination of past choices that preserves both affected objectives without contradiction. Resolution must require the player to revise or discover a path, not merely press a generic “resolve” control.",
+    "atomic": ["Each paradox shall have at least one alternative combination of past choices that preserves both affected objectives without contradiction.", "Resolving a paradox shall require the player to revise or discover a path.", "Resolving a paradox shall not merely require the player to press a generic “resolve” control."]
+  },
+  {
+    "requirement": "The meter shall have a clearly marked collapse threshold. If active contradictions fill the meter to that threshold, interaction shall stop, a timeline-collapse effect shall play, and the game shall enter the failure result.",
+    "atomic": ["The meter shall have a clearly marked collapse threshold.", "If active contradictions fill the meter to its collapse threshold, interaction shall stop.", "If active contradictions fill the meter to its collapse threshold, a timeline-collapse effect shall play.", "If active contradictions fill the meter to its collapse threshold, the game shall enter the failure result."]
+  },
+  {
+    "requirement": "The meter and failure check shall update immediately after causal state is recomputed. The game shall not report a stable timeline while any active paradox remains.",
+    "atomic": ["The meter shall update immediately after causal state is recomputed.", "The failure check shall update immediately after causal state is recomputed.", "The game shall not report a stable timeline while any active paradox remains."]
+  },
+  {
+    "requirement": "A player-accessible timeline map shall visualize the present and all available past jump points as connected branches or nodes.",
+    "atomic": ["A player-accessible timeline map shall be provided.", "The timeline map shall visualize the present.", "The timeline map shall visualize all available past jump points.", "The timeline map shall represent the present and available past jump points as connected branches or nodes."]
+  },
+  {
+    "requirement": "For each relevant node or branch, the map shall communicate the recorded choice/state, whether its outcome is stable or conflicted, and any active paradox associated with it.",
+    "atomic": ["For each relevant node or branch, the map shall communicate the recorded choice or state.", "For each relevant node or branch, the map shall communicate whether its outcome is stable or conflicted.", "For each relevant node or branch, the map shall communicate any active paradox associated with it."]
+  },
+  {
+    "requirement": "The map shall identify the player's current temporal position and the present reality's overall stability.",
+    "atomic": ["The map shall identify the player's current temporal position.", "The map shall identify the present reality's overall stability."]
+  },
+  {
+    "requirement": "Selecting an unlocked past node shall initiate travel to that moment so the player can adjust its choice. Selecting the present node shall return the player to the recomputed present.",
+    "atomic": ["Selecting an unlocked past node shall initiate travel to that past moment.", "The player shall be able to adjust that past moment's choice after selecting its unlocked node.", "Selecting the present node shall return the player to the recomputed present."]
+  },
+  {
+    "requirement": "Locked or unavailable nodes, if any, shall be visually distinct and shall not respond as though selectable.",
+    "atomic": ["Locked or unavailable nodes, if any, shall be visually distinct.", "Locked or unavailable nodes, if any, shall not respond as though selectable."]
+  },
+  {
+    "requirement": "The timeline map, its connection paths, node states, and paradox markers shall be authored sci-fi UI assets rather than a plain text list or default Godot controls.",
+    "atomic": ["The timeline map shall use authored sci-fi UI assets.", "Timeline-map connection paths shall use authored sci-fi UI assets.", "Timeline-map node states shall use authored sci-fi UI assets.", "Timeline-map paradox markers shall use authored sci-fi UI assets.", "The timeline map shall not be a plain text list.", "The timeline map shall not use default Godot controls."]
+  },
+  {
+    "requirement": "Every time jump shall show a visible temporal-distortion transition, using authored shader, particle, ripple, glitch, clock, or color-shift effects before the destination becomes interactive.",
+    "atomic": ["Every time jump shall show a visible temporal-distortion transition.", "Every time-jump temporal-distortion transition shall use authored shader, particle, ripple, glitch, clock, or color-shift effects.", "The destination shall not become interactive until after its time-jump temporal-distortion transition."]
+  },
+  {
+    "requirement": "Returning to a present whose causal state changed shall show a reality-rewrite animation and then reveal the updated environment, characters, props, and dialogue.",
+    "atomic": ["Returning to a present whose causal state changed shall show a reality-rewrite animation.", "After the reality-rewrite animation, the updated environment shall be revealed.", "After the reality-rewrite animation, the updated characters shall be revealed.", "After the reality-rewrite animation, the updated props shall be revealed.", "After the reality-rewrite animation, the updated dialogue shall be revealed."]
+  },
+  {
+    "requirement": "Creating a paradox shall produce an immediate warning treatment in addition to the meter change, such as a red temporal fracture, glitch pulse, warning sound, or animated paradox marker.",
+    "atomic": ["Creating a paradox shall produce an immediate warning treatment.", "Creating a paradox shall change the meter."]
+  },
+  {
+    "requirement": "Resolving a paradox shall produce a distinct stabilization treatment and visibly clear or stabilize its marker.",
+    "atomic": ["Resolving a paradox shall produce a distinct stabilization treatment.", "Resolving a paradox shall visibly clear or stabilize its marker."]
+  },
+  {
+    "requirement": "Backgrounds shall be illustrated environments. Characters shall use illustrated portraits, and meaningful scene variants shall use genuine asset differences rather than only programmatic shapes, solid fills, labels, or tint changes.",
+    "atomic": ["Backgrounds shall be illustrated environments.", "Characters shall use illustrated portraits.", "Meaningful scene variants shall use genuine asset differences.", "Meaningful scene variants shall not rely only on programmatic shapes, solid fills, labels, or tint changes."]
+  },
+  {
+    "requirement": "Dialogue frames, choice buttons, period indicators, timeline controls, paradox meter, and result panels shall use coherent temporal-themed sci-fi chrome. Raw default Godot widget styling shall not be visible.",
+    "atomic": ["Dialogue frames shall use coherent temporal-themed sci-fi chrome.", "Choice buttons shall use coherent temporal-themed sci-fi chrome.", "Period indicators shall use coherent temporal-themed sci-fi chrome.", "Timeline controls shall use coherent temporal-themed sci-fi chrome.", "The paradox meter shall use coherent temporal-themed sci-fi chrome.", "Result panels shall use coherent temporal-themed sci-fi chrome.", "Raw default Godot widget styling shall not be visible."]
+  },
+  {
+    "requirement": "Past scenes, present scenes, UI, transitions, and ending imagery shall share a consistent sci-fi mystery visual language and remain readable against their backgrounds.",
+    "atomic": ["Past scenes, present scenes, UI, transitions, and ending imagery shall share a consistent sci-fi mystery visual language.", "Past scenes shall remain readable against their backgrounds.", "Present scenes shall remain readable against their backgrounds.", "UI shall remain readable against its backgrounds.", "Transitions shall remain readable against their backgrounds.", "Ending imagery shall remain readable against its backgrounds."]
+  },
+  {
+    "requirement": "At 1280×720, dialogue, choices, current-period information, timeline map, and paradox meter shall remain within the viewport, shall not overlap one another, and shall remain legible.",
+    "atomic": ["At 1280×720, dialogue shall remain within the viewport.", "At 1280×720, choices shall remain within the viewport.", "At 1280×720, current-period information shall remain within the viewport.", "At 1280×720, the timeline map shall remain within the viewport.", "At 1280×720, the paradox meter shall remain within the viewport.", "At 1280×720, dialogue, choices, current-period information, timeline map, and paradox meter shall not overlap one another.", "At 1280×720, dialogue, choices, current-period information, timeline map, and paradox meter shall remain legible."]
+  },
+  {
+    "requirement": "The game shall support at least three outcome classes: a true ending, one or more partial/incomplete endings, and paradox-collapse failure.",
+    "atomic": ["The game shall support a true ending.", "The game shall support one or more partial or incomplete endings.", "The game shall support paradox-collapse failure."]
+  },
+  {
+    "requirement": "The true ending shall be reachable only when all three or more present-day problems are fixed and the active paradox count is zero.",
+    "atomic": ["The true ending shall be reachable only when all three or more present-day problems are fixed.", "The true ending shall be reachable only when the active paradox count is zero."]
+  },
+  {
+    "requirement": "A partial ending shall reflect a non-collapsed timeline in which at least one problem remains unresolved. Different solved/unsolved states may select additional partial variants.",
+    "atomic": ["A partial ending shall reflect a non-collapsed timeline in which at least one problem remains unresolved.", "Different solved or unsolved states may select additional partial-ending variants."]
+  },
+  {
+    "requirement": "The failure ending shall occur when the paradox meter reaches its collapse threshold.",
+    "atomic": ["The failure ending shall occur when the paradox meter reaches its collapse threshold."]
+  },
+  {
+    "requirement": "Each ending class shall have unique narrative text and unique authored imagery that depicts or symbolizes its resulting timeline state; changing only an ending label is insufficient.",
+    "atomic": ["Each ending class shall have unique narrative text.", "Each ending class shall have unique authored imagery.", "Each ending class's authored imagery shall depict or symbolize its resulting timeline state.", "Changing only an ending label shall be insufficient."]
+  },
+  {
+    "requirement": "The styled result screen shall state which ending was reached, summarize the final timeline state, show which present-day problems were fixed, and report the number or identities of paradoxes resolved and any that remain.",
+    "atomic": ["The result screen shall be styled.", "The result screen shall state which ending was reached.", "The result screen shall summarize the final timeline state.", "The result screen shall show which present-day problems were fixed.", "The result screen shall report the number or identities of resolved paradoxes.", "The result screen shall report the number or identities of paradoxes that remain."]
+  },
+  {
+    "requirement": "The result screen shall provide a clear way to begin another run or return to the title screen so the player can explore other outcomes.",
+    "atomic": ["The result screen shall provide a clear way to begin another run or return to the title screen.", "The player shall be able to use the result screen to explore other outcomes."]
+  },
+  {
+    "requirement": "Causal state shall persist while moving between scenes, opening or closing the timeline map, and revisiting past moments during the same run.",
+    "atomic": ["Causal state shall persist while moving between scenes during the same run.", "Causal state shall persist while opening or closing the timeline map during the same run.", "Causal state shall persist while revisiting past moments during the same run."]
+  },
+  {
+    "requirement": "A past choice shall have exactly one recorded current value per moment; changing it shall replace its previous causal effects rather than stacking duplicate effects.",
+    "atomic": ["A past choice shall have exactly one recorded current value per moment.", "Changing a past choice shall replace its previous causal effects.", "Changing a past choice shall not stack duplicate effects."]
+  },
+  {
+    "requirement": "Repeated travel without changing a choice shall not duplicate problems, paradoxes, dialogue entries, or meter increases.",
+    "atomic": ["Repeated travel without changing a choice shall not duplicate problems.", "Repeated travel without changing a choice shall not duplicate paradoxes.", "Repeated travel without changing a choice shall not duplicate dialogue entries.", "Repeated travel without changing a choice shall not duplicate meter increases."]
+  },
+  {
+    "requirement": "The game shall handle any valid order of unlocked past visits and recompute the same final present for the same set of recorded choices.",
+    "atomic": ["The game shall handle any valid order of unlocked past visits.", "The game shall recompute the same final present for the same set of recorded choices regardless of valid unlocked-past visit order."]
+  },
+  {
+    "requirement": "Interactive controls shall remain available until an ending or collapse transition begins. During such a transition, conflicting navigation and choice inputs shall be disabled.",
+    "atomic": ["Interactive controls shall remain available until an ending or collapse transition begins.", "During an ending transition, conflicting navigation inputs shall be disabled.", "During an ending transition, conflicting choice inputs shall be disabled.", "During a collapse transition, conflicting navigation inputs shall be disabled.", "During a collapse transition, conflicting choice inputs shall be disabled."]
+  },
+  {
+    "requirement": "Starting a new run shall reset past choices, problem states, active and resolved paradox state, meter value, unlocked progression, and ending state to their intended initial values.",
+    "atomic": ["Starting a new run shall reset past choices to their intended initial values.", "Starting a new run shall reset problem states to their intended initial values.", "Starting a new run shall reset active paradox state to its intended initial value.", "Starting a new run shall reset resolved paradox state to its intended initial value.", "Starting a new run shall reset meter value to its intended initial value.", "Starting a new run shall reset unlocked progression to its intended initial value.", "Starting a new run shall reset ending state to its intended initial value."]
+  },
+  {
+    "requirement": "**BUILD — Launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."]
+  },
+  {
+    "requirement": "**V1 — Startup:** Normal startup displays the styled **Time Paradox** title screen with authored temporal/sci-fi imagery and a functional start control; it does not expose default Godot UI.",
+    "atomic": ["Normal startup shall display the styled **Time Paradox** title screen.", "The title screen displayed on normal startup shall have authored temporal or sci-fi imagery.", "The title screen displayed on normal startup shall have a functional start control.", "Normal startup shall not expose default Godot UI."]
+  },
+  {
+    "requirement": "**M1, V2 — Player-controlled travel:** From the initial present, the player can activate the time device, reach a visually distinct past version of the location, and return to the present without restarting. A visible period name/date identifies every destination.",
+    "atomic": ["From the initial present, the player shall be able to activate the time device.", "From the initial present, the player shall be able to reach a visually distinct past version of the location.", "From a past version of the location, the player shall be able to return to the present without restarting.", "A visible period name or date shall identify every destination."]
+  },
+  {
+    "requirement": "**M2 — Consequences:** A tester can choose at least two different past dialogue interventions and, after returning, observe the corresponding distinct change in present characters, illustrated environment/objects, or available dialogue.",
+    "atomic": ["A tester shall be able to choose at least two different past dialogue interventions.", "After returning from each selected past dialogue intervention, a tester shall be able to observe its corresponding change in present characters, illustrated environment or objects, or available dialogue.", "The corresponding present changes for the selected past dialogue interventions shall be distinct."]
+  },
+  {
+    "requirement": "**D1 — Three moments:** The timeline exposes at least three visitable past moments. Each has its own authored visual variant, character encounter, and dialogue choices.",
+    "atomic": ["The timeline shall expose at least three visitable past moments.", "Each exposed past moment shall have its own authored visual variant.", "Each exposed past moment shall have its own character encounter.", "Each exposed past moment shall have its own dialogue choices."]
+  },
+  {
+    "requirement": "**D2, D5 — Three problems:** The initial present visibly establishes at least three different problems. Each is solved by a different intervention, and each solved/unsolved state creates a matching authored visual change in the present.",
+    "atomic": ["The initial present shall visibly establish at least three different problems.", "Each problem shall be solved by a different intervention.", "Each solved or unsolved problem state shall create a matching authored visual change in the present."]
+  },
+  {
+    "requirement": "**M3, D3 — Paradox play:** At least two named contradictions can be deliberately produced from specific incompatible choices. Each raises the visible paradox meter, identifies its conflicting requirements, and can be cleared by revisiting past moments and selecting its own compatible alternative path.",
+    "atomic": ["At least two named contradictions shall be deliberately producible from specific incompatible choices.", "Each deliberately producible contradiction shall raise the visible paradox meter.", "Each deliberately producible contradiction shall identify its conflicting requirements.", "Each deliberately producible contradiction shall be clearable by revisiting past moments and selecting its own compatible alternative path."]
+  },
+  {
+    "requirement": "**M3 — Collapse:** Producing enough active contradictions to fill the meter immediately triggers a visible timeline-collapse sequence and the failure ending; normal interaction cannot continue behind the result.",
+    "atomic": ["Producing enough active contradictions to fill the meter shall immediately trigger a visible timeline-collapse sequence.", "Producing enough active contradictions to fill the meter shall immediately trigger the failure ending.", "Normal interaction shall not continue behind the result."]
+  },
+  {
+    "requirement": "**M4 — Timeline navigation:** The timeline map displays the current position, present reality state, available time-jump points, recorded branches, and active paradoxes. A tester can use it to revisit a past moment, revise its choice, and see the map and present recomputed.",
+    "atomic": ["The timeline map shall display the current position.", "The timeline map shall display the present reality state.", "The timeline map shall display available time-jump points.", "The timeline map shall display recorded branches.", "The timeline map shall display active paradoxes.", "A tester shall be able to use the timeline map to revisit a past moment.", "A tester shall be able to use the timeline map to revise a revisited past moment's choice.", "After revising a choice through the timeline map, a tester shall be able to see the map recomputed.", "After revising a choice through the timeline map, a tester shall be able to see the present recomputed."]
+  },
+  {
+    "requirement": "**M5 — Complete loop:** A tester can complete title → troubled present → past choices → changed present → paradox resolution → ending in one uninterrupted run.",
+    "atomic": ["A tester shall be able to complete title → troubled present → past choices → changed present → paradox resolution → ending in one uninterrupted run."]
+  },
+  {
+    "requirement": "**D4 — Ending variety:** Testing the relevant states produces at least three distinct results: true ending when every problem is fixed and no paradox is active, partial ending when the timeline has not collapsed but one or more problems remain, and failure when the meter fills. Each uses unique text and authored imagery.",
+    "atomic": ["Testing the relevant states shall produce at least three distinct results.", "A true ending shall occur when every problem is fixed and no paradox is active.", "A partial ending shall occur when the timeline has not collapsed and one or more problems remain.", "Failure shall occur when the meter fills.", "Each result shall use unique text.", "Each result shall use unique authored imagery."]
+  },
+  {
+    "requirement": "**V3 — Legibility:** At 1280×720, dialogue choices, current time period, timeline map, and paradox meter are readable, fully on-screen, and non-overlapping; the player can determine temporal position and paradox status at all times during gameplay.",
+    "atomic": ["At 1280×720, dialogue choices shall be readable, fully on-screen, and non-overlapping.", "At 1280×720, the current time period shall be readable, fully on-screen, and non-overlapping.", "At 1280×720, the timeline map shall be readable, fully on-screen, and non-overlapping.", "At 1280×720, the paradox meter shall be readable, fully on-screen, and non-overlapping.", "The player shall be able to determine temporal position at all times during gameplay.", "The player shall be able to determine paradox status at all times during gameplay."]
+  },
+  {
+    "requirement": "**V4 — Event feedback:** Time travel visibly distorts the scene, a changed present visibly rewrites, paradox creation produces a warning effect, and paradox resolution produces a distinct stabilization effect.",
+    "atomic": ["Time travel shall visibly distort the scene.", "A changed present shall visibly rewrite.", "Paradox creation shall produce a warning effect.", "Paradox resolution shall produce a distinct stabilization effect."]
+  },
+  {
+    "requirement": "**A1–A4 — Art and UI:** Inspection shows a coherent sci-fi mystery art direction across illustrated past/present environments, character portraits, ending art, holographic timeline and meter assets, temporal effects, dialogue frames, and futuristic choice controls. Core presentation does not rely entirely on flat programmatic geometry, solid-color fills, text labels, or default widgets.",
+    "atomic": ["Inspection shall show a coherent sci-fi mystery art direction across illustrated past and present environments, character portraits, ending art, holographic timeline and meter assets, temporal effects, dialogue frames, and futuristic choice controls.", "Core presentation shall not rely entirely on flat programmatic geometry, solid-color fills, text labels, or default widgets."]
+  },
+  {
+    "requirement": "**State integrity:** Revisiting a past choice replaces its earlier effect; repeating travel without a new selection does not duplicate effects; identical choice combinations yield identical present states regardless of visit order; starting a new run resets all run state.",
+    "atomic": ["Revisiting a past choice shall replace its earlier effect.", "Repeating travel without a new selection shall not duplicate effects.", "Identical choice combinations shall yield identical present states regardless of visit order.", "Starting a new run shall reset all run state."]
+  }
+]

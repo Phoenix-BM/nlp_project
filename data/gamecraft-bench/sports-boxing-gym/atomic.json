@@ -1,0 +1,302 @@
+[
+  {
+    "requirement": "- **FR-1.1 — Launch:** The deliverable shall be a Godot 4 project located at `/workspace/game/` and shall launch without fatal errors using `godot --headless --path /workspace/game --quit-after 5`.",
+    "atomic": ["The deliverable shall be a Godot 4 project.", "The Godot 4 project shall be located at `/workspace/game/`.", "Running `godot --headless --path /workspace/game --quit-after 5` shall launch the project without fatal errors."]
+  },
+  {
+    "requirement": "- **FR-1.2 — Title screen:** Launching the game shall show a title screen before any gameplay. It shall display the name “Sports Boxing Gym” in bold block-style lettering, a boxing ring under spotlights or a comparably illustrated boxing/gym background, and an interactive Play control styled as a boxing bell.",
+    "atomic": ["Launching the game shall show a title screen before any gameplay.", "The title screen shall display the name “Sports Boxing Gym”.", "The displayed game name shall use bold block-style lettering.", "The title screen shall show a boxing ring under spotlights or a comparably illustrated boxing/gym background.", "The title screen shall provide an interactive Play control.", "The Play control shall be styled as a boxing bell."]
+  },
+  {
+    "requirement": "- **FR-1.3 — Start transition:** Activating Play shall use a brief visible fade and open the career menu.",
+    "atomic": ["Activating Play shall use a brief visible fade.", "Activating Play shall open the career menu."]
+  },
+  {
+    "requirement": "- **FR-1.4 — Career loop:** The player shall be able to move from the career menu into training, from training into the scheduled fight, from the fight into a win or loss result, and from the result back into the appropriate career state without restarting the application.",
+    "atomic": ["The player shall be able to move from the career menu into training.", "The player shall be able to move from training into the scheduled fight.", "The player shall be able to move from the fight into a win or loss result.", "The player shall be able to move from the result back into the appropriate career state.", "The complete career loop shall be available without restarting the application."]
+  },
+  {
+    "requirement": "- **FR-1.5 — Result handling:** A win shall advance the player’s career rank and schedule the next, harder opponent. A loss shall not advance rank and shall offer a functional route to retry or return to the career menu.",
+    "atomic": ["A win shall advance the player’s career rank.", "A win shall schedule the next opponent.", "An opponent scheduled after a win shall be harder than the previous opponent.", "A loss shall not advance the player’s rank.", "A loss shall offer a functional route to retry or return to the career menu."]
+  },
+  {
+    "requirement": "- **FR-1.6 — Championship:** Defeating the final scheduled opponent shall present a championship victory outcome and a functional route back to the career menu or title screen.",
+    "atomic": ["Defeating the final scheduled opponent shall present a championship victory outcome.", "The championship victory outcome shall provide a functional route back to the career menu or title screen."]
+  },
+  {
+    "requirement": "- **FR-1.7 — Scene presentation:** All screen changes shall use brief fades rather than hard cuts. Controls shall give visible feedback when hovered, focused, or activated.",
+    "atomic": ["All screen changes shall use brief fades rather than hard cuts.", "Controls shall give visible feedback when hovered.", "Controls shall give visible feedback when focused.", "Controls shall give visible feedback when activated."]
+  },
+  {
+    "requirement": "- **FR-2.1 — Career information:** The career menu shall display the player boxer’s current rank and current power, speed, and stamina stats.",
+    "atomic": ["The career menu shall display the player boxer’s current rank.", "The career menu shall display the player boxer’s current power stat.", "The career menu shall display the player boxer’s current speed stat.", "The career menu shall display the player boxer’s current stamina stat."]
+  },
+  {
+    "requirement": "- **FR-2.2 — Fight card:** The career menu shall show the next bout in a fight-card presentation containing the opponent’s name, unique silhouette or portrait, and win–loss record.",
+    "atomic": ["The career menu shall show the next bout in a fight-card presentation.", "The next-bout fight card shall contain the opponent’s name.", "The next-bout fight card shall contain the opponent’s unique silhouette or portrait.", "The next-bout fight card shall contain the opponent’s win–loss record."]
+  },
+  {
+    "requirement": "- **FR-2.3 — Opponent roster:** Career mode shall contain at least four opponents encountered in a fixed or clearly communicated progression of increasing difficulty.",
+    "atomic": ["Career mode shall contain at least four opponents.", "Career-mode opponents shall be encountered in a fixed or clearly communicated progression.", "The opponent progression shall increase in difficulty."]
+  },
+  {
+    "requirement": "- **FR-2.4 — Opponent identity:** Every opponent shall have a unique name, record, recognizable sprite or illustrated appearance, and a distinct set of attack behavior. A palette swap alone shall not be treated as a unique sprite.",
+    "atomic": ["Every opponent shall have a unique name.", "Every opponent shall have a record.", "Every opponent shall have a recognizable sprite or illustrated appearance.", "Every opponent shall have a distinct set of attack behavior.", "A palette swap alone shall not be treated as a unique sprite."]
+  },
+  {
+    "requirement": "- **FR-2.5 — Increasing difficulty:** Later opponents shall be harder through faster telegraphs, shorter response time, and/or more varied attack sequences and combos. Opponents shall not all share identical patterns.",
+    "atomic": ["Later opponents shall be harder than earlier opponents.", "Later-opponent difficulty shall be implemented through faster telegraphs, shorter response time, and/or more varied attack sequences and combos.", "Opponents shall not all share identical patterns."]
+  },
+  {
+    "requirement": "- **FR-2.6 — Defensive mastery:** The progression through the final championship bout shall require use of all three defensive responses: dodge high, dodge low, and block.",
+    "atomic": ["Progression through the final championship bout shall require use of dodge high.", "Progression through the final championship bout shall require use of dodge low.", "Progression through the final championship bout shall require use of block."]
+  },
+  {
+    "requirement": "- **FR-2.7 — Persistence:** Rank advancement and stat gains earned from training shall persist across screen transitions and subsequent bouts during the active career session.",
+    "atomic": ["Rank advancement shall persist across screen transitions during the active career session.", "Rank advancement shall persist across subsequent bouts during the active career session.", "Stat gains earned from training shall persist across screen transitions during the active career session.", "Stat gains earned from training shall persist across subsequent bouts during the active career session."]
+  },
+  {
+    "requirement": "- **FR-3.1 — Availability:** Before each scheduled fight, the career menu shall provide access to training activities and identify which boxer stat each activity can improve.",
+    "atomic": ["Before each scheduled fight, the career menu shall provide access to training activities.", "The career menu shall identify which boxer stat each training activity can improve."]
+  },
+  {
+    "requirement": "- **FR-3.2 — Activity set:** The game shall implement three mechanically distinct activities: heavy bag, speed bag, and jump rope. At minimum, two shall be playable before any given fight; all implemented activities shall be reachable during the career.",
+    "atomic": ["The game shall implement a heavy-bag activity.", "The game shall implement a speed-bag activity.", "The game shall implement a jump-rope activity.", "Heavy bag, speed bag, and jump rope shall be mechanically distinct activities.", "At least two training activities shall be playable before any given fight.", "All implemented training activities shall be reachable during the career."]
+  },
+  {
+    "requirement": "- **FR-3.3 — Heavy bag:** Heavy-bag training shall present timed punch or combo prompts. Correct inputs inside their timing windows shall build a score and improve the boxer’s power stat on completion.",
+    "atomic": ["Heavy-bag training shall present timed punch or combo prompts.", "Correct heavy-bag inputs inside their timing windows shall build a score.", "Completing heavy-bag training shall improve the boxer’s power stat."]
+  },
+  {
+    "requirement": "- **FR-3.4 — Speed bag:** Speed-bag training shall require rhythmic repeated inputs aligned with visible timing cues. Accurate inputs shall build a score and improve the boxer’s speed stat on completion.",
+    "atomic": ["Speed-bag training shall require rhythmic repeated inputs.", "Speed-bag inputs shall be aligned with visible timing cues.", "Accurate speed-bag inputs shall build a score.", "Completing speed-bag training shall improve the boxer’s speed stat."]
+  },
+  {
+    "requirement": "- **FR-3.5 — Jump rope:** Jump-rope training shall present a visible input pattern to match in sequence. Correctly matched patterns shall build a score and improve the boxer’s stamina stat on completion.",
+    "atomic": ["Jump-rope training shall present a visible input pattern.", "Jump-rope training shall require the player to match the input pattern in sequence.", "Correctly matched jump-rope patterns shall build a score.", "Completing jump-rope training shall improve the boxer’s stamina stat."]
+  },
+  {
+    "requirement": "- **FR-3.6 — Training feedback:** Each activity shall show its controls, current prompt or timing cue, performance feedback for successful and missed inputs, and a completion result stating the affected stat and amount gained.",
+    "atomic": ["Each training activity shall show its controls.", "Each training activity shall show its current prompt or timing cue.", "Each training activity shall show performance feedback for successful inputs.", "Each training activity shall show performance feedback for missed inputs.", "Each training activity shall show a completion result stating the affected stat.", "Each training activity shall show a completion result stating the amount gained."]
+  },
+  {
+    "requirement": "- **FR-3.7 — Stat effect:** Completing a training activity shall cause a nonzero, visible increase to its associated stat, and that increase shall affect the subsequent fight: power increases punch damage, speed reduces punch execution/recovery time, and stamina increases maximum stamina and/or stamina recovery capacity.",
+    "atomic": ["Completing a training activity shall cause a nonzero increase to its associated stat.", "The associated-stat increase from training shall be visible.", "A training power increase shall increase punch damage in the subsequent fight.", "A training speed increase shall reduce punch execution and/or recovery time in the subsequent fight.", "A training stamina increase shall increase maximum stamina and/or stamina recovery capacity in the subsequent fight."]
+  },
+  {
+    "requirement": "- **FR-3.8 — Completion flow:** Training shall have a defined completion condition and shall return the player to the pre-fight flow with the earned improvement retained. Training animation and feedback shall use multi-frame animation or tweening rather than single-frame state changes.",
+    "atomic": ["Training shall have a defined completion condition.", "Training shall return the player to the pre-fight flow when complete.", "The earned training improvement shall be retained when returning to the pre-fight flow.", "Training animation shall use multi-frame animation or tweening rather than single-frame state changes.", "Training feedback shall use multi-frame animation or tweening rather than single-frame state changes."]
+  },
+  {
+    "requirement": "- **FR-4.1 — View:** Fights shall use a side view with the player boxer and opponent simultaneously visible in a recognizable boxing ring.",
+    "atomic": ["Fights shall use a side view.", "Fights shall show the player boxer and opponent simultaneously.", "Fights shall take place in a recognizable boxing ring."]
+  },
+  {
+    "requirement": "- **FR-4.2 — Environment:** The ring, ropes, floor, gym or crowd backdrop, and spotlighting shall use illustrated or textured surfaces in a coherent warm gym palette with spotlight highlights. The environment shall not be a plain solid fill.",
+    "atomic": ["The ring shall use illustrated or textured surfaces.", "The ropes shall use illustrated or textured surfaces.", "The floor shall use illustrated or textured surfaces.", "The gym or crowd backdrop shall use illustrated or textured surfaces.", "The spotlighting shall use illustrated or textured surfaces.", "The environment shall use a coherent warm gym palette.", "The environment shall include spotlight highlights.", "The environment shall not be a plain solid fill."]
+  },
+  {
+    "requirement": "- **FR-4.3 — Fighters:** Both fighters shall be recognizable illustrated sprites with distinct stances and poses for idle, punches, defense, being hit, and knockdown. Fighters shall not be represented by unadorned geometric primitives.",
+    "atomic": ["Both fighters shall be recognizable illustrated sprites.", "Both fighters shall have distinct idle stances or poses.", "Both fighters shall have distinct punch poses.", "Both fighters shall have distinct defense poses.", "Both fighters shall have distinct being-hit poses.", "Both fighters shall have distinct knockdown poses.", "Fighters shall not be represented by unadorned geometric primitives."]
+  },
+  {
+    "requirement": "- **FR-4.4 — HUD:** The fight HUD shall continuously show player health, opponent health, player stamina, the current round, and combo/counter information when active. These elements shall use boxing-themed frames, typography, colors, and icons rather than default Godot widget styling.",
+    "atomic": ["The fight HUD shall continuously show player health.", "The fight HUD shall continuously show opponent health.", "The fight HUD shall continuously show player stamina.", "The fight HUD shall continuously show the current round.", "The fight HUD shall show combo information when a combo is active.", "The fight HUD shall show counter information when a counter is active.", "Fight HUD elements shall use boxing-themed frames, typography, colors, and icons rather than default Godot widget styling."]
+  },
+  {
+    "requirement": "- **FR-4.5 — Readability:** Health, stamina, active telegraphs, timing outcomes, and round state shall remain legible against the fight background and shall not obscure the fighters’ key poses.",
+    "atomic": ["Health shall remain legible against the fight background.", "Stamina shall remain legible against the fight background.", "Active telegraphs shall remain legible against the fight background.", "Timing outcomes shall remain legible against the fight background.", "Round state shall remain legible against the fight background.", "Health, stamina, active telegraphs, timing outcomes, and round state shall not obscure the fighters’ key poses."]
+  },
+  {
+    "requirement": "- **FR-5.1 — Telegraph phase:** Every opponent attack shall enter a visible telegraph phase before its damaging strike. Opponents shall use recognizable tells including shoulder dips, foot shifts, and glove pull-backs; different attack patterns shall vary the tell and timing.",
+    "atomic": ["Every opponent attack shall enter a visible telegraph phase before its damaging strike.", "Opponent tells shall include recognizable shoulder dips, foot shifts, and glove pull-backs.", "Different opponent attack patterns shall vary the tell.", "Different opponent attack patterns shall vary the timing."]
+  },
+  {
+    "requirement": "- **FR-5.2 — Response mapping:** Each telegraphed attack shall have a defined correct defensive response chosen from dodge high, dodge low, or block. The game shall provide separate player inputs for these responses and make the available controls discoverable.",
+    "atomic": ["Each telegraphed attack shall have a defined correct defensive response.", "Each correct defensive response shall be dodge high, dodge low, or block.", "The game shall provide a separate player input for dodge high.", "The game shall provide a separate player input for dodge low.", "The game shall provide a separate player input for block.", "The available defensive controls shall be discoverable."]
+  },
+  {
+    "requirement": "- **FR-5.3 — Correct response:** A correctly timed and correctly selected defense shall visibly animate the player’s dodge or block and shall prevent the normal attack damage. A successful block may reduce rather than fully negate damage where specified by the attack and stamina rules.",
+    "atomic": ["A correctly timed and correctly selected defense shall visibly animate the player’s dodge or block.", "A correctly timed and correctly selected defense shall prevent normal attack damage.", "A successful block may reduce rather than fully negate damage where specified by the attack and stamina rules."]
+  },
+  {
+    "requirement": "- **FR-5.4 — Incorrect response:** A wrong response, missed timing window, or no response shall cause the attack to hit. The hit shall reduce player health and produce visible impact feedback such as recoil, flash, particles, or camera motion.",
+    "atomic": ["A wrong response shall cause the attack to hit.", "A missed timing window shall cause the attack to hit.", "No response shall cause the attack to hit.", "An opponent hit shall reduce player health.", "An opponent hit shall produce visible impact feedback."]
+  },
+  {
+    "requirement": "- **FR-5.5 — Defensive distinction:** High and low dodges shall have visibly different movement or poses. Blocking shall have its own guard pose and impact response.",
+    "atomic": ["High and low dodges shall have visibly different movement or poses.", "Blocking shall have its own guard pose.", "Blocking shall have its own impact response."]
+  },
+  {
+    "requirement": "- **FR-5.6 — No untelegraphed damage:** An opponent’s normal attacks shall not damage the player before their telegraph and response opportunity have occurred.",
+    "atomic": ["An opponent’s normal attacks shall not damage the player before their telegraph has occurred.", "An opponent’s normal attacks shall not damage the player before their response opportunity has occurred."]
+  },
+  {
+    "requirement": "- **FR-6.1 — Punch inputs:** The player shall have separate documented inputs for jab, hook, and uppercut.",
+    "atomic": ["The player shall have a separate documented input for jab.", "The player shall have a separate documented input for hook.", "The player shall have a separate documented input for uppercut."]
+  },
+  {
+    "requirement": "- **FR-6.2 — Punch roles:** The jab shall be the fastest and weakest punch with the lowest stamina cost; the hook shall have medium speed, damage, and cost; the uppercut shall be the slowest and most powerful punch with the highest stamina cost.",
+    "atomic": ["The jab shall be the fastest punch.", "The jab shall be the weakest punch.", "The jab shall have the lowest stamina cost.", "The hook shall have medium speed.", "The hook shall have medium damage.", "The hook shall have medium stamina cost.", "The uppercut shall be the slowest punch.", "The uppercut shall be the most powerful punch.", "The uppercut shall have the highest stamina cost."]
+  },
+  {
+    "requirement": "- **FR-6.3 — Punch distinction:** Jab, hook, and uppercut shall each use a visibly distinct multi-frame sprite animation or tweened motion with distinct wind-up, strike path, and recovery timing.",
+    "atomic": ["Jab, hook, and uppercut shall each use a visibly distinct multi-frame sprite animation or tweened motion.", "Jab, hook, and uppercut shall each have distinct wind-up.", "Jab, hook, and uppercut shall each have distinct strike paths.", "Jab, hook, and uppercut shall each have distinct recovery timing."]
+  },
+  {
+    "requirement": "- **FR-6.4 — Hit resolution:** A punch that connects shall reduce opponent health according to punch power and the player’s power stat and shall produce visible hit feedback. A punch outside valid range/timing or avoided by the opponent shall not deal damage.",
+    "atomic": ["A punch that connects shall reduce opponent health.", "Connected-punch damage shall be determined by punch power and the player’s power stat.", "A punch that connects shall produce visible hit feedback.", "A punch outside valid range or timing shall not deal damage.", "A punch avoided by the opponent shall not deal damage."]
+  },
+  {
+    "requirement": "- **FR-6.5 — Combos:** The game shall recognize defined sequences containing multiple punch types when entered within a limited continuation window.",
+    "atomic": ["The game shall recognize defined sequences containing multiple punch types.", "A multi-punch sequence shall be recognized as a combo only when entered within a limited continuation window."]
+  },
+  {
+    "requirement": "- **FR-6.6 — Combo reward:** Completing a recognized combo shall apply bonus damage beyond the sum of equivalent isolated punches and shall display a visible combo name, count, or multiplier. Breaking the sequence or exceeding its continuation window shall reset the combo state.",
+    "atomic": ["Completing a recognized combo shall apply bonus damage beyond the sum of equivalent isolated punches.", "Completing a recognized combo shall display a visible combo name, count, or multiplier.", "Breaking a combo sequence shall reset the combo state.", "Exceeding a combo continuation window shall reset the combo state."]
+  },
+  {
+    "requirement": "- **FR-7.1 — Stamina costs:** Every jab, hook, uppercut, dodge-high action, and dodge-low action shall consume stamina. Costs shall reflect the relative punch roles in FR-6.2.",
+    "atomic": ["Every jab shall consume stamina.", "Every hook shall consume stamina.", "Every uppercut shall consume stamina.", "Every dodge-high action shall consume stamina.", "Every dodge-low action shall consume stamina.", "Punch stamina costs shall reflect the relative punch roles in FR-6.2."]
+  },
+  {
+    "requirement": "- **FR-7.2 — Visible updates:** The always-visible stamina bar shall animate as stamina changes. It shall change to a clearly different warning color when stamina enters its low range.",
+    "atomic": ["The stamina bar shall always be visible.", "The stamina bar shall animate as stamina changes.", "The stamina bar shall change to a clearly different warning color when stamina enters its low range."]
+  },
+  {
+    "requirement": "- **FR-7.3 — Bounds:** Stamina and health shall be clamped between zero and their current maximum values. An action shall never increase stamina unless it is part of an explicitly presented recovery effect.",
+    "atomic": ["Stamina shall be clamped between zero and its current maximum value.", "Health shall be clamped between zero and its current maximum value.", "An action shall not increase stamina unless it is part of an explicitly presented recovery effect."]
+  },
+  {
+    "requirement": "- **FR-7.4 — Low-stamina offense:** While stamina is in the displayed low range, player punch wind-up and/or recovery shall become visibly slower than at normal stamina.",
+    "atomic": ["While stamina is in the displayed low range, player punch wind-up and/or recovery shall be visibly slower than at normal stamina."]
+  },
+  {
+    "requirement": "- **FR-7.5 — Low-stamina defense:** While stamina is in the displayed low range, blocks shall absorb less damage, causing more health loss than the same blocked attack at normal stamina.",
+    "atomic": ["While stamina is in the displayed low range, blocks shall absorb less damage.", "While stamina is in the displayed low range, a blocked attack shall cause more health loss than the same blocked attack at normal stamina."]
+  },
+  {
+    "requirement": "- **FR-7.6 — Exhaustion:** If the player lacks the stamina required for an action, the game shall either reject the action with visible exhausted feedback or execute a clearly weakened version; it shall not allow unlimited full-strength actions at zero stamina.",
+    "atomic": ["If the player lacks the stamina required for an action, the game shall reject the action with visible exhausted feedback or execute a clearly weakened version.", "The game shall not allow unlimited full-strength actions at zero stamina."]
+  },
+  {
+    "requirement": "- **FR-7.7 — Health consequence:** Reaching zero health shall end the bout in a visible knockdown/defeat sequence. The opponent reaching zero health shall end the bout in a visible knockdown/victory sequence.",
+    "atomic": ["The player reaching zero health shall end the bout in a visible knockdown/defeat sequence.", "The opponent reaching zero health shall end the bout in a visible knockdown/victory sequence."]
+  },
+  {
+    "requirement": "- **FR-8.1 — Precision dodge:** A dodge shall qualify as a precision dodge only when the correct high/low dodge begins during a short interval immediately before the opponent strike connects. Dodging earlier within the broader defense window may avoid damage but shall not grant a counter.",
+    "atomic": ["A dodge shall qualify as a precision dodge only when the correct high or low dodge begins during a short interval immediately before the opponent strike connects.", "Dodging earlier within the broader defense window may avoid damage.", "Dodging earlier within the broader defense window shall not grant a counter."]
+  },
+  {
+    "requirement": "- **FR-8.2 — Counter window:** A precision dodge shall open a brief, visibly indicated counter window for exactly the player’s next punch. The window shall expire if the player does not punch in time.",
+    "atomic": ["A precision dodge shall open a brief counter window.", "The counter window shall be visibly indicated.", "The counter window shall apply to exactly the player’s next punch.", "The counter window shall expire if the player does not punch in time."]
+  },
+  {
+    "requirement": "- **FR-8.3 — Counter reward:** A punch landed during the counter window shall deal bonus damage compared with the same normal punch and consume the counter opportunity.",
+    "atomic": ["A punch landed during the counter window shall deal bonus damage compared with the same normal punch.", "A punch landed during the counter window shall consume the counter opportunity."]
+  },
+  {
+    "requirement": "- **FR-8.4 — Counter feedback:** Opening the counter window and landing the counter shall produce distinctive visual feedback separate from ordinary dodge and hit effects, such as a brief highlight, time accent, “COUNTER” callout, or unique impact effect.",
+    "atomic": ["Opening the counter window shall produce distinctive visual feedback separate from ordinary dodge and hit effects.", "Landing the counter shall produce distinctive visual feedback separate from ordinary dodge and hit effects."]
+  },
+  {
+    "requirement": "- **FR-8.5 — Skill requirement:** Ordinary early dodges, blocks, incorrect dodges, and late inputs shall never open the counter window; therefore, not every successful defense shall qualify as a counter.",
+    "atomic": ["Ordinary early dodges shall never open the counter window.", "Blocks shall never open the counter window.", "Incorrect dodges shall never open the counter window.", "Late inputs shall never open the counter window.", "Not every successful defense shall qualify as a counter."]
+  },
+  {
+    "requirement": "- **FR-9.1 — Bout length:** Every scheduled bout shall support at least three rounds and shall display the current round throughout active fighting.",
+    "atomic": ["Every scheduled bout shall support at least three rounds.", "Every scheduled bout shall display the current round throughout active fighting."]
+  },
+  {
+    "requirement": "- **FR-9.2 — Round transition:** The start and end of each round shall be signaled by a bell and a visible animated round announcement.",
+    "atomic": ["The start of each round shall be signaled by a bell.", "The end of each round shall be signaled by a bell.", "The start of each round shall have a visible animated round announcement.", "The end of each round shall have a visible animated round announcement."]
+  },
+  {
+    "requirement": "- **FR-9.3 — Rest period:** Non-final rounds shall be separated by a timed rest period during which attacks are disabled and the player can see the transition to the next round.",
+    "atomic": ["Non-final rounds shall be separated by a timed rest period.", "Attacks shall be disabled during a rest period.", "The player shall be able to see the transition to the next round during a rest period."]
+  },
+  {
+    "requirement": "- **FR-9.4 — Carryover:** Player and opponent health shall carry forward unchanged except for explicitly shown recovery effects; health shall never fully reset between rounds. Stamina shall also carry forward, then partially recover during the rest period without automatically returning to full.",
+    "atomic": ["Player health shall carry forward between rounds unchanged except for explicitly shown recovery effects.", "Opponent health shall carry forward between rounds unchanged except for explicitly shown recovery effects.", "Health shall never fully reset between rounds.", "Stamina shall carry forward between rounds.", "Stamina shall partially recover during the rest period.", "Stamina shall not automatically return to full during the rest period."]
+  },
+  {
+    "requirement": "- **FR-9.5 — Decision:** A knockout ends the bout immediately. If both fighters remain standing after the final round, the game shall resolve a winner from their remaining health and/or clearly displayed fight performance, using the same rule for every bout.",
+    "atomic": ["A knockout shall end the bout immediately.", "If both fighters remain standing after the final round, the game shall resolve a winner from remaining health and/or clearly displayed fight performance.", "The game shall use the same final-round decision rule for every bout."]
+  },
+  {
+    "requirement": "- **FR-9.6 — Control lock:** Punch and defense input shall not cause combat actions during round announcements, rest periods, knockdown sequences, or result screens.",
+    "atomic": ["Punch and defense input shall not cause combat actions during round announcements.", "Punch and defense input shall not cause combat actions during rest periods.", "Punch and defense input shall not cause combat actions during knockdown sequences.", "Punch and defense input shall not cause combat actions during result screens."]
+  },
+  {
+    "requirement": "- **FR-10.1 — Animation continuity:** Punches, dodges, blocks, hit reactions, stamina changes, round transitions, training actions, and knockdowns shall each animate over multiple frames or through smooth tweening; none shall snap from start to finish in one frame.",
+    "atomic": ["Punches shall animate over multiple frames or through smooth tweening.", "Dodges shall animate over multiple frames or through smooth tweening.", "Blocks shall animate over multiple frames or through smooth tweening.", "Hit reactions shall animate over multiple frames or through smooth tweening.", "Stamina changes shall animate over multiple frames or through smooth tweening.", "Round transitions shall animate over multiple frames or through smooth tweening.", "Training actions shall animate over multiple frames or through smooth tweening.", "Knockdowns shall animate over multiple frames or through smooth tweening.", "No listed animation shall snap from start to finish in one frame."]
+  },
+  {
+    "requirement": "- **FR-10.2 — Combat cues:** Telegraphs shall be visually distinguishable from idle motion, and successful defense, failed defense, combo completion, and counter hits shall each have distinguishable feedback.",
+    "atomic": ["Telegraphs shall be visually distinguishable from idle motion.", "Successful defense shall have distinguishable feedback.", "Failed defense shall have distinguishable feedback.", "Combo completion shall have distinguishable feedback.", "Counter hits shall have distinguishable feedback."]
+  },
+  {
+    "requirement": "- **FR-10.3 — Bell cues:** A boxing bell sound shall accompany round starts and endings. Punch impacts, blocks, misses, and training successes or errors shall use corresponding audible and/or strongly visible feedback.",
+    "atomic": ["A boxing bell sound shall accompany round starts.", "A boxing bell sound shall accompany round endings.", "Punch impacts shall use corresponding audible and/or strongly visible feedback.", "Blocks shall use corresponding audible and/or strongly visible feedback.", "Misses shall use corresponding audible and/or strongly visible feedback.", "Training successes shall use corresponding audible and/or strongly visible feedback.", "Training errors shall use corresponding audible and/or strongly visible feedback."]
+  },
+  {
+    "requirement": "- **FR-10.4 — Art coherence:** Title, career, training, fight, and results presentation shall share a consistent illustrated visual language, warm gym tones, spotlight highlights, block-style headings, and boxing-themed panels. Unrelated photorealistic assets, clashing neon styles, and obvious placeholder art shall not appear.",
+    "atomic": ["Title, career, training, fight, and results presentation shall share a consistent illustrated visual language.", "Title, career, training, fight, and results presentation shall share warm gym tones.", "Title, career, training, fight, and results presentation shall share spotlight highlights.", "Title, career, training, fight, and results presentation shall share block-style headings.", "Title, career, training, fight, and results presentation shall share boxing-themed panels.", "Unrelated photorealistic assets shall not appear.", "Clashing neon styles shall not appear.", "Obvious placeholder art shall not appear."]
+  },
+  {
+    "requirement": "- **AC-1 (BUILD; FR-1.1):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal errors."]
+  },
+  {
+    "requirement": "- **AC-2 (A1; FR-1.2–FR-1.3):** The initial screen is a styled title screen with the game name, a non-default boxing/gym scene, and a functional bell-styled Play control that fades to the career menu.",
+    "atomic": ["The initial screen shall be a styled title screen.", "The initial screen shall display the game name.", "The initial screen shall contain a non-default boxing/gym scene.", "The initial screen shall provide a functional bell-styled Play control.", "Activating the Play control shall fade to the career menu."]
+  },
+  {
+    "requirement": "- **AC-3 (V2; FR-1.4–FR-1.6, FR-2.7):** In one application session, a tester can traverse title, career, training, fight, result, and continued career progression; a win advances rank and exposes a harder opponent, while a loss offers a usable continuation route.",
+    "atomic": ["In one application session, a tester shall be able to traverse title, career, training, fight, result, and continued career progression.", "A win shall advance rank.", "A win shall expose a harder opponent.", "A loss shall offer a usable continuation route."]
+  },
+  {
+    "requirement": "- **AC-4 (D1; FR-2.2–FR-2.6):** The career contains at least four named opponents with unique records and recognizable appearances. Fight cards identify the next opponent, and observation confirms differences in tell speed, tell types, and/or attack combinations as difficulty rises.",
+    "atomic": ["The career shall contain at least four named opponents.", "Career opponents shall have unique records.", "Career opponents shall have recognizable appearances.", "Fight cards shall identify the next opponent.", "As difficulty rises, observation shall confirm differences in tell speed, tell types, and/or attack combinations."]
+  },
+  {
+    "requirement": "- **AC-5 (D2; FR-3.1–FR-3.8):** Heavy bag, speed bag, and jump rope are mechanically distinguishable and reachable during the career, with at least two available before a fight. Completing each produces visible performance feedback and a persistent, nonzero improvement to its associated stat that affects the next fight.",
+    "atomic": ["Heavy bag, speed bag, and jump rope shall be mechanically distinguishable.", "Heavy bag, speed bag, and jump rope shall be reachable during the career.", "At least two training activities shall be available before a fight.", "Completing each training activity shall produce visible performance feedback.", "Completing each training activity shall produce a persistent, nonzero improvement to its associated stat.", "Each associated-stat improvement shall affect the next fight."]
+  },
+  {
+    "requirement": "- **AC-6 (M1; FR-5.1–FR-5.6):** Before every normal opponent strike, the tester can observe a shoulder, foot, or glove tell and attempt one of three distinct defenses. Correct responses avoid or mitigate damage with visible animation; incorrect responses reduce health with visible impact.",
+    "atomic": ["Before every normal opponent strike, the tester shall be able to observe a shoulder, foot, or glove tell.", "Before every normal opponent strike, the tester shall be able to attempt one of three distinct defenses.", "Correct responses shall avoid or mitigate damage.", "Correct responses shall have visible animation.", "Incorrect responses shall reduce health.", "Incorrect responses shall have visible impact feedback."]
+  },
+  {
+    "requirement": "- **AC-7 (M2; FR-6.1–FR-6.6):** Separate inputs produce visibly and temporally distinct jabs, hooks, and uppercuts with different damage and stamina costs. Executing a defined sequence within its timing limit displays a combo indicator and causes bonus damage.",
+    "atomic": ["Separate inputs shall produce jabs, hooks, and uppercuts.", "Jabs, hooks, and uppercuts shall be visibly distinct.", "Jabs, hooks, and uppercuts shall be temporally distinct.", "Jabs, hooks, and uppercuts shall have different damage.", "Jabs, hooks, and uppercuts shall have different stamina costs.", "Executing a defined sequence within its timing limit shall display a combo indicator.", "Executing a defined sequence within its timing limit shall cause bonus damage."]
+  },
+  {
+    "requirement": "- **AC-8 (M3; FR-7.1–FR-7.6, FR-9.4):** The visible stamina bar decreases after every punch and dodge, changes warning color when low, and stays within bounds. Low stamina visibly slows punching and causes a blocked equivalent attack to inflict more damage. A rest partially, but not fully, restores stamina.",
+    "atomic": ["The visible stamina bar shall decrease after every punch.", "The visible stamina bar shall decrease after every dodge.", "The visible stamina bar shall change warning color when low.", "The visible stamina bar shall stay within bounds.", "Low stamina shall visibly slow punching.", "At low stamina, a blocked equivalent attack shall inflict more damage.", "A rest shall partially restore stamina.", "A rest shall not fully restore stamina."]
+  },
+  {
+    "requirement": "- **AC-9 (D4; FR-8.1–FR-8.5):** A last-moment correct dodge opens a short, visible counter window; the next punch within it has a special effect and deals more damage. An early successful dodge avoids damage without opening that window, and blocks, incorrect inputs, and late inputs do not grant counters.",
+    "atomic": ["A last-moment correct dodge shall open a short counter window.", "The counter window shall be visible.", "The next punch within the counter window shall have a special effect.", "The next punch within the counter window shall deal more damage.", "An early successful dodge shall avoid damage.", "An early successful dodge shall not open the counter window.", "Blocks shall not grant counters.", "Incorrect inputs shall not grant counters.", "Late inputs shall not grant counters."]
+  },
+  {
+    "requirement": "- **AC-10 (D3; FR-9.1–FR-9.6):** A non-knockout bout proceeds through at least three indicated rounds with bell cues and rest periods. Health remains carried over and stamina only partially recovers. Combat controls are inactive between rounds, and the final round produces a deterministic result.",
+    "atomic": ["A non-knockout bout shall proceed through at least three indicated rounds.", "A non-knockout bout shall use bell cues.", "A non-knockout bout shall include rest periods.", "Health shall remain carried over between rounds.", "Stamina shall only partially recover between rounds.", "Combat controls shall be inactive between rounds.", "The final round shall produce a deterministic result."]
+  },
+  {
+    "requirement": "- **AC-11 (V1; FR-4.4, FR-5 through FR-9):** During a complete bout, the tester can observe the connected loop of reading a tell, selecting a defense, earning or missing a counter, throwing distinct punches and combos, managing changing stamina, surviving round transitions, and reaching a win or loss. Each step creates a visible state change.",
+    "atomic": ["During a complete bout, the tester shall be able to observe reading a tell.", "During a complete bout, the tester shall be able to observe selecting a defense.", "During a complete bout, the tester shall be able to observe earning or missing a counter.", "During a complete bout, the tester shall be able to observe throwing distinct punches and combos.", "During a complete bout, the tester shall be able to observe managing changing stamina.", "During a complete bout, the tester shall be able to observe surviving round transitions.", "During a complete bout, the tester shall be able to observe reaching a win or loss.", "Each observed bout-loop step shall create a visible state change."]
+  },
+  {
+    "requirement": "- **AC-12 (A2–A3; FR-4.1–FR-4.5, FR-10.4):** Screens use one coherent warm, spotlighted boxing-gym art direction. The ring has illustrated/textured surfaces, fighters are recognizable sprites with action poses, and HUD panels are themed rather than default Godot controls or placeholder shapes.",
+    "atomic": ["Screens shall use one coherent warm, spotlighted boxing-gym art direction.", "The ring shall have illustrated or textured surfaces.", "Fighters shall be recognizable sprites.", "Fighters shall have action poses.", "HUD panels shall be themed rather than default Godot controls or placeholder shapes."]
+  },
+  {
+    "requirement": "- **AC-13 (A4; FR-1.7, FR-3.8, FR-6.3, FR-7.2, FR-9.2, FR-10.1):** Visual inspection confirms smooth multi-frame or tweened motion for punches, dodges, impacts, stamina changes, round transitions, training actions, and knockdowns, plus fades for scene changes; none of these moments is an instantaneous snap or hard cut.",
+    "atomic": ["Visual inspection shall confirm smooth multi-frame or tweened motion for punches.", "Visual inspection shall confirm smooth multi-frame or tweened motion for dodges.", "Visual inspection shall confirm smooth multi-frame or tweened motion for impacts.", "Visual inspection shall confirm smooth multi-frame or tweened motion for stamina changes.", "Visual inspection shall confirm smooth multi-frame or tweened motion for round transitions.", "Visual inspection shall confirm smooth multi-frame or tweened motion for training actions.", "Visual inspection shall confirm smooth multi-frame or tweened motion for knockdowns.", "Visual inspection shall confirm fades for scene changes.", "None of these moments shall be an instantaneous snap or hard cut."]
+  },
+  {
+    "requirement": "- **AC-14 (Outcome integrity; FR-7.7, FR-9.5):** Reducing either fighter to zero health triggers the correct animated knockdown and result, while completing the final round without a knockout applies the stated decision rule and returns to the career flow without contradictory states.",
+    "atomic": ["Reducing either fighter to zero health shall trigger the correct animated knockdown.", "Reducing either fighter to zero health shall trigger the correct result.", "Completing the final round without a knockout shall apply the stated decision rule.", "Completing the final round without a knockout shall return to the career flow.", "The career-flow return after a final-round decision shall have no contradictory states."]
+  }
+]

@@ -1,0 +1,1 @@
+Build a complete medieval-fantasy Gwent-style card game.

@@ -1,0 +1,270 @@
+audit_id,model,condition,task,atomic_id,judge_label,judge_evidence
+D01-1,deepseek-v4-pro,vague,tycoon-dungeon-master,R7.A2,fully_covered,2D side-on cross-section view of the underground.
+D01-2,deepseek-v4-pro,vague,tycoon-dungeon-master,R62.A2,missing,
+D01-3,deepseek-v4-pro,vague,tycoon-dungeon-master,R28.A1,fully_covered,At least two trap types with distinct mechanics:
+D01-4,deepseek-v4-pro,vague,tycoon-dungeon-master,R68.A5,missing,
+D01-5,deepseek-v4-pro,vague,tycoon-dungeon-master,R19.A3,missing,
+D01-6,deepseek-v4-pro,vague,tycoon-dungeon-master,R15.A1,fully_covered,Looted from defeated heroes; possibly passive from Treasure Rooms
+D02-1,deepseek-v4-pro,changer,platformer-momentum-lab,R68.A1,fully_covered,Grounded acceleration (running from standstill to max speed).
+D02-2,deepseek-v4-pro,changer,platformer-momentum-lab,R19.A2,fully_covered,"Mid-air redirects (air steering only — no double-jump, no air dash, no air burst; player can influence trajectory while airborne within limits)."
+D02-3,deepseek-v4-pro,changer,platformer-momentum-lab,R76.A1,fully_covered,"Labs unlock sequentially upon completing the preceding lab's levels (exact gate TBD — e.g., completing the final level, or a minimum cumulative rating)."
+D02-4,deepseek-v4-pro,changer,platformer-momentum-lab,R66.A7,missing,
+D02-5,deepseek-v4-pro,changer,platformer-momentum-lab,R36.A2,missing,
+D02-6,deepseek-v4-pro,changer,platformer-momentum-lab,R50.A1,missing,
+D03-1,deepseek-v4-pro,expert,cardgame-gwent-war,R22.A1,missing,
+D03-2,deepseek-v4-pro,expert,cardgame-gwent-war,R35.A1,fully_covered,"When both sides have passed, the round ends immediately."
+D03-3,deepseek-v4-pro,expert,cardgame-gwent-war,R21.A2,fully_covered,The interface enforces the 25-card minimum and 3-copy maximum.
+D03-4,deepseek-v4-pro,expert,cardgame-gwent-war,R32.A2,fully_covered,Total strength of all Unit cards on each side's rows is compared.
+D03-5,deepseek-v4-pro,expert,cardgame-gwent-war,R3.A5,missing,
+D03-6,deepseek-v4-pro,expert,cardgame-gwent-war,R8.A2,missing,
+D03-7,deepseek-v4-pro,expert,cardgame-gwent-war,R69.A2,violated,The interface enforces the 25-card minimum and 3-copy maximum.
+D04-1,qwen3-235b-a22b,changer,horror-tape-archive,R41.A1,missing,
+D04-2,qwen3-235b-a22b,changer,horror-tape-archive,R43.A2,fully_covered,"A retro-styled micro-game where players analyze 4 curated VHS surveillance tapes (Hallway, Lab, Storage, Courtyard) to uncover a fixed narrative about a mysterious facility and its vanished archivist."
+D04-3,qwen3-235b-a22b,changer,horror-tape-archive,R51.A1,fully_covered,Confirm clues to populate a pre-authored case board with animated evidence nodes and connections
+D04-4,qwen3-235b-a22b,changer,horror-tape-archive,R41.A3,missing,
+D04-5,qwen3-235b-a22b,changer,horror-tape-archive,R37.A1,missing,
+D04-6,qwen3-235b-a22b,changer,horror-tape-archive,R32.A1,fully_covered,Players reconstruct events using a pre-authored case board that reveals evidence nodes and connections through smooth multi-frame animations as anomalies are confirmed.
+D04-7,qwen3-235b-a22b,changer,horror-tape-archive,R7.A1,violated,Single-scene environment (dimly lit VHS archive room with flickering fluorescent lights)
+D05-1,glm-5.3,changer,cardgame-autobattler,R46.A2,missing,
+D05-2,glm-5.3,changer,cardgame-autobattler,R49.A5,missing,
+D05-3,glm-5.3,changer,cardgame-autobattler,R14.A1,fully_covered,The player can sell creatures from the bench or board for in-match currency.
+D05-4,glm-5.3,changer,cardgame-autobattler,R21.A1,missing,
+D05-5,glm-5.3,changer,cardgame-autobattler,R52.A3,fully_covered,"The UI shall clearly communicate: shop offerings, currency, bench, board layout (front/back rows), creature stats/abilities, health, round number, and match standings."
+D05-6,glm-5.3,changer,cardgame-autobattler,R55.A2,fully_covered,"Eliminated competitors are flagged, and remaining competitors proceed to the next round."
+D06-1,glm-5.3,expert,visualnovel-debate-club,R44.A5,fully_covered,Breaking the first phase reveals new case information and advances to a harder second phase.
+D06-2,glm-5.3,expert,visualnovel-debate-club,R31.A3,missing,
+D06-3,glm-5.3,expert,visualnovel-debate-club,R41.A4,fully_covered,At least six evidence cards are collectible across all locations.
+D06-4,glm-5.3,expert,visualnovel-debate-club,R9.A4,missing,
+D06-5,glm-5.3,expert,visualnovel-debate-club,R34.A3,missing,
+D06-6,glm-5.3,expert,visualnovel-debate-club,R12.A3,fully_covered,The player must have a clear action to proceed from investigation to the debate phase.
+D07-1,qwen3-235b-a22b,vague,sports-skateboard-park,R60.A7,fully_covered,Momentum-based physics requiring speed management to perform tricks
+D07-2,qwen3-235b-a22b,vague,sports-skateboard-park,R29.A5,missing,
+D07-3,qwen3-235b-a22b,vague,sports-skateboard-park,R18.A4,fully_covered,momentum-based movement
+D07-4,qwen3-235b-a22b,vague,sports-skateboard-park,R64.A9,missing,
+D07-5,qwen3-235b-a22b,vague,sports-skateboard-park,R1.A9,fully_covered,"Time-limited ""sessions"" with score decay over time to encourage continuous play"
+D07-6,qwen3-235b-a22b,vague,sports-skateboard-park,R12.A4,missing,
+D07-7,qwen3-235b-a22b,vague,sports-skateboard-park,R14.A6,violated,Art Style: Modern 3D with stylized neon aesthetics
+D08-1,qwen3-235b-a22b,vague,puzzle-circuit-wizard,R26.A3,fully_covered,Show connection errors with dashed red lines and tooltip explanations
+D08-2,qwen3-235b-a22b,vague,puzzle-circuit-wizard,R26.A2,violated,Show connection errors with dashed red lines and tooltip explanations
+D08-3,qwen3-235b-a22b,vague,puzzle-circuit-wizard,R49.A1,fully_covered,Efficiency metric: Gate count compared to target benchmark (passing does not require optimality)
+D08-4,qwen3-235b-a22b,vague,puzzle-circuit-wizard,R42.A1,missing,
+D08-5,qwen3-235b-a22b,vague,puzzle-circuit-wizard,R51.A1,missing,
+D08-6,qwen3-235b-a22b,vague,puzzle-circuit-wizard,R57.A2,fully_covered,Truth table validation (all input combinations must produce correct outputs)
+D08-7,qwen3-235b-a22b,vague,puzzle-circuit-wizard,R69.A1,missing,
+D09-1,deepseek-v4-pro,expert,visualnovel-grimfable,R57.A1,missing,
+D09-2,deepseek-v4-pro,expert,visualnovel-grimfable,R2.A3,fully_covered,"Several connected chapters or distinct character situations, each with its own setting, narrative voice, central dilemma, and concealed truth."
+D09-3,deepseek-v4-pro,expert,visualnovel-grimfable,R30.A2,fully_covered,Routes must diverge meaningfully in narrative content and cannot be brief detours that quickly reconverge.
+D09-4,deepseek-v4-pro,expert,visualnovel-grimfable,R11.A1,missing,
+D09-5,deepseek-v4-pro,expert,visualnovel-grimfable,R7.A1,fully_covered,Every new playthrough resets all persistent state; no carry-over between runs.
+D09-6,deepseek-v4-pro,expert,visualnovel-grimfable,R48.A1,missing,
+D10-1,glm-5.3,vague,tycoon-tiny-factory-foreman,R7.A3,missing,
+D10-2,glm-5.3,vague,tycoon-tiny-factory-foreman,R58.A4,fully_covered,"All interactions provide immediate visual feedback (placement confirmation, invalid placement indication, etc.)."
+D10-3,glm-5.3,vague,tycoon-tiny-factory-foreman,R33.A2,fully_covered,Order fulfillment feedback (success animation/effect when an order is completed).
+D10-4,glm-5.3,vague,tycoon-tiny-factory-foreman,R69.A5,missing,
+D10-5,glm-5.3,vague,tycoon-tiny-factory-foreman,R70.A5,fully_covered,Order fulfillment feedback (success animation/effect when an order is completed).
+D10-6,glm-5.3,vague,tycoon-tiny-factory-foreman,R1.A2,missing,
+D11-1,qwen3-235b-a22b,direct,visualnovel-keepsake,R18.A2,missing,
+D11-2,qwen3-235b-a22b,direct,visualnovel-keepsake,R29.A1,fully_covered,5+ distinct endings based on player choices
+D11-3,qwen3-235b-a22b,direct,visualnovel-keepsake,R26.A2,violated,Display choice consequences after selection with a 3-second delay
+D11-4,qwen3-235b-a22b,direct,visualnovel-keepsake,R30.A2,fully_covered,5+ distinct endings based on player choices
+D11-5,qwen3-235b-a22b,direct,visualnovel-keepsake,R11.A4,violated,Persistent choice tracking across playthroughs
+D11-6,qwen3-235b-a22b,direct,visualnovel-keepsake,R29.A6,missing,
+D11-7,qwen3-235b-a22b,direct,visualnovel-keepsake,R13.A1,fully_covered,3 text speed settings
+D11-8,qwen3-235b-a22b,direct,visualnovel-keepsake,R40.A1,missing,
+D12-1,glm-5.3,vague,strategy-towerdefense,R20.A4,missing,
+D12-2,glm-5.3,vague,strategy-towerdefense,R73.A1,missing,
+D12-3,glm-5.3,vague,strategy-towerdefense,R63.A1,fully_covered,Stage Flow: Stage Select → Preparation → Wave 1 → (preparation) → Wave 2 → … → Final Wave → Victory/Defeat screen → Return to Stage Select.
+D12-4,glm-5.3,vague,strategy-towerdefense,R2.A1,violated,"**Target Resolution:** 1920×1080, with scalable windowed/fullscreen support."
+D12-5,glm-5.3,vague,strategy-towerdefense,R79.A1,missing,
+D12-6,glm-5.3,vague,strategy-towerdefense,R45.A1,fully_covered,**Cannot target flying enemies.**
+D12-7,glm-5.3,vague,strategy-towerdefense,R59.A1,fully_covered,"Victory: Stage completion confirmation, time taken, return to Stage Select."
+D12-8,glm-5.3,vague,strategy-towerdefense,R85.A1,violated,"The player manages a single resource called **Supply**, used for both placing new defenders and upgrading existing ones."
+D13-1,glm-5.3,vague,strategy-rogue-joker-poker,R60.A8,violated,No loading screens between blinds or shop; transitions should be near-instant.
+D13-2,glm-5.3,vague,strategy-rogue-joker-poker,R48.A4,fully_covered,"All jokers, currency, deck modifications, and run upgrades are reset when a new run begins."
+D13-3,glm-5.3,vague,strategy-rogue-joker-poker,R68.A9,fully_covered,"When a hand is played, the game resolves each card and joker contribution one at a time. Each step displays the running chip and mult totals with a brief visual/textual pop-up."
+D13-4,glm-5.3,vague,strategy-rogue-joker-poker,R67.A2,missing,
+D13-5,glm-5.3,vague,strategy-rogue-joker-poker,R72.A6,fully_covered,Jokers and run upgrades persist for the remainder of the run; deck modifications alter the deck immediately.
+D13-6,glm-5.3,vague,strategy-rogue-joker-poker,R52.A4,missing,
+D13-7,glm-5.3,vague,strategy-rogue-joker-poker,R1.A1,violated,"Engine is not mandated, but must support: 2D rendering, particle systems, local file I/O, audio mixing, and cross-platform desktop builds. Suitable options include Godot 4, Unity, or GameMaker."
+D13-8,glm-5.3,vague,strategy-rogue-joker-poker,R23.A1,missing,
+D14-1,glm-5.3,direct,shooter-mech-sortie,R40.A1,fully_covered,objective tracker (top-left)
+D14-2,glm-5.3,direct,shooter-mech-sortie,R64.A4,missing,
+D14-3,glm-5.3,direct,shooter-mech-sortie,R78.A3,missing,
+D14-4,glm-5.3,direct,shooter-mech-sortie,R9.A1,missing,
+D14-5,glm-5.3,direct,shooter-mech-sortie,R1.A1,violated,The game is developed in Unity 2022 LTS with URP.
+D14-6,glm-5.3,direct,shooter-mech-sortie,R25.A2,fully_covered,"- **Light Vehicles (3):** Scout buggy, APC, mobile artillery"
+D14-7,glm-5.3,direct,shooter-mech-sortie,R44.A1,fully_covered,"A minimum of 4 **boss encounters** shall be included, each with multiple phases, unique mechanics, and checkpoint restart from the boss phase."
+D15-1,qwen3-235b-a22b,direct,puzzle-gravity-shift,R3.A2,violated,"Players can grab, push, pull, stack, and rotate objects via mouse/touch or keyboard controls."
+D15-2,qwen3-235b-a22b,direct,puzzle-gravity-shift,R66.A1,missing,
+D15-3,qwen3-235b-a22b,direct,puzzle-gravity-shift,R85.A4,missing,
+D15-4,qwen3-235b-a22b,direct,puzzle-gravity-shift,R91.A4,fully_covered,Rube Goldberg: Chain reactions to activate switches.
+D15-5,qwen3-235b-a22b,direct,puzzle-gravity-shift,R8.A1,fully_covered,"50 levels across 5 themed worlds (e.g., Workshop, Laboratory, Jungle Ruins)."
+D15-6,qwen3-235b-a22b,direct,puzzle-gravity-shift,R15.A2,violated,"Players can grab, push, pull, stack, and rotate objects via mouse/touch or keyboard controls."
+D15-7,qwen3-235b-a22b,direct,puzzle-gravity-shift,R33.A1,missing,
+D15-8,qwen3-235b-a22b,direct,puzzle-gravity-shift,R91.A1,fully_covered,50 levels across 5 themed worlds
+D16-1,deepseek-v4-pro,expert,idle-factory-planet,R39.A2,fully_covered,"Number formatting: Values ≥ 1,000 display as K (e.g., 1.2K), ≥ 1,000,000 as M, ≥ 1,000,000,000 as B."
+D16-2,deepseek-v4-pro,expert,idle-factory-planet,R64.A1,missing,
+D16-3,deepseek-v4-pro,expert,idle-factory-planet,R52.A1,missing,
+D16-4,deepseek-v4-pro,expert,idle-factory-planet,R1.A1,fully_covered,"**Idle Factory Planet** is a single-player, tile-based idle factory game built in Godot 4. ... **Project location:** `/workspace/game/`."
+D16-5,deepseek-v4-pro,expert,idle-factory-planet,R5.A1,fully_covered,"Title Screen → [Play + fade] → Planet 1 (active gameplay)
+├── Research View (preserves planet, returns via close)
+└── [Ore = 0 → Prestige + fade] → Planet 2 (active gameplay)"
+D16-6,deepseek-v4-pro,expert,idle-factory-planet,R42.A2,missing,
+D17-1,deepseek-v4-pro,direct,openworld-time-travel,R82.A2,fully_covered,User feedback: Every action has a visual and audio response.
+D17-2,deepseek-v4-pro,direct,openworld-time-travel,R37.A2,fully_covered,User feedback: Every action has a visual and audio response.
+D17-3,deepseek-v4-pro,direct,openworld-time-travel,R15.A2,violated,"Selecting an era instantly warps the player to the same geographic location in that time, if accessible"
+D17-4,deepseek-v4-pro,direct,openworld-time-travel,R12.A2,missing,
+D17-5,deepseek-v4-pro,direct,openworld-time-travel,R41.A2,violated,"Items can be picked up, dropped, and used. Some items are era-specific and may decay or transform if taken to another time (e.g., a metal key from the Past is rusted in the Future)."
+D17-6,deepseek-v4-pro,direct,openworld-time-travel,R85.A1,fully_covered,No crashes or softlocks.
+D17-7,deepseek-v4-pro,direct,openworld-time-travel,R27.A1,missing,
+D17-8,deepseek-v4-pro,direct,openworld-time-travel,R67.A1,missing,
+D18-1,glm-5.3,direct,tycoon-zoo-keeper,R43.A2,missing,
+D18-2,glm-5.3,direct,tycoon-zoo-keeper,R14.A4,missing,
+D18-3,glm-5.3,direct,tycoon-zoo-keeper,R1.A2,violated,**Wild Seasons: Zoo Tycoon**
+D18-4,glm-5.3,direct,tycoon-zoo-keeper,R14.A3,fully_covered,**Animal Market** — Purchase from a rotating list of available species (refreshes every 5 in-game days).
+D18-5,glm-5.3,direct,tycoon-zoo-keeper,R15.A1,fully_covered,The game launches with a minimum of **60 animal species** across the following categories:
+D18-6,glm-5.3,direct,tycoon-zoo-keeper,R30.A7,fully_covered,Terrain modification costs money and requires no specialized staff (player-direct action).
+D18-7,glm-5.3,direct,tycoon-zoo-keeper,R55.A1,violated,"Snap-to-grid for buildings; free-form for paths, terrain, and water."
+D18-8,glm-5.3,direct,tycoon-zoo-keeper,R8.A8,missing,
+D19-1,deepseek-v4-pro,direct,platformer-ivory-beats,R41.A2,fully_covered,"UI: sleek, modern, with thin fonts (e.g., Montserrat), semi-transparent panels, and gold accents for premium elements."
+D19-2,deepseek-v4-pro,direct,platformer-ivory-beats,R37.A2,fully_covered,"Player progress, scores, stars, settings, and purchases stored locally."
+D19-3,deepseek-v4-pro,direct,platformer-ivory-beats,R10.A2,violated,Double / Simultaneous Notes: Two or more notes of the same type that must be hit simultaneously across lanes.
+D19-4,deepseek-v4-pro,direct,platformer-ivory-beats,R23.A1,violated,"Perfect: ±50ms from the exact beat time. Maximum points (e.g., 300) ... Great: ±100ms. Slightly reduced points (e.g., 100) ... Good: ±150ms. Minimal points (e.g., 50)"
+D19-5,deepseek-v4-pro,direct,platformer-ivory-beats,R5.A2,missing,
+D19-6,deepseek-v4-pro,direct,platformer-ivory-beats,R41.A1,fully_covered,"UI: sleek, modern, with thin fonts (e.g., Montserrat), semi-transparent panels, and gold accents for premium elements."
+D19-7,deepseek-v4-pro,direct,platformer-ivory-beats,R19.A1,missing,
+D19-8,deepseek-v4-pro,direct,platformer-ivory-beats,R18.A1,missing,
+D20-1,deepseek-v4-pro,direct,strategy-plant-defense,R69.A3,violated,"No dragging between cells; tap‑to‑select, tap‑to‑place on mobile, click‑to‑place on desktop."
+D20-2,deepseek-v4-pro,direct,strategy-plant-defense,R66.A7,violated,"When a pest reaches column 0, it “enters the shed”, one life is lost, and the pest is removed. If lives reach 0, the level is lost immediately."
+D20-3,deepseek-v4-pro,direct,strategy-plant-defense,R74.A3,missing,
+D20-4,deepseek-v4-pro,direct,strategy-plant-defense,R16.A4,fully_covered,"Each lane is split into a **9‑column grid** (9 cells per lane), spanning from the left (player’s defense zone) to the right (pest entry point)."
+D20-5,deepseek-v4-pro,direct,strategy-plant-defense,R57.A8,missing,
+D20-6,deepseek-v4-pro,direct,strategy-plant-defense,R11.A2,fully_covered,"Local save file (JSON) storing progress, stars, upgrades, settings."
+D20-7,deepseek-v4-pro,direct,strategy-plant-defense,R61.A2,missing,
+D20-8,deepseek-v4-pro,direct,strategy-plant-defense,R37.A3,fully_covered,"| Aphid          | 100    | 0.4             | 20                     | None              |
+| Beetle         | 200    | 0.3             | 30                     | 50% damage resistance |
+| Snail          | 300    | 0.2             | 40                     | Moves slowly but leaves a trail that slows plants’ attack speed by 30% for 3 s |
+| Wasp           | 150    | 0.6             | 20                     | Flies; bypasses Wall‑nuts and Potato Mines; only hit by projectile plants |
+| Mole           | 500    | 0.15            | 50                     | Boss; appears in a random lane every 30 s; digs underground for 2 s then surfaces, ignoring all plants until surfaced; takes double damage from Cherry Bombs |"
+D21-1,qwen3-235b-a22b,changer,sports-archery-quest,R73.A5,missing,
+D21-2,qwen3-235b-a22b,changer,sports-archery-quest,R67.A2,fully_covered,"World map with 4 regions (Forest, Canyon, Ruins, Dragon’s Peak) showing locked/unlocked stages via visually distinct, non-selectable nodes"
+D21-3,qwen3-235b-a22b,changer,sports-archery-quest,R2.A2,violated,Unity engine (2022.3+)
+D21-4,qwen3-235b-a22b,changer,sports-archery-quest,R60.A5,missing,
+D21-5,qwen3-235b-a22b,changer,sports-archery-quest,R39.A1,fully_covered,Vulnerability windows signaled by glowing visual indicators (audio cues optional)
+D21-6,qwen3-235b-a22b,changer,sports-archery-quest,R3.A6,fully_covered,Directional aiming with trajectory prediction line and wind visualization (grass/leaves animation)
+D21-7,qwen3-235b-a22b,changer,sports-archery-quest,R2.A3,violated,Unity engine (2022.3+)
+D21-8,qwen3-235b-a22b,changer,sports-archery-quest,R41.A1,missing,
+D22-1,glm-5.3,changer,openworld-ghost,R42.A1,missing,
+D22-2,glm-5.3,changer,openworld-ghost,R50.A1,fully_covered,"Once the ghost is identified, the hunt phase is triggered (either automatically or by player confirmation)."
+D22-3,glm-5.3,changer,openworld-ghost,R59.A1,missing,
+D22-4,glm-5.3,changer,openworld-ghost,R61.A1,fully_covered,Flashlight | Repels or briefly stuns the ghost
+D22-5,glm-5.3,changer,openworld-ghost,R96.A1,missing,
+D22-6,glm-5.3,changer,openworld-ghost,R11.A2,fully_covered,Four distinct authored locations must exist in the game data
+D23-1,qwen3-235b-a22b,direct,platformer-dread-wings,R11.A1,missing,
+D23-2,qwen3-235b-a22b,direct,platformer-dread-wings,R16.A1,violated,Press-and-hold = continuous upward movement
+D23-3,qwen3-235b-a22b,direct,platformer-dread-wings,R1.A4,violated,Press-and-hold = continuous upward movement ; No auto-fire/tapping mechanics (must hold button)
+D23-4,qwen3-235b-a22b,direct,platformer-dread-wings,R55.A3,missing,
+D23-5,qwen3-235b-a22b,direct,platformer-dread-wings,R1.A3,fully_covered,Gravity simulation with 3 difficulty tiers
+D23-6,qwen3-235b-a22b,direct,platformer-dread-wings,R15.A1,missing,
+D23-7,qwen3-235b-a22b,direct,platformer-dread-wings,R27.A2,fully_covered,Instant death on obstacle contact
+D23-8,qwen3-235b-a22b,direct,platformer-dread-wings,R3.A3,fully_covered,Local high score storage with name entry
+D24-1,glm-5.3,direct,platformer-cozy-harbor-delivery,R67.A1,violated,No countdown timers on deliveries.
+D24-2,glm-5.3,direct,platformer-cozy-harbor-delivery,R17.A2,missing,
+D24-3,glm-5.3,direct,platformer-cozy-harbor-delivery,R61.A1,fully_covered,"Bumping into a dock, buoy, or island gently bounces the boat back with no cargo loss."
+D24-4,glm-5.3,direct,platformer-cozy-harbor-delivery,R20.A2,fully_covered,"Section 4.1: 'Fisherman's Wharf – seafood cargo, fishing NPCs. Market Pier – general goods, shops, townsfolk. Industrial Docks – crates, building supplies...' Section 6.1: Cargo table includes distinct source and destination districts and payout amounts."
+D24-5,glm-5.3,direct,platformer-cozy-harbor-delivery,R56.A1,missing,
+D24-6,glm-5.3,direct,platformer-cozy-harbor-delivery,R55.A2,fully_covered,"Sprites: Boats, NPCs, docks, and cargo are individually illustrated sprites with idle animations (gentle bobbing, water ripples)."
+D24-7,glm-5.3,direct,platformer-cozy-harbor-delivery,R28.A1,violated,There is no timer on deliveries.
+D24-8,glm-5.3,direct,platformer-cozy-harbor-delivery,R28.A2,missing,
+D25-1,glm-5.3,changer,rhythm-conductor,R66.A1,missing,
+D25-2,glm-5.3,changer,rhythm-conductor,R63.A2,violated,"Visual distortion: Warps, hides, or scrambles the rhythm track display for a short duration."
+D25-3,glm-5.3,changer,rhythm-conductor,R3.A1,missing,
+D25-4,glm-5.3,changer,rhythm-conductor,R30.A1,fully_covered,"| Command | Purpose | Effect on Success |
+|---|---|---|
+| **March** | Reposition squad forward | Squad advances, gaining ground and pushing enemies back |
+| **Attack** | Deal damage to enemy formation | Projectiles/melee strikes damage front-line enemies |
+| **Defend** | Raise shields / brace | Squad takes reduced damage for a duration; may deflect ranged attacks |
+| **Charge** | High-risk offensive burst | Squad rushes forward dealing heavy damage but briefly exposing position |"
+D25-5,glm-5.3,changer,rhythm-conductor,R5.A1,violated,"A mission is lost when squad health reaches zero. On defeat, the player can retry the current mission."
+D25-6,glm-5.3,changer,rhythm-conductor,R22.A1,fully_covered,"Upon selection, a four-beat rhythm pattern appears and the player must perform it in time with the backing war-drum track."
+D25-7,glm-5.3,changer,rhythm-conductor,R29.A1,fully_covered,"Each command has a unique four-beat pattern combining taps (single key presses on a beat) and holds (press and sustain across one or more beats, released on target)."
+D25-8,glm-5.3,changer,rhythm-conductor,R39.A1,missing,
+D26-1,qwen3-235b-a22b,vague,roguelike-action-void-harvest,R23.A1,fully_covered,"Enemy behaviors include mandatory 0.5-second visual warnings before attacks (e.g., glowing barrels, rotating turrets)"
+D26-2,qwen3-235b-a22b,vague,roguelike-action-void-harvest,R54.A1,missing,
+D26-3,qwen3-235b-a22b,vague,roguelike-action-void-harvest,R58.A2,missing,
+D26-4,qwen3-235b-a22b,vague,roguelike-action-void-harvest,R43.A1,fully_covered,"Weapon evolution system: stackable attack modifications mid-run with no hard cap (balancing deferred to alpha testing) - Additional projectiles (spread shot, homing missiles) - Chaining attacks (electric arcs between enemies) - Wider area effects (explosive radius, ground slam AoE) - Faster cadence (rate-of-fire increase) - New attack patterns (melee cleave, charge attacks)"
+D26-5,qwen3-235b-a22b,vague,roguelike-action-void-harvest,R47.A1,fully_covered,Phase 1: Basic drones (direct pursuit) and static turrets
+D26-6,qwen3-235b-a22b,vague,roguelike-action-void-harvest,R8.A1,missing,
+D27-1,qwen3-235b-a22b,expert,platformer-thunder-valkyrie,R33.A2,fully_covered,"Boss battles feature unique attack patterns and award premium components (displayed in results screen with return path to main flow, persistence undecided)"
+D27-2,qwen3-235b-a22b,expert,platformer-thunder-valkyrie,R24.A2,missing,
+D27-3,qwen3-235b-a22b,expert,platformer-thunder-valkyrie,R35.A1,missing,
+D27-4,qwen3-235b-a22b,expert,platformer-thunder-valkyrie,R17.A1,fully_covered,"Continuous upward screen scrolling at fixed speed
+Layered parallax backgrounds (stellar/nebula elements)"
+D27-5,qwen3-235b-a22b,expert,platformer-thunder-valkyrie,R53.A2,missing,
+D27-6,qwen3-235b-a22b,expert,platformer-thunder-valkyrie,R48.A2,fully_covered,Sub-weapons and wingmen add visible fire effects based on equipped loadout
+D28-1,deepseek-v4-pro,changer,simulation-air-control,R41.A1,fully_covered,All aircraft types and airports require visually distinct artwork.
+D28-2,deepseek-v4-pro,changer,simulation-air-control,R28.A3,fully_covered,"| **Crosswinds** | Temporarily close indicated runways, forcing the player to use alternate runways. |"
+D28-3,deepseek-v4-pro,changer,simulation-air-control,R33.A3,missing,
+D28-4,deepseek-v4-pro,changer,simulation-air-control,R16.A2,missing,
+D28-5,deepseek-v4-pro,changer,simulation-air-control,R48.A1,missing,
+D28-6,deepseek-v4-pro,changer,simulation-air-control,R47.A2,fully_covered,| Commercial jets | Distinct speed and handling |
+D29-1,deepseek-v4-pro,vague,simulation-border-check,R49.A3,violated,Partial payment is allowed.
+D29-2,deepseek-v4-pro,vague,simulation-border-check,R10.A1,missing,
+D29-3,deepseek-v4-pro,vague,simulation-border-check,R46.A1,fully_covered,**Inspection Tension:** Evaluating travelers under time and accuracy pressure.
+D29-4,deepseek-v4-pro,vague,simulation-border-check,R49.A2,violated,Partial payment is allowed.
+D29-5,deepseek-v4-pro,vague,simulation-border-check,R30.A4,fully_covered,Rulebook: An accessible in-game manual updated each day with the current entry regulations.
+D29-6,deepseek-v4-pro,vague,simulation-border-check,R20.A3,missing,
+D29-7,deepseek-v4-pro,vague,simulation-border-check,R67.A4,fully_covered,"Art: Minimalist 2D art — character portraits for travelers and family, document templates with fields, desk background, stamps, UI elements."
+D29-8,deepseek-v4-pro,vague,simulation-border-check,R35.A1,missing,
+D30-1,qwen3-235b-a22b,expert,platformer-time-loop,R10.A3,violated,Partial runs from lethal hazards do not create recordings
+D30-2,qwen3-235b-a22b,expert,platformer-time-loop,R4.A1,missing,
+D30-3,qwen3-235b-a22b,expert,platformer-time-loop,R64.A3,fully_covered,Full reset clears all ghosts and restores level to initial state
+D30-4,qwen3-235b-a22b,expert,platformer-time-loop,R37.A2,fully_covered,"Completion screen showing loops used, exit time, rating, replay control, and return-to-selection"
+D30-5,qwen3-235b-a22b,expert,platformer-time-loop,R33.A3,missing,
+D30-6,qwen3-235b-a22b,expert,platformer-time-loop,R65.A3,fully_covered,30-second timeline with ghost replay markers
+D30-7,qwen3-235b-a22b,expert,platformer-time-loop,R33.A5,missing,
+D31-1,glm-5.3,expert,openworld-submarine,R32.A1,fully_covered,"Use active and passive sonar to locate obscured wrecks, caves, and creatures."
+D31-2,glm-5.3,expert,openworld-submarine,R26.A1,fully_covered,"Abyss | Navy-to-black, very low visibility | Bioluminescent scenery/creatures, deep wrecks/caves, highest pressure risk"
+D31-3,glm-5.3,expert,openworld-submarine,R44.A1,missing,
+D31-4,glm-5.3,expert,openworld-submarine,R10.A2,missing,
+D31-5,glm-5.3,expert,openworld-submarine,R66.A1,fully_covered,Oxygen Tanks | Increases oxygen capacity per dive
+D31-6,glm-5.3,expert,openworld-submarine,R86.A1,missing,
+D32-1,qwen3-235b-a22b,expert,strategy-pirate-fleet,R67.A1,missing,
+D32-2,qwen3-235b-a22b,expert,strategy-pirate-fleet,R19.A2,fully_covered,Return to title/menu
+D32-3,qwen3-235b-a22b,expert,strategy-pirate-fleet,R15.A5,fully_covered,Scenario-specific fleet composition and objective configurations
+D32-4,qwen3-235b-a22b,expert,strategy-pirate-fleet,R30.A3,missing,
+D32-5,qwen3-235b-a22b,expert,strategy-pirate-fleet,R56.A6,fully_covered,"Immediate loss if:
+  - Enemy reaches its victory point target
+  - Player has no ships remaining"
+D32-6,qwen3-235b-a22b,expert,strategy-pirate-fleet,R39.A1,missing,
+D33-1,qwen3-235b-a22b,changer,visualnovel-spy-handler,R18.A1,missing,
+D33-2,qwen3-235b-a22b,changer,visualnovel-spy-handler,R61.A2,missing,
+D33-3,qwen3-235b-a22b,changer,visualnovel-spy-handler,R60.A3,fully_covered,Finite resource pool with explicit costs for agent backup and mission execution
+D33-4,qwen3-235b-a22b,changer,visualnovel-spy-handler,R4.A2,missing,
+D33-5,qwen3-235b-a22b,changer,visualnovel-spy-handler,R32.A1,fully_covered,Branching narrative with consequence-based decision system (short-term and long-term impacts)
+D33-6,qwen3-235b-a22b,changer,visualnovel-spy-handler,R60.A2,fully_covered,Finite resource pool with explicit costs for agent backup and mission execution
+D34-1,deepseek-v4-pro,vague,visualnovel-detective-noir,R57.A1,missing,
+D34-2,deepseek-v4-pro,vague,visualnovel-detective-noir,R68.A5,fully_covered,"UI elements (text box, buttons, icons, notebook).
+- **Hybrid:** blend of hand-drawn illustration and pixel art, cohesive and distinctly noir.
+- **Palette:** deep shadows, muted colors, high contrast, occasional neon accents."
+D34-3,deepseek-v4-pro,vague,visualnovel-detective-noir,R54.A1,missing,
+D34-4,deepseek-v4-pro,vague,visualnovel-detective-noir,R59.A3,missing,
+D34-5,deepseek-v4-pro,vague,visualnovel-detective-noir,R33.A4,violated,They select a suspect and optionally specify motive/means.
+D34-6,deepseek-v4-pro,vague,visualnovel-detective-noir,R6.A6,violated,They select a suspect and optionally specify motive/means.
+D34-7,deepseek-v4-pro,vague,visualnovel-detective-noir,R45.A3,fully_covered,"**Hybrid:** blend of hand-drawn illustration and pixel art, cohesive and distinctly noir."
+D34-8,deepseek-v4-pro,vague,visualnovel-detective-noir,R16.A5,fully_covered,"Save data includes: current location, collected evidence, interview progress, corkboard connections made, credibility value, dialogue flags."
+D35-1,glm-5.3,expert,racing-rocket-trials,R18.A3,fully_covered,Each of the four tiers must have a **visibly distinct** authored environment and obstacle art set.
+D35-2,glm-5.3,expert,racing-rocket-trials,R20.A1,fully_covered,Apply throttle (rear wheel drive)
+D35-3,glm-5.3,expert,racing-rocket-trials,R11.A2,missing,
+D35-4,glm-5.3,expert,racing-rocket-trials,R14.A1,missing,
+D35-5,glm-5.3,expert,racing-rocket-trials,R47.A2,fully_covered,Consistent grungy industrial art direction across the entire game.
+D35-6,glm-5.3,expert,racing-rocket-trials,R53.A2,missing,
+D36-1,deepseek-v4-pro,changer,rhythm-dj-arena,R97.A2,missing,
+D36-2,deepseek-v4-pro,changer,rhythm-dj-arena,R60.A1,fully_covered,All damage from that projectile is negated.
+D36-3,deepseek-v4-pro,changer,rhythm-dj-arena,R21.A2,missing,
+D36-4,deepseek-v4-pro,changer,rhythm-dj-arena,R52.A1,violated,"If charge is at or above Threshold 1 but below Threshold 2: fires a standard projectile, consuming charge down to zero (or to the threshold floor, depending on fighter balance).
+- If charge is at or above Threshold 2: fires a power projectile, consuming a larger portion of charge."
+D36-5,deepseek-v4-pro,changer,rhythm-dj-arena,R43.A2,fully_covered,The meter fills based on note accuracy and active combo multiplier: Higher accuracy awards more charge per note. Higher combo amplifies charge gain.
+D36-6,deepseek-v4-pro,changer,rhythm-dj-arena,R66.A1,fully_covered,A round ends when one fighter's health reaches zero.
+D36-7,deepseek-v4-pro,changer,rhythm-dj-arena,R103.A2,missing,
+D36-8,deepseek-v4-pro,changer,rhythm-dj-arena,R74.A1,violated,"Final Round (4): Near-perfect accuracy, aggressive charge usage, tight defence windows."

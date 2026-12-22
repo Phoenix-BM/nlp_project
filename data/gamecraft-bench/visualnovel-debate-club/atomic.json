@@ -1,0 +1,202 @@
+[
+  {
+    "requirement": "The project shall run as a Godot 4 game and launch without a fatal error.",
+    "atomic": ["The project shall run as a Godot 4 game.", "The project shall launch without a fatal error."]
+  },
+  {
+    "requirement": "Normal startup shall open a styled title screen rather than entering gameplay directly. The title screen shall communicate the game title, school setting, investigation theme, and academic-thriller tone, and shall provide a clearly labeled action that begins the game. [V1]",
+    "atomic": ["Normal startup shall open a styled title screen.", "Normal startup shall not enter gameplay directly.", "The title screen shall communicate the game title.", "The title screen shall communicate the school setting.", "The title screen shall communicate the investigation theme.", "The title screen shall communicate the academic-thriller tone.", "The title screen shall provide a clearly labeled action that begins the game."]
+  },
+  {
+    "requirement": "A single playthrough shall proceed without an application restart through: **Title → Investigation → Suspect Debate Rounds → Final Accusation → Verdict Result**. [M5, V2]",
+    "atomic": ["A single playthrough shall proceed from Title to Investigation without an application restart.", "A single playthrough shall proceed from Investigation to Suspect Debate Rounds without an application restart.", "A single playthrough shall proceed from Suspect Debate Rounds to Final Accusation without an application restart.", "A single playthrough shall proceed from Final Accusation to Verdict Result without an application restart."]
+  },
+  {
+    "requirement": "Each transition shall visibly identify the phase being entered. While playing, the interface shall make it unambiguous whether the current phase is investigation, debate, final accusation, or results. [V2]",
+    "atomic": ["Each transition shall visibly identify the phase being entered.", "The interface shall make it unambiguous when the current phase is investigation.", "The interface shall make it unambiguous when the current phase is debate.", "The interface shall make it unambiguous when the current phase is final accusation.", "The interface shall make it unambiguous when the current phase is results."]
+  },
+  {
+    "requirement": "The game shall provide at least one reachable successful-verdict outcome and one reachable failed-debate outcome. Each outcome shall end on a styled result screen rather than an abrupt stop or raw debug view. [M5]",
+    "atomic": ["The game shall provide at least one reachable successful-verdict outcome.", "The game shall provide at least one reachable failed-debate outcome.", "Each outcome shall end on a styled result screen.", "No outcome shall end with an abrupt stop.", "No outcome shall end with a raw debug view."]
+  },
+  {
+    "requirement": "The investigation shall include at least three navigable, visually distinct school locations: a classroom, a library, and a courtyard, or direct school-setting equivalents. Each shall use its own illustrated environment and location-specific details rather than a reused background or color-only variation. [D2, A3]",
+    "atomic": ["The investigation shall include at least three navigable school locations.", "The investigation shall include a classroom, library, and courtyard, or direct school-setting equivalents.", "Each investigation location shall be visually distinct.", "Each investigation location shall use its own illustrated environment.", "Each investigation location shall contain location-specific details.", "No investigation location shall use a reused background.", "No investigation location shall be differentiated only by color variation."]
+  },
+  {
+    "requirement": "Each location shall contain one or more visible or discoverable clickable hotspots. Activating a valid, uncollected hotspot shall add its associated evidence card to the player's evidence collection. [M1]",
+    "atomic": ["Each location shall contain at least one visible or discoverable clickable hotspot.", "Activating a valid uncollected hotspot shall add its associated evidence card to the player's evidence collection."]
+  },
+  {
+    "requirement": "The complete investigation shall contain at least six distinct collectible evidence cards distributed across the locations; no fewer than four may be required merely to complete the critical path. [M1, D5]",
+    "atomic": ["The complete investigation shall contain at least six distinct collectible evidence cards.", "The collectible evidence cards shall be distributed across the locations.", "No more than four evidence cards shall be required to complete the critical path."]
+  },
+  {
+    "requirement": "Every evidence card shall display three explicit data fields: a fact, its source, and a relevance tag. Cards shall also have an illustrated case-file frame and an icon or other authored visual that distinguishes the item. [M1, A3]",
+    "atomic": ["Every evidence card shall display an explicit fact field.", "Every evidence card shall display an explicit source field.", "Every evidence card shall display an explicit relevance-tag field.", "Every evidence card shall have an illustrated case-file frame.", "Every evidence card shall have an icon or other authored visual that distinguishes the item."]
+  },
+  {
+    "requirement": "Evidence facts shall be specific enough to support only their intended contradiction or deduction. Closely related but non-matching evidence shall not be accepted as proof for a contradiction. [D5]",
+    "atomic": ["Each evidence fact shall support only its intended contradiction or deduction.", "Closely related but non-matching evidence shall not be accepted as proof for a contradiction."]
+  },
+  {
+    "requirement": "Collecting evidence shall produce immediate visible feedback, including a collection/reveal effect and confirmation of the card added. A collected hotspot shall not award duplicate cards on repeated clicks. [V4]",
+    "atomic": ["Collecting evidence shall produce immediate visible feedback.", "Collecting evidence shall produce a collection or reveal effect.", "Collecting evidence shall confirm the card added.", "A collected hotspot shall not award duplicate cards on repeated clicks."]
+  },
+  {
+    "requirement": "The interface shall let the player inspect the evidence already collected and shall provide a clear way to navigate among locations and proceed to the debate sequence.",
+    "atomic": ["The interface shall let the player inspect already collected evidence.", "The interface shall provide a clear way to navigate among locations.", "The interface shall provide a clear way to proceed to the debate sequence."]
+  },
+  {
+    "requirement": "At least three suspects shall participate in debate rounds. They shall have different personalities, appearances, speaking or claim styles, and contradictions. Each suspect's contradictions shall require evidence different from the evidence used to break the other suspects' contradictions. [D1]",
+    "atomic": ["At least three suspects shall participate in debate rounds.", "Each suspect shall have a different personality.", "Each suspect shall have a different appearance.", "Each suspect shall have a different speaking or claim style.", "Each suspect shall have different contradictions.", "Each suspect's contradictions shall require evidence different from the evidence used to break other suspects' contradictions."]
+  },
+  {
+    "requirement": "Every suspect shall have a distinct authored portrait or sprite, not merely a label, geometric placeholder, or color swap. Portrait expressions shall change during debate, including a visible faltering or shocked reaction when that suspect is caught in a contradiction. [D1, A2]",
+    "atomic": ["Every suspect shall have a distinct authored portrait or sprite.", "A suspect shall not be represented merely by a label.", "A suspect shall not be represented merely by a geometric placeholder.", "A suspect shall not be represented merely by a color swap.", "Suspect portrait expressions shall change during debate.", "A suspect portrait shall visibly falter or appear shocked when that suspect is caught in a contradiction."]
+  },
+  {
+    "requirement": "Each suspect debate shall contain at least two sequential phases. Breaking a contradiction in the first phase shall reveal new case information and advance to a later phase containing harder claims; a suspect debate shall not end after its first correct objection. [M4]",
+    "atomic": ["Each suspect debate shall contain at least two sequential phases.", "Breaking a contradiction in the first phase shall reveal new case information.", "Breaking a contradiction in the first phase shall advance to a later phase.", "The later phase shall contain harder claims.", "A suspect debate shall not end after its first correct objection."]
+  },
+  {
+    "requirement": "Each debate phase shall present at least four statements for the player to read and compare. Only one or two statements in a phase shall be valid contradiction targets; the remaining statements shall be plausible, non-contradictory context so the answer is not identifiable without comparing the claims to evidence. [D3]",
+    "atomic": ["Each debate phase shall present at least four statements.", "Each debate-phase statement shall be available for the player to read and compare.", "Each debate phase shall contain only one or two valid contradiction targets.", "All remaining statements in a debate phase shall be plausible.", "All remaining statements in a debate phase shall be non-contradictory context.", "The answer shall not be identifiable without comparing claims to evidence."]
+  },
+  {
+    "requirement": "Statements shall be shown in readable, moving or scrolling text panels framed in a debate-podium style. A statement shall remain actionable for a defined, visibly understandable window before the debate proceeds, creating timing pressure without making the text unreadable. [M2, V3, A4]",
+    "atomic": ["Statements shall be shown in readable text panels.", "Statement text panels shall move or scroll.", "Statement text panels shall be framed in a debate-podium style.", "A statement shall remain actionable for a defined window before the debate proceeds.", "The actionable window shall be visibly understandable.", "The actionable window shall create timing pressure.", "The actionable window shall not make statement text unreadable."]
+  },
+  {
+    "requirement": "During an actionable statement, the player shall be able to select one collected evidence card and present or fire it as a “truth bullet” at that statement. The current statement, selected evidence, available evidence, and presentation action shall all be visually clear. [M2, V3]",
+    "atomic": ["During an actionable statement, the player shall be able to select one collected evidence card.", "During an actionable statement, the player shall be able to present or fire the selected evidence card as a “truth bullet” at that statement.", "The current statement shall be visually clear.", "The selected evidence shall be visually clear.", "Available evidence shall be visually clear.", "The presentation action shall be visually clear."]
+  },
+  {
+    "requirement": "A hit shall count as correct only when both the targeted statement is contradictable and the selected card is the specifically mapped proof for it. Unrelated cards, merely topical cards, non-contradictory statements, and presentations outside the applicable statement window shall not break the contradiction. [M2, D5]",
+    "atomic": ["A hit shall count as correct only when the targeted statement is contradictable.", "A hit shall count as correct only when the selected card is the specifically mapped proof for the targeted statement.", "An unrelated card shall not break a contradiction.", "A merely topical card shall not break a contradiction.", "A non-contradictory statement shall not be broken by a presentation.", "A presentation outside the applicable statement window shall not break a contradiction."]
+  },
+  {
+    "requirement": "A correct hit shall visibly interrupt the debate, animate the statement breaking or shattering, change the suspect's expression, reveal new information, and then advance the debate state. [M2, M4, V4]",
+    "atomic": ["A correct hit shall visibly interrupt the debate.", "A correct hit shall animate the statement breaking or shattering.", "A correct hit shall change the suspect's expression.", "A correct hit shall reveal new information.", "A correct hit shall advance the debate state."]
+  },
+  {
+    "requirement": "The newly revealed information shall be retained as part of the accumulated case and shall contribute context needed for later debates or the final accusation. [M4, D4]",
+    "atomic": ["Newly revealed information shall be retained as part of the accumulated case.", "Newly revealed information shall contribute context needed for later debates or the final accusation."]
+  },
+  {
+    "requirement": "An incorrect presentation shall leave the contradiction unresolved, deduct a defined amount from reputation, and show immediate penalty feedback. The game shall then continue while reputation remains. [M3, V4]",
+    "atomic": ["An incorrect presentation shall leave the contradiction unresolved.", "An incorrect presentation shall deduct a defined amount from reputation.", "An incorrect presentation shall show immediate penalty feedback.", "The game shall continue while reputation remains after an incorrect presentation."]
+  },
+  {
+    "requirement": "Controls shall prevent one input from accidentally firing multiple truth bullets or applying the same success or penalty more than once.",
+    "atomic": ["Controls shall prevent one input from accidentally firing multiple truth bullets.", "Controls shall prevent one input from applying the same success more than once.", "Controls shall prevent one input from applying the same penalty more than once."]
+  },
+  {
+    "requirement": "A themed reputation meter shall remain visible throughout every debate and shall show the player's current reputation relative to its starting or maximum value. [M3, V3, A4]",
+    "atomic": ["A themed reputation meter shall remain visible throughout every debate.", "The reputation meter shall show the player's current reputation relative to its starting or maximum value."]
+  },
+  {
+    "requirement": "Incorrect evidence presentations shall reduce reputation enough that repeated guessing creates a genuine possibility of failure. Correct presentations shall not incur this penalty. [M3]",
+    "atomic": ["Incorrect evidence presentations shall reduce reputation.", "Repeated guessing shall create a genuine possibility of failure.", "Correct presentations shall not incur the incorrect-presentation reputation penalty."]
+  },
+  {
+    "requirement": "When reputation reaches zero, the active debate shall stop and transition to a styled failed-debate result screen. No further statements or objections shall remain actionable after failure. [M3, M5]",
+    "atomic": ["When reputation reaches zero, the active debate shall stop.", "When reputation reaches zero, the game shall transition to a styled failed-debate result screen.", "No further statements shall remain actionable after failure.", "No further objections shall remain actionable after failure."]
+  },
+  {
+    "requirement": "At 1280×720, statement text, the evidence tray/cards, reputation meter, phase identity, and currently available actions shall not overlap or extend beyond the visible play area. [V3]",
+    "atomic": ["At 1280×720, statement text shall not overlap or extend beyond the visible play area.", "At 1280×720, the evidence tray or cards shall not overlap or extend beyond the visible play area.", "At 1280×720, the reputation meter shall not overlap or extend beyond the visible play area.", "At 1280×720, phase identity shall not overlap or extend beyond the visible play area.", "At 1280×720, currently available actions shall not overlap or extend beyond the visible play area."]
+  },
+  {
+    "requirement": "After the required suspect debates are completed, the game shall enter a distinct final accusation challenge. It shall not be presented as another truth-bullet contradiction. [D4]",
+    "atomic": ["After the required suspect debates are completed, the game shall enter a distinct final accusation challenge.", "The final accusation challenge shall not be presented as another truth-bullet contradiction."]
+  },
+  {
+    "requirement": "The final accusation shall require the player to identify the true culprit from multiple candidates by using evidence and information accumulated across the investigations and all suspect debates. The correct culprit shall require cross-round deduction and shall not be identifiable solely from an explicit “culprit” label or a single isolated clue. [D4]",
+    "atomic": ["The final accusation shall require the player to identify the true culprit from multiple candidates.", "The final accusation shall use evidence accumulated across investigations.", "The final accusation shall use information accumulated across all suspect debates.", "Identifying the correct culprit shall require cross-round deduction.", "The correct culprit shall not be identifiable solely from an explicit “culprit” label.", "The correct culprit shall not be identifiable solely from a single isolated clue."]
+  },
+  {
+    "requirement": "The player's accusation shall produce a dramatically staged verdict with a spotlight or equivalent authored reveal effect and a clear declaration of success or failure. [V4, A4]",
+    "atomic": ["The player's accusation shall produce a dramatically staged verdict.", "The verdict shall include a spotlight or equivalent authored reveal effect.", "The verdict shall clearly declare success or failure."]
+  },
+  {
+    "requirement": "The result screen shall display, at minimum, the verdict, the final reputation score, and evidence accuracy. Evidence accuracy shall be derived from the player's evidence presentations, distinguishing correct presentations from total presentations.",
+    "atomic": ["The result screen shall display the verdict.", "The result screen shall display the final reputation score.", "The result screen shall display evidence accuracy.", "Evidence accuracy shall be derived from the player's evidence presentations.", "Evidence accuracy shall distinguish correct presentations from total presentations."]
+  },
+  {
+    "requirement": "A correct accusation reached with remaining reputation shall produce the successful-verdict result. An incorrect final accusation shall produce a failed/incorrect-verdict result. Reputation depletion earlier in the game shall produce the failed-debate result. [M5]",
+    "atomic": ["A correct accusation reached with remaining reputation shall produce the successful-verdict result.", "An incorrect final accusation shall produce a failed or incorrect-verdict result.", "Reputation depletion earlier in the game shall produce the failed-debate result."]
+  },
+  {
+    "requirement": "Result screens shall provide a clear option to replay or return to the title screen, resetting collected evidence, debate progress, reputation, accuracy counters, revealed information, and the prior verdict for a new playthrough.",
+    "atomic": ["Result screens shall provide a clear option to replay or return to the title screen.", "Starting a new playthrough from a result screen shall reset collected evidence.", "Starting a new playthrough from a result screen shall reset debate progress.", "Starting a new playthrough from a result screen shall reset reputation.", "Starting a new playthrough from a result screen shall reset accuracy counters.", "Starting a new playthrough from a result screen shall reset revealed information.", "Starting a new playthrough from a result screen shall reset the prior verdict."]
+  },
+  {
+    "requirement": "The title screen, all investigation locations, character portraits, debate stage, evidence cards, and interface shall share a coherent academic-thriller art direction based on school halls, formal argument, case files, and investigative tension. [A1]",
+    "atomic": ["The title screen shall share a coherent academic-thriller art direction.", "All investigation locations shall share a coherent academic-thriller art direction.", "Character portraits shall share a coherent academic-thriller art direction.", "The debate stage shall share a coherent academic-thriller art direction.", "Evidence cards shall share a coherent academic-thriller art direction.", "The interface shall share a coherent academic-thriller art direction.", "The academic-thriller art direction shall be based on school halls, formal argument, case files, and investigative tension."]
+  },
+  {
+    "requirement": "Principal scenes and gameplay objects shall use authored illustrated or pixel-art assets. Flat colors, raw geometry, default Godot controls, or text labels alone shall not serve as the final representation of locations, suspects, evidence, statement panels, or major screens. [M1, M2, M3, M4, M5, D1, D2, D3, D4, D5, V1, V2, V3, V4, A1, A2, A3, A4]",
+    "atomic": ["Principal scenes shall use authored illustrated or pixel-art assets.", "Gameplay objects shall use authored illustrated or pixel-art assets.", "Flat colors alone shall not serve as the final representation of locations, suspects, evidence, statement panels, or major screens.", "Raw geometry alone shall not serve as the final representation of locations, suspects, evidence, statement panels, or major screens.", "Default Godot controls alone shall not serve as the final representation of locations, suspects, evidence, statement panels, or major screens.", "Text labels alone shall not serve as the final representation of locations, suspects, evidence, statement panels, or major screens."]
+  },
+  {
+    "requirement": "The debate stage shall be an illustrated school-appropriate environment with formal podium or hearing-room details. Statement panels shall use podium-inspired framing; the evidence tray shall resemble a case file; and the reputation meter shall have a thematic authored frame. [A3, A4]",
+    "atomic": ["The debate stage shall be an illustrated school-appropriate environment.", "The debate stage shall include formal podium or hearing-room details.", "Statement panels shall use podium-inspired framing.", "The evidence tray shall resemble a case file.", "The reputation meter shall have a thematic authored frame."]
+  },
+  {
+    "requirement": "Location and stage backgrounds shall contain recognizable school details, and each evidence card shall remain legible against its illustrated frame. Decorative elements shall not obscure interactive hotspots, text, meters, or controls. [A3, V3]",
+    "atomic": ["Location backgrounds shall contain recognizable school details.", "Stage backgrounds shall contain recognizable school details.", "Each evidence card shall remain legible against its illustrated frame.", "Decorative elements shall not obscure interactive hotspots.", "Decorative elements shall not obscure text.", "Decorative elements shall not obscure meters.", "Decorative elements shall not obscure controls."]
+  },
+  {
+    "requirement": "Key events shall use distinct visual feedback: an evidence collection reveal, truth-bullet travel/impact and statement shatter for a correct hit, reputation damage feedback for a wrong hit, clear phase transitions, and dramatic verdict staging. [V4, A4]",
+    "atomic": ["Evidence collection shall use a distinct visual reveal effect.", "A correct hit shall use distinct truth-bullet travel or impact feedback.", "A correct hit shall use distinct statement-shatter feedback.", "A wrong hit shall use distinct reputation-damage feedback.", "Phase transitions shall use distinct clear visual feedback.", "Verdict staging shall use distinct dramatic visual feedback."]
+  },
+  {
+    "requirement": "**Build and startup:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal error; a normal launch opens the styled **Debate Club** title screen. [BUILD, V1]",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal error.", "A normal launch shall open the styled **Debate Club** title screen."]
+  },
+  {
+    "requirement": "**Complete navigation:** Starting from the title allows one uninterrupted playthrough through investigation, the suspect debates, the final accusation, and a verdict result, with each phase visibly identified. [M5, V2]",
+    "atomic": ["Starting from the title shall allow one uninterrupted playthrough through investigation.", "Starting from the title shall allow one uninterrupted playthrough through suspect debates.", "Starting from the title shall allow one uninterrupted playthrough through final accusation.", "Starting from the title shall allow one uninterrupted playthrough through a verdict result.", "Each phase shall be visibly identified."]
+  },
+  {
+    "requirement": "**Investigation breadth:** The player can visit at least three visually different school locations and collect hotspot evidence in each. At least six unique cards are available overall, and every card visibly contains a fact, source, relevance tag, case-file frame, and identifying illustration or icon. [M1, D2, D5, A3]",
+    "atomic": ["The player can visit at least three school locations.", "The school locations are visually different.", "The player can collect hotspot evidence in each school location.", "At least six unique evidence cards are available overall.", "Every evidence card visibly contains a fact.", "Every evidence card visibly contains a source.", "Every evidence card visibly contains a relevance tag.", "Every evidence card visibly contains a case-file frame.", "Every evidence card visibly contains an identifying illustration or icon."]
+  },
+  {
+    "requirement": "**Collection behavior:** Clicking an uncollected evidence hotspot visibly awards its card exactly once; revisiting it does not create a duplicate. The collected card becomes available for inspection and later debate selection. [M1, V4]",
+    "atomic": ["Clicking an uncollected evidence hotspot visibly awards its card.", "Clicking an uncollected evidence hotspot awards its card exactly once.", "Revisiting an evidence hotspot does not create a duplicate card.", "A collected card becomes available for inspection.", "A collected card becomes available for later debate selection."]
+  },
+  {
+    "requirement": "**Suspect breadth:** At least three visually distinct suspects participate. Their personalities and claim styles differ, their portraits change expression, and each requires different evidence to expose their contradictions. [D1, A2]",
+    "atomic": ["At least three visually distinct suspects participate.", "The suspects' personalities differ.", "The suspects' claim styles differ.", "The suspects' portraits change expression.", "Each suspect requires different evidence to expose their contradictions."]
+  },
+  {
+    "requirement": "**Debate depth:** Every suspect debate has at least two phases, and every phase contains at least four readable statements with only one or two valid contradiction targets. A correct first-phase hit reveals information and leads to a harder later phase. [M4, D3]",
+    "atomic": ["Every suspect debate has at least two phases.", "Every debate phase contains at least four readable statements.", "Every debate phase contains only one or two valid contradiction targets.", "A correct first-phase hit reveals information.", "A correct first-phase hit leads to a harder later phase."]
+  },
+  {
+    "requirement": "**Truth-bullet correctness:** Selecting the specifically matching evidence and presenting it during its contradictory statement produces a visible truth-bullet impact, shatters the statement, changes the suspect's reaction, reveals information, and advances play. Presenting any non-matching card does not advance the contradiction. [M2, D5, V4]",
+    "atomic": ["Selecting specifically matching evidence and presenting it during its contradictory statement produces a visible truth-bullet impact.", "Selecting specifically matching evidence and presenting it during its contradictory statement shatters the statement.", "Selecting specifically matching evidence and presenting it during its contradictory statement changes the suspect's reaction.", "Selecting specifically matching evidence and presenting it during its contradictory statement reveals information.", "Selecting specifically matching evidence and presenting it during its contradictory statement advances play.", "Presenting any non-matching card does not advance the contradiction."]
+  },
+  {
+    "requirement": "**Risk and failure:** The reputation meter is always visible in debate. Each incorrect presentation visibly reduces it; repeated errors can reduce it to zero; and zero reputation immediately reaches the styled failed-debate result. [M3, M5]",
+    "atomic": ["The reputation meter is always visible in debate.", "Each incorrect presentation visibly reduces reputation.", "Repeated errors can reduce reputation to zero.", "Zero reputation immediately reaches the styled failed-debate result."]
+  },
+  {
+    "requirement": "**Final deduction:** Completing the debates opens a mechanically distinct accusation screen with multiple suspects. Solving it requires facts accumulated across rounds. Choosing the true culprit can reach the successful verdict, while an incorrect accusation reaches a failure verdict. [D4, M5]",
+    "atomic": ["Completing the debates opens a mechanically distinct accusation screen.", "The accusation screen presents multiple suspects.", "Solving the accusation requires facts accumulated across rounds.", "Choosing the true culprit can reach the successful verdict.", "An incorrect accusation reaches a failure verdict."]
+  },
+  {
+    "requirement": "**Result reporting:** Every result screen clearly states the verdict and displays final reputation and evidence accuracy. Its replay/title action begins a clean run with no state leaked from the previous playthrough.",
+    "atomic": ["Every result screen clearly states the verdict.", "Every result screen displays final reputation.", "Every result screen displays evidence accuracy.", "The replay or title action begins a clean run.", "A run begun by the replay or title action has no state leaked from the previous playthrough."]
+  },
+  {
+    "requirement": "**Legibility:** At 1280×720, the statement, evidence selection, reputation meter, phase identity, and actions are simultaneously readable, do not overlap, and make the next available player action clear. [V3]",
+    "atomic": ["At 1280×720, the statement is readable.", "At 1280×720, evidence selection is readable.", "At 1280×720, the reputation meter is readable.", "At 1280×720, phase identity is readable.", "At 1280×720, actions are readable.", "At 1280×720, the statement, evidence selection, reputation meter, phase identity, and actions do not overlap.", "At 1280×720, the statement, evidence selection, reputation meter, phase identity, and actions make the next available player action clear."]
+  },
+  {
+    "requirement": "**Authored presentation:** Screenshots of the title, each investigation location, each suspect debate, and the verdict show coherent authored art—not default Godot widgets or programmatic placeholder shapes—with school scenery, distinct illustrated characters, styled evidence, themed UI chrome, and the required event effects. [M1, M2, M3, M4, M5, D1, D2, D3, D4, D5, V1, V2, V3, V4, A1, A2, A3, A4]",
+    "atomic": ["Screenshots of the title show coherent authored art.", "Screenshots of each investigation location show coherent authored art.", "Screenshots of each suspect debate show coherent authored art.", "Screenshots of the verdict show coherent authored art.", "The authored art shall not use default Godot widgets as the final representation.", "The authored art shall not use programmatic placeholder shapes as the final representation.", "The authored art shall include school scenery.", "The authored art shall include distinct illustrated characters.", "The authored art shall include styled evidence.", "The authored art shall include themed UI chrome.", "The authored art shall include the required event effects."]
+  }
+]

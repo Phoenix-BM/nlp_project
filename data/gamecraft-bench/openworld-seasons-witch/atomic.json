@@ -1,0 +1,548 @@
+[
+  {
+    "requirement": "Open-World Seasons Witch is a polished, shippable Godot 4 micro-game set in a small, interconnected valley. The player controls a witch who can transform the entire world between spring, summer, autumn, and winter. Seasonal changes are both visual and mechanical: they alter terrain, water, vegetation, sky color, available resources, and traversal routes.",
+    "atomic": [
+      "Open-World Seasons Witch is a polished, shippable Godot 4 micro-game set in a small, interconnected valley.",
+      "The player controls a witch who can transform the entire world between spring, summer, autumn, and winter.",
+      "Seasonal changes are both visual and mechanical: they alter terrain, water, vegetation, sky color, available resources, and traversal routes."
+    ]
+  },
+  {
+    "requirement": "The playable experience must connect exploration, seasonal puzzle solving, ingredient gathering, potion brewing, villager quests, reputation, and area unlocking in one uninterrupted game session. The visual presentation must use a coherent whimsical or storybook style rather than prototype art or default Godot presentation.",
+    "atomic": [
+      "The playable experience must connect exploration, seasonal puzzle solving, ingredient gathering, potion brewing, villager quests, reputation, and area unlocking in one uninterrupted game session.",
+      "The visual presentation must use a coherent whimsical or storybook style rather than prototype art or default Godot presentation."
+    ]
+  },
+  {
+    "requirement": "The game must deliver the fantasy of mastering four elemental seasons to help a community and open the valley. The player learns where and when resources appear, changes seasons in deliberate sequences to solve requests, brews useful potions, and earns enough reputation to enter previously blocked areas. The experience culminates beyond the mountain pass in a final challenge that requires use of all four seasons.",
+    "atomic": [
+      "The game must deliver the fantasy of mastering four elemental seasons to help a community and open the valley.",
+      "The player learns where and when resources appear, changes seasons in deliberate sequences to solve requests, brews useful potions, and earns enough reputation to enter previously blocked areas.",
+      "The experience culminates beyond the mountain pass in a final challenge that requires use of all four seasons."
+    ]
+  },
+  {
+    "requirement": "The project must be implemented for Godot 4 at `/workspace/game/` and define a runnable main scene.",
+    "atomic": [
+      "The project must be implemented for Godot 4 at `/workspace/game/`",
+      "The project must define a runnable main scene."
+    ]
+  },
+  {
+    "requirement": "Launching the game must first display a title screen rather than placing the player directly in the valley.",
+    "atomic": [
+      "Launching the game must first display a title screen rather than placing the player directly in the valley."
+    ]
+  },
+  {
+    "requirement": "The title screen must show the game name, **Open-World Seasons Witch**, in a flowing or magical type treatment.",
+    "atomic": [
+      "The title screen must show the game name, **Open-World Seasons Witch**, in a flowing or magical type treatment."
+    ]
+  },
+  {
+    "requirement": "Its background must depict the game's setting using either four views/panels of the same valley in the four seasons or an equivalently detailed magical cottage scene. It must not be plain gray or a single solid-color fill.",
+    "atomic": [
+      "Its background must depict the game's setting using either four views/panels of the same valley in the four seasons or an equivalently detailed magical cottage scene.",
+      "It must not be plain gray or a single solid-color fill."
+    ]
+  },
+  {
+    "requirement": "A clearly identifiable Play button must be surrounded or accompanied by seasonal iconography. Activating it must play a brief fade and then enter the playable valley.",
+    "atomic": [
+      "A clearly identifiable Play button must be surrounded or accompanied by seasonal iconography.",
+      "Activating it must play a brief fade and then enter the playable valley."
+    ]
+  },
+  {
+    "requirement": "After Play, the title screen, exploration, season switching, quests, brewing, reputation progression, area unlocking, and final challenge must all be reachable without restarting the application.",
+    "atomic": [
+      "After Play, the title screen, exploration, season switching, quests, brewing, reputation progression, area unlocking, and final challenge must all be reachable without restarting the application."
+    ]
+  },
+  {
+    "requirement": "The player character must be visibly recognizable as a witch and support free movement through the connected playable valley.",
+    "atomic": [
+      "The player character must be visibly recognizable as a witch",
+      "The player character must support free movement through the connected playable valley."
+    ]
+  },
+  {
+    "requirement": "The valley must include five spatially distinguishable areas: village, forest, lake, mountain path, and farmland.",
+    "atomic": [
+      "The valley must include five spatially distinguishable areas: village, forest, lake, mountain path, and farmland."
+    ]
+  },
+  {
+    "requirement": "Each area must have its own recognizable layout, illustrated or textured terrain, seasonal appearance, and at least one season-dependent interaction or traversal condition.",
+    "atomic": [
+      "Each area must have its own recognizable layout, illustrated or textured terrain, seasonal appearance, and at least one season-dependent interaction or traversal condition."
+    ]
+  },
+  {
+    "requirement": "The village must contain the quest-giving villagers and the witch's cottage. The cottage must contain the potion-brewing station and recipe book.",
+    "atomic": [
+      "The village must contain the quest-giving villagers and the witch's cottage.",
+      "The cottage must contain the potion-brewing station and recipe book."
+    ]
+  },
+  {
+    "requirement": "The player must be able to travel between all currently unlocked areas without restarting. Paths that are progression-gated must visibly communicate that they are blocked and why or how they can be opened.",
+    "atomic": [
+      "The player must be able to travel between all currently unlocked areas without restarting.",
+      "Paths that are progression-gated must visibly communicate that they are blocked and why or how they can be opened."
+    ]
+  },
+  {
+    "requirement": "The mountain pass and a deeper portion of the forest must begin inaccessible and become accessible through reputation progression. This does not prevent the initially accessible forest and mountain-path approach from being explored.",
+    "atomic": [
+      "The mountain pass and a deeper portion of the forest must begin inaccessible",
+      "The mountain pass and a deeper portion of the forest must become accessible through reputation progression.",
+      "This does not prevent the initially accessible forest and mountain-path approach from being explored."
+    ]
+  },
+  {
+    "requirement": "The player must be able to invoke a season-selection interface during valley gameplay. It must present exactly four identifiable choices: spring, summer, autumn, and winter.",
+    "atomic": [
+      "The player must be able to invoke a season-selection interface during valley gameplay.",
+      "It must present exactly four identifiable choices: spring, summer, autumn, and winter."
+    ]
+  },
+  {
+    "requirement": "The interface should be radial; if another selection layout is used, all four choices must remain simultaneously visible and equally direct to select.",
+    "atomic": [
+      "The interface should be radial",
+      "if another selection layout is used, all four choices must remain simultaneously visible and equally direct to select."
+    ]
+  },
+  {
+    "requirement": "Selecting a season must set it as the active season and trigger a smooth, multi-frame transition. The change must not occur as a single-frame swap.",
+    "atomic": [
+      "Selecting a season must set it as the active season",
+      "Selecting a season must trigger a smooth, multi-frame transition.",
+      "The change must not occur as a single-frame swap."
+    ]
+  },
+  {
+    "requirement": "Every season change must visibly transform the entire currently visible world, including terrain treatment, water state or level, vegetation, and sky color. Each season must use a distinct but harmonious palette.",
+    "atomic": [
+      "Every season change must visibly transform the entire currently visible world, including terrain treatment, water state or level, vegetation, and sky color.",
+      "Each season must use a distinct but harmonious palette."
+    ]
+  },
+  {
+    "requirement": "Seasonal state must consistently affect all relevant regions and objects, not only the area where the spell was cast.",
+    "atomic": [
+      "Seasonal state must consistently affect all relevant regions and objects, not only the area where the spell was cast."
+    ]
+  },
+  {
+    "requirement": "Seasonal mechanics must be as follows:",
+    "atomic": [
+      "Seasonal mechanics must be as follows:"
+    ]
+  },
+  {
+    "requirement": "**Spring:** plants grow or bloom and rivers fill. Spring growth and water must enable relevant gathering, crop, or traversal interactions while potentially covering or blocking routes affected by high water.",
+    "atomic": [
+      "**Spring:** plants grow or bloom and rivers fill.",
+      "Spring growth and water must enable relevant gathering, crop, or traversal interactions while potentially covering or blocking routes affected by high water."
+    ]
+  },
+  {
+    "requirement": "**Summer:** swamps or muddy wetlands dry into traversable ground and fruit ripens for gathering. Summer sun must advance the farmer's crops after spring rain.",
+    "atomic": [
+      "**Summer:** swamps or muddy wetlands dry into traversable ground and fruit ripens for gathering.",
+      "Summer sun must advance the farmer's crops after spring rain."
+    ]
+  },
+  {
+    "requirement": "**Autumn:** foliage drops, revealing at least one otherwise hidden route; autumn mushrooms appear; and wooden structures become weakened so an associated obstacle or puzzle can be changed or passed.",
+    "atomic": [
+      "**Autumn:** foliage drops, revealing at least one otherwise hidden route",
+      "autumn mushrooms appear",
+      "and wooden structures become weakened so an associated obstacle or puzzle can be changed or passed."
+    ]
+  },
+  {
+    "requirement": "**Winter:** water freezes into walkable ice, enabling lake traversal and stone transport; ice crystals form; and at least one ice-cave entrance or route becomes available.",
+    "atomic": [
+      "**Winter:** water freezes into walkable ice, enabling lake traversal and stone transport",
+      "ice crystals form",
+      "and at least one ice-cave entrance or route becomes available."
+    ]
+  },
+  {
+    "requirement": "Seasonal effects must enable or block traversal and puzzle solutions. They must not be cosmetic-only, and the player must be required to use multiple seasons to finish the game.",
+    "atomic": [
+      "Seasonal effects must enable or block traversal and puzzle solutions.",
+      "They must not be cosmetic-only, and the player must be required to use multiple seasons to finish the game."
+    ]
+  },
+  {
+    "requirement": "Distinct villager characters in the village must visibly offer quests and communicate their current objective, required seasonal condition, and completion state through dialogue and/or a themed quest interface.",
+    "atomic": [
+      "Distinct villager characters in the village must visibly offer quests and communicate their current objective, required seasonal condition, and completion state through dialogue and/or a themed quest interface."
+    ]
+  },
+  {
+    "requirement": "At minimum, the following three independent quest lines must be playable:",
+    "atomic": [
+      "At minimum, the following three independent quest lines must be playable:"
+    ]
+  },
+  {
+    "requirement": "**Farmer:** expose the farmland to spring rain first, then change to summer sun to finish the crops. Performing the seasons out of sequence must not complete the quest.",
+    "atomic": [
+      "**Farmer:** expose the farmland to spring rain first, then change to summer sun to finish the crops.",
+      "Performing the seasons out of sequence must not complete the quest."
+    ]
+  },
+  {
+    "requirement": "**Builder:** freeze the lake in winter so stone can be transported across the walkable ice.",
+    "atomic": [
+      "**Builder:** freeze the lake in winter so stone can be transported across the walkable ice."
+    ]
+  },
+  {
+    "requirement": "**Healer:** gather an autumn mushroom while it is available and deliver it to the healer.",
+    "atomic": [
+      "**Healer:** gather an autumn mushroom while it is available and deliver it to the healer."
+    ]
+  },
+  {
+    "requirement": "Quest progress must respond to actual world state and player actions rather than season selection alone where gathering, transport, or delivery is required.",
+    "atomic": [
+      "Quest progress must respond to actual world state and player actions rather than season selection alone where gathering, transport, or delivery is required."
+    ]
+  },
+  {
+    "requirement": "Completing a quest must play a smooth visible celebration or completion animation, grant a communicated reward, and increase the player's displayed reputation.",
+    "atomic": [
+      "Completing a quest must play a smooth visible celebration or completion animation, grant a communicated reward,",
+      "Completing a quest must increase the player's displayed reputation."
+    ]
+  },
+  {
+    "requirement": "Completed quests must remain completed when the player changes seasons or moves between areas.",
+    "atomic": [
+      "Completed quests must remain completed when the player changes seasons or moves between areas."
+    ]
+  },
+  {
+    "requirement": "Reputation must have functional thresholds that unlock both the deep forest and the mountain pass. Unlocking each area must remove or transform its blocker with a smooth animation and provide visible feedback that the area is now open.",
+    "atomic": [
+      "Reputation must have functional thresholds that unlock both the deep forest and the mountain pass.",
+      "Unlocking each area must remove or transform its blocker with a smooth animation",
+      "Unlocking each area must provide visible feedback that the area is now open."
+    ]
+  },
+  {
+    "requirement": "Newly unlocked areas must add meaningful content, collectively including new ingredients, further challenges or objectives, and seasonal interactions that require more than one season.",
+    "atomic": [
+      "Newly unlocked areas must add meaningful content, collectively including new ingredients, further challenges or objectives, and seasonal interactions that require more than one season."
+    ]
+  },
+  {
+    "requirement": "Beyond the opened mountain pass, the player must encounter a final challenge whose completion requires demonstrated use of spring, summer, autumn, and winter. Its completion must provide an observable resolved/end state.",
+    "atomic": [
+      "Beyond the opened mountain pass, the player must encounter a final challenge whose completion requires demonstrated use of spring, summer, autumn, and winter.",
+      "Its completion must provide an observable resolved/end state."
+    ]
+  },
+  {
+    "requirement": "The world must contain at least four distinct collectible potion ingredients, with at least one exclusive to each season:",
+    "atomic": [
+      "The world must contain at least four distinct collectible potion ingredients, with at least one exclusive to each season:"
+    ]
+  },
+  {
+    "requirement": "a spring plant or flower that grows only in spring;",
+    "atomic": [
+      "a spring plant or flower that grows only in spring;"
+    ]
+  },
+  {
+    "requirement": "a fruit or berry that ripens only in summer;",
+    "atomic": [
+      "a fruit or berry that ripens only in summer;"
+    ]
+  },
+  {
+    "requirement": "a mushroom that appears only in autumn;",
+    "atomic": [
+      "a mushroom that appears only in autumn;"
+    ]
+  },
+  {
+    "requirement": "an ice crystal that forms only in winter.",
+    "atomic": [
+      "an ice crystal that forms only in winter."
+    ]
+  },
+  {
+    "requirement": "An ingredient must be gatherable only while its required season and any required area-access condition are active. No single season may expose all required ingredients.",
+    "atomic": [
+      "An ingredient must be gatherable only while its required season and any required area-access condition are active.",
+      "No single season may expose all required ingredients."
+    ]
+  },
+  {
+    "requirement": "Gathering must add the item to a visible inventory or ingredient count and play a smooth multi-frame pickup animation and visible feedback; the ingredient must not disappear instantaneously without feedback.",
+    "atomic": [
+      "Gathering must add the item to a visible inventory or ingredient count",
+      "Gathering must play a smooth multi-frame pickup animation and visible feedback",
+      "the ingredient must not disappear instantaneously without feedback."
+    ]
+  },
+  {
+    "requirement": "Gathered inventory must persist through season changes, area travel, quest interactions, and cottage entry so ingredients from different seasons can be combined.",
+    "atomic": [
+      "Gathered inventory must persist through season changes, area travel, quest interactions, and cottage entry so ingredients from different seasons can be combined."
+    ]
+  },
+  {
+    "requirement": "The witch's cottage must contain an interactable brewing station that opens a themed brewing interface.",
+    "atomic": [
+      "The witch's cottage must contain an interactable brewing station that opens a themed brewing interface."
+    ]
+  },
+  {
+    "requirement": "Brewing must require the player to select gathered ingredients. The interface must show the selected ingredients and whether the player owns sufficient quantities before the brew is confirmed.",
+    "atomic": [
+      "Brewing must require the player to select gathered ingredients.",
+      "The interface must show the selected ingredients and whether the player owns sufficient quantities before the brew is confirmed."
+    ]
+  },
+  {
+    "requirement": "A valid combination must consume the specified ingredients, play a smooth multi-frame brewing animation, display the resulting potion, add it to the player's usable inventory or activate it, and record its recipe as discovered.",
+    "atomic": [
+      "A valid combination must consume the specified ingredients, play a smooth multi-frame brewing animation, display the resulting potion, add it to the player's usable inventory or activate it,",
+      "A valid combination must record its recipe as discovered."
+    ]
+  },
+  {
+    "requirement": "Invalid or unavailable combinations must not consume ingredients and must provide visible feedback explaining that no potion can be brewed or that ingredients are missing.",
+    "atomic": [
+      "Invalid or unavailable combinations must not consume ingredients",
+      "Invalid or unavailable combinations must provide visible feedback explaining that no potion can be brewed or that ingredients are missing."
+    ]
+  },
+  {
+    "requirement": "The game must support at least these three potions with distinct gameplay effects:",
+    "atomic": [
+      "The game must support at least these three potions with distinct gameplay effects:"
+    ]
+  },
+  {
+    "requirement": "**Speed potion:** temporarily increases player movement speed by a clearly perceptible amount.",
+    "atomic": [
+      "**Speed potion:** temporarily increases player movement speed by a clearly perceptible amount."
+    ]
+  },
+  {
+    "requirement": "**Barrier potion:** grants a visible protective shield that prevents or absorbs at least one relevant hazard or obstacle effect.",
+    "atomic": [
+      "**Barrier potion:** grants a visible protective shield that prevents or absorbs at least one relevant hazard or obstacle effect."
+    ]
+  },
+  {
+    "requirement": "**Creature charm potion:** visibly charms a creature and changes its behavior so it assists, becomes non-hostile, or permits progress.",
+    "atomic": [
+      "**Creature charm potion:** visibly charms a creature and changes its behavior so it assists, becomes non-hostile, or permits progress."
+    ]
+  },
+  {
+    "requirement": "Potion effects must affect gameplay and have visible active-state feedback. Temporary effects must clearly indicate when they end; consumable effects must clearly show that they were applied.",
+    "atomic": [
+      "Potion effects must affect gameplay and have visible active-state feedback.",
+      "Temporary effects must clearly indicate when they end",
+      "consumable effects must clearly show that they were applied."
+    ]
+  },
+  {
+    "requirement": "The cottage must provide an accessible, themed recipe book. It must list discovered ingredient combinations and their resulting potions, distinguish undiscovered entries without revealing their combinations, and update immediately after the first successful brew of a recipe.",
+    "atomic": [
+      "The cottage must provide an accessible, themed recipe book.",
+      "It must list discovered ingredient combinations and their resulting potions, distinguish undiscovered entries without revealing their combinations,",
+      "It must update immediately after the first successful brew of a recipe."
+    ]
+  },
+  {
+    "requirement": "At least one quest or progression challenge must meaningfully use a brewed potion so brewing participates in the connected game loop rather than existing as an isolated activity.",
+    "atomic": [
+      "At least one quest or progression challenge must meaningfully use a brewed potion so brewing participates in the connected game loop rather than existing as an isolated activity."
+    ]
+  },
+  {
+    "requirement": "Terrain, seasonal variants, the witch, villagers, creatures, ingredients, potions, and interface panels must share one coherent storybook or whimsical art direction.",
+    "atomic": [
+      "Terrain, seasonal variants, the witch, villagers, creatures, ingredients, potions, and interface panels must share one coherent storybook or whimsical art direction."
+    ]
+  },
+  {
+    "requirement": "Terrain must use textured or illustrated art rather than uniform color fields. The witch and villagers must be illustrated characters rather than solid-color geometric primitives, and villagers must be visually distinguishable from one another.",
+    "atomic": [
+      "Terrain must use textured or illustrated art rather than uniform color fields.",
+      "The witch and villagers must be illustrated characters rather than solid-color geometric primitives, and villagers must be visually distinguishable from one another."
+    ]
+  },
+  {
+    "requirement": "Primary interfaces—including the title, season selector, quest display, inventory/brewing interface, recipe book, reputation display, and interaction prompts—must use deliberately styled panels, typography, buttons, icons, and states rather than raw default Godot controls.",
+    "atomic": [
+      "Primary interfaces—including the title, season selector, quest display, inventory/brewing interface, recipe book, reputation display, and interaction prompts—must use deliberately styled panels, typography, buttons, icons, and states rather than raw default Godot controls."
+    ]
+  },
+  {
+    "requirement": "The game must provide persistent, readable indicators for the active season and current reputation. Contextual feedback must expose current quest objectives, inventory changes, potion effects, and locked-area requirements when relevant.",
+    "atomic": [
+      "The game must provide persistent, readable indicators for the active season and current reputation.",
+      "Contextual feedback must expose current quest objectives, inventory changes, potion effects, and locked-area requirements when relevant."
+    ]
+  },
+  {
+    "requirement": "Season transformation, ingredient gathering, potion brewing, quest completion, and area unlocking must each use a smooth multi-frame tween or sprite animation. Title-to-game and other scene transitions must use brief fades rather than hard cuts.",
+    "atomic": [
+      "Season transformation, ingredient gathering, potion brewing, quest completion, and area unlocking must each use a smooth multi-frame tween or sprite animation.",
+      "Title-to-game and other scene transitions must use brief fades rather than hard cuts."
+    ]
+  },
+  {
+    "requirement": "Visual effects and interface overlays must preserve readability of the player, interactable objects, objectives, and controls in every season.",
+    "atomic": [
+      "Visual effects and interface overlays must preserve readability of the player, interactable objects, objectives, and controls in every season."
+    ]
+  },
+  {
+    "requirement": "Selecting the already active season may replay harmless feedback, but must not duplicate resources, quest credit, rewards, reputation, or unlock events.",
+    "atomic": [
+      "Selecting the already active season may replay harmless feedback, but must not duplicate resources, quest credit, rewards, reputation, or unlock events."
+    ]
+  },
+  {
+    "requirement": "Repeated interaction with a completed quest must not award its reward or reputation again.",
+    "atomic": [
+      "Repeated interaction with a completed quest must not award its reward or reputation again."
+    ]
+  },
+  {
+    "requirement": "A collected finite ingredient spawn must not be collectible repeatedly without an explicitly communicated regeneration rule; changing seasons alone must not duplicate an already collected instance.",
+    "atomic": [
+      "A collected finite ingredient spawn must not be collectible repeatedly without an explicitly communicated regeneration rule",
+      "changing seasons alone must not duplicate an already collected instance."
+    ]
+  },
+  {
+    "requirement": "A locked path must remain impassable until its reputation requirement is met. Once unlocked, it must remain unlocked through later season changes.",
+    "atomic": [
+      "A locked path must remain impassable until its reputation requirement is met.",
+      "Once unlocked, it must remain unlocked through later season changes."
+    ]
+  },
+  {
+    "requirement": "Players must not be stranded by a seasonal transformation. They must retain access to season switching wherever a seasonal traversal state could otherwise trap them, or be moved safely to nearby traversable ground during the transformation.",
+    "atomic": [
+      "Players must not be stranded by a seasonal transformation.",
+      "They must retain access to season switching wherever a seasonal traversal state could otherwise trap them, or be moved safely to nearby traversable ground during the transformation."
+    ]
+  },
+  {
+    "requirement": "Interfaces must support canceling or closing without consuming ingredients, potions, quest items, or changing season unless the corresponding action was confirmed.",
+    "atomic": [
+      "Interfaces must support canceling or closing without consuming ingredients, potions, quest items, or changing season unless the corresponding action was confirmed."
+    ]
+  },
+  {
+    "requirement": "**BUILD — Project launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": [
+      "**BUILD — Project launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors."
+    ]
+  },
+  {
+    "requirement": "**M1 — Four-season spell:** From valley gameplay, the evaluator can open the season selector, see spring, summer, autumn, and winter, select each one, and observe an animated whole-screen/world change to terrain, water, vegetation, and sky color.",
+    "atomic": [
+      "**M1 — Four-season spell:** From valley gameplay, the evaluator can open the season selector, see spring, summer, autumn, and winter, select each one, and observe an animated whole-screen/world change to terrain, water, vegetation, and sky color."
+    ]
+  },
+  {
+    "requirement": "**M2 — Mechanical seasons:** The evaluator can walk on winter ice, observe spring plant growth and filled water, cross a summer-dried wetland and gather ripe fruit, and use autumn leaf fall to reveal a hidden path. These states demonstrably enable or block traversal or puzzle progress.",
+    "atomic": [
+      "**M2 — Mechanical seasons:** The evaluator can walk on winter ice, observe spring plant growth and filled water, cross a summer-dried wetland and gather ripe fruit, and use autumn leaf fall to reveal a hidden path.",
+      "These states demonstrably enable or block traversal or puzzle progress."
+    ]
+  },
+  {
+    "requirement": "**M3 — Complete brewing:** At the cottage, the evaluator can select owned ingredients, brew a potion with an animated visible result, use speed, barrier, and creature-charm effects in gameplay, and see successfully discovered combinations retained in the recipe book.",
+    "atomic": [
+      "**M3 — Complete brewing:** At the cottage, the evaluator can select owned ingredients, brew a potion with an animated visible result, use speed, barrier, and creature-charm effects in gameplay, and see successfully discovered combinations retained in the recipe book."
+    ]
+  },
+  {
+    "requirement": "**D1 — Valley breadth:** The evaluator can freely visit the village, initially accessible forest, lake, mountain-path approach, and farmland; each is visually distinct and contains unique seasonal visuals and interactions. Progression-gated subsections become freely traversable after unlocking.",
+    "atomic": [
+      "**D1 — Valley breadth:** The evaluator can freely visit the village, initially accessible forest, lake, mountain-path approach, and farmland",
+      "each is visually distinct and contains unique seasonal visuals and interactions.",
+      "Progression-gated subsections become freely traversable after unlocking."
+    ]
+  },
+  {
+    "requirement": "**D2 — Seasonal quests:** The farmer quest requires spring then summer, the builder quest requires winter lake ice, and the healer quest requires an autumn mushroom. Each can be completed, visibly rewards the player, and increases reputation exactly once.",
+    "atomic": [
+      "**D2 — Seasonal quests:** The farmer quest requires spring then summer, the builder quest requires winter lake ice, and the healer quest requires an autumn mushroom.",
+      "Each can be completed, visibly rewards the player, and increases reputation exactly once."
+    ]
+  },
+  {
+    "requirement": "**D3 — Seasonal resources:** At least one distinct spring plant, summer berry/fruit, autumn mushroom, and winter ice crystal can be gathered only in its associated season, requiring season changes to obtain the full set.",
+    "atomic": [
+      "**D3 — Seasonal resources:** At least one distinct spring plant, summer berry/fruit, autumn mushroom, and winter ice crystal can be gathered only in its associated season, requiring season changes to obtain the full set."
+    ]
+  },
+  {
+    "requirement": "**D4 — Progression gates:** Reputation gained from quests visibly opens both a blocked deep-forest route and the mountain pass. The opened content contains new resources and multi-season challenges, and the mountain content leads to a final challenge requiring all four seasons.",
+    "atomic": [
+      "**D4 — Progression gates:** Reputation gained from quests visibly opens both a blocked deep-forest route and the mountain pass.",
+      "The opened content contains new resources and multi-season challenges, and the mountain content leads to a final challenge requiring all four seasons."
+    ]
+  },
+  {
+    "requirement": "**V1 — Connected seasonal loop:** In one session, the evaluator can switch a season, observe the world transform, gather an ingredient available in that season, brew a gameplay-affecting potion, and use the resulting progression to complete a villager objective; every step has visible state feedback.",
+    "atomic": [
+      "**V1 — Connected seasonal loop:** In one session, the evaluator can switch a season, observe the world transform, gather an ingredient available in that season, brew a gameplay-affecting potion, and use the resulting progression to complete a villager objective",
+      "every step has visible state feedback."
+    ]
+  },
+  {
+    "requirement": "**V2 — Connected complete loop:** Without restarting, the evaluator can move from the functional title screen into the valley, explore, switch seasons, help villagers, gather ingredients, brew and use potions, gain reputation, enter unlocked areas, and reach the final challenge.",
+    "atomic": [
+      "**V2 — Connected complete loop:** Without restarting, the evaluator can move from the functional title screen into the valley, explore, switch seasons, help villagers, gather ingredients, brew and use potions, gain reputation, enter unlocked areas, and reach the final challenge."
+    ]
+  },
+  {
+    "requirement": "**A1 — Styled title:** Startup shows the game title in magical or flowing typography over a non-default illustrated seasonal valley or magical cottage background. The interactive Play button is clearly styled and fades into gameplay.",
+    "atomic": [
+      "**A1 — Styled title:** Startup shows the game title in magical or flowing typography over a non-default illustrated seasonal valley or magical cottage background.",
+      "The interactive Play button is clearly styled and fades into gameplay."
+    ]
+  },
+  {
+    "requirement": "**A2 — Coherent art direction:** All visible terrain variants, characters, UI, ingredients, and potions use a consistent whimsical/storybook language, with a distinct harmonious palette for each season and no unrelated photorealistic, neon, default, or placeholder-looking assets.",
+    "atomic": [
+      "**A2 — Coherent art direction:** All visible terrain variants, characters, UI, ingredients, and potions use a consistent whimsical/storybook language, with a distinct harmonious palette for each season and no unrelated photorealistic, neon, default, or placeholder-looking assets."
+    ]
+  },
+  {
+    "requirement": "**A3 — Finished visual assets:** Seasonal terrain is textured or illustrated, the witch is recognizable, villagers are visually distinct, and primary UI widgets are custom styled rather than default Godot controls or geometric placeholders.",
+    "atomic": [
+      "**A3 — Finished visual assets:** Seasonal terrain is textured or illustrated, the witch is recognizable, villagers are visually distinct, and primary UI widgets are custom styled rather than default Godot controls or geometric placeholders."
+    ]
+  },
+  {
+    "requirement": "**A4 — Continuous animation:** Season changes, world transformations, brewing, quest completion, gathering, and area unlocks visibly animate over multiple frames; transitions between title/game or scenes fade, with none of these events presented as an instantaneous snap or hard cut.",
+    "atomic": [
+      "**A4 — Continuous animation:** Season changes, world transformations, brewing, quest completion, gathering, and area unlocks visibly animate over multiple frames",
+      "transitions between title/game or scenes fade, with none of these events presented as an instantaneous snap or hard cut."
+    ]
+  }
+]

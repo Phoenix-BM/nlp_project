@@ -1,0 +1,322 @@
+[
+  {
+    "requirement": "**FR-1.1 [M5]** The application must open on a styled title screen that identifies the game as **Hex Conquest** and provides a control that begins play.",
+    "atomic": ["The application opens on a styled title screen.", "The title screen identifies the game as Hex Conquest.", "The title screen provides a control that begins play."]
+  },
+  {
+    "requirement": "**FR-1.2 [M5, D1]** Beginning play must open a faction-selection screen before map play starts.",
+    "atomic": ["Beginning play opens a faction-selection screen.", "Map play does not start before the faction-selection screen opens."]
+  },
+  {
+    "requirement": "**FR-1.3 [M5]** Confirming a faction selection must generate and initialize a playable map, assign the unselected opposing faction to the AI, and enter the first player turn.",
+    "atomic": ["Confirming a faction selection generates a map.", "Confirming a faction selection initializes the generated map as playable.", "Confirming a faction selection assigns the unselected opposing faction to the AI.", "Confirming a faction selection enters the first player turn."]
+  },
+  {
+    "requirement": "**FR-1.4 [M5]** Map play must continue through alternating player and AI turns until a victory or defeat condition is met.",
+    "atomic": ["Map play alternates player and AI turns.", "Map play continues until a victory or defeat condition is met."]
+  },
+  {
+    "requirement": "**FR-1.5 [M5]** A completed game must open a styled result screen that clearly states **Victory** or **Defeat**, presents final territory statistics, and offers separate controls to start a rematch or return to the title screen.",
+    "atomic": ["A completed game opens a styled result screen.", "The result screen clearly states Victory or Defeat.", "The result screen presents final territory statistics.", "The result screen offers a rematch control.", "The result screen offers a control to return to the title screen."]
+  },
+  {
+    "requirement": "**FR-1.6 [M5]** Rematch must initialize a fresh playable session without relaunching the application. Returning to title must restore the title-screen flow without relaunching.",
+    "atomic": ["Rematch initializes a fresh playable session.", "Rematch does not relaunch the application.", "Returning to title restores the title-screen flow.", "Returning to title does not relaunch the application."]
+  },
+  {
+    "requirement": "**FR-2.1 [D1]** At least two factions must be selectable. Each selection must show the faction's name, color scheme, and its gameplay-defining benefit before confirmation.",
+    "atomic": ["At least two factions are selectable.", "Each faction selection shows the faction name before confirmation.", "Each faction selection shows the faction color scheme before confirmation.", "Each faction selection shows the faction's gameplay-defining benefit before confirmation."]
+  },
+  {
+    "requirement": "**FR-2.2 [D1]** The factions must differ mechanically through at least one of these properties: available unit roster, city-income bonus, or starting-position advantage.",
+    "atomic": ["The factions differ mechanically in at least one of the following: available unit roster, city-income bonus, or starting-position advantage."]
+  },
+  {
+    "requirement": "**FR-2.3 [D1, V2, A2]** Each faction must have distinct authored visual treatment. Ownership must remain identifiable through faction-specific unit art, colors, and city flags, including when several objects occupy nearby hexes.",
+    "atomic": ["Each faction has distinct authored visual treatment.", "Ownership is identifiable through faction-specific unit art.", "Ownership is identifiable through faction-specific colors.", "Ownership is identifiable through faction-specific city flags.", "Ownership remains identifiable when several objects occupy nearby hexes."]
+  },
+  {
+    "requirement": "**FR-2.4 [D1]** Faction benefits must affect the initialized session and must not be descriptive or cosmetic only.",
+    "atomic": ["Faction benefits affect the initialized session.", "Faction benefits are not descriptive or cosmetic only."]
+  },
+  {
+    "requirement": "**FR-3.1 [M1, D3, V2]** Each session must generate a contiguous map made of clearly bordered hexagonal tiles. Movement, adjacency, attack range, vision, and city occupation must use hex-grid relationships rather than square-grid or free-form coordinates.",
+    "atomic": ["Each session generates a contiguous map.", "The map is made of clearly bordered hexagonal tiles.", "Movement uses hex-grid relationships.", "Adjacency uses hex-grid relationships.", "Attack range uses hex-grid relationships.", "Vision uses hex-grid relationships.", "City occupation uses hex-grid relationships."]
+  },
+  {
+    "requirement": "**FR-3.2 [D3, A3]** The map must contain plains, forests, mountains, and rivers or river crossings. Plains, forests, and mountains count as the required three primary terrain types; rivers may be represented on hexes or on borders between adjacent hexes.",
+    "atomic": ["The map contains plains.", "The map contains forests.", "The map contains mountains.", "The map contains rivers or river crossings.", "Rivers may be represented on hexes or borders between adjacent hexes."]
+  },
+  {
+    "requirement": "**FR-3.3 [M1, D3]** Plains must have the lowest normal land movement cost, forests must cost more movement than plains, mountains must be impassable, and crossing a river must add a movement cost beyond the destination tile's normal cost.",
+    "atomic": ["Plains have the lowest normal land movement cost.", "Forests cost more movement than plains.", "Mountains are impassable.", "Crossing a river adds movement cost beyond the destination tile's normal cost."]
+  },
+  {
+    "requirement": "**FR-3.4 [M4, D3]** Terrain must influence combat defense. At least one passable terrain type, such as forest, must grant a greater defensive benefit than plains, and this benefit must be included in damage resolution.",
+    "atomic": ["Terrain influences combat defense.", "At least one passable terrain type grants a greater defensive benefit than plains.", "Terrain defensive benefits are included in damage resolution."]
+  },
+  {
+    "requirement": "**FR-3.5 [V2, A3]** Terrain types must be distinguishable without relying on labels alone. Tiles must use authored textured or illustrated hex art with recognizable surface details such as grass, trees, mountain peaks, and river water.",
+    "atomic": ["Terrain types are distinguishable without relying on labels alone.", "Tiles use authored textured or illustrated hex art.", "Tile art has recognizable terrain surface details."]
+  },
+  {
+    "requirement": "**FR-3.6 [D5, A3]** The generated map must contain at least four capturable cities. Cities must be illustrated structures visually distinct from ordinary terrain, and the initial placement of factions, cities, impassable terrain, and traversable routes must leave the win conditions reachable by both sides.",
+    "atomic": ["The generated map contains at least four capturable cities.", "Cities are illustrated structures visually distinct from ordinary terrain.", "Initial placement leaves the win conditions reachable by both sides."]
+  },
+  {
+    "requirement": "**FR-4.1 [M2, V1]** Turns must alternate between the human player and the AI. The HUD and turn-transition feedback must always identify the active faction and the current turn number.",
+    "atomic": ["Turns alternate between the human player and the AI.", "The HUD identifies the active faction.", "The HUD identifies the current turn number.", "Turn-transition feedback identifies the active faction.", "Turn-transition feedback identifies the current turn number."]
+  },
+  {
+    "requirement": "**FR-4.2 [M2]** At the start of a faction's turn, every city controlled by that faction must generate gold for it. Any faction-specific income modifier must be applied at this point.",
+    "atomic": ["At the start of a faction's turn, every city controlled by that faction generates gold for it.", "Faction-specific income modifiers are applied at the start of that faction's turn."]
+  },
+  {
+    "requirement": "**FR-4.3 [M2, V3]** Start-of-turn income must visibly change the active faction's gold total and provide a clear income cue before normal actions proceed.",
+    "atomic": ["Start-of-turn income visibly changes the active faction's gold total.", "Start-of-turn income provides a clear income cue before normal actions proceed."]
+  },
+  {
+    "requirement": "**FR-4.4 [M2, V1]** The player turn must make the income, recruitment, movement, and attack portions of play clear. Income occurs automatically at turn start; the player may then recruit at owned cities and issue legal move or attack actions to eligible units before selecting **End Turn**.",
+    "atomic": ["The player turn makes the income portion of play clear.", "The player turn makes the recruitment portion of play clear.", "The player turn makes the movement portion of play clear.", "The player turn makes the attack portion of play clear.", "Income occurs automatically at player-turn start.", "After income, the player may recruit at owned cities.", "After income, the player may issue legal move actions to eligible units.", "After income, the player may issue legal attack actions to eligible units before selecting End Turn."]
+  },
+  {
+    "requirement": "**FR-4.5 [M1, V1]** Each unit must have a per-turn movement allowance. Movement spent during the turn must reduce the unit's displayed movement remaining, and the allowance must reset when that faction's next turn begins.",
+    "atomic": ["Each unit has a per-turn movement allowance.", "Movement spent reduces the unit's displayed movement remaining.", "A unit's movement allowance resets when its faction's next turn begins."]
+  },
+  {
+    "requirement": "**FR-4.6 [V3]** Ending the player turn must disable further player actions, show a visible turn-change transition, execute the AI turn, and then clearly signal the next player turn.",
+    "atomic": ["Ending the player turn disables further player actions.", "Ending the player turn shows a visible turn-change transition.", "Ending the player turn executes the AI turn.", "After the AI turn, the game clearly signals the next player turn."]
+  },
+  {
+    "requirement": "**FR-5.1 [D2]** At least infantry, cavalry, and siege units must be recruitable. Every unit type must have its own authored sprite, movement range, attack value, and tactical role.",
+    "atomic": ["Infantry units are recruitable.", "Cavalry units are recruitable.", "Siege units are recruitable.", "Every unit type has its own authored sprite.", "Every unit type has a movement range.", "Every unit type has an attack value.", "Every unit type has a tactical role."]
+  },
+  {
+    "requirement": "**FR-5.2 [D2]** Infantry must be the comparatively inexpensive ground-holding unit, cavalry must have greater mobility for rapid strikes, and siege must be specialized for attacking fortified or city positions.",
+    "atomic": ["Infantry is a comparatively inexpensive ground-holding unit.", "Cavalry has greater mobility for rapid strikes.", "Siege is specialized for attacking fortified or city positions."]
+  },
+  {
+    "requirement": "**FR-5.3 [M2]** Each unit type must have a displayed gold cost. A player may recruit only at a city currently controlled by the player's faction and only when the faction has enough gold and the resulting placement is legal.",
+    "atomic": ["Each unit type has a displayed gold cost.", "A player may recruit only at a city controlled by the player's faction.", "A player may recruit only when the faction has enough gold.", "A player may recruit only when the resulting placement is legal."]
+  },
+  {
+    "requirement": "**FR-5.4 [M2]** Successful recruitment must deduct the listed cost exactly once and create the selected unit at the recruiting city or a clearly indicated legal adjacent placement hex.",
+    "atomic": ["Successful recruitment deducts the listed cost exactly once.", "Successful recruitment creates the selected unit at the recruiting city or a clearly indicated legal adjacent placement hex."]
+  },
+  {
+    "requirement": "**FR-5.5 [M2]** A recruitment attempt with insufficient gold must create no unit, deduct no gold, and show an explicit visible cue that funds are insufficient. Other illegal placement attempts must likewise explain why recruitment did not occur.",
+    "atomic": ["A recruitment attempt with insufficient gold creates no unit.", "A recruitment attempt with insufficient gold deducts no gold.", "A recruitment attempt with insufficient gold shows an explicit visible insufficient-funds cue.", "Other illegal placement attempts explain why recruitment did not occur."]
+  },
+  {
+    "requirement": "**FR-5.6 [A2]** Unit type and faction must both be visually readable from the unit artwork; units must not be represented by colored rectangles, generic blobs, or one shared sprite with no type distinction.",
+    "atomic": ["Unit type is visually readable from unit artwork.", "Faction is visually readable from unit artwork.", "Units are not represented by colored rectangles.", "Units are not represented by generic blobs.", "Units do not use one shared sprite with no type distinction."]
+  },
+  {
+    "requirement": "**FR-6.1 [M1, V3]** Clicking an eligible player unit during the player turn must select it, visibly emphasize it, populate the selected-unit HUD, and highlight all hexes it can legally reach with its current movement allowance.",
+    "atomic": ["Clicking an eligible player unit during the player turn selects it.", "Selecting an eligible player unit visibly emphasizes it.", "Selecting an eligible player unit populates the selected-unit HUD.", "Selecting an eligible player unit highlights all hexes it can legally reach with its current movement allowance."]
+  },
+  {
+    "requirement": "**FR-6.2 [M1]** Reachability must account for cumulative terrain costs, river-crossing surcharges, impassable mountains, occupied hexes, map boundaries, and the unit's movement remaining. Hexes that cannot legally be entered must not be presented as reachable.",
+    "atomic": ["Reachability accounts for cumulative terrain costs.", "Reachability accounts for river-crossing surcharges.", "Reachability accounts for impassable mountains.", "Reachability accounts for occupied hexes.", "Reachability accounts for map boundaries.", "Reachability accounts for the unit's movement remaining.", "Hexes that cannot legally be entered are not presented as reachable."]
+  },
+  {
+    "requirement": "**FR-6.3 [M1, V3, A5]** Clicking a highlighted destination must move the unit tile-by-tile along a legal path, deduct the path's total movement cost, and animate traversal rather than snapping directly to the destination.",
+    "atomic": ["Clicking a highlighted destination moves the unit tile-by-tile along a legal path.", "The move deducts the path's total movement cost.", "The move animates traversal rather than snapping directly to the destination."]
+  },
+  {
+    "requirement": "**FR-6.4 [V1]** The selected-unit panel must show, at minimum, the unit type, current and maximum HP, and movement remaining. It must update immediately after movement or combat and clear or change when the selection is no longer valid.",
+    "atomic": ["The selected-unit panel shows the unit type.", "The selected-unit panel shows current HP.", "The selected-unit panel shows maximum HP.", "The selected-unit panel shows movement remaining.", "The selected-unit panel updates immediately after movement.", "The selected-unit panel updates immediately after combat.", "The selected-unit panel clears or changes when the selection is no longer valid."]
+  },
+  {
+    "requirement": "**FR-6.5 [M1]** Input outside the map, selection of a hidden enemy, selection of an ineligible unit, or selection of an illegal destination must not corrupt game state or spend movement.",
+    "atomic": ["Input outside the map does not corrupt game state or spend movement.", "Selecting a hidden enemy does not corrupt game state or spend movement.", "Selecting an ineligible unit does not corrupt game state or spend movement.", "Selecting an illegal destination does not corrupt game state or spend movement."]
+  },
+  {
+    "requirement": "**FR-7.1 [M3, V2]** At session start, fog must cover every tile outside the player's starting territory and current unit vision.",
+    "atomic": ["At session start, fog covers every tile outside the player's starting territory and current unit vision."]
+  },
+  {
+    "requirement": "**FR-7.2 [M3]** Each player unit must reveal tiles within its defined hex-based vision range. Moving a unit must recalculate visibility and reveal newly observed adjacent or in-range hexes.",
+    "atomic": ["Each player unit reveals tiles within its defined hex-based vision range.", "Moving a unit recalculates visibility.", "Moving a unit reveals newly observed adjacent or in-range hexes."]
+  },
+  {
+    "requirement": "**FR-7.3 [M3]** Enemy units and enemy or neutral cities outside current player vision must not be visible or selectable and must not expose their current position through the HUD or other map indicators.",
+    "atomic": ["Enemy units outside current player vision are not visible.", "Enemy units outside current player vision are not selectable.", "Enemy or neutral cities outside current player vision are not visible.", "Enemy or neutral cities outside current player vision are not selectable.", "Objects outside current player vision do not expose their current position through the HUD or other map indicators."]
+  },
+  {
+    "requirement": "**FR-7.4 [M3, V2]** Fog-covered areas must be visually distinct from currently revealed terrain. Fog must be functional concealment rather than a transparent cosmetic overlay that leaves enemy positions readable.",
+    "atomic": ["Fog-covered areas are visually distinct from currently revealed terrain.", "Fog provides functional concealment.", "Fog does not leave enemy positions readable through a transparent cosmetic overlay."]
+  },
+  {
+    "requirement": "**FR-7.5 [V3, A5]** Newly revealed tiles must use a visible fog-lift animation or tween. Visibility changes must not disclose tiles beyond the units' configured vision ranges.",
+    "atomic": ["Newly revealed tiles use a visible fog-lift animation or tween.", "Visibility changes do not disclose tiles beyond units' configured vision ranges."]
+  },
+  {
+    "requirement": "**FR-8.1 [M4]** A unit may attack an enemy unit only when the target occupies an adjacent hex and the attacker is eligible to act during its faction's turn.",
+    "atomic": ["A unit may attack an enemy unit only when the target occupies an adjacent hex.", "A unit may attack an enemy unit only when the attacker is eligible to act during its faction's turn."]
+  },
+  {
+    "requirement": "**FR-8.2 [M4]** A legal attack must cause attacker and defender to exchange damage in the same combat resolution. Damage must be derived from unit combat stats and unit-type relationships, and damage received by the defender must incorporate the defense bonus of the defender's terrain.",
+    "atomic": ["A legal attack causes attacker and defender to exchange damage in the same combat resolution.", "Combat damage is derived from unit combat stats.", "Combat damage is derived from unit-type relationships.", "Damage received by the defender incorporates the defense bonus of the defender's terrain."]
+  },
+  {
+    "requirement": "**FR-8.3 [M4, D2]** Unit-type differences must create meaningful combat outcomes rather than using identical values for all units; siege must receive an explicit advantage when attacking a fortified city defender or city position.",
+    "atomic": ["Unit-type differences create meaningful combat outcomes.", "All unit types do not use identical combat values.", "Siege receives an explicit advantage when attacking a fortified city defender or city position."]
+  },
+  {
+    "requirement": "**FR-8.4 [M4, V3, A5]** Combat must show an animated hit effect and visible damage values or equivalent unambiguous HP-loss feedback for both participants.",
+    "atomic": ["Combat shows an animated hit effect.", "Combat shows visible damage values or equivalent unambiguous HP-loss feedback for the attacker.", "Combat shows visible damage values or equivalent unambiguous HP-loss feedback for the defender."]
+  },
+  {
+    "requirement": "**FR-8.5 [M4]** Any unit reduced to zero HP must be removed after defeat feedback. If only one unit is defeated, the surviving unit must remain on its hex with its reduced HP. If both reach zero HP, both must be removed.",
+    "atomic": ["Any unit reduced to zero HP is removed after defeat feedback.", "If only one unit is defeated, the surviving unit remains on its hex.", "If only one unit is defeated, the surviving unit retains its reduced HP.", "If both units reach zero HP, both units are removed."]
+  },
+  {
+    "requirement": "**FR-8.6 [M4]** Attacks against non-adjacent, allied, concealed, or already removed targets must not execute or alter HP.",
+    "atomic": ["An attack against a non-adjacent target does not execute or alter HP.", "An attack against an allied target does not execute or alter HP.", "An attack against a concealed target does not execute or alter HP.", "An attack against an already removed target does not execute or alter HP."]
+  },
+  {
+    "requirement": "**FR-9.1 [D5]** Cities may begin under player control, AI control, or neutral control, and every city must visibly indicate its current ownership state.",
+    "atomic": ["Cities may begin under player control, AI control, or neutral control.", "Every city visibly indicates its current ownership state."]
+  },
+  {
+    "requirement": "**FR-9.2 [D5]** Moving a unit onto a neutral or enemy city through a legal move must capture that city for the moving unit's faction. If an enemy unit prevents legal occupation, combat and normal movement legality must be resolved before capture can occur.",
+    "atomic": ["Moving a unit onto a neutral city through a legal move captures that city for the moving unit's faction.", "Moving a unit onto an enemy city through a legal move captures that city for the moving unit's faction.", "When an enemy unit prevents legal occupation, combat is resolved before capture can occur.", "When an enemy unit prevents legal occupation, normal movement legality is resolved before capture can occur."]
+  },
+  {
+    "requirement": "**FR-9.3 [M2, D5]** Capture must stop the city from contributing future income to its former owner and make it contribute future start-of-turn income to its new owner.",
+    "atomic": ["Capture stops the city from contributing future income to its former owner.", "Capture makes the city contribute future start-of-turn income to its new owner."]
+  },
+  {
+    "requirement": "**FR-9.4 [D5, V3, A5]** Capture must immediately replace the city's ownership flag or emblem, update any ownership or territory display, and play a visible capture effect or animation.",
+    "atomic": ["Capture immediately replaces the city's ownership flag or emblem.", "Capture updates any ownership or territory display.", "Capture plays a visible capture effect or animation."]
+  },
+  {
+    "requirement": "**FR-10.1 [D4]** On its turns, the AI must receive city income and spend available gold to recruit legal units rather than remaining permanently at its starting strength.",
+    "atomic": ["On its turns, the AI receives city income.", "On its turns, the AI spends available gold to recruit legal units.", "The AI does not remain permanently at its starting strength."]
+  },
+  {
+    "requirement": "**FR-10.2 [D4]** The AI must move units toward actionable objectives, including capturable cities, unexplored expansion routes, defensible terrain, and player forces.",
+    "atomic": ["The AI moves units toward actionable objectives.", "AI actionable objectives include capturable cities, unexplored expansion routes, defensible terrain, and player forces."]
+  },
+  {
+    "requirement": "**FR-10.3 [D4]** The AI must attack adjacent player units when its decision logic selects a legal engagement and must be capable of capturing undefended neutral or player cities.",
+    "atomic": ["The AI attacks adjacent player units when its decision logic selects a legal engagement.", "The AI can capture undefended neutral cities.", "The AI can capture undefended player cities."]
+  },
+  {
+    "requirement": "**FR-10.4 [D4]** The AI must grow stronger over time when it retains or captures income-producing cities and must continue taking recruitment, movement, capture, or attack actions while legal useful actions exist.",
+    "atomic": ["The AI grows stronger over time when it retains or captures income-producing cities.", "The AI continues taking recruitment, movement, capture, or attack actions while legal useful actions exist."]
+  },
+  {
+    "requirement": "**FR-10.5 [M1, M4, D4]** AI actions must obey the same terrain movement costs, impassability, river costs, combat rules, recruitment costs, and city-capture rules as player actions.",
+    "atomic": ["AI actions obey the same terrain movement costs as player actions.", "AI actions obey the same impassability rules as player actions.", "AI actions obey the same river costs as player actions.", "AI actions obey the same combat rules as player actions.", "AI actions obey the same recruitment costs as player actions.", "AI actions obey the same city-capture rules as player actions."]
+  },
+  {
+    "requirement": "**FR-11.1 [M5]** After any recruitment, movement, combat, capture, removal, or completed turn that can change an end condition, the game must evaluate whether either faction has won.",
+    "atomic": ["After any recruitment that can change an end condition, the game evaluates whether either faction has won.", "After any movement that can change an end condition, the game evaluates whether either faction has won.", "After any combat that can change an end condition, the game evaluates whether either faction has won.", "After any capture that can change an end condition, the game evaluates whether either faction has won.", "After any removal that can change an end condition, the game evaluates whether either faction has won.", "After any completed turn that can change an end condition, the game evaluates whether either faction has won."]
+  },
+  {
+    "requirement": "**FR-11.2 [M5]** The player must win immediately when the player controls all cities or the AI has no remaining units.",
+    "atomic": ["The player wins immediately when the player controls all cities.", "The player wins immediately when the AI has no remaining units."]
+  },
+  {
+    "requirement": "**FR-11.3 [M5]** The player must lose immediately when the AI controls all cities or the player has no remaining units.",
+    "atomic": ["The player loses immediately when the AI controls all cities.", "The player loses immediately when the player has no remaining units."]
+  },
+  {
+    "requirement": "**FR-11.4 [M5]** Initial setup must give both factions at least one unit and must not begin in a terminal state. Recruitment and reachable map layout must ensure the specified victory and defeat conditions can occur through play.",
+    "atomic": ["Initial setup gives both factions at least one unit.", "Initial setup does not begin in a terminal state.", "Recruitment and reachable map layout ensure the specified victory and defeat conditions can occur through play."]
+  },
+  {
+    "requirement": "**FR-11.5 [M5]** Once an outcome is declared, map input and turn advancement must stop. The result screen must report territory statistics including, at minimum, cities controlled by each faction and each faction's share or count of controlled territory.",
+    "atomic": ["Once an outcome is declared, map input stops.", "Once an outcome is declared, turn advancement stops.", "The result screen reports cities controlled by each faction.", "The result screen reports each faction's share or count of controlled territory."]
+  },
+  {
+    "requirement": "**FR-12.1 [V1]** During map play, non-overlapping HUD regions must continuously show the player's current gold, the turn number, the active faction, and selected-unit information.",
+    "atomic": ["During map play, non-overlapping HUD regions continuously show the player's current gold.", "During map play, non-overlapping HUD regions continuously show the turn number.", "During map play, non-overlapping HUD regions continuously show the active faction.", "During map play, non-overlapping HUD regions continuously show selected-unit information."]
+  },
+  {
+    "requirement": "**FR-12.2 [V1, A4]** The HUD, faction-selection screen, recruitment menu, title screen, and result screen must use styled panels, themed fonts, icons or icon buttons, and authored medieval-war chrome instead of raw default controls.",
+    "atomic": ["The HUD uses styled panels, themed fonts, icons or icon buttons, and authored medieval-war chrome.", "The faction-selection screen uses styled panels, themed fonts, icons or icon buttons, and authored medieval-war chrome.", "The recruitment menu uses styled panels, themed fonts, icons or icon buttons, and authored medieval-war chrome.", "The title screen uses styled panels, themed fonts, icons or icon buttons, and authored medieval-war chrome.", "The result screen uses styled panels, themed fonts, icons or icon buttons, and authored medieval-war chrome.", "These interface surfaces do not use raw default controls."]
+  },
+  {
+    "requirement": "**FR-12.3 [V2, A1]** The visual palette and rendering style of hex tiles, units, cities, fog, highlights, HUD, menus, and result screen must form one coherent medieval-war presentation.",
+    "atomic": ["The visual palette and rendering style of hex tiles, units, cities, fog, highlights, HUD, menus, and result screen form one coherent medieval-war presentation."]
+  },
+  {
+    "requirement": "**FR-12.4 [V3]** Selection, legal movement range, movement expenditure, damage, unit defeat, city capture, insufficient funds, fog reveal, and turn change must each have an immediate and unambiguous visual response.",
+    "atomic": ["Selection has an immediate and unambiguous visual response.", "Legal movement range has an immediate and unambiguous visual response.", "Movement expenditure has an immediate and unambiguous visual response.", "Damage has an immediate and unambiguous visual response.", "Unit defeat has an immediate and unambiguous visual response.", "City capture has an immediate and unambiguous visual response.", "Insufficient funds has an immediate and unambiguous visual response.", "Fog reveal has an immediate and unambiguous visual response.", "Turn change has an immediate and unambiguous visual response."]
+  },
+  {
+    "requirement": "**FR-12.5 [A5]** Unit movement, combat hits, city capture, fog reveal, and turn transitions must use animations or tweens. The active map must also contain at least one ambient animated element, such as swaying trees, drifting clouds, or pulsing city lights.",
+    "atomic": ["Unit movement uses animations or tweens.", "Combat hits use animations or tweens.", "City capture uses animations or tweens.", "Fog reveal uses animations or tweens.", "Turn transitions use animations or tweens.", "The active map contains at least one ambient animated element."]
+  },
+  {
+    "requirement": "**FR-12.6 [A1-A4]** Primary gameplay objects and interface surfaces must not rely solely on programmatic shapes, solid fills, untextured geometry, or default Godot styling; authored raster, vector, or pixel-art assets must supply visible detail.",
+    "atomic": ["Primary gameplay objects and interface surfaces do not rely solely on programmatic shapes, solid fills, untextured geometry, or default Godot styling.", "Authored raster, vector, or pixel-art assets supply visible detail to primary gameplay objects and interface surfaces."]
+  },
+  {
+    "requirement": "**FR-13.1 [BUILD]** The project must be compatible with Godot 4 and launch from `/workspace/game/` with `godot --headless --path /workspace/game --quit-after 5`, exiting with status 0 and no fatal errors.",
+    "atomic": ["The project is compatible with Godot 4.", "The project launches from /workspace/game with godot --headless --path /workspace/game --quit-after 5.", "That launch exits with status 0.", "That launch produces no fatal errors."]
+  },
+  {
+    "requirement": "**FR-13.2** All controls required to complete the title-to-result loop must be operable through visible in-game input without editor intervention, console commands, or application relaunch.",
+    "atomic": ["All controls required to complete the title-to-result loop are operable through visible in-game input.", "Completing the title-to-result loop requires no editor intervention.", "Completing the title-to-result loop requires no console commands.", "Completing the title-to-result loop requires no application relaunch."]
+  },
+  {
+    "requirement": "**FR-13.3** Repeated selection, invalid clicks, rapid attempts during animations, and transition between turns or screens must not duplicate units, income, attacks, captures, or result screens.",
+    "atomic": ["Repeated selection does not duplicate units, income, attacks, captures, or result screens.", "Invalid clicks do not duplicate units, income, attacks, captures, or result screens.", "Rapid attempts during animations do not duplicate units, income, attacks, captures, or result screens.", "Transitions between turns or screens do not duplicate units, income, attacks, captures, or result screens."]
+  },
+  {
+    "requirement": "**AC-1 — Complete loop [M5]:** Launching the game shows the title screen. The tester can choose either faction, enter a generated match, take turns against the AI, reach victory or defeat through both city-control and unit-elimination conditions, view a styled result with territory statistics, then rematch or return to title without relaunching.",
+    "atomic": ["Launching the game shows the title screen.", "The tester can choose either faction.", "The tester can enter a generated match.", "The tester can take turns against the AI.", "The tester can reach victory or defeat through city-control conditions.", "The tester can reach victory or defeat through unit-elimination conditions.", "The tester can view a styled result with territory statistics.", "The tester can rematch without relaunching.", "The tester can return to title without relaunching."]
+  },
+  {
+    "requirement": "**AC-2 — Faction choice [D1]:** The pre-game screen offers at least two named, visually distinct factions and states a mechanical difference that is demonstrably applied during play.",
+    "atomic": ["The pre-game screen offers at least two named factions.", "The offered factions are visually distinct.", "The pre-game screen states a mechanical difference between factions.", "The stated mechanical difference is demonstrably applied during play."]
+  },
+  {
+    "requirement": "**AC-3 — Map and terrain [M1, D3, V2, A3]:** A generated map has bordered hexes, at least four cities, and visually authored plains, forests, mountains, and rivers. A movement check demonstrates cheap plains, slower forests, impassable mountains, and an added river-crossing cost; at least one passable terrain grants a combat defense bonus.",
+    "atomic": ["A generated map has bordered hexes.", "A generated map has at least four cities.", "A generated map has visually authored plains, forests, mountains, and rivers.", "A movement check demonstrates cheap plains.", "A movement check demonstrates slower forests.", "A movement check demonstrates impassable mountains.", "A movement check demonstrates an added river-crossing cost.", "At least one passable terrain grants a combat defense bonus."]
+  },
+  {
+    "requirement": "**AC-4 — Unit selection and movement [M1, V1, V3]:** Selecting a unit highlights it, fills the type/HP/movement panel, and highlights only reachable hexes. Choosing one animates tile-by-tile travel and deducts the correct terrain-weighted cost.",
+    "atomic": ["Selecting a unit highlights it.", "Selecting a unit fills the type/HP/movement panel.", "Selecting a unit highlights only reachable hexes.", "Choosing a highlighted destination animates tile-by-tile travel.", "Choosing a highlighted destination deducts the correct terrain-weighted cost."]
+  },
+  {
+    "requirement": "**AC-5 — Economy and recruitment [M2]:** At turn start, controlled cities visibly increase gold. Recruiting infantry, cavalry, or siege at an owned city deducts its listed cost and places the unit legally. An insufficient-funds attempt creates nothing, changes no gold, and shows a clear failure cue.",
+    "atomic": ["At turn start, controlled cities visibly increase gold.", "Infantry can be recruited at an owned city.", "Cavalry can be recruited at an owned city.", "Siege can be recruited at an owned city.", "Recruiting a unit deducts its listed cost.", "Recruiting a unit places it legally.", "An insufficient-funds attempt creates no unit.", "An insufficient-funds attempt changes no gold.", "An insufficient-funds attempt shows a clear failure cue."]
+  },
+  {
+    "requirement": "**AC-6 — Fog and scouting [M3]:** At match start, tiles beyond player territory and unit vision are concealed. Moving a unit animates the reveal of newly visible hexes. Enemy units and cities outside current vision cannot be seen, selected, or inferred from map markers.",
+    "atomic": ["At match start, tiles beyond player territory and unit vision are concealed.", "Moving a unit animates the reveal of newly visible hexes.", "Enemy units outside current vision cannot be seen.", "Enemy cities outside current vision cannot be seen.", "Enemy units and cities outside current vision cannot be selected.", "Enemy units and cities outside current vision cannot be inferred from map markers."]
+  },
+  {
+    "requirement": "**AC-7 — Combat [M4]:** An adjacent attack causes both units to exchange stat-based damage, applies the defender tile's terrain bonus, displays hit and damage feedback, removes every zero-HP loser, and leaves any survivor in place with visibly reduced HP.",
+    "atomic": ["An adjacent attack causes both units to exchange stat-based damage.", "An adjacent attack applies the defender tile's terrain bonus.", "An adjacent attack displays hit feedback.", "An adjacent attack displays damage feedback.", "Every zero-HP loser is removed.", "Any survivor remains in place with visibly reduced HP."]
+  },
+  {
+    "requirement": "**AC-8 — Unit depth [D2, A2]:** Infantry, cavalry, and siege can all be recruited and have visibly different authored military sprites, movement ranges, attack values, costs, and tactical behavior; siege has a city or fortification attack advantage.",
+    "atomic": ["Infantry, cavalry, and siege can all be recruited.", "Infantry, cavalry, and siege have visibly different authored military sprites.", "Infantry, cavalry, and siege have different movement ranges.", "Infantry, cavalry, and siege have different attack values.", "Infantry, cavalry, and siege have different costs.", "Infantry, cavalry, and siege have different tactical behavior.", "Siege has a city or fortification attack advantage."]
+  },
+  {
+    "requirement": "**AC-9 — City capture [D5, V3]:** Moving legally onto a neutral or enemy city changes its flag and territory ownership with an animated cue. On subsequent turns its income goes only to the new owner. At least four cities are capturable.",
+    "atomic": ["Moving legally onto a neutral or enemy city changes its flag.", "Moving legally onto a neutral or enemy city changes its territory ownership.", "City capture has an animated cue.", "On subsequent turns, captured-city income goes only to the new owner.", "At least four cities are capturable."]
+  },
+  {
+    "requirement": "**AC-10 — Active AI [D4]:** Across multiple AI turns, the opponent receives and spends income, recruits units, moves toward objectives, attacks legal player targets, and captures an undefended city when it can. Continued city ownership or expansion enables its force to grow.",
+    "atomic": ["Across multiple AI turns, the opponent receives income.", "Across multiple AI turns, the opponent spends income.", "Across multiple AI turns, the opponent recruits units.", "Across multiple AI turns, the opponent moves toward objectives.", "Across multiple AI turns, the opponent attacks legal player targets.", "The opponent captures an undefended city when it can.", "Continued city ownership or expansion enables the AI force to grow."]
+  },
+  {
+    "requirement": "**AC-11 — HUD and turn clarity [V1, V3]:** Throughout play, gold, turn number, active faction, and selected unit type/HP/movement remain readable in non-overlapping regions. End Turn produces a clear transition and prevents player input during AI actions.",
+    "atomic": ["Throughout play, gold remains readable in a non-overlapping region.", "Throughout play, turn number remains readable in a non-overlapping region.", "Throughout play, active faction remains readable in a non-overlapping region.", "Throughout play, selected unit type, HP, and movement remain readable in a non-overlapping region.", "End Turn produces a clear transition.", "End Turn prevents player input during AI actions."]
+  },
+  {
+    "requirement": "**AC-12 — Presentation [A1-A5]:** The game consistently uses authored medieval-war unit, terrain, city, fog, and UI art; default grey controls and placeholder shapes are not the primary presentation. Movement, hits, capture, fog, and turn changes animate, and at least one map element has ambient motion.",
+    "atomic": ["The game consistently uses authored medieval-war unit, terrain, city, fog, and UI art.", "Default grey controls are not the primary presentation.", "Placeholder shapes are not the primary presentation.", "Movement animates.", "Hits animate.", "Capture animates.", "Fog changes animate.", "Turn changes animate.", "At least one map element has ambient motion."]
+  },
+  {
+    "requirement": "**AC-13 — Stability [BUILD]:** Running `godot --headless --path /workspace/game --quit-after 5` completes with exit status 0 and no fatal error, and invalid or repeated input does not cause duplicated state changes or prevent completing a match.",
+    "atomic": ["Running godot --headless --path /workspace/game --quit-after 5 completes with exit status 0.", "Running godot --headless --path /workspace/game --quit-after 5 completes with no fatal error.", "Invalid input does not cause duplicated state changes.", "Repeated input does not cause duplicated state changes.", "Invalid or repeated input does not prevent completing a match."]
+  }
+]

@@ -1,0 +1,661 @@
+[
+  {
+    "requirement": "- The project shall run in Godot 4 and launch successfully as a playable game at 1280x720.",
+    "atomic": [
+      "The project shall run in Godot 4.",
+      "The project shall launch successfully as a playable game.",
+      "The playable game shall launch at 1280x720."
+    ]
+  },
+  {
+    "requirement": "- On launch, the game shall display a styled title screen containing the name **Time Loop**, overlapping clock-hand imagery, ghost silhouettes, and a control that opens chapter selection. [V1]",
+    "atomic": [
+      "On launch, the game shall display a styled title screen.",
+      "The title screen shall contain the name **Time Loop**.",
+      "The title screen shall contain overlapping clock-hand imagery.",
+      "The title screen shall contain ghost silhouettes.",
+      "The title screen shall contain a control that opens chapter selection."
+    ]
+  },
+  {
+    "requirement": "- Chapter selection shall expose four chapters with six selectable levels per chapter. It shall show completion progress and the earned rating for each completed level. [D1, D5]",
+    "atomic": [
+      "Chapter selection shall expose four chapters.",
+      "Chapter selection shall expose six selectable levels per chapter.",
+      "Chapter selection shall show completion progress for each completed level.",
+      "Chapter selection shall show the earned rating for each completed level."
+    ]
+  },
+  {
+    "requirement": "- The normal flow shall support title screen -> chapter selection -> level gameplay -> one or more loop cycles -> completion results -> chapter selection without restarting the application. [V2]",
+    "atomic": [
+      "The normal flow shall proceed from the title screen to chapter selection.",
+      "The normal flow shall proceed from chapter selection to level gameplay.",
+      "The normal flow shall support one or more loop cycles during level gameplay.",
+      "The normal flow shall proceed from level gameplay through loop cycles to completion results.",
+      "The normal flow shall proceed from completion results to chapter selection.",
+      "The normal flow shall operate without restarting the application."
+    ]
+  },
+  {
+    "requirement": "- The player shall be able to return from gameplay to chapter selection without completing the current level.",
+    "atomic": [
+      "The player shall be able to return from gameplay to chapter selection.",
+      "Returning from gameplay to chapter selection shall not require completing the current level."
+    ]
+  },
+  {
+    "requirement": "- Controls needed to play—including movement, jump, interaction, and reset—shall be communicated in-game before or when first needed.",
+    "atomic": [
+      "Movement controls shall be communicated in-game before or when first needed.",
+      "Jump controls shall be communicated in-game before or when first needed.",
+      "Interaction controls shall be communicated in-game before or when first needed.",
+      "Reset controls shall be communicated in-game before or when first needed."
+    ]
+  },
+  {
+    "requirement": "- During a level, the player shall be able to run left and right, jump, stand on pressure plates, and operate applicable switches or objects.",
+    "atomic": [
+      "During a level, the player shall be able to run left.",
+      "During a level, the player shall be able to run right.",
+      "During a level, the player shall be able to jump.",
+      "During a level, the player shall be able to stand on pressure plates.",
+      "During a level, the player shall be able to operate applicable switches.",
+      "During a level, the player shall be able to operate applicable objects."
+    ]
+  },
+  {
+    "requirement": "- Movement and collision shall support reliable platform traversal; the player shall not pass through solid platforms, closed doors, or other explicitly solid obstacles.",
+    "atomic": [
+      "Movement shall support reliable platform traversal.",
+      "Collision shall support reliable platform traversal.",
+      "The player shall not pass through solid platforms.",
+      "The player shall not pass through closed doors.",
+      "The player shall not pass through other explicitly solid obstacles."
+    ]
+  },
+  {
+    "requirement": "- Interactive elements shall display an observable inactive/active state and give immediate visual feedback when their state changes. [V3, A4]",
+    "atomic": [
+      "Interactive elements shall display an observable inactive state.",
+      "Interactive elements shall display an observable active state.",
+      "Interactive elements shall give immediate visual feedback when their state changes."
+    ]
+  },
+  {
+    "requirement": "- If the player falls outside the playable area or enters a lethal hazard, the current loop shall restart from its beginning without adding the failed partial attempt as a new ghost, unless the level explicitly presents that hazard as a deliberate replayable action.",
+    "atomic": [
+      "If the player falls outside the playable area, the current loop shall restart from its beginning.",
+      "If the player enters a lethal hazard, the current loop shall restart from its beginning.",
+      "A failed partial attempt shall not be added as a new ghost unless the level explicitly presents the hazard as a deliberate replayable action."
+    ]
+  },
+  {
+    "requirement": "- Every attempt shall begin with the player at the level's defined spawn point and a visible timer set to 30.0 seconds. [M1]",
+    "atomic": [
+      "Every attempt shall begin with the player at the level's defined spawn point.",
+      "Every attempt shall begin with a visible timer set to 30.0 seconds."
+    ]
+  },
+  {
+    "requirement": "- The timer shall count down during active gameplay and shall stop while gameplay is paused or while a transition or completion screen prevents control.",
+    "atomic": [
+      "The timer shall count down during active gameplay.",
+      "The timer shall stop while gameplay is paused.",
+      "The timer shall stop while a transition prevents control.",
+      "The timer shall stop while a completion screen prevents control."
+    ]
+  },
+  {
+    "requirement": "- When the timer reaches zero, player input for that attempt shall end, the complete attempt shall be stored, and a visible flash/temporal-rewind transition shall play. The world, timer, and current player shall then return to their defined start-of-loop states. [M1, A4]",
+    "atomic": [
+      "When the timer reaches zero, player input for that attempt shall end.",
+      "When the timer reaches zero, the complete attempt shall be stored.",
+      "When the timer reaches zero, a visible flash/temporal-rewind transition shall play.",
+      "After the transition, the world shall return to its defined start-of-loop state.",
+      "After the transition, the timer shall return to its defined start-of-loop state.",
+      "After the transition, the current player shall return to its defined start-of-loop state."
+    ]
+  },
+  {
+    "requirement": "- A newly reset loop shall preserve the recordings of prior loops unless the four-recording limit is being resolved or the player requests a full reset.",
+    "atomic": [
+      "A newly reset loop shall preserve prior-loop recordings unless the four-recording limit is being resolved.",
+      "A newly reset loop shall preserve prior-loop recordings unless the player requests a full reset."
+    ]
+  },
+  {
+    "requirement": "- Loop transitions shall visibly communicate rewinding through temporal distortion rather than changing state silently. [A4]",
+    "atomic": [
+      "Loop transitions shall visibly communicate rewinding through temporal distortion.",
+      "Loop transitions shall not change state silently."
+    ]
+  },
+  {
+    "requirement": "- While an attempt is active, the game shall record sufficient time-indexed player state and actions to reproduce the player's route and interactions for the entire 30-second window.",
+    "atomic": [
+      "While an attempt is active, the game shall record time-indexed player state sufficient to reproduce the player's route for the entire 30-second window.",
+      "While an attempt is active, the game shall record time-indexed player actions sufficient to reproduce the player's interactions for the entire 30-second window."
+    ]
+  },
+  {
+    "requirement": "- On the next attempt, a translucent ghost shall replay the immediately preceding recording concurrently and in synchronization with the current loop timer. Its position, movement, jumping, and interaction timing shall match the recorded attempt. [M2]",
+    "atomic": [
+      "On the next attempt, a translucent ghost shall replay the immediately preceding recording.",
+      "The ghost replay shall occur concurrently with the current loop.",
+      "The ghost replay shall be synchronized with the current loop timer.",
+      "The ghost's position shall match the recorded attempt.",
+      "The ghost's movement shall match the recorded attempt.",
+      "The ghost's jumping shall match the recorded attempt.",
+      "The ghost's interaction timing shall match the recorded attempt."
+    ]
+  },
+  {
+    "requirement": "- Recordings from successive attempts shall be layered so multiple ghosts replay together. The game shall support no more than four simultaneously active recorded loops. [M2]",
+    "atomic": [
+      "Recordings from successive attempts shall be layered.",
+      "Multiple layered ghosts shall replay together.",
+      "The game shall support no more than four simultaneously active recorded loops."
+    ]
+  },
+  {
+    "requirement": "- When four recordings are already active, the game shall not silently discard or replace one. It shall prevent another recording from being committed and visibly tell the player to complete the level or use the full reset.",
+    "atomic": [
+      "When four recordings are active, the game shall not silently discard one.",
+      "When four recordings are active, the game shall not silently replace one.",
+      "When four recordings are active, the game shall prevent another recording from being committed.",
+      "When four recordings are active, the game shall visibly tell the player to complete the level or use the full reset."
+    ]
+  },
+  {
+    "requirement": "- Every ghost shall participate in gameplay collision/interaction rules required by the puzzle: it can press and sustain pressure plates, activate recorded switches, hold doors through linked controls, stand on moving-platform controls, block lasers, and perform other authored interactions supported for that level. Ghosts shall not be merely visual replays. [M2, M3]",
+    "atomic": [
+      "Every ghost shall participate in puzzle-required collision rules.",
+      "Every ghost shall participate in puzzle-required interaction rules.",
+      "A ghost can press pressure plates.",
+      "A ghost can sustain pressure plates.",
+      "A ghost can activate recorded switches.",
+      "A ghost can hold doors through linked controls.",
+      "A ghost can stand on moving-platform controls.",
+      "A ghost can block lasers.",
+      "A ghost can perform other authored interactions supported for the level.",
+      "Ghosts shall not be merely visual replays."
+    ]
+  },
+  {
+    "requirement": "- Ghosts shall not respond to current player input or deviate from their recording when the current player or another ghost takes a different route.",
+    "atomic": [
+      "Ghosts shall not respond to current player input.",
+      "Ghosts shall not deviate from their recording when the current player takes a different route.",
+      "Ghosts shall not deviate from their recording when another ghost takes a different route."
+    ]
+  },
+  {
+    "requirement": "- Simultaneous ghost interactions shall resolve deterministically, so replaying the same set of recordings produces the same puzzle state.",
+    "atomic": [
+      "Simultaneous ghost interactions shall resolve deterministically.",
+      "Replaying the same set of recordings shall produce the same puzzle state."
+    ]
+  },
+  {
+    "requirement": "- Ghosts shall have a translucent shimmering or pulsing treatment and shall be individually distinguishable, using numbers and/or distinct authored visual treatments. [V4, A2, A4]",
+    "atomic": [
+      "Ghosts shall have a translucent treatment.",
+      "Ghosts shall have a shimmering or pulsing treatment.",
+      "Ghosts shall be individually distinguishable using numbers and/or distinct authored visual treatments."
+    ]
+  },
+  {
+    "requirement": "- The complete level set shall use all of the following six distinct element types, each with authored artwork and a clearly readable state: pressure plates, toggle switches, timed doors, laser blockers/lasers, switch-activated moving platforms, and conveyor belts. [D2]",
+    "atomic": [
+      "The complete level set shall use pressure plates.",
+      "The complete level set shall use toggle switches.",
+      "The complete level set shall use timed doors.",
+      "The complete level set shall use laser blockers/lasers.",
+      "The complete level set shall use switch-activated moving platforms.",
+      "The complete level set shall use conveyor belts.",
+      "Each of the six element types shall have authored artwork.",
+      "Each of the six element types shall have a clearly readable state."
+    ]
+  },
+  {
+    "requirement": "- A pressure plate shall remain active only while a valid player or ghost occupies it and shall deactivate after no valid occupant remains. [M3]",
+    "atomic": [
+      "A pressure plate shall remain active only while occupied by a valid player or ghost.",
+      "A pressure plate shall deactivate after no valid occupant remains."
+    ]
+  },
+  {
+    "requirement": "- A sustained-control door shall remain open only while its linked sustained switch or pressure plate is active; its open/closed state shall be visible. [M3]",
+    "atomic": [
+      "A sustained-control door shall remain open only while its linked sustained switch or pressure plate is active.",
+      "A sustained-control door's open/closed state shall be visible."
+    ]
+  },
+  {
+    "requirement": "- A toggle switch shall change its linked target state when activated and retain that state according to the level's authored rules until toggled again or the loop resets.",
+    "atomic": [
+      "A toggle switch shall change its linked target state when activated.",
+      "A toggle switch shall retain its linked target state according to the level's authored rules until toggled again or the loop resets."
+    ]
+  },
+  {
+    "requirement": "- A timed door shall open when triggered, remain open for a visibly communicated finite interval, and close when that interval expires unless retriggered according to its authored rules.",
+    "atomic": [
+      "A timed door shall open when triggered.",
+      "A timed door shall remain open for a finite interval.",
+      "The timed door's open interval shall be visibly communicated.",
+      "A timed door shall close when its interval expires unless retriggered according to its authored rules."
+    ]
+  },
+  {
+    "requirement": "- An active laser shall be hazardous or obstructive as indicated by the level and shall be interrupted when a player, ghost, or designated laser blocker occupies its beam path. Beam continuity shall make blocked/unblocked state readable. [M2, V4]",
+    "atomic": [
+      "An active laser shall be hazardous or obstructive as indicated by the level.",
+      "An active laser shall be interrupted when a player occupies its beam path.",
+      "An active laser shall be interrupted when a ghost occupies its beam path.",
+      "An active laser shall be interrupted when a designated laser blocker occupies its beam path.",
+      "Beam continuity shall make the laser's blocked state readable.",
+      "Beam continuity shall make the laser's unblocked state readable."
+    ]
+  },
+  {
+    "requirement": "- A switch-activated moving platform shall follow its authored path while its linked activation condition is met and shall visibly carry supported players or ghosts.",
+    "atomic": [
+      "A switch-activated moving platform shall follow its authored path while its linked activation condition is met.",
+      "A switch-activated moving platform shall visibly carry supported players.",
+      "A switch-activated moving platform shall visibly carry supported ghosts."
+    ]
+  },
+  {
+    "requirement": "- A conveyor belt shall move supported players and ghosts in its displayed direction at the level-defined rate.",
+    "atomic": [
+      "A conveyor belt shall move supported players in its displayed direction at the level-defined rate.",
+      "A conveyor belt shall move supported ghosts in its displayed direction at the level-defined rate."
+    ]
+  },
+  {
+    "requirement": "- Loop rewind shall restore all puzzle elements to their authored start-of-loop state before recordings replay; their subsequent state shall be driven again by current and recorded interactions.",
+    "atomic": [
+      "Loop rewind shall restore every puzzle element to its authored start-of-loop state before recordings replay.",
+      "After rewind, puzzle-element state shall again be driven by current interactions.",
+      "After rewind, puzzle-element state shall again be driven by recorded interactions."
+    ]
+  },
+  {
+    "requirement": "- Each level shall contain an exit crystal that cannot complete the level until all level-defined required conditions are simultaneously satisfied. Required conditions may include held switches, active plates, open paths, or disabled hazards. [M4]",
+    "atomic": [
+      "Each level shall contain an exit crystal.",
+      "An exit crystal shall not complete the level until all level-defined required conditions are simultaneously satisfied.",
+      "Level-defined required conditions may include held switches.",
+      "Level-defined required conditions may include active plates.",
+      "Level-defined required conditions may include open paths.",
+      "Level-defined required conditions may include disabled hazards."
+    ]
+  },
+  {
+    "requirement": "- Every level shall require cooperation from at least one ghost to make the exit reachable or valid; the current player alone shall not be able to complete a level from a fresh reset. [M4]",
+    "atomic": [
+      "Every level shall require cooperation from at least one ghost to make the exit reachable or valid.",
+      "The current player alone shall not be able to complete a level from a fresh reset."
+    ]
+  },
+  {
+    "requirement": "- The exit crystal shall visibly distinguish locked and accessible states and shall glow or animate when accessible. [V4, A4]",
+    "atomic": [
+      "The exit crystal shall visibly distinguish its locked state.",
+      "The exit crystal shall visibly distinguish its accessible state.",
+      "The exit crystal shall glow or animate when accessible."
+    ]
+  },
+  {
+    "requirement": "- Contact between the current player and an accessible exit crystal shall complete the level. Ghost contact alone shall not complete it.",
+    "atomic": [
+      "Contact between the current player and an accessible exit crystal shall complete the level.",
+      "Ghost contact alone shall not complete the level."
+    ]
+  },
+  {
+    "requirement": "- Completion shall stop gameplay and display the number of recorded loops used, the exit time within the final 30-second loop, and a rating. [D5]",
+    "atomic": [
+      "Completion shall stop gameplay.",
+      "Completion shall display the number of recorded loops used.",
+      "Completion shall display the exit time within the final 30-second loop.",
+      "Completion shall display a rating."
+    ]
+  },
+  {
+    "requirement": "- The completion screen shall provide controls to replay the level and return to chapter selection; saved progress and the best earned rating shall be reflected in chapter selection. [D5, V2]",
+    "atomic": [
+      "The completion screen shall provide a control to replay the level.",
+      "The completion screen shall provide a control to return to chapter selection.",
+      "Chapter selection shall reflect saved progress.",
+      "Chapter selection shall reflect the best earned rating."
+    ]
+  },
+  {
+    "requirement": "- Gameplay shall include a clearly labeled reset control. Activating it shall clear all recorded ghosts, restore the entire level to its initial state, return the current player to spawn, and restart the timer at 30.0 seconds. [M5]",
+    "atomic": [
+      "Gameplay shall include a clearly labeled reset control.",
+      "Activating reset shall clear all recorded ghosts.",
+      "Activating reset shall restore the entire level to its initial state.",
+      "Activating reset shall return the current player to spawn.",
+      "Activating reset shall restart the timer at 30.0 seconds."
+    ]
+  },
+  {
+    "requirement": "- The gameplay HUD shall continuously show the countdown, active ghost count, and a 30-second timeline bar without covering critical play space. [M5, V3]",
+    "atomic": [
+      "The gameplay HUD shall continuously show the countdown.",
+      "The gameplay HUD shall continuously show the active ghost count.",
+      "The gameplay HUD shall continuously show a 30-second timeline bar.",
+      "The gameplay HUD shall not cover critical play space."
+    ]
+  },
+  {
+    "requirement": "- The timeline shall contain one visually distinct track or marker per active ghost and shall show each ghost's current replay position within the common 30-second window. It shall update continuously during the loop. [M5]",
+    "atomic": [
+      "The timeline shall contain one visually distinct track or marker per active ghost.",
+      "The timeline shall show each ghost's current replay position within the common 30-second window.",
+      "The timeline shall update continuously during the loop."
+    ]
+  },
+  {
+    "requirement": "- Relevant linked element states shall be readable in the world and/or HUD, including whether switches are active, doors are open, and lasers are blocked. [V3]",
+    "atomic": [
+      "Linked switch active states shall be readable in the world and/or HUD.",
+      "Linked door open states shall be readable in the world and/or HUD.",
+      "Linked laser blocked states shall be readable in the world and/or HUD."
+    ]
+  },
+  {
+    "requirement": "- The game shall contain exactly 24 playable levels: four chapters of six levels each. [D1]",
+    "atomic": [
+      "The game shall contain exactly 24 playable levels.",
+      "The game shall contain exactly four chapters.",
+      "Each chapter shall contain exactly six levels."
+    ]
+  },
+  {
+    "requirement": "- Chapter 1 shall teach basic movement, recording, reset, and single-ghost cooperation, then introduce puzzles using one or two ghosts. [D1, D3]",
+    "atomic": [
+      "Chapter 1 shall teach basic movement.",
+      "Chapter 1 shall teach recording.",
+      "Chapter 1 shall teach reset.",
+      "Chapter 1 shall teach single-ghost cooperation.",
+      "Chapter 1 shall introduce puzzles using one or two ghosts."
+    ]
+  },
+  {
+    "requirement": "- Chapter 2 shall introduce timing-critical mechanics such as timed doors, moving elements, lasers, or conveyors while continuing to use one or two ghosts. [D1, D3]",
+    "atomic": [
+      "Chapter 2 shall introduce timing-critical mechanics such as timed doors, moving elements, lasers, or conveyors.",
+      "Chapter 2 shall continue to use one or two ghosts."
+    ]
+  },
+  {
+    "requirement": "- Chapter 3 shall introduce puzzles requiring coordination among three ghosts and the current player, including overlapping sustained activations. [D1, D3]",
+    "atomic": [
+      "Chapter 3 shall introduce puzzles requiring coordination among three ghosts and the current player.",
+      "Chapter 3 shall include overlapping sustained activations."
+    ]
+  },
+  {
+    "requirement": "- Chapter 4 shall combine the established element types in precise orchestrations that require as many as four recorded ghosts. [D1, D3]",
+    "atomic": [
+      "Chapter 4 shall combine established element types in precise orchestrations.",
+      "Chapter 4 orchestrations shall require as many as four recorded ghosts."
+    ]
+  },
+  {
+    "requirement": "- Difficulty shall escalate through the number of coordinated recordings, interaction timing, and combinations of previously taught mechanics; a new mechanic shall be introduced in a context that allows its effect to be understood before it is combined with others.",
+    "atomic": [
+      "Difficulty shall escalate through the number of coordinated recordings.",
+      "Difficulty shall escalate through interaction timing.",
+      "Difficulty shall escalate through combinations of previously taught mechanics.",
+      "A new mechanic shall be introduced in a context that allows its effect to be understood before being combined with other mechanics."
+    ]
+  },
+  {
+    "requirement": "- Some levels shall permit at least two valid solutions using different routes, timings, or ghost-role assignments. [D4]",
+    "atomic": [
+      "Some levels shall permit at least two valid solutions.",
+      "The alternative valid solutions shall use different routes, timings, or ghost-role assignments."
+    ]
+  },
+  {
+    "requirement": "- The game shall define a par-loop target for applicable levels and award an optional efficiency distinction or improved rating for meeting or beating that target; failing the optional target shall not block progression. [D4]",
+    "atomic": [
+      "The game shall define a par-loop target for applicable levels.",
+      "The game shall award an optional efficiency distinction or improved rating for meeting or beating the par-loop target.",
+      "Failing the optional par-loop target shall not block progression."
+    ]
+  },
+  {
+    "requirement": "- Chapters and their environments shall be visually distinct through authored background, tile, prop, or interactive-element art differences, not solely color swaps or text labels. [D1, D2]",
+    "atomic": [
+      "Chapters and their environments shall be visually distinct through authored art differences.",
+      "The authored differences shall involve backgrounds, tiles, props, and/or interactive elements.",
+      "Chapter environments shall not be distinguished solely by color swaps or text labels."
+    ]
+  },
+  {
+    "requirement": "- Title, chapter selection, gameplay, HUD, and completion screens shall share a coherent temporal/clockwork art direction and unified palette. [A1]",
+    "atomic": [
+      "The title screen shall use a coherent temporal/clockwork art direction and unified palette.",
+      "Chapter selection shall use the same coherent temporal/clockwork art direction and unified palette.",
+      "Gameplay shall use the same coherent temporal/clockwork art direction and unified palette.",
+      "The HUD shall use the same coherent temporal/clockwork art direction and unified palette.",
+      "Completion screens shall use the same coherent temporal/clockwork art direction and unified palette."
+    ]
+  },
+  {
+    "requirement": "- Platforms, backgrounds, player, ghosts, switches, plates, doors, lasers, moving platforms, conveyors, and exit crystals shall use authored sprite, tile, or illustrated assets. Plain solid rectangles, untextured geometry, and default Godot widgets shall not serve as the final presentation. [M1-M5, D1-D5, V1-V4, A1-A3]",
+    "atomic": [
+      "Platforms shall use authored sprite, tile, or illustrated assets.",
+      "Backgrounds shall use authored sprite, tile, or illustrated assets.",
+      "The player shall use authored sprite, tile, or illustrated assets.",
+      "Ghosts shall use authored sprite, tile, or illustrated assets.",
+      "Switches shall use authored sprite, tile, or illustrated assets.",
+      "Plates shall use authored sprite, tile, or illustrated assets.",
+      "Doors shall use authored sprite, tile, or illustrated assets.",
+      "Lasers shall use authored sprite, tile, or illustrated assets.",
+      "Moving platforms shall use authored sprite, tile, or illustrated assets.",
+      "Conveyors shall use authored sprite, tile, or illustrated assets.",
+      "Exit crystals shall use authored sprite, tile, or illustrated assets.",
+      "Plain solid rectangles shall not serve as the final presentation.",
+      "Untextured geometry shall not serve as the final presentation.",
+      "Default Godot widgets shall not serve as the final presentation."
+    ]
+  },
+  {
+    "requirement": "- HUD panels, buttons, timer, timeline, chapter cards, and results panels shall use themed UI assets and styled states for normal, focused/hovered, pressed, selected, locked, and disabled conditions as applicable. [A3]",
+    "atomic": [
+      "HUD panels shall use themed UI assets and applicable styled states.",
+      "Buttons shall use themed UI assets and applicable styled states.",
+      "The timer shall use themed UI assets and applicable styled states.",
+      "The timeline shall use themed UI assets and applicable styled states.",
+      "Chapter cards shall use themed UI assets and applicable styled states.",
+      "Results panels shall use themed UI assets and applicable styled states.",
+      "Applicable UI states shall include normal, focused/hovered, pressed, selected, locked, and disabled conditions."
+    ]
+  },
+  {
+    "requirement": "- At 1280x720, the current player, each ghost, traversable platforms, switches, doors, lasers, and exit crystal shall remain visually distinguishable from one another and from the background. [V4]",
+    "atomic": [
+      "At 1280x720, the current player shall remain visually distinguishable from other gameplay elements and the background.",
+      "At 1280x720, each ghost shall remain visually distinguishable from other gameplay elements and the background.",
+      "At 1280x720, traversable platforms shall remain visually distinguishable from other gameplay elements and the background.",
+      "At 1280x720, switches shall remain visually distinguishable from other gameplay elements and the background.",
+      "At 1280x720, doors shall remain visually distinguishable from other gameplay elements and the background.",
+      "At 1280x720, lasers shall remain visually distinguishable from other gameplay elements and the background.",
+      "At 1280x720, the exit crystal shall remain visually distinguishable from other gameplay elements and the background."
+    ]
+  },
+  {
+    "requirement": "- Pressure plates and switches shall animate when activated; ghosts shall shimmer or pulse; the accessible crystal shall glow; and rewinds/loop changes shall use flash and temporal-distortion effects. [A4]",
+    "atomic": [
+      "Pressure plates shall animate when activated.",
+      "Switches shall animate when activated.",
+      "Ghosts shall shimmer or pulse.",
+      "The accessible crystal shall glow.",
+      "Rewinds/loop changes shall use flash effects.",
+      "Rewinds/loop changes shall use temporal-distortion effects."
+    ]
+  },
+  {
+    "requirement": "- Visual effects shall not obscure player position, hazard state, the countdown, or necessary interaction timing.",
+    "atomic": [
+      "Visual effects shall not obscure player position.",
+      "Visual effects shall not obscure hazard state.",
+      "Visual effects shall not obscure the countdown.",
+      "Visual effects shall not obscure necessary interaction timing."
+    ]
+  },
+  {
+    "requirement": "1. **Build:** Running `godot --headless --path /workspace/game --quit-after 5` exits with status 0 and reports no fatal errors. [BUILD]",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with status 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal errors."
+    ]
+  },
+  {
+    "requirement": "2. **Loop operation:** Starting a level displays a 30-second countdown. Allowing it to expire visibly rewinds the level and respawns the player at the original spawn with the timer reset. [M1]",
+    "atomic": [
+      "Starting a level shall display a 30-second countdown.",
+      "Allowing the countdown to expire shall visibly rewind the level.",
+      "Allowing the countdown to expire shall respawn the player at the original spawn.",
+      "Allowing the countdown to expire shall reset the timer."
+    ]
+  },
+  {
+    "requirement": "3. **Replay fidelity:** A recorded route containing movement, a jump, and an interaction is reproduced at matching times by a translucent ghost during the next loop. [M2]",
+    "atomic": [
+      "A recorded movement route shall be reproduced at matching times by a translucent ghost during the next loop.",
+      "A recorded jump shall be reproduced at its matching time by a translucent ghost during the next loop.",
+      "A recorded interaction shall be reproduced at its matching time by a translucent ghost during the next loop."
+    ]
+  },
+  {
+    "requirement": "4. **Physical cooperation:** A ghost can remain on a pressure plate and keep its linked door open while the current player passes through; removing the occupant deactivates the plate and closes the sustained-control door. [M2, M3]",
+    "atomic": [
+      "A ghost can remain on a pressure plate.",
+      "A ghost on a pressure plate can keep its linked door open while the current player passes through.",
+      "Removing the occupant shall deactivate the pressure plate.",
+      "Removing the occupant shall close the sustained-control door."
+    ]
+  },
+  {
+    "requirement": "5. **Layering limit:** Successive completed attempts can produce four concurrent, individually distinguishable ghost replays; the game does not accept or silently replace a fifth recording. [M2]",
+    "atomic": [
+      "Successive completed attempts can produce four concurrent ghost replays.",
+      "The four concurrent ghost replays shall be individually distinguishable.",
+      "The game shall not accept a fifth recording.",
+      "The game shall not silently replace an existing recording with a fifth recording."
+    ]
+  },
+  {
+    "requirement": "6. **Exit gating:** From a fresh reset, the current player cannot complete a level alone. With the required ghost-held conditions active, the exit crystal changes to its accessible visual state and current-player contact completes the level. [M4]",
+    "atomic": [
+      "From a fresh reset, the current player cannot complete a level alone.",
+      "With required ghost-held conditions active, the exit crystal changes to its accessible visual state.",
+      "With required ghost-held conditions active, current-player contact with the exit crystal completes the level."
+    ]
+  },
+  {
+    "requirement": "7. **Reset:** After at least one ghost exists, activating reset removes every ghost, restores initial world state, respawns the player, and restarts the 30-second timer. [M5]",
+    "atomic": [
+      "After at least one ghost exists, activating reset removes every ghost.",
+      "After at least one ghost exists, activating reset restores initial world state.",
+      "After at least one ghost exists, activating reset respawns the player.",
+      "After at least one ghost exists, activating reset restarts the 30-second timer."
+    ]
+  },
+  {
+    "requirement": "8. **Timeline:** With multiple ghosts active, the HUD shows the timer, active ghost count, and a distinct moving position marker/track for each ghost over a 30-second scale. [M5, V3]",
+    "atomic": [
+      "With multiple ghosts active, the HUD shows the timer.",
+      "With multiple ghosts active, the HUD shows the active ghost count.",
+      "With multiple ghosts active, the HUD shows a distinct moving position marker or track for each ghost.",
+      "Ghost position markers or tracks shall use a 30-second scale."
+    ]
+  },
+  {
+    "requirement": "9. **Interactive breadth:** Across the playable levels, pressure plates, toggle switches, timed doors, lasers or laser blockers, switch-activated moving platforms, and conveyor belts can each be encountered and have distinct authored visuals and observable behavior. [D2]",
+    "atomic": [
+      "Pressure plates can be encountered across the playable levels.",
+      "Toggle switches can be encountered across the playable levels.",
+      "Timed doors can be encountered across the playable levels.",
+      "Lasers or laser blockers can be encountered across the playable levels.",
+      "Switch-activated moving platforms can be encountered across the playable levels.",
+      "Conveyor belts can be encountered across the playable levels.",
+      "Each listed element type shall have distinct authored visuals.",
+      "Each listed element type shall have observable behavior."
+    ]
+  },
+  {
+    "requirement": "10. **Content:** Chapter selection exposes 24 launchable levels grouped into four chapters of six, with later chapters observably requiring more ghost layers and more tightly coordinated combinations than early chapters. [D1, D3]",
+    "atomic": [
+      "Chapter selection exposes 24 launchable levels.",
+      "Chapter selection groups the levels into four chapters.",
+      "Each chapter contains six launchable levels.",
+      "Later chapters observably require more ghost layers than early chapters.",
+      "Later chapters observably require more tightly coordinated combinations than early chapters."
+    ]
+  },
+  {
+    "requirement": "11. **Solution variety and efficiency:** At least one level can be completed with two different ghost configurations or timings, and at least one level displays an optional par-loop target that affects its completion rating without blocking completion. [D4]",
+    "atomic": [
+      "At least one level can be completed with two different ghost configurations or timings.",
+      "At least one level displays an optional par-loop target.",
+      "The optional par-loop target affects the level's completion rating.",
+      "The optional par-loop target does not block completion."
+    ]
+  },
+  {
+    "requirement": "12. **Completion and persistence:** Completing a level displays loops used, final-loop exit time, and a rating. Returning to chapter selection shows the level as completed with its rating, and the player can launch another level without restarting. [D5, V2]",
+    "atomic": [
+      "Completing a level displays loops used.",
+      "Completing a level displays the final-loop exit time.",
+      "Completing a level displays a rating.",
+      "Returning to chapter selection shows the level as completed.",
+      "Returning to chapter selection shows the level's rating.",
+      "The player can launch another level without restarting."
+    ]
+  },
+  {
+    "requirement": "13. **Screen flow:** A fresh launch opens the styled title screen; its menu reaches chapter selection, chapter selection launches gameplay, completion returns to selection, and gameplay can be replayed. [V1, V2]",
+    "atomic": [
+      "A fresh launch opens the styled title screen.",
+      "The title-screen menu reaches chapter selection.",
+      "Chapter selection launches gameplay.",
+      "Completion returns to chapter selection.",
+      "Gameplay can be replayed."
+    ]
+  },
+  {
+    "requirement": "14. **HUD/readability:** At 1280x720, HUD elements do not overlap critical play space, all required status information is legible, and the player, individually identified ghosts, switches, doors, lasers, and exit crystal are visually distinct. [V3, V4]",
+    "atomic": [
+      "At 1280x720, HUD elements do not overlap critical play space.",
+      "At 1280x720, all required status information is legible.",
+      "At 1280x720, the player is visually distinct.",
+      "At 1280x720, individually identified ghosts are visually distinct.",
+      "At 1280x720, switches are visually distinct.",
+      "At 1280x720, doors are visually distinct.",
+      "At 1280x720, lasers are visually distinct.",
+      "At 1280x720, the exit crystal is visually distinct."
+    ]
+  },
+  {
+    "requirement": "15. **Art and animation:** Inspection of every major screen and representative levels from all four chapters shows authored sprite/tile/illustrated assets, themed UI rather than raw defaults, a consistent clockwork palette, translucent animated ghosts, animated switch activation, a glowing accessible exit, and an authored rewind/distortion transition. [A1-A4]",
+    "atomic": [
+      "Every major screen and representative levels from all four chapters show authored sprite, tile, or illustrated assets.",
+      "Every major screen and representative levels from all four chapters show themed UI rather than raw defaults.",
+      "Every major screen and representative levels from all four chapters show a consistent clockwork palette.",
+      "Every major screen and representative levels from all four chapters show translucent animated ghosts.",
+      "Every major screen and representative levels from all four chapters show animated switch activation.",
+      "Every major screen and representative levels from all four chapters show a glowing accessible exit.",
+      "Every major screen and representative levels from all four chapters show an authored rewind/distortion transition."
+    ]
+  }
+]

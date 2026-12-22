@@ -1,0 +1,644 @@
+[
+  {
+    "requirement": "Momentum Lab is a complete Godot 4 momentum-platforming micro-game presented as a polished vertical slice. The player controls a sleek capsule-shaped runner through compact minimalist laboratory chambers, building and preserving speed to traverse slopes, chain jumps and wall-jumps, collect gold, obtain an exit key, and reach the exit before a level-specific countdown expires.",
+    "atomic": [
+      "The game must be implemented as a complete Godot 4 momentum-platforming micro-game.",
+      "The game must be presented as a polished vertical slice.",
+      "The player must control a sleek capsule-shaped runner.",
+      "The game must use compact minimalist laboratory chambers.",
+      "The player must be able to build speed.",
+      "The player must be able to preserve speed.",
+      "The player must traverse slopes.",
+      "The player must chain jumps and wall-jumps.",
+      "The player must collect gold.",
+      "The player must obtain an exit key.",
+      "The player must reach the exit before the level-specific countdown expires."
+    ]
+  },
+  {
+    "requirement": "The intended content scope is 200 levels arranged as 10 themed labs of 20 levels. Difficulty must progress from introductory slopes and forgiving routes to demanding momentum puzzles. For evaluation, the playable build must expose at least 20 genuinely distinct levels across at least four sequentially unlocked labs, with at least four environmental mechanics that materially change momentum; these are minimum acceptance thresholds and do not replace the intended 200-level, 10-lab scope.",
+    "atomic": [
+      "The intended content scope must be 200 levels.",
+      "The intended content scope must be arranged as 10 themed labs.",
+      "Each intended lab must contain 20 levels.",
+      "Difficulty must progress from introductory slopes and forgiving routes to demanding momentum puzzles.",
+      "The playable evaluation build must expose at least 20 genuinely distinct levels.",
+      "The playable evaluation build must expose at least four sequentially unlocked labs.",
+      "The playable evaluation build must include at least four environmental mechanics that materially change momentum.",
+      "The evaluation thresholds must not replace the intended 200-level, 10-lab scope."
+    ]
+  },
+  {
+    "requirement": "The game must make momentum management the central player skill. Success depends on accelerating while grounded, carrying speed into airborne movement and wall-jumps, avoiding speed-killing impacts, and choosing between safe routes and optional, higher-risk routes containing gold. The countdown, collectible key, locked exit, performance rating, persistent best results, and sequential lab progression provide short-term urgency and long-term replay goals.",
+    "atomic": [
+      "Momentum management must be the central player skill.",
+      "Success must depend on accelerating while grounded.",
+      "Success must depend on carrying speed into airborne movement.",
+      "Success must depend on carrying speed into wall-jumps.",
+      "Success must depend on avoiding speed-killing impacts.",
+      "Success must depend on choosing between safe routes and optional higher-risk routes containing gold.",
+      "The countdown must provide short-term urgency.",
+      "The collectible key and locked exit must provide short-term urgency.",
+      "The performance rating must provide a replay goal.",
+      "Persistent best results must provide a long-term replay goal.",
+      "Sequential lab progression must provide a long-term replay goal."
+    ]
+  },
+  {
+    "requirement": "The game must be implemented as a Godot 4 project located at `/workspace/game/` in its target execution environment.",
+    "atomic": [
+      "The game must be implemented as a Godot 4 project located at `/workspace/game/` in its target execution environment."
+    ]
+  },
+  {
+    "requirement": "The project must launch successfully with `godot --headless --path /workspace/game --quit-after 5`, exit with status code 0, and produce no fatal errors.",
+    "atomic": [
+      "The project must launch successfully with `godot --headless --path /workspace/game --quit-after 5`, exit with status code 0, and produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "The game must be fully playable at a 1280x720 viewport, with no required gameplay or navigation control outside the visible area.",
+    "atomic": [
+      "The game must be fully playable at a 1280x720 viewport, with no required gameplay or navigation control outside the visible area."
+    ]
+  },
+  {
+    "requirement": "The game must provide these connected states: title screen, level select, gameplay, level-complete results, and overall statistics.",
+    "atomic": [
+      "The game must provide a title-screen state.",
+      "The game must provide a level-select state.",
+      "The game must provide a gameplay state.",
+      "The game must provide a level-complete results state.",
+      "The game must provide an overall-statistics state.",
+      "All required states must be connected."
+    ]
+  },
+  {
+    "requirement": "The game must provide keyboard or controller actions for moving left, moving right, jumping, confirming a menu choice, and returning from a secondary menu. The currently supported controls must be communicated on the title screen or an accessible controls panel.",
+    "atomic": [
+      "The game must provide a keyboard or controller action for moving left.",
+      "The game must provide a keyboard or controller action for moving right.",
+      "The game must provide a keyboard or controller action for jumping.",
+      "The game must provide a keyboard or controller action for confirming a menu choice.",
+      "The game must provide a keyboard or controller action for returning from a secondary menu.",
+      "Currently supported controls must be communicated on the title screen or an accessible controls panel."
+    ]
+  },
+  {
+    "requirement": "Launching the game must display a styled title screen bearing the name **Momentum Lab**, rather than placing the player directly into a level.",
+    "atomic": [
+      "Launching the game must display a styled title screen bearing the name **Momentum Lab**, rather than placing the player directly into a level."
+    ]
+  },
+  {
+    "requirement": "The player must be able to move from the title screen to the level-select screen, select an unlocked level, play it, view its completion results, and return to level select without restarting the application.",
+    "atomic": [
+      "The player must be able to navigate from the title screen to level select without restarting the application.",
+      "The player must be able to select an unlocked level.",
+      "The player must be able to play the selected level.",
+      "The player must be able to view completion results.",
+      "The player must be able to return from results to level select without restarting the application."
+    ]
+  },
+  {
+    "requirement": "The level-select screen must organize levels by lab and display every level in the intended content set. Each level entry must clearly show whether it is locked, available but incomplete, or complete.",
+    "atomic": [
+      "The level-select screen must organize levels by lab.",
+      "The level-select screen must display every level in the intended content set.",
+      "Each level entry must clearly identify a locked state.",
+      "Each level entry must clearly identify an available-but-incomplete state.",
+      "Each level entry must clearly identify a complete state."
+    ]
+  },
+  {
+    "requirement": "A completed level entry must display its earned rating, collected-gold result, and best completion time. Uncompleted entries must not present fabricated performance results.",
+    "atomic": [
+      "A completed level entry must display its earned rating.",
+      "A completed level entry must display its collected-gold result.",
+      "A completed level entry must display its best completion time.",
+      "An uncompleted level entry must not present fabricated performance results."
+    ]
+  },
+  {
+    "requirement": "The statistics screen must show total collected gold and overall level-completion percentage, calculated from saved level results.",
+    "atomic": [
+      "The statistics screen must show total collected gold calculated from saved level results.",
+      "The statistics screen must show overall level-completion percentage calculated from saved level results."
+    ]
+  },
+  {
+    "requirement": "A leaderboard view must rank recorded best completion times by level. At minimum, it must expose the player's saved best time for each completed level; if multiple player or online records are supported, entries must be ordered from fastest to slowest and clearly associated with their level.",
+    "atomic": [
+      "A leaderboard view must rank recorded best completion times by level.",
+      "At minimum, it must expose the player's saved best time for each completed level",
+      "if multiple player or online records are supported, entries must be ordered from fastest to slowest and clearly associated with their level."
+    ]
+  },
+  {
+    "requirement": "Progress and best results must persist between play sessions. Replaying a level must retain the best time and best performance result rather than replacing either with a worse result; newly collected progress must be reflected in aggregate statistics.",
+    "atomic": [
+      "Progress must persist between play sessions.",
+      "Best results must persist between play sessions.",
+      "A replay must not replace the best time with a worse time.",
+      "A replay must not replace the best performance result with a worse result.",
+      "Newly collected progress must update aggregate statistics."
+    ]
+  },
+  {
+    "requirement": "The player character must respond to left and right movement input using acceleration while grounded. Horizontal speed must build continuously over time up to an intentional gameplay limit; pressing a direction must not set full movement speed instantly.",
+    "atomic": [
+      "Grounded left input must accelerate the player horizontally.",
+      "Grounded right input must accelerate the player horizontally.",
+      "Horizontal speed must build continuously over time.",
+      "Horizontal speed must be capped at an intentional gameplay limit.",
+      "Pressing a direction must not set full movement speed instantly."
+    ]
+  },
+  {
+    "requirement": "Releasing or reversing movement input must produce observable deceleration or braking rather than an immediate stop or direction reversal.",
+    "atomic": [
+      "Releasing or reversing movement input must produce observable deceleration or braking rather than an immediate stop or direction reversal."
+    ]
+  },
+  {
+    "requirement": "The runner must slide along sloped surfaces, with its carried speed affecting how far and how quickly it travels.",
+    "atomic": [
+      "The runner must slide along sloped surfaces, with its carried speed affecting how far and how quickly it travels."
+    ]
+  },
+  {
+    "requirement": "A normal jump must retain the horizontal velocity held at takeoff. Airborne steering may redirect the runner, but must not erase the importance of takeoff momentum.",
+    "atomic": [
+      "A normal jump must retain the horizontal velocity held at takeoff.",
+      "Airborne steering may redirect the runner, but must not erase the importance of takeoff momentum."
+    ]
+  },
+  {
+    "requirement": "When the player is in contact with a wall and activates jump, the runner must launch away from that wall with an upward boost.",
+    "atomic": [
+      "When the player is in contact with a wall and activates jump, the runner must launch away from that wall with an upward boost."
+    ]
+  },
+  {
+    "requirement": "Wall-jump horizontal launch strength must incorporate incoming horizontal speed: a fast approach must produce a farther or faster launch than a standing or low-speed wall-jump. Wall-jumps must therefore preserve and reward momentum rather than resetting every jump to one fixed velocity.",
+    "atomic": [
+      "Wall-jump horizontal launch strength must incorporate incoming horizontal speed.",
+      "A fast wall approach must produce a farther or faster wall-jump launch than a standing or low-speed approach.",
+      "Wall-jumps must preserve momentum.",
+      "Wall-jumps must reward momentum.",
+      "Wall-jumps must not reset every jump to one fixed velocity."
+    ]
+  },
+  {
+    "requirement": "The player must be able to chain wall-jumps, grounded acceleration, slopes, slides, and mid-air redirects where level geometry requires them.",
+    "atomic": [
+      "The player must be able to chain wall-jumps where required by level geometry.",
+      "The player must be able to chain grounded acceleration where required by level geometry.",
+      "The player must be able to chain slopes and slides where required by level geometry.",
+      "The player must be able to chain mid-air redirects where required by level geometry."
+    ]
+  },
+  {
+    "requirement": "Hard landings and direct collisions must reduce horizontal speed by a noticeable, consistent amount. Gentle landings must not impose the same penalty as hard impacts.",
+    "atomic": [
+      "Hard landings must reduce horizontal speed by a noticeable, consistent amount.",
+      "Direct collisions must reduce horizontal speed by a noticeable, consistent amount.",
+      "Gentle landings must not impose the same penalty as hard impacts."
+    ]
+  },
+  {
+    "requirement": "Movement tuning must convey weight through acceleration, inertia, airborne velocity retention, and impact penalties; the resulting challenges must be controllable and repeatable rather than random.",
+    "atomic": [
+      "Movement tuning must convey weight through acceleration, inertia, airborne velocity retention, and impact penalties",
+      "the resulting challenges must be controllable and repeatable rather than random."
+    ]
+  },
+  {
+    "requirement": "Every level must contain collectible gold pieces and exactly one required key item.",
+    "atomic": [
+      "Every level must contain collectible gold pieces.",
+      "Every level must contain exactly one required key item."
+    ]
+  },
+  {
+    "requirement": "Touching a gold piece must collect it once, remove or visibly deactivate it for the current attempt, update the HUD immediately, and trigger visible collection feedback such as sparkles.",
+    "atomic": [
+      "Touching a gold piece must collect it only once.",
+      "A collected gold piece must be removed or visibly deactivated for the current attempt.",
+      "Collecting gold must update the HUD immediately.",
+      "Collecting gold must trigger visible collection feedback such as sparkles."
+    ]
+  },
+  {
+    "requirement": "Gold placement must include both obvious-route pieces and optional pieces off the safest route.",
+    "atomic": [
+      "Gold placement must include both obvious-route pieces and optional pieces off the safest route."
+    ]
+  },
+  {
+    "requirement": "Some optional gold must only be reachable by retaining high speed through a slope, wall-jump chain, slide, environmental mechanic, or comparable multi-step traversal sequence.",
+    "atomic": [
+      "Some optional gold must only be reachable by retaining high speed through a slope, wall-jump chain, slide, environmental mechanic, or comparable multi-step traversal sequence."
+    ]
+  },
+  {
+    "requirement": "Optional gold routes must create an observable risk/reward choice: attempting them consumes time or increases failure risk, while bypassing them permits a safer route to the key and exit.",
+    "atomic": [
+      "Optional gold routes must create an observable risk/reward choice: attempting them consumes time or increases failure risk, while bypassing them permits a safer route to the key and exit."
+    ]
+  },
+  {
+    "requirement": "Touching the key must set the player's key status to held, remove or deactivate the key, update the HUD, and visibly change the exit from locked to unlocked.",
+    "atomic": [
+      "Touching the key must set the player's key status to held.",
+      "Touching the key must remove or deactivate the key.",
+      "Touching the key must update the HUD.",
+      "Touching the key must visibly change the exit from locked to unlocked."
+    ]
+  },
+  {
+    "requirement": "The exit door must remain closed and must not complete the level until the key has been collected. Contact with a locked exit must give clear locked feedback.",
+    "atomic": [
+      "The exit door must remain closed and must not complete the level until the key has been collected.",
+      "Contact with a locked exit must give clear locked feedback."
+    ]
+  },
+  {
+    "requirement": "Entering or touching the unlocked exit must complete the level, stop the countdown immediately, and prevent subsequent hazards or timer expiry from changing that completed attempt.",
+    "atomic": [
+      "Entering or touching the unlocked exit must complete the level.",
+      "Completing the level must stop the countdown immediately.",
+      "Subsequent hazards must not change a completed attempt.",
+      "Subsequent timer expiry must not change a completed attempt."
+    ]
+  },
+  {
+    "requirement": "Each level must define a countdown duration appropriate to its layout. The timer must begin when gameplay control starts and visibly tick down throughout the active attempt.",
+    "atomic": [
+      "Each level must define a countdown duration appropriate to its layout.",
+      "The timer must begin when gameplay control starts and visibly tick down throughout the active attempt."
+    ]
+  },
+  {
+    "requirement": "When the timer reaches zero, the current attempt must fail and restart immediately with the original time, player position, gold, key, exit, hazards, and environmental objects reset to their initial state.",
+    "atomic": [
+      "When the timer reaches zero, the current attempt must fail.",
+      "When the timer reaches zero, the attempt must restart immediately.",
+      "A timer-expiry restart must restore the original time.",
+      "A timer-expiry restart must restore the original player position.",
+      "A timer-expiry restart must restore gold and key state.",
+      "A timer-expiry restart must restore the exit, hazards, and environmental objects to their initial state."
+    ]
+  },
+  {
+    "requirement": "Falling below the playable chamber into the void must cause the same immediate, full-attempt restart.",
+    "atomic": [
+      "Falling below the playable chamber into the void must cause the same immediate, full-attempt restart."
+    ]
+  },
+  {
+    "requirement": "A restart must not require navigating through a menu and must not award completion, rating, best time, or permanent collectible progress for the failed attempt.",
+    "atomic": [
+      "A restart must not require navigating through a menu.",
+      "A failed attempt must not award completion.",
+      "A failed attempt must not award a rating.",
+      "A failed attempt must not award a best time.",
+      "A failed attempt must not award permanent collectible progress."
+    ]
+  },
+  {
+    "requirement": "Successful exit must display a level-complete screen containing at least the completion time or time remaining, gold collected versus gold available, and an earned performance rating.",
+    "atomic": [
+      "Successful exit must display a level-complete screen.",
+      "The level-complete screen must show completion time or time remaining.",
+      "The level-complete screen must show gold collected versus gold available.",
+      "The level-complete screen must show an earned performance rating."
+    ]
+  },
+  {
+    "requirement": "The rating must be derived from both time performance and gold collected. It may be represented by stars, a grade, or a numeric score, but neither input may be ignored.",
+    "atomic": [
+      "The rating must be derived from both time performance and gold collected.",
+      "It may be represented by stars, a grade, or a numeric score, but neither input may be ignored."
+    ]
+  },
+  {
+    "requirement": "The results screen must provide a direct route back to level select. The updated completion state, rating, gold result, and best time must be visible there immediately.",
+    "atomic": [
+      "The results screen must provide a direct route back to level select.",
+      "The updated completion state, rating, gold result, and best time must be visible there immediately."
+    ]
+  },
+  {
+    "requirement": "The intended campaign must contain 10 labs with 20 compact levels per lab, for 200 levels total.",
+    "atomic": [
+      "The intended campaign must contain 10 labs with 20 compact levels per lab, for 200 levels total."
+    ]
+  },
+  {
+    "requirement": "At minimum, the evaluable build must contain 20 playable levels distributed across at least four labs. These levels must use materially different platform layouts and traversal sequences rather than repeated geometry with cosmetic changes.",
+    "atomic": [
+      "The evaluable build must contain at least 20 playable levels.",
+      "The playable levels must be distributed across at least four labs.",
+      "The playable levels must use materially different platform layouts.",
+      "The playable levels must use materially different traversal sequences.",
+      "Cosmetic changes to repeated geometry must not qualify as distinct levels."
+    ]
+  },
+  {
+    "requirement": "Levels must escalate from gentle slopes and basic momentum instruction to precise chains of slides, wall-jumps, mid-air redirects, environmental interactions, and optional detours.",
+    "atomic": [
+      "Levels must escalate from gentle slopes and basic momentum instruction to precise chains of slides, wall-jumps, mid-air redirects, environmental interactions, and optional detours."
+    ]
+  },
+  {
+    "requirement": "Labs must unlock sequentially. The first lab must be available initially; later labs must remain locked until the preceding lab's defined completion condition is met. The unlock condition must be communicated on the level-select screen.",
+    "atomic": [
+      "Labs must unlock sequentially.",
+      "The first lab must be available initially.",
+      "A later lab must remain locked until the preceding lab's defined completion condition is met.",
+      "The lab unlock condition must be communicated on the level-select screen."
+    ]
+  },
+  {
+    "requirement": "Each lab must introduce a distinct environmental element and provide level layouts that teach and then test its effect on momentum.",
+    "atomic": [
+      "Each lab must introduce a distinct environmental element.",
+      "Each lab must include layouts that teach its environmental element's effect on momentum.",
+      "Each lab must include layouts that test its environmental element's effect on momentum."
+    ]
+  },
+  {
+    "requirement": "The intended sequence of lab mechanics is: ice surfaces, conveyor belts, gravity zones, bounce pads, moving walls, laser gates, wind tunnels, rotating platforms, teleporters, and a final gauntlet combining prior mechanics.",
+    "atomic": [
+      "The intended sequence of lab mechanics is: ice surfaces, conveyor belts, gravity zones, bounce pads, moving walls, laser gates, wind tunnels, rotating platforms, teleporters, and a final gauntlet combining prior mechanics."
+    ]
+  },
+  {
+    "requirement": "The playable build must implement at least four distinct environmental elements. Each implemented element must change traversal or momentum behavior, not merely decorate or recolor a platform.",
+    "atomic": [
+      "The playable build must implement at least four distinct environmental elements.",
+      "Each implemented environmental element must change traversal or momentum behavior.",
+      "An element that only decorates or recolors a platform must not count as an implemented environmental element."
+    ]
+  },
+  {
+    "requirement": "Environmental behavior must be consistent and visually readable. Examples include reduced friction on ice, directional acceleration on conveyors, altered pull in gravity zones, velocity boosts from bounce pads, collision-space changes from moving walls, timed passage constraints from laser gates, directional force in wind tunnels, changing support angles on rotating platforms, and paired relocation that preserves a defined portion of velocity through teleporters.",
+    "atomic": [
+      "Environmental behavior must be consistent and visually readable.",
+      "Examples include reduced friction on ice, directional acceleration on conveyors, altered pull in gravity zones, velocity boosts from bounce pads, collision-space changes from moving walls, timed passage constraints from laser gates, directional force in wind tunnels, changing support angles on rotating platforms, and paired relocation that preserves a defined portion of velocity through teleporters."
+    ]
+  },
+  {
+    "requirement": "The final lab must combine previously introduced mechanics into multi-mechanic traversal challenges rather than introducing an unrelated rule set.",
+    "atomic": [
+      "The final lab must combine previously introduced mechanics into multi-mechanic traversal challenges rather than introducing an unrelated rule set."
+    ]
+  },
+  {
+    "requirement": "The gameplay HUD must simultaneously show the remaining time, current gold count relative to the level total, key status, and a speed indicator.",
+    "atomic": [
+      "The gameplay HUD must simultaneously show remaining time.",
+      "The gameplay HUD must simultaneously show current gold count relative to the level total.",
+      "The gameplay HUD must simultaneously show key status.",
+      "The gameplay HUD must simultaneously show a speed indicator."
+    ]
+  },
+  {
+    "requirement": "The speed indicator must update continuously from the player's current movement speed so the player can judge momentum before jumps and detours.",
+    "atomic": [
+      "The speed indicator must update continuously from the player's current movement speed so the player can judge momentum before jumps and detours."
+    ]
+  },
+  {
+    "requirement": "HUD elements must remain legible at 1280x720 and must not cover the player, critical platforms, collectibles, hazards, key, or exit during normal play.",
+    "atomic": [
+      "HUD elements must remain legible at 1280x720.",
+      "HUD elements must not cover the player during normal play.",
+      "HUD elements must not cover critical platforms or collectibles during normal play.",
+      "HUD elements must not cover hazards, the key, or the exit during normal play."
+    ]
+  },
+  {
+    "requirement": "The timer must visibly pulse or otherwise intensify when time is low, using a consistent threshold before expiry.",
+    "atomic": [
+      "The timer must visibly pulse or otherwise intensify when time is low, using a consistent threshold before expiry."
+    ]
+  },
+  {
+    "requirement": "Player animation must communicate speed, using a speed-dependent run/slide animation, trail, or both.",
+    "atomic": [
+      "Player animation must communicate speed, using a speed-dependent run/slide animation, trail, or both."
+    ]
+  },
+  {
+    "requirement": "Wall-jumps must produce directional impact particles or an equivalent authored visual effect at the contacted wall.",
+    "atomic": [
+      "Wall-jumps must produce directional impact particles or an equivalent authored visual effect at the contacted wall."
+    ]
+  },
+  {
+    "requirement": "Gold collection must create visible sparkle feedback, and successful level completion must trigger a celebratory effect before or during the results presentation.",
+    "atomic": [
+      "Gold collection must create visible sparkle feedback.",
+      "Successful level completion must trigger a celebratory effect before or during results presentation."
+    ]
+  },
+  {
+    "requirement": "Locked-exit contact, key collection, hard impact speed loss, failure, and lab unlock must each provide immediate visual and/or audio feedback sufficient to identify the state change.",
+    "atomic": [
+      "Locked-exit contact must provide immediate visual and/or audio feedback sufficient to identify the state change.",
+      "Key collection must provide immediate visual and/or audio feedback sufficient to identify the state change.",
+      "Hard-impact speed loss must provide immediate visual and/or audio feedback sufficient to identify the state change.",
+      "Failure must provide immediate visual and/or audio feedback sufficient to identify the state change.",
+      "Lab unlock must provide immediate visual and/or audio feedback sufficient to identify the state change."
+    ]
+  },
+  {
+    "requirement": "The title, level-select screen, statistics, gameplay HUD, results screen, player, platforms, collectibles, exit, hazards, and environmental elements must share a coherent minimalist laboratory art direction with clean lines and a unified palette.",
+    "atomic": [
+      "The title, level-select screen, statistics, gameplay HUD, results screen, player, platforms, collectibles, exit, hazards, and environmental elements must share a coherent minimalist laboratory art direction with clean lines and a unified palette."
+    ]
+  },
+  {
+    "requirement": "The runner must have a recognizable capsule silhouette and authored sprite or illustrated art.",
+    "atomic": [
+      "The runner must have a recognizable capsule silhouette.",
+      "The runner must use authored sprite or illustrated art."
+    ]
+  },
+  {
+    "requirement": "Platforms, walls, the player, collectibles, environmental mechanics, and thematic backgrounds must use authored sprite, tile, or illustrated assets. Plain `ColorRect` elements, untextured geometry, and solid programmatic shapes must not constitute the primary game art.",
+    "atomic": [
+      "Platforms, walls, the player, collectibles, environmental mechanics, and thematic backgrounds must use authored sprite, tile, or illustrated assets.",
+      "Plain `ColorRect` elements, untextured geometry, and solid programmatic shapes must not constitute the primary game art."
+    ]
+  },
+  {
+    "requirement": "Each lab must have visually distinct authored assets or environmental motifs tied to its mechanic. Lab distinction must extend beyond a palette swap or text label.",
+    "atomic": [
+      "Each lab must have visually distinct authored assets or environmental motifs tied to its mechanic.",
+      "Lab distinction must extend beyond a palette swap.",
+      "Lab distinction must extend beyond a text label."
+    ]
+  },
+  {
+    "requirement": "Gold, the key, the locked/unlocked exit, player, ordinary terrain, momentum-altering surfaces, and lethal hazards must be distinguishable at a glance through silhouette, texture, iconography, animation, or a combination of these.",
+    "atomic": [
+      "Gold, the key, the locked/unlocked exit, player, ordinary terrain, momentum-altering surfaces, and lethal hazards must be distinguishable at a glance through silhouette, texture, iconography, animation, or a combination of these."
+    ]
+  },
+  {
+    "requirement": "Menus and HUD must use styled laboratory-themed panels, buttons, icons, counters, selection states, and rating graphics rather than raw default Godot controls or plain text alone.",
+    "atomic": [
+      "Menus and HUD must use styled laboratory-themed panels, buttons, icons, counters, selection states, and rating graphics rather than raw default Godot controls or plain text alone."
+    ]
+  },
+  {
+    "requirement": "Active, hovered, selected, locked, completed, and newly unlocked UI states must have visibly distinct styling.",
+    "atomic": [
+      "Active UI states must have visibly distinct styling.",
+      "Hovered UI states must have visibly distinct styling.",
+      "Selected UI states must have visibly distinct styling.",
+      "Locked UI states must have visibly distinct styling.",
+      "Completed UI states must have visibly distinct styling.",
+      "Newly unlocked UI states must have visibly distinct styling."
+    ]
+  },
+  {
+    "requirement": "**AC-BUILD:** Given the completed project at `/workspace/game/`, running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal error.",
+    "atomic": [
+      "**AC-BUILD:** Given the completed project at `/workspace/game/`, running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal error."
+    ]
+  },
+  {
+    "requirement": "**AC-V1/V2:** On launch, the styled Momentum Lab title is visible; the player can navigate title → lab-organized level select → gameplay → level-complete results → level select in one uninterrupted run.",
+    "atomic": [
+      "On launch, the styled Momentum Lab title must be visible.",
+      "The player must be able to navigate from title to lab-organized level select in one uninterrupted run.",
+      "The player must be able to navigate from level select to gameplay in the same uninterrupted run.",
+      "The player must be able to navigate from gameplay to level-complete results in the same uninterrupted run.",
+      "The player must be able to return from results to level select in the same uninterrupted run."
+    ]
+  },
+  {
+    "requirement": "**AC-D5:** The level-select screen shows lab grouping, lock/completion state, and, for completed levels, rating, gold result, and best time. The statistics screen shows total gold and completion percentage.",
+    "atomic": [
+      "The level-select screen must show lab grouping.",
+      "The level-select screen must show lock and completion state.",
+      "Completed levels must show their rating.",
+      "Completed levels must show their gold result.",
+      "Completed levels must show their best time.",
+      "The statistics screen must show total gold.",
+      "The statistics screen must show completion percentage."
+    ]
+  },
+  {
+    "requirement": "**AC-LEADERBOARD:** After completing a level, its recorded best time appears in the leaderboard view; completing it faster updates that record, while a slower replay leaves the faster record intact.",
+    "atomic": [
+      "After completing a level, its recorded best time must appear in the leaderboard view.",
+      "Completing a level faster must update its leaderboard record.",
+      "A slower replay must leave the faster leaderboard record intact."
+    ]
+  },
+  {
+    "requirement": "**AC-M1:** Holding a horizontal direction from rest while grounded produces increasing measured speed over time. Jumping retains that speed, while a hard landing or collision visibly and measurably reduces it.",
+    "atomic": [
+      "**AC-M1:** Holding a horizontal direction from rest while grounded produces increasing measured speed over time.",
+      "Jumping retains that speed, while a hard landing or collision visibly and measurably reduces it."
+    ]
+  },
+  {
+    "requirement": "**AC-M2:** A wall-jump is available while touching a wall. Approaching the wall quickly results in greater horizontal wall-jump travel or launch speed than initiating the same jump at low speed.",
+    "atomic": [
+      "**AC-M2:** A wall-jump is available while touching a wall.",
+      "Approaching the wall quickly results in greater horizontal wall-jump travel or launch speed than initiating the same jump at low speed."
+    ]
+  },
+  {
+    "requirement": "**AC-M3:** Gold disappears and increments the counter when touched; the exit refuses completion before key collection; collecting the key updates the HUD and unlocks the exit; entering the unlocked exit completes the level.",
+    "atomic": [
+      "Gold must disappear when touched.",
+      "The gold counter must increment when gold is touched.",
+      "The exit must refuse completion before key collection.",
+      "Collecting the key must update the HUD.",
+      "Collecting the key must unlock the exit.",
+      "Entering the unlocked exit must complete the level."
+    ]
+  },
+  {
+    "requirement": "**AC-M4:** A visible countdown decreases during play. Reaching zero or falling into the void immediately resets the complete attempt state without returning to a menu.",
+    "atomic": [
+      "**AC-M4:** A visible countdown decreases during play.",
+      "Reaching zero or falling into the void immediately resets the complete attempt state without returning to a menu."
+    ]
+  },
+  {
+    "requirement": "**AC-M5:** Completion displays a rating influenced by both the time result and collected-gold result, and that rating is subsequently visible on the corresponding level entry.",
+    "atomic": [
+      "**AC-M5:** Completion displays a rating influenced by both the time result and collected-gold result, and that rating is subsequently visible on the corresponding level entry."
+    ]
+  },
+  {
+    "requirement": "**AC-D1:** At least 20 selectable, playable levels exist across multiple labs, and inspection demonstrates distinct geometry and momentum challenges rather than trivial copies.",
+    "atomic": [
+      "**AC-D1:** At least 20 selectable, playable levels exist across multiple labs, and inspection demonstrates distinct geometry and momentum challenges rather than trivial copies."
+    ]
+  },
+  {
+    "requirement": "**AC-D2/D3:** At least four sequentially unlocked labs are playable, each introducing a visually distinct environmental element; at least four such elements measurably alter movement, velocity, friction, gravity, timing, or traversal.",
+    "atomic": [
+      "At least four sequentially unlocked labs must be playable.",
+      "Each of the four labs must introduce a visually distinct environmental element.",
+      "At least four environmental elements must measurably alter movement, velocity, friction, gravity, timing, or traversal."
+    ]
+  },
+  {
+    "requirement": "**AC-D4:** At least one level presents optional gold on a route that cannot be reached through ordinary low-speed movement and instead requires a successful momentum-preserving sequence; the level also retains a safer route that can omit that gold.",
+    "atomic": [
+      "At least one level must place optional gold on a route unreachable through ordinary low-speed movement.",
+      "The optional-gold route must require a successful momentum-preserving sequence.",
+      "The same level must retain a safer route that omits the optional gold."
+    ]
+  },
+  {
+    "requirement": "**AC-PROGRESSION:** Completing the defined prerequisite unlocks the next lab, persists after restarting the application, and does not relock previously available content.",
+    "atomic": [
+      "Completing the defined prerequisite must unlock the next lab.",
+      "The next-lab unlock must persist after restarting the application.",
+      "Previously available content must not relock."
+    ]
+  },
+  {
+    "requirement": "**AC-V3/V4:** At 1280x720, the HUD concurrently displays timer, gold count, key status, and speed without obstructing play; player, terrain, environmental elements, gold, key, exit, and hazards remain visually distinct.",
+    "atomic": [
+      "At 1280x720, the HUD must concurrently display timer, gold count, key status, and speed without obstructing play.",
+      "At 1280x720, the player, terrain, environmental elements, gold, key, exit, and hazards must remain visually distinct."
+    ]
+  },
+  {
+    "requirement": "**AC-A1/A2/A3:** Screens and levels use one coherent minimalist-laboratory style, lab-specific authored visual variants, sprite/tile/illustrated environment art, and custom themed UI chrome. Default widgets and raw programmatic shapes do not dominate the presentation.",
+    "atomic": [
+      "**AC-A1/A2/A3:** Screens and levels use one coherent minimalist-laboratory style, lab-specific authored visual variants, sprite/tile/illustrated environment art, and custom themed UI chrome.",
+      "Default widgets and raw programmatic shapes do not dominate the presentation."
+    ]
+  },
+  {
+    "requirement": "**AC-A4:** Observable play demonstrates speed-responsive player animation or trail, gold sparkles, wall-jump impact feedback, a low-time timer pulse, and a completion celebration.",
+    "atomic": [
+      "Observable play must demonstrate speed-responsive player animation or trail.",
+      "Observable play must demonstrate gold sparkles.",
+      "Observable play must demonstrate wall-jump impact feedback.",
+      "Observable play must demonstrate a low-time timer pulse.",
+      "Observable play must demonstrate a completion celebration."
+    ]
+  },
+  {
+    "requirement": "**AC-RESULTS:** After a successful run, returning to level select immediately shows the updated result. A later slower or lower-rated replay does not erase a previously stored better time or rating.",
+    "atomic": [
+      "After a successful run, returning to level select must immediately show the updated result.",
+      "A later slower replay must not erase a previously stored better time.",
+      "A later lower-rated replay must not erase a previously stored better rating."
+    ]
+  }
+]

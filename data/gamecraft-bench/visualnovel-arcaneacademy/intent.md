@@ -1,0 +1,1 @@
+Build a replayable magic-academy visual novel.

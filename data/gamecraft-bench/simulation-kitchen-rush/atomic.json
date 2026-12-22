@@ -1,0 +1,314 @@
+[
+  {
+    "requirement": "Normal startup shall display a styled title screen containing the name **Kitchen Rush**, restaurant storefront imagery, and a clearly identifiable Start control.",
+    "atomic": ["Normal startup displays a styled title screen.", "The title screen displays the name Kitchen Rush.", "The title screen displays restaurant storefront imagery.", "The title screen provides a clearly identifiable Start control."]
+  },
+  {
+    "requirement": "Activating Start shall enter the first shift without restarting or relaunching the application.",
+    "atomic": ["Activating Start enters the first shift.", "Entering the first shift does not restart the application.", "Entering the first shift does not relaunch the application."]
+  },
+  {
+    "requirement": "Each shift shall have a defined gameplay period in which orders arrive and can be completed or fail. At the end of that period, gameplay shall transition to a shift summary.",
+    "atomic": ["Each shift has a defined gameplay period.", "Orders can arrive during a shift's gameplay period.", "Orders can be completed during a shift's gameplay period.", "Orders can fail during a shift's gameplay period.", "Gameplay transitions to a shift summary when the gameplay period ends."]
+  },
+  {
+    "requirement": "The shift summary shall provide both Retry and Continue controls. Retry shall replay the applicable shift. Continue shall lead to the between-shift shop and then permit progression to the next shift.",
+    "atomic": ["The shift summary provides a Retry control.", "The shift summary provides a Continue control.", "Retry replays the applicable shift.", "Continue leads to the between-shift shop.", "After Continue leads to the shop, the player can progress to the next shift."]
+  },
+  {
+    "requirement": "Title, kitchen, summary, shop, and subsequent-shift transitions shall preserve a coherent visual presentation and shall not expose broken, blank, or default-engine screens.",
+    "atomic": ["Transitions involving title, kitchen, summary, shop, and subsequent shifts preserve a coherent visual presentation.", "These transitions do not expose broken screens.", "These transitions do not expose blank screens.", "These transitions do not expose default-engine screens."]
+  },
+  {
+    "requirement": "The kitchen shall spatially present a pantry, serving window, and at least these six distinct work areas: chopping board, stove, fryer, oven, plating area, and serving window.",
+    "atomic": ["The kitchen spatially presents a pantry.", "The kitchen spatially presents a serving window.", "The kitchen spatially presents a chopping board work area.", "The kitchen spatially presents a stove work area.", "The kitchen spatially presents a fryer work area.", "The kitchen spatially presents an oven work area.", "The kitchen spatially presents a plating-area work area."]
+  },
+  {
+    "requirement": "The chopping board, stove, fryer, oven, and plating area shall have distinct authored artwork and distinct functional roles rather than being renamed copies of one interaction.",
+    "atomic": ["The chopping board has distinct authored artwork.", "The stove has distinct authored artwork.", "The fryer has distinct authored artwork.", "The oven has distinct authored artwork.", "The plating area has distinct authored artwork.", "The chopping board, stove, fryer, oven, and plating area have distinct functional roles.", "These work areas are not renamed copies of one interaction."]
+  },
+  {
+    "requirement": "Clicking a station shall select or interact with it. Ingredients shall be draggable from the pantry to a compatible station.",
+    "atomic": ["Clicking a station selects or interacts with that station.", "An ingredient can be dragged from the pantry to a compatible station."]
+  },
+  {
+    "requirement": "Placement shall be visibly acknowledged by showing the ingredient or its current prepared form at the destination station.",
+    "atomic": ["Ingredient placement receives visible acknowledgement.", "The acknowledgement shows the placed ingredient or its current prepared form at the destination station."]
+  },
+  {
+    "requirement": "A station that is processing food shall visibly show its current state and a timer or progress indicator. Timed station processes shall advance independently so several foods can be in progress simultaneously.",
+    "atomic": ["A processing station visibly shows its current state.", "A processing station visibly shows a timer or progress indicator.", "Timed station processes advance independently.", "Several foods can be in progress simultaneously."]
+  },
+  {
+    "requirement": "Station behavior shall reflect its role: the chopping board performs chopping preparation; the stove grills or cooks; the fryer fries and supports capacity improvement; the oven bakes; the plating area assembles and plates prepared components; and the serving window submits a plated dish against an active order.",
+    "atomic": ["The chopping board performs chopping preparation.", "The stove grills or cooks food.", "The fryer fries food.", "The fryer supports capacity improvement.", "The oven bakes food.", "The plating area assembles prepared components.", "The plating area plates prepared components.", "The serving window submits a plated dish against an active order."]
+  },
+  {
+    "requirement": "Incompatible ingredients, invalid recipe-step order, or unavailable station capacity shall not silently advance a recipe. The game shall retain the prior valid state and provide visible rejection feedback.",
+    "atomic": ["An incompatible ingredient does not advance a recipe.", "An invalid recipe-step order does not advance a recipe.", "Unavailable station capacity does not advance a recipe.", "Rejected invalid actions retain the prior valid state.", "Rejected invalid actions provide visible rejection feedback."]
+  },
+  {
+    "requirement": "The game shall contain at least eight distinct recipes. Recipes shall differ through ingredient combinations, station sequences, or both; they shall not differ by name alone.",
+    "atomic": ["The game contains at least eight distinct recipes.", "Recipes differ by ingredient combinations, station sequences, or both.", "Recipes do not differ by name alone."]
+  },
+  {
+    "requirement": "Recipes shall unlock progressively rather than all being available as order possibilities at the beginning.",
+    "atomic": ["Recipes unlock progressively.", "Not all recipes are available as possible orders at the beginning."]
+  },
+  {
+    "requirement": "Every serveable recipe shall require multiple ordered steps across different work areas. The implemented set shall exercise chopping, cooking, assembling, plating, and serving across its recipes.",
+    "atomic": ["Every serveable recipe requires multiple ordered steps.", "Every serveable recipe uses different work areas across its ordered steps.", "The implemented recipes exercise chopping.", "The implemented recipes exercise cooking.", "The implemented recipes exercise assembling.", "The implemented recipes exercise plating.", "The implemented recipes exercise serving."]
+  },
+  {
+    "requirement": "A simple early recipe shall include lettuce that must be chopped, plated, and served in that order.",
+    "atomic": ["A simple early recipe includes lettuce.", "The lettuce in the simple early recipe is chopped before plating.", "The lettuce in the simple early recipe is plated before serving."]
+  },
+  {
+    "requirement": "A burger shall require chopping/preparing relevant components, grilling, assembling a bun with toppings, plating, and serving in the specified order.",
+    "atomic": ["A burger requires chopping or preparing relevant components.", "A burger requires grilling.", "A burger requires assembling a bun with toppings.", "A burger requires plating.", "A burger requires serving.", "Burger steps must be performed in the specified order."]
+  },
+  {
+    "requirement": "A preparation action shall advance only the matching ingredient or dish through the next valid step of its recipe. Skipping or reordering required steps shall not produce a valid completed dish.",
+    "atomic": ["A preparation action advances only the matching ingredient or dish.", "A preparation action advances an item only through the next valid recipe step.", "Skipping required steps does not produce a valid completed dish.", "Reordering required steps does not produce a valid completed dish."]
+  },
+  {
+    "requirement": "Ingredients, their prepared forms, and finished dishes shall remain visually distinguishable so the player can recognize recipe state without relying only on text labels.",
+    "atomic": ["Ingredients are visually distinguishable from prepared forms and finished dishes.", "Prepared forms are visually distinguishable from ingredients and finished dishes.", "Finished dishes are visually distinguishable from ingredients and prepared forms.", "The player can recognize recipe state without relying only on text labels."]
+  },
+  {
+    "requirement": "Active orders shall appear in a dedicated top-of-screen HUD region as restaurant-styled order tickets or recipe cards.",
+    "atomic": ["Active orders appear in a dedicated top-of-screen HUD region.", "Active orders are presented as restaurant-styled order tickets or recipe cards."]
+  },
+  {
+    "requirement": "Each active order shall identify the requested recipe, communicate its required ingredients or preparation sequence, and show an individually updating countdown timer.",
+    "atomic": ["Each active order identifies the requested recipe.", "Each active order communicates its required ingredients or preparation sequence.", "Each active order shows an individually updating countdown timer."]
+  },
+  {
+    "requirement": "Multiple orders shall be able to remain active simultaneously, up to the current shift's configured concurrency.",
+    "atomic": ["Multiple orders can remain active simultaneously.", "The number of simultaneous active orders does not exceed the current shift's configured concurrency."]
+  },
+  {
+    "requirement": "If an order's timer reaches zero before the correct dish is served, that order shall be removed or marked failed, the failed-order count shall increase, and visible negative feedback shall communicate the loss.",
+    "atomic": ["An order whose timer reaches zero before its correct dish is served is removed or marked failed.", "Such an expired order increments the failed-order count.", "Such an expired order produces visible negative feedback communicating the loss."]
+  },
+  {
+    "requirement": "A dish submitted at the serving window shall be checked against active orders. A correct dish shall complete its matching order. An incorrect dish or a dish that does not match any active order shall not complete an order and shall cause a visible reputation-loss consequence.",
+    "atomic": ["A dish submitted at the serving window is checked against active orders.", "A correct dish completes its matching order.", "An incorrect dish does not complete an order.", "A dish that matches no active order does not complete an order.", "Incorrect service causes a visible reputation-loss consequence."]
+  },
+  {
+    "requirement": "Customer expectations shall become stricter in later shifts, including reduced tolerance through shorter deadlines and/or stronger performance requirements.",
+    "atomic": ["Customer expectations are stricter in later shifts.", "Later shifts reduce tolerance through shorter deadlines and/or stronger performance requirements."]
+  },
+  {
+    "requirement": "Cooking stations shall distinguish a processing interval, a ready interval, and an overcooked/burned state.",
+    "atomic": ["Cooking stations distinguish a processing interval.", "Cooking stations distinguish a ready interval.", "Cooking stations distinguish an overcooked or burned state."]
+  },
+  {
+    "requirement": "After cooking completes, food shall remain collectible for a limited ready interval. If left unattended beyond that interval, it shall burn.",
+    "atomic": ["After cooking completes, food remains collectible for a limited ready interval.", "Food left unattended beyond its ready interval burns."]
+  },
+  {
+    "requirement": "Burning shall make the food unusable, waste the involved ingredient or dish, and require the player to restart that preparation from valid ingredients.",
+    "atomic": ["Burning makes food unusable.", "Burning wastes the involved ingredient or dish.", "After burning, the player must restart that preparation from valid ingredients."]
+  },
+  {
+    "requirement": "A burned item shall produce conspicuous smoke and/or fire feedback at its station. The visual warning shall persist long enough for the player to associate it with the affected station and item.",
+    "atomic": ["A burned item produces conspicuous smoke and/or fire feedback at its station.", "Burn feedback persists long enough for the player to associate it with the affected station and item."]
+  },
+  {
+    "requirement": "Cooking-related animation shall include appropriate activity across the kitchen, including chopping motion, cooking bubbles or equivalent active-cooking motion, flickering fire, rising steam/smoke, and plating assembly.",
+    "atomic": ["Cooking-related animation includes chopping motion.", "Cooking-related animation includes cooking bubbles or equivalent active-cooking motion.", "Cooking-related animation includes flickering fire.", "Cooking-related animation includes rising steam or smoke.", "Cooking-related animation includes plating assembly."]
+  },
+  {
+    "requirement": "Completing an order shall award coins and may award a tip. The tip amount shall be based on service speed, with faster completion yielding a greater tip than slower completion of an otherwise equivalent order.",
+    "atomic": ["Completing an order awards coins.", "Completing an order may award a tip.", "Tip amount is based on service speed.", "For otherwise equivalent orders, faster completion yields a greater tip than slower completion."]
+  },
+  {
+    "requirement": "Order completion shall trigger visible success feedback, including a celebration animation and a visible tip/coin flash when a tip is earned.",
+    "atomic": ["Order completion triggers visible success feedback.", "Order completion triggers a celebration animation.", "Earning a tip triggers a visible tip or coin flash."]
+  },
+  {
+    "requirement": "The current shift's earned coins shall update visibly in the gameplay HUD.",
+    "atomic": ["The current shift's earned coins update visibly in the gameplay HUD."]
+  },
+  {
+    "requirement": "Order timeout, burned food, and incorrect service shall have distinct visible consequences. At minimum, timeouts count as failed orders, burns waste ingredients, and wrong service reduces reputation.",
+    "atomic": ["Order timeout has a distinct visible consequence.", "Burned food has a distinct visible consequence.", "Incorrect service has a distinct visible consequence.", "Order timeouts count as failed orders.", "Burns waste ingredients.", "Incorrect service reduces reputation."]
+  },
+  {
+    "requirement": "Coins shall persist through the shift summary into the between-shift shop and shall be spendable on progression options.",
+    "atomic": ["Coins persist from gameplay through the shift summary into the between-shift shop.", "Coins can be spent on progression options."]
+  },
+  {
+    "requirement": "Purchases shall verify affordability, deduct the displayed price exactly once, remain owned after leaving the shop, and produce an observable gameplay or progression change. An unaffordable purchase shall not alter coins or ownership and shall give visible feedback.",
+    "atomic": ["A purchase verifies affordability before completion.", "A completed purchase deducts its displayed price exactly once.", "A completed purchase remains owned after leaving the shop.", "A completed purchase produces an observable gameplay or progression change.", "An unaffordable purchase does not alter coins.", "An unaffordable purchase does not alter ownership.", "An unaffordable purchase provides visible feedback."]
+  },
+  {
+    "requirement": "The between-shift shop shall offer at least five purchasable options in total, spanning all three categories: station improvements, new recipe unlocks, and kitchen expansions.",
+    "atomic": ["The between-shift shop offers at least five purchasable options in total.", "The shop offers station-improvement options.", "The shop offers new-recipe-unlock options.", "The shop offers kitchen-expansion options."]
+  },
+  {
+    "requirement": "Station improvements shall include a faster stove and a larger fryer. The faster stove shall measurably reduce stove processing time; the larger fryer shall measurably increase simultaneous fryer capacity.",
+    "atomic": ["Station improvements include a faster stove.", "Station improvements include a larger fryer.", "The faster stove measurably reduces stove processing time.", "The larger fryer measurably increases simultaneous fryer capacity."]
+  },
+  {
+    "requirement": "New-recipe purchases shall add distinct recipes to the pool of recipes that later orders may request.",
+    "atomic": ["A new-recipe purchase adds a distinct recipe to the pool of recipes that later orders may request."]
+  },
+  {
+    "requirement": "Kitchen expansions shall visibly increase or alter usable kitchen capacity or layout; they shall not be cosmetic listings with no gameplay effect.",
+    "atomic": ["A kitchen expansion visibly increases or alters usable kitchen capacity or layout.", "Kitchen expansions are not cosmetic listings with no gameplay effect."]
+  },
+  {
+    "requirement": "Shop entries shall show what is being purchased, its price, whether it is available or owned, and the functional effect of the purchase.",
+    "atomic": ["Each shop entry shows what is being purchased.", "Each shop entry shows its price.", "Each shop entry shows whether it is available or owned.", "Each shop entry shows the functional effect of the purchase."]
+  },
+  {
+    "requirement": "The campaign shall contain at least ten playable shifts. Across the campaign, difficulty shall escalate using all of the following: more simultaneous orders, more complex or newly unlocked recipes, shorter order timers, and higher customer expectations.",
+    "atomic": ["The campaign contains at least ten playable shifts.", "Campaign difficulty escalates through more simultaneous orders.", "Campaign difficulty escalates through more complex or newly unlocked recipes.", "Campaign difficulty escalates through shorter order timers.", "Campaign difficulty escalates through higher customer expectations."]
+  },
+  {
+    "requirement": "Difficulty shall not escalate solely by increasing the raw number of orders. Early shifts shall introduce simple sequences, while later shifts shall require more varied ingredients, stations, and concurrent preparation.",
+    "atomic": ["Difficulty does not escalate solely by increasing the raw number of orders.", "Early shifts introduce simple sequences.", "Later shifts require more varied ingredients.", "Later shifts require more varied stations.", "Later shifts require concurrent preparation."]
+  },
+  {
+    "requirement": "When a shift ends, its summary shall display: orders completed, orders failed, tips earned, star rating, and total coins.",
+    "atomic": ["A shift summary displays orders completed.", "A shift summary displays orders failed.", "A shift summary displays tips earned.", "A shift summary displays star rating.", "A shift summary displays total coins."]
+  },
+  {
+    "requirement": "The star rating shall be derived consistently from shift performance and shall not be a random value. Better completion/failure and service results shall not produce a worse rating than inferior results under the same shift conditions.",
+    "atomic": ["The star rating is derived consistently from shift performance.", "The star rating is not random.", "Under the same shift conditions, better completion, failure, and service results do not produce a worse rating than inferior results."]
+  },
+  {
+    "requirement": "Summary values shall match the completed shift's recorded outcomes and economy changes.",
+    "atomic": ["Summary values match the completed shift's recorded outcomes.", "Summary values match the completed shift's recorded economy changes."]
+  },
+  {
+    "requirement": "Retry shall reset transient kitchen state, active orders, station processes, and that attempt's statistics while retaining the progression state intended for the start of the retried shift; it shall not duplicate earned rewards from the abandoned/completed attempt.",
+    "atomic": ["Retry resets transient kitchen state.", "Retry resets active orders.", "Retry resets station processes.", "Retry resets the retried attempt's statistics.", "Retry retains the progression state intended for the start of the retried shift.", "Retry does not duplicate earned rewards from the abandoned or completed attempt."]
+  },
+  {
+    "requirement": "During gameplay, active orders and their timers, station contents/process states, and current coins shall occupy readable, non-overlapping regions at the target window size.",
+    "atomic": ["At the target window size, active orders and their timers occupy readable gameplay regions.", "At the target window size, station contents and process states occupy readable gameplay regions.", "At the target window size, current coins occupy a readable gameplay region.", "These gameplay regions do not overlap."]
+  },
+  {
+    "requirement": "The player shall be able to determine what to prepare, how much order time remains, which station processes are active or ready, and whether a station is burning from the visible interface.",
+    "atomic": ["The visible interface lets the player determine what to prepare.", "The visible interface lets the player determine remaining order time.", "The visible interface lets the player determine which station processes are active or ready.", "The visible interface lets the player determine whether a station is burning."]
+  },
+  {
+    "requirement": "All primary game elements—including title screen, kitchen, stations, pantry ingredients, prepared dishes, order tickets, HUD, summary, and shop—shall follow one coherent restaurant-themed palette and illustration or pixel-art style.",
+    "atomic": ["The title screen follows the coherent restaurant-themed palette and illustration or pixel-art style.", "The kitchen follows the coherent restaurant-themed palette and illustration or pixel-art style.", "Stations, pantry ingredients, and prepared dishes follow the coherent restaurant-themed palette and illustration or pixel-art style.", "Order tickets and HUD follow the coherent restaurant-themed palette and illustration or pixel-art style.", "Summary and shop follow the coherent restaurant-themed palette and illustration or pixel-art style."]
+  },
+  {
+    "requirement": "Cooking stations, ingredients, prepared dishes, equipment, and order tickets shall use authored sprites or illustrated assets with materially distinct designs. Primary gameplay elements shall not be represented solely by untextured geometric shapes, solid-color rectangles, text labels, or raw Godot controls.",
+    "atomic": ["Cooking stations use authored sprites or illustrated assets with materially distinct designs.", "Ingredients use authored sprites or illustrated assets with materially distinct designs.", "Prepared dishes use authored sprites or illustrated assets with materially distinct designs.", "Equipment uses authored sprites or illustrated assets with materially distinct designs.", "Order tickets use authored sprites or illustrated assets with materially distinct designs.", "Primary gameplay elements are not represented solely by untextured geometric shapes, solid-color rectangles, text labels, or raw Godot controls."]
+  },
+  {
+    "requirement": "UI panels and controls shall be themed as restaurant elements such as chalkboard menus, recipe cards, or styled order tickets. Interactive controls shall remain visually identifiable in normal, hover/focus, pressed, disabled, available, and owned states as applicable.",
+    "atomic": ["UI panels and controls are themed as restaurant elements.", "Interactive controls are visually identifiable in their normal state.", "Interactive controls are visually identifiable in hover or focus state.", "Interactive controls are visually identifiable in pressed state.", "Interactive controls are visually identifiable in disabled state where applicable.", "Interactive controls are visually identifiable in available state where applicable.", "Interactive controls are visually identifiable in owned state where applicable."]
+  },
+  {
+    "requirement": "Animation shall make simultaneous activity legible and shall include chopping, active cooking, fire, steam/smoke, plating assembly, and order-completion celebration. Effects shall not obscure order timers or required controls.",
+    "atomic": ["Animation makes simultaneous activity legible.", "Animation includes chopping.", "Animation includes active cooking.", "Animation includes fire.", "Animation includes steam or smoke.", "Animation includes plating assembly.", "Animation includes order-completion celebration.", "Effects do not obscure order timers.", "Effects do not obscure required controls."]
+  },
+  {
+    "requirement": "A single ingredient or dish instance shall not occupy two stations or satisfy two orders simultaneously.",
+    "atomic": ["A single ingredient or dish instance does not occupy two stations simultaneously.", "A single ingredient or dish instance does not satisfy two orders simultaneously."]
+  },
+  {
+    "requirement": "A completed order shall award its coins and tip once only and shall be removed from the active-order set.",
+    "atomic": ["A completed order awards its coins and tip once only.", "A completed order is removed from the active-order set."]
+  },
+  {
+    "requirement": "A timed-out order shall not later be completable or award rewards.",
+    "atomic": ["A timed-out order cannot later be completed.", "A timed-out order cannot later award rewards."]
+  },
+  {
+    "requirement": "A burned item shall not be usable for assembly, plating, or service.",
+    "atomic": ["A burned item cannot be used for assembly.", "A burned item cannot be used for plating.", "A burned item cannot be used for service."]
+  },
+  {
+    "requirement": "Station capacity shall never be exceeded; capacity upgrades shall take effect predictably for subsequent placements.",
+    "atomic": ["Station capacity is never exceeded.", "Capacity upgrades take effect predictably for subsequent placements."]
+  },
+  {
+    "requirement": "The game shall remain playable when several station and order timers update concurrently, with each timer affecting only its associated order or item.",
+    "atomic": ["The game remains playable when several station and order timers update concurrently.", "Each timer affects only its associated order or item."]
+  },
+  {
+    "requirement": "**BUILD — Launchability:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` reports no fatal errors."]
+  },
+  {
+    "requirement": "**M1 — Interactive timed stations:** In a playable shift, the player can drag an ingredient from the pantry, place it through a station interaction, initiate processing, see the ingredient on the station, and observe a visible timer/progress indicator in an authored visual context.",
+    "atomic": ["In a playable shift, the player can drag an ingredient from the pantry.", "In a playable shift, the player can place an ingredient through a station interaction.", "In a playable shift, the player can initiate processing.", "In a playable shift, the player can see the ingredient on the station.", "In a playable shift, the player can observe a visible timer or progress indicator in an authored visual context."]
+  },
+  {
+    "requirement": "**M2 — Timed orders and failure:** At least one order ticket visibly names/shows its recipe and counts down. Allowing it to expire removes or fails it, increments the failed count, and displays negative feedback.",
+    "atomic": ["At least one order ticket visibly identifies its recipe.", "At least one order ticket visibly counts down.", "Allowing an order ticket to expire removes or fails it.", "Allowing an order ticket to expire increments the failed count.", "Allowing an order ticket to expire displays negative feedback."]
+  },
+  {
+    "requirement": "**M3 — Ordered multi-station recipe:** A recipe cannot be validly served until its required chop/cook/assemble/plate sequence has been performed in order across the applicable work areas; attempting to skip a step does not complete it.",
+    "atomic": ["A recipe cannot be validly served until its required chop, cook, assemble, and plate sequence is performed in order across applicable work areas.", "Attempting to skip a required recipe step does not complete the recipe."]
+  },
+  {
+    "requirement": "**M4 — Burning:** Leaving cooked food past its ready interval changes it to unusable burned waste and visibly produces smoke and/or fire, while other timers continue running.",
+    "atomic": ["Leaving cooked food past its ready interval changes it to unusable burned waste.", "Leaving cooked food past its ready interval visibly produces smoke and/or fire.", "Other timers continue running while cooked food burns."]
+  },
+  {
+    "requirement": "**M5 — Earn-and-spend economy:** Completing the same type of order faster can yield a larger tip; coins visibly increase, carry into the shop, and can be spent on an option that creates an observable effect.",
+    "atomic": ["Completing the same type of order faster can yield a larger tip.", "Coins visibly increase.", "Coins carry into the shop.", "Coins can be spent on an option that creates an observable effect."]
+  },
+  {
+    "requirement": "**D1 — Station breadth:** The kitchen visibly contains at least the chopping board, stove, fryer, oven, and plating area, each with distinct authored art and role-specific behavior.",
+    "atomic": ["The kitchen visibly contains a chopping board.", "The kitchen visibly contains a stove.", "The kitchen visibly contains a fryer.", "The kitchen visibly contains an oven.", "The kitchen visibly contains a plating area.", "Each listed station has distinct authored art.", "Each listed station has role-specific behavior."]
+  },
+  {
+    "requirement": "**D2 — Recipe breadth:** At least eight named, visually distinguishable recipes exist, use genuinely different ingredient/station sequences, and enter the possible-order pool progressively.",
+    "atomic": ["At least eight named recipes exist.", "The recipes are visually distinguishable.", "The recipes use genuinely different ingredient or station sequences.", "Recipes enter the possible-order pool progressively."]
+  },
+  {
+    "requirement": "**D3 — Upgrade breadth:** The shop exposes at least five functional options across station upgrades, recipe unlocks, and expansions, including a demonstrably faster stove and larger-capacity fryer.",
+    "atomic": ["The shop exposes at least five functional options.", "The shop's options include station upgrades.", "The shop's options include recipe unlocks.", "The shop's options include expansions.", "The shop includes a demonstrably faster stove.", "The shop includes a demonstrably larger-capacity fryer."]
+  },
+  {
+    "requirement": "**D4 — Campaign depth:** At least ten shifts can be progressed through, and comparison of early and late shift configurations demonstrates increased concurrency, recipe complexity/variety, shorter timers, and stricter expectations.",
+    "atomic": ["At least ten shifts can be progressed through.", "Early-to-late shift comparison demonstrates increased concurrency.", "Early-to-late shift comparison demonstrates increased recipe complexity or variety.", "Early-to-late shift comparison demonstrates shorter timers.", "Early-to-late shift comparison demonstrates stricter expectations."]
+  },
+  {
+    "requirement": "**D5 — Shift summary:** A finished shift opens a styled summary showing completed orders, failed orders, tips, star rating, and total coins, with working Retry and Continue controls.",
+    "atomic": ["A finished shift opens a styled summary.", "The summary shows completed orders.", "The summary shows failed orders.", "The summary shows tips.", "The summary shows star rating.", "The summary shows total coins.", "The summary has a working Retry control.", "The summary has a working Continue control."]
+  },
+  {
+    "requirement": "**V1 — Title screen:** Normal startup presents styled Kitchen Rush branding, restaurant storefront imagery, and a working Start control rather than entering gameplay directly.",
+    "atomic": ["Normal startup presents styled Kitchen Rush branding.", "Normal startup presents restaurant storefront imagery.", "Normal startup presents a working Start control.", "Normal startup does not enter gameplay directly."]
+  },
+  {
+    "requirement": "**V2 — Complete flow:** Without restarting the executable, the player can traverse title, shift gameplay, summary, shop, and a following shift; each transition renders a complete themed screen.",
+    "atomic": ["Without restarting the executable, the player can traverse title, shift gameplay, summary, shop, and a following shift.", "Each flow transition renders a complete themed screen."]
+  },
+  {
+    "requirement": "**V3 — Readable HUD:** At the target window size, order recipes/timers, station states, and coins are simultaneously readable, do not overlap, and provide enough information to choose the next action.",
+    "atomic": ["At the target window size, order recipes and timers are readable.", "At the target window size, station states are readable.", "At the target window size, coins are readable.", "Order recipes and timers, station states, and coins do not overlap.", "The HUD provides enough information to choose the next action."]
+  },
+  {
+    "requirement": "**V4 — Action feedback:** A play session visibly demonstrates ingredient placement, cooking progress, burn smoke/fire, order-success animation, and a tip/coin flash.",
+    "atomic": ["A play session visibly demonstrates ingredient placement.", "A play session visibly demonstrates cooking progress.", "A play session visibly demonstrates burn smoke or fire.", "A play session visibly demonstrates an order-success animation.", "A play session visibly demonstrates a tip or coin flash."]
+  },
+  {
+    "requirement": "**A1 — Coherent art direction:** Title, kitchen, food, stations, orders, HUD, summary, and shop share a consistent restaurant palette and authored illustration or pixel-art style, with no mismatched placeholder treatment dominating the presentation.",
+    "atomic": ["Title, kitchen, food, stations, orders, HUD, summary, and shop share a consistent restaurant palette.", "Title, kitchen, food, stations, orders, HUD, summary, and shop share an authored illustration or pixel-art style.", "Mismatched placeholder treatment does not dominate the presentation."]
+  },
+  {
+    "requirement": "**A2 — Authored game art:** Stations, ingredients, prepared food, equipment, and tickets have distinct real sprite/illustrated assets and are not primarily unstyled rectangles, programmatic shapes, color swaps, or text-only stand-ins.",
+    "atomic": ["Stations, ingredients, prepared food, equipment, and tickets have distinct real sprite or illustrated assets.", "Stations, ingredients, prepared food, equipment, and tickets are not primarily unstyled rectangles, programmatic shapes, color swaps, or text-only stand-ins."]
+  },
+  {
+    "requirement": "**A3 — Kitchen animation:** Gameplay visibly includes multiple appropriate animation types: chopping motion, active cooking/bubbles, flickering fire, rising steam or smoke, plating assembly, and order-completion celebration.",
+    "atomic": ["Gameplay visibly includes chopping motion.", "Gameplay visibly includes active cooking or bubbles.", "Gameplay visibly includes flickering fire.", "Gameplay visibly includes rising steam or smoke.", "Gameplay visibly includes plating assembly.", "Gameplay visibly includes order-completion celebration."]
+  },
+  {
+    "requirement": "**A4 — Themed UI:** HUD panels, tickets, menus, summary, shop, and controls consistently use restaurant-themed widgets and authored visual assets rather than raw default Godot Label/Button presentation.",
+    "atomic": ["HUD panels, tickets, menus, summary, shop, and controls consistently use restaurant-themed widgets.", "HUD panels, tickets, menus, summary, shop, and controls consistently use authored visual assets.", "The UI is not presented as raw default Godot Label or Button controls."]
+  }
+]

@@ -1,0 +1,488 @@
+[
+  {
+    "requirement": "**Horror Floor 13** shall be a complete, playable Godot 4 micro-game located at `/workspace/game/`. The game shall present a connected horror experience in which the player serves as the operator of an elevator in a cursed thirteen-floor building. Passengers enter, state a destination, and force the player to decide whether to honor or reject the request by choosing a floor. Each trip reveals a self-contained horror vignette, while accumulated choices progressively corrupt the building and make the elevator less reliable. The game culminates at forbidden Floor 13, where the player's cumulative treatment of passengers determines the ending.",
+    "atomic": [
+      "Horror Floor 13 shall be a complete, playable Godot 4 micro-game located at /workspace/game/.",
+      "The game shall present a connected horror experience in which the player serves as the operator of an elevator in a cursed thirteen-floor building.",
+      "Passengers enter, state a destination, and force the player to decide whether to honor or reject the request by choosing a floor.",
+      "Each trip reveals a self-contained horror vignette, while accumulated choices progressively corrupt the building and make the elevator less reliable.",
+      "The game culminates at forbidden Floor 13, where the player's cumulative treatment of passengers determines the ending."
+    ]
+  },
+  {
+    "requirement": "The game shall use a coherent dark art-deco or gothic visual language throughout. Its palette shall emphasize shadow and aged brass, and its elevator, characters, floor scenes, and interface shall appear deliberately illustrated and themed rather than composed of default Godot controls or untextured placeholder shapes.",
+    "atomic": [
+      "The game shall use a coherent dark art-deco or gothic visual language throughout.",
+      "Its palette shall emphasize shadow and aged brass, and its elevator, characters, floor scenes.",
+      "interface shall appear deliberately illustrated and themed rather than composed of default Godot controls or untextured placeholder shapes."
+    ]
+  },
+  {
+    "requirement": "The player's goal is to operate the cursed elevator, interpret passenger requests, decide where to take each passenger, and retain control as the building becomes increasingly hostile. The central tension shall come from deciding whether a passenger can be trusted, whether a requested floor is safe, and whether disobedience is worth the resulting corruption. The player shall be able to complete the entire experience—from title screen through Floor 13 and an ending—without restarting the application.",
+    "atomic": [
+      "The player's goal is to operate the cursed elevator, interpret passenger requests, decide where to take each passenger, and retain control as the building becomes increasingly hostile.",
+      "The central tension shall come from deciding whether a passenger can be trusted, whether a requested floor is safe, and whether disobedience is worth the resulting corruption.",
+      "The player shall be able to complete the entire experience—from title screen through Floor 13 and an ending—without restarting the application."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.1:** The project shall run under Godot 4 and launch without fatal errors.",
+    "atomic": [
+      "The project shall run under Godot 4 and launch without fatal errors."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.2:** On launch, the game shall display the title screen rather than entering gameplay directly.",
+    "atomic": [
+      "On launch, the game shall display the title screen rather than entering gameplay directly."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.3:** The playable flow shall be: title screen; passenger arrival; passenger request; player floor selection; elevator ride; floor arrival and door opening; floor vignette; passenger reaction; next passenger; progressively stronger malfunctions; Floor 13 climax; choice-dependent ending.",
+    "atomic": [
+      "The playable flow shall include title screen.",
+      "The playable flow shall include passenger arrival.",
+      "The playable flow shall include passenger request.",
+      "The playable flow shall include player floor selection.",
+      "The playable flow shall include elevator ride.",
+      "The playable flow shall include floor arrival and door opening.",
+      "The playable flow shall include floor vignette.",
+      "The playable flow shall include passenger reaction.",
+      "The playable flow shall include next passenger.",
+      "The playable flow shall include progressively stronger malfunctions.",
+      "The playable flow shall include Floor 13 climax.",
+      "The playable flow shall include choice-dependent ending."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.4:** Every transition in the playable flow shall be functional and reachable in one application session.",
+    "atomic": [
+      "Every transition in the playable flow shall be functional and reachable in one application session."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.5:** During a passenger encounter, the game shall visibly communicate the current phase so that the player can distinguish awaiting a request, choosing a floor, traveling, viewing a floor, and resolving a consequence.",
+    "atomic": [
+      "During a passenger encounter, the game shall visibly communicate the current phase so that the player can distinguish awaiting a request, choosing a floor, traveling, viewing a floor, and resolving a consequence."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.1:** The title screen shall display the name **Horror Floor 13** in brass-styled or art-deco lettering.",
+    "atomic": [
+      "The title screen shall display the name Horror Floor 13 in brass-styled or art-deco lettering."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.2:** The title screen shall use a non-default illustrated or textured backdrop depicting an elevator panel, dark elevator shaft, or building facade.",
+    "atomic": [
+      "The title screen shall use a non-default illustrated or textured backdrop depicting an elevator panel, dark elevator shaft, or building facade."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.3:** A visible Play control shall be styled as an elevator door-close button.",
+    "atomic": [
+      "A visible Play control shall be styled as an elevator door-close button."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.4:** Activating Play shall begin the elevator sequence through an animated fade or comparable gradual transition; it shall not hard-cut to gameplay.",
+    "atomic": [
+      "Activating Play shall begin the elevator sequence through an animated fade or comparable gradual transition.",
+      "it shall not hard-cut to gameplay."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.1:** The main gameplay view shall depict a detailed elevator interior containing, at minimum, animated doors, a floor-selector panel, a current-floor indicator, and a small shaft window.",
+    "atomic": [
+      "The main gameplay view shall depict a detailed elevator interior containing, at minimum, animated doors, a floor-selector panel, a current-floor indicator, and a small shaft window."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.2:** The floor-selector panel shall provide selectable floor-number controls that allow the player to choose a destination.",
+    "atomic": [
+      "The floor-selector panel shall provide selectable floor-number controls that allow the player to choose a destination."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.3:** A valid floor selection shall initiate a travel sequence unless a malfunction alters the command.",
+    "atomic": [
+      "A valid floor selection shall initiate a travel sequence unless a malfunction alters the command."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.4:** Travel shall be visibly represented by both a changing floor counter or indicator and scrolling/moving scenery in the shaft window.",
+    "atomic": [
+      "Travel shall be visibly represented by both a changing floor counter or indicator and scrolling/moving scenery in the shaft window."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.5:** Elevator doors shall close before travel and open after arrival using smooth multi-frame animation or tweening.",
+    "atomic": [
+      "Elevator doors shall close before travel and open after arrival using smooth multi-frame animation or tweening."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.6:** Floor selection shall be disabled or ignored while the elevator is already traveling or while an arrival sequence is resolving, preventing overlapping trips.",
+    "atomic": [
+      "Floor selection shall be disabled or ignored while the elevator is already traveling or while an arrival sequence is resolving, preventing overlapping trips."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.7:** The game shall visibly identify the floor on which the elevator actually arrives, including when that floor differs from the player's selection.",
+    "atomic": [
+      "The game shall visibly identify the floor on which the elevator actually arrives, including when that floor differs from the player's selection."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.1:** Passengers shall enter and leave the elevator with smooth animated movement rather than appearing or disappearing in one frame.",
+    "atomic": [
+      "Passengers shall enter and leave the elevator with smooth animated movement rather than appearing or disappearing in one frame."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.2:** Each passenger shall state a specific requested floor through readable on-screen dialogue, a speech bubble, or equivalent text before the player selects a destination.",
+    "atomic": [
+      "Each passenger shall state a specific requested floor through readable on-screen dialogue, a speech bubble, or equivalent text before the player selects a destination."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.3:** The player shall be able to comply by selecting the requested floor or refuse/misdirect the passenger by selecting a different floor.",
+    "atomic": [
+      "The player shall be able to comply by selecting the requested floor or refuse/misdirect the passenger by selecting a different floor."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.4:** The game shall include at least three visually distinct passenger types, each represented by a recognizable, unique sprite or illustration:\n  - a normal passenger with ordinary appearance and behavior;\n  - an unsettling passenger with an impossible feature or presentation, such as extra eyes, sprite flicker, or backward speech;\n  - a hostile passenger whose dialogue or demeanor is threatening and whose request presents danger.",
+    "atomic": [
+      "The game shall include at least three visually distinct passenger types, each represented by a recognizable, unique sprite or illustration.",
+      "The game shall include a normal passenger with ordinary appearance and behavior.",
+      "The game shall include an unsettling passenger with an impossible feature or presentation, such as extra eyes, sprite flicker, or backward speech.",
+      "The game shall include a hostile passenger whose dialogue or demeanor is threatening and whose request presents danger."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.5:** Passenger dialogue, animation, or visual effects shall communicate the passenger's distinct demeanor.",
+    "atomic": [
+      "Passenger dialogue, animation, or visual effects shall communicate the passenger's distinct demeanor."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.6:** On arrival, the passenger shall visibly react to whether the actual destination matches the request. Compliance and refusal/misdirection shall produce distinguishable reactions.",
+    "atomic": [
+      "On arrival, the passenger shall visibly react to whether the actual destination matches the request.",
+      "Compliance and refusal/misdirection shall produce distinguishable reactions."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.7:** A passenger's resolution shall complete before the next passenger enters.",
+    "atomic": [
+      "A passenger's resolution shall complete before the next passenger enters."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.1:** Opening the elevator doors shall reveal a floor-specific illustrated horror vignette rather than only the elevator interior.",
+    "atomic": [
+      "Opening the elevator doors shall reveal a floor-specific illustrated horror vignette rather than only the elevator interior."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.2:** The game shall contain at least five distinct visitable floor vignettes with different compositions, motifs, and visual themes. The required set is:\n  - an infinite hotel hallway;\n  - an office whose occupants are frozen;\n  - a ballroom with no floor;\n  - a flooded basement;\n  - a mirror room.",
+    "atomic": [
+      "The game shall contain at least five distinct visitable floor vignettes with different compositions, motifs, and visual themes. The required set is.",
+      "The game shall include a visitable floor vignette depicting an infinite hotel hallway.",
+      "The game shall include a visitable floor vignette depicting an office whose occupants are frozen.",
+      "The game shall include a visitable floor vignette depicting a ballroom with no floor.",
+      "The game shall include a visitable floor vignette depicting a flooded basement.",
+      "The game shall include a visitable floor vignette depicting a mirror room."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.3:** Every required vignette shall include a brief player-triggered interactive element. The interaction shall cause an observable response within that vignette, such as changing part of the scene, revealing information, triggering motion, or advancing its encounter.",
+    "atomic": [
+      "Every required vignette shall include a brief player-triggered interactive element.",
+      "The interaction shall cause an observable response within that vignette, such as changing part of the scene, revealing information, triggering motion, or advancing its encounter."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.4:** Vignette interactions shall be discoverable through a visible control, prompt, highlighted object, or other clear affordance.",
+    "atomic": [
+      "Vignette interactions shall be discoverable through a visible control, prompt, highlighted object, or other clear affordance."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.5:** The reveal and dismissal of each vignette shall use a smooth animation, tween, or fade rather than a one-frame swap.",
+    "atomic": [
+      "The reveal and dismissal of each vignette shall use a smooth animation, tween, or fade rather than a one-frame swap."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.6:** After a vignette and passenger reaction resolve, the game shall return control to the elevator loop and introduce another passenger unless the Floor 13 climax has begun.",
+    "atomic": [
+      "After a vignette and passenger reaction resolve, the game shall return control to the elevator loop and introduce another passenger unless the Floor 13 climax has begun."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.1:** The elevator shall malfunction during play, and malfunction frequency or severity shall increase as the run progresses and/or corruption rises.",
+    "atomic": [
+      "The elevator shall malfunction during play.",
+      "malfunction frequency or severity shall increase as the run progresses and/or corruption rises."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.2:** Malfunctions shall make elevator operation observably unreliable and require the player to adapt. The implemented malfunction set shall include multiple behaviors drawn from the following:\n  - cabin lights flicker or dim;\n  - floor buttons rearrange their positions;\n  - the floor indicator spins, glitches, or temporarily displays incorrect values;\n  - the elevator travels to a floor other than the selected floor.",
+    "atomic": [
+      "Malfunctions shall make elevator operation observably unreliable and require the player to adapt. The implemented malfunction set shall include multiple behaviors drawn from the following.",
+      "The implemented malfunction set shall support cabin lights flicker or dim.",
+      "The implemented malfunction set shall support floor buttons rearrange their positions.",
+      "The implemented malfunction set shall support the floor indicator spins, glitches, or temporarily displays incorrect values.",
+      "The implemented malfunction set shall support the elevator travels to a floor other than the selected floor."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.3:** Every malfunction shall have a visible effect; a malfunction may not exist solely as an internal state change.",
+    "atomic": [
+      "Every malfunction shall have a visible effect.",
+      "a malfunction may not exist solely as an internal state change."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.4:** Button rearrangement shall preserve the player's ability to identify the displayed floor labels and make a new choice.",
+    "atomic": [
+      "Button rearrangement shall preserve the player's ability to identify the displayed floor labels and make a new choice."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.5:** Indicator corruption shall not prevent the game from ultimately communicating the elevator's actual arrival floor.",
+    "atomic": [
+      "Indicator corruption shall not prevent the game from ultimately communicating the elevator's actual arrival floor."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.6:** Malfunction effects shall animate over multiple frames. Light flicker, indicator distortion, and control movement shall not be instantaneous state swaps.",
+    "atomic": [
+      "Malfunction effects shall animate over multiple frames.",
+      "Light flicker, indicator distortion, and control movement shall not be instantaneous state swaps."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.1:** The game shall maintain a cumulative building-corruption or descent state across passenger encounters.",
+    "atomic": [
+      "The game shall maintain a cumulative building-corruption or descent state across passenger encounters."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.2:** A persistent, visible corruption/descent indicator shall communicate that state to the player during gameplay.",
+    "atomic": [
+      "A persistent, visible corruption/descent indicator shall communicate that state to the player during gameplay."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.3:** Delivering a passenger to a floor other than the requested floor shall change the cumulative state and produce visible hostile feedback from the passenger, elevator, or building.",
+    "atomic": [
+      "Delivering a passenger to a floor other than the requested floor shall change the cumulative state and produce visible hostile feedback from the passenger, elevator, or building."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.4:** Refusing or otherwise failing a passenger request shall likewise have a visible consequence and influence the building's cumulative state.",
+    "atomic": [
+      "Refusing or otherwise failing a passenger request shall likewise have a visible consequence and influence the building's cumulative state."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.5:** As the cumulative state worsens, the building shall visibly become more hostile through escalating malfunctions, environmental corruption, impossible floor indications or appearances, and/or forced downward movement toward Floor 13.",
+    "atomic": [
+      "As the cumulative state worsens, the building shall visibly become more hostile through escalating malfunctions, environmental corruption, impossible floor indications or appearances, and/or forced downward movement toward Floor 13."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.6:** Impossible floors or corrupted floor states that emerge as consequences shall be visibly differentiated from the normal numbered floors.",
+    "atomic": [
+      "Impossible floors or corrupted floor states that emerge as consequences shall be visibly differentiated from the normal numbered floors."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.7:** Player choices and their accumulated consequences shall persist until the run reaches an ending.",
+    "atomic": [
+      "Player choices and their accumulated consequences shall persist until the run reaches an ending."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.1:** Floor 13 shall exist as the forbidden final location and serve as the game's climax.",
+    "atomic": [
+      "Floor 13 shall exist as the forbidden final location and serve as the game's climax."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.2:** Floor 13 shall be reached through the connected game progression after passenger choices and escalating corruption; reaching it shall not require restarting the application.",
+    "atomic": [
+      "Floor 13 shall be reached through the connected game progression after passenger choices and escalating corruption.",
+      "reaching it shall not require restarting the application."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.3:** Arrival at Floor 13 shall include animated elevator movement, animated door opening, and a distinct climax reveal.",
+    "atomic": [
+      "Arrival at Floor 13 shall include animated elevator movement, animated door opening, and a distinct climax reveal."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.4:** The outcome at Floor 13 shall be selected from the player's cumulative passenger-handling history or corruption/descent state.",
+    "atomic": [
+      "The outcome at Floor 13 shall be selected from the player's cumulative passenger-handling history or corruption/descent state."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.5:** At least two materially distinct endings shall be reachable through different patterns of player choices.",
+    "atomic": [
+      "At least two materially distinct endings shall be reachable through different patterns of player choices."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.6:** Each ending shall visibly communicate its outcome and differ in content, not solely in an internal flag or identical screen with an unchanged message.",
+    "atomic": [
+      "Each ending shall visibly communicate its outcome and differ in content, not solely in an internal flag or identical screen with an unchanged message."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.7:** Ending sequences shall use smooth animation and/or fades rather than instantaneous cuts.",
+    "atomic": [
+      "Ending sequences shall use smooth animation and/or fades rather than instantaneous cuts."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.1:** The elevator interior shall use detailed, textured surfaces and visible architectural features; it shall not be a uniform color fill.",
+    "atomic": [
+      "The elevator interior shall use detailed, textured surfaces and visible architectural features.",
+      "it shall not be a uniform color fill."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.2:** Passenger art shall remain legible against the elevator background and shall not use solid-color primitives as final character art.",
+    "atomic": [
+      "Passenger art shall remain legible against the elevator background.",
+      "Passenger art shall not use solid-color primitives as final character art."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.3:** Floor vignettes shall use illustrated backgrounds unique to their scenes.",
+    "atomic": [
+      "Floor vignettes shall use illustrated backgrounds unique to their scenes."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.4:** Floor buttons, dialogue, indicators, prompts, and other primary interface elements shall use themed frames, typography, colors, and interaction states rather than raw default Godot widgets.",
+    "atomic": [
+      "Floor buttons, dialogue, indicators, prompts, and other primary interface elements shall use themed frames, typography, colors, and interaction states rather than raw default Godot widgets."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.5:** The palette and rendering style of the title screen, elevator, passengers, floor scenes, interface, climax, and endings shall remain visually coherent, emphasizing brass, darkness, and art-deco or gothic motifs without unrelated bright or stylistically incompatible assets.",
+    "atomic": [
+      "The palette and rendering style of the title screen, elevator, passengers, floor scenes, interface, climax, and endings shall remain visually coherent, emphasizing brass, darkness, and art-deco or gothic motifs without unrelated bright or stylistically incompatible assets."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.6:** Interactive controls shall provide visible response to activation, such as depression, illumination, focus change, or another themed state change.",
+    "atomic": [
+      "Interactive controls shall provide visible response to activation, such as depression, illumination, focus change, or another themed state change."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.7:** Elevator movement, door movement, passenger entry/exit, malfunction effects, vignette reveals, ending sequences, and major scene transitions shall each be shown through smooth multi-frame animation, tweening, or fades.",
+    "atomic": [
+      "Elevator movement, door movement, passenger entry/exit, malfunction effects, vignette reveals, ending sequences, and major scene transitions shall each be shown through smooth multi-frame animation, tweening, or fades."
+    ]
+  },
+  {
+    "requirement": "- **AC-BUILD (Build):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal error.",
+    "atomic": [
+      "Running godot --headless --path /workspace/game --quit-after 5 exits with code 0 and reports no fatal error."
+    ]
+  },
+  {
+    "requirement": "- **AC-M1 (Elevator operation):** From gameplay, selecting a floor closes the doors with animation, starts a ride in which the floor indicator changes and the shaft view scrolls, and ends with animated doors opening at a visibly identified arrival floor.",
+    "atomic": [
+      "From gameplay, selecting a floor closes the doors with animation, starts a ride in which the floor indicator changes and the shaft view scrolls, and ends with animated doors opening at a visibly identified arrival floor."
+    ]
+  },
+  {
+    "requirement": "- **AC-M2 (Passenger choice):** A passenger visibly enters, presents a readable request for a specific floor, and reacts differently when the player selects the requested floor versus a different floor.",
+    "atomic": [
+      "A passenger visibly enters, presents a readable request for a specific floor, and reacts differently when the player selects the requested floor versus a different floor."
+    ]
+  },
+  {
+    "requirement": "- **AC-M3 (Progressive malfunction):** During a complete run, multiple visible malfunctions occur, controls do not always behave reliably, and malfunctions become more frequent or severe later in the run than at its beginning.",
+    "atomic": [
+      "During a complete run, multiple visible malfunctions occur, controls do not always behave reliably, and malfunctions become more frequent or severe later in the run than at its beginning."
+    ]
+  },
+  {
+    "requirement": "- **AC-D1 (Floor content):** The player can visit at least five visually distinct vignettes: infinite hotel hallway, frozen office, floorless ballroom, flooded basement, and mirror room. Each provides a clear interactive affordance whose activation visibly affects or advances the scene.",
+    "atomic": [
+      "The player can visit at least five visually distinct vignettes: infinite hotel hallway, frozen office, floorless ballroom, flooded basement, and mirror room.",
+      "Each provides a clear interactive affordance whose activation visibly affects or advances the scene."
+    ]
+  },
+  {
+    "requirement": "- **AC-D2 (Passenger variety):** A complete run exposes at least three unique passenger sprites and behaviors: one normal, one visibly unsettling, and one hostile or threatening.",
+    "atomic": [
+      "A complete run exposes at least three unique passenger sprites and behaviors: one normal, one visibly unsettling, and one hostile or threatening."
+    ]
+  },
+  {
+    "requirement": "- **AC-D3 (Persistent consequences):** Refusing or misdirecting passengers visibly increases hostility or descent, updates a persistent corruption/descent indicator, and contributes to impossible floors, stronger malfunctions, environmental corruption, or movement toward Floor 13.",
+    "atomic": [
+      "Refusing or misdirecting passengers visibly increases hostility or descent, updates a persistent corruption/descent indicator, and contributes to impossible floors, stronger malfunctions, environmental corruption, or movement toward Floor 13."
+    ]
+  },
+  {
+    "requirement": "- **AC-D4 (Choice-dependent endings):** Floor 13 is reachable as the climax, and at least two visibly distinct endings can be produced by completing runs with different cumulative passenger choices.",
+    "atomic": [
+      "Floor 13 is reachable as the climax, and at least two visibly distinct endings can be produced by completing runs with different cumulative passenger choices."
+    ]
+  },
+  {
+    "requirement": "- **AC-V1 (Connected encounter loop):** Without a broken transition, the player can observe the full sequence: passenger enters; request appears; player selects a floor; elevator visibly travels; doors reveal a vignette; passenger reacts; another passenger enters.",
+    "atomic": [
+      "The player shall be able to observe passenger enters.",
+      "The player shall be able to observe request appears.",
+      "The player shall be able to observe player selects a floor.",
+      "The player shall be able to observe elevator visibly travels.",
+      "The player shall be able to observe doors reveal a vignette.",
+      "The player shall be able to observe passenger reacts.",
+      "The player shall be able to observe another passenger enters."
+    ]
+  },
+  {
+    "requirement": "- **AC-V2 (Connected game loop):** Without restarting the application, the player can move from the title screen through elevator operation, passenger management, multiple floor visits, increasing malfunctions, Floor 13, and an ending.",
+    "atomic": [
+      "Without restarting the application, the player can move from the title screen through elevator operation, passenger management, multiple floor visits, increasing malfunctions, Floor 13, and an ending."
+    ]
+  },
+  {
+    "requirement": "- **AC-A1 (Title presentation):** Launching the game displays a non-default dark elevator/building-themed title screen with brass or art-deco **Horror Floor 13** lettering and a working door-close-styled Play control.",
+    "atomic": [
+      "Launching the game displays a non-default dark elevator/building-themed title screen with brass or art-deco Horror Floor 13 lettering and a working door-close-styled Play control."
+    ]
+  },
+  {
+    "requirement": "- **AC-A2 (Coherent style):** All visible screens use a consistent dark art-deco or gothic style with a moody brass-and-shadow palette and no conspicuous default, unrelated, or clashing assets.",
+    "atomic": [
+      "All visible screens use a consistent dark art-deco or gothic style with a moody brass-and-shadow palette and no conspicuous default, unrelated, or clashing assets."
+    ]
+  },
+  {
+    "requirement": "- **AC-A3 (Finished art and UI):** The elevator contains textured detail, each passenger is a recognizable illustrated sprite, each vignette has a distinct illustrated background, and all primary controls and displays are visibly themed rather than default Godot widgets.",
+    "atomic": [
+      "The elevator contains textured detail, each passenger is a recognizable illustrated sprite, each vignette has a distinct illustrated background, and all primary controls and displays are visibly themed rather than default Godot widgets."
+    ]
+  },
+  {
+    "requirement": "- **AC-A4 (Animation polish):** Door opening/closing, travel, passenger entry/exit, malfunction effects, vignette reveal/dismissal, ending presentation, and scene transitions all unfold over multiple frames; title/game, vignette, and ending transitions use a brief fade or comparably smooth transition with no hard cuts.",
+    "atomic": [
+      "Door opening/closing, travel, passenger entry/exit, malfunction effects, vignette reveal/dismissal, ending presentation, and scene transitions all unfold over multiple frames.",
+      "title/game, vignette, and ending transitions use a brief fade or comparably smooth transition with no hard cuts."
+    ]
+  }
+]

@@ -1,0 +1,800 @@
+[
+  {
+    "requirement": "Pirate Port is a complete, playable Godot 4 management-tycoon micro-game set in a hidden Caribbean pirate haven. The player develops a coastal island port, attracts and maintains pirate crews, sends ships on increasingly profitable raids, and prepares defenses against royal-navy retaliation. The game must present a polished vertical slice rather than a systems prototype: every major action must be playable, visibly represented, and connected to a win-or-loss game loop.",
+    "atomic": [
+      "The game shall be a complete, playable Godot 4 management-tycoon micro-game.",
+      "The game shall be set in a hidden Caribbean pirate haven.",
+      "The player shall be able to develop a coastal island port.",
+      "The player shall be able to attract pirate crews.",
+      "The player shall be able to maintain pirate crews.",
+      "The player shall be able to send ships on raids.",
+      "More profitable raids shall be available as play progresses.",
+      "The player shall be able to prepare defenses against royal-navy retaliation.",
+      "The game shall present a polished vertical slice.",
+      "Every major action shall be playable.",
+      "Every major action shall have a visible representation.",
+      "Every major action shall be connected to a win-or-loss game loop."
+    ]
+  },
+  {
+    "requirement": "The three principal resources are gold, reputation, and notoriety. Raids earn gold and can improve reputation, but also raise notoriety; higher notoriety causes stronger navy attacks. Gold pays for construction and crew upkeep, reputation controls which crews the port can attract, and defensive investment reduces the risk created by aggressive raiding.",
+    "atomic": [
+      "Gold shall be a principal resource.",
+      "Reputation shall be a principal resource.",
+      "Notoriety shall be a principal resource.",
+      "Raids shall earn gold.",
+      "Raids shall be able to improve reputation.",
+      "Raids shall raise notoriety.",
+      "Higher notoriety shall cause stronger navy attacks.",
+      "Gold shall pay for construction.",
+      "Gold shall pay for crew upkeep.",
+      "Reputation shall control which crews the port can attract.",
+      "Defensive investment shall reduce the risk created by aggressive raiding."
+    ]
+  },
+  {
+    "requirement": "The player's goal is to grow the port to a defined prosperity milestone before navy attacks destroy it. Success requires balancing expansion, crew quality and morale, profitable raiding, operating costs, and defense. A completed run begins at the title screen and ends on a styled results screen that reports the port's performance whether the player prospers or falls.",
+    "atomic": [
+      "The game shall define a prosperity milestone for the port.",
+      "The player shall be able to win by growing the port to the prosperity milestone before navy attacks destroy it.",
+      "Expansion shall affect success.",
+      "Crew quality shall affect success.",
+      "Crew morale shall affect success.",
+      "Profitable raiding shall affect success.",
+      "Operating costs shall affect success.",
+      "Defense shall affect success.",
+      "A completed run shall begin at the title screen.",
+      "A completed run shall end on a styled results screen.",
+      "The results screen shall report port performance after a successful run.",
+      "The results screen shall report port performance after a failed run."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.1 — Title screen:** On launch, show a pirate-themed title screen identifying the game as “Pirate Port” and providing a control to start a new port.",
+    "atomic": [
+      "On launch, show a pirate-themed title screen.",
+      "The title screen shall identify the game as “Pirate Port”.",
+      "The title screen shall provide a control to start a new port."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.2 — New port:** Starting a new port must initialize a fresh, playable run with starting gold, an undeveloped or minimally developed coastal build grid, zero completed raids, an initial reputation/notoriety state, and no retained buildings or crews from a prior run.",
+    "atomic": [
+      "Starting a new port shall initialize a fresh playable run.",
+      "A new run shall initialize starting gold.",
+      "A new run shall initialize an undeveloped or minimally developed coastal build grid.",
+      "A new run shall initialize zero completed raids.",
+      "A new run shall initialize reputation.",
+      "A new run shall initialize notoriety.",
+      "A new run shall retain no buildings from a prior run.",
+      "A new run shall retain no crews from a prior run."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.3 — Main loop:** During a run, the player must be able to cycle between building the port, managing crews, selecting and resolving raids, and defending against navy attacks. The game must return control to port management after any non-terminal raid or successful defense.",
+    "atomic": [
+      "During a run, the player shall be able to build the port.",
+      "During a run, the player shall be able to manage crews.",
+      "During a run, the player shall be able to select raids.",
+      "During a run, the player shall be able to resolve raids.",
+      "During a run, the player shall be able to defend against navy attacks.",
+      "The player shall be able to cycle between port building, crew management, raid selection and resolution, and navy defense.",
+      "The game shall return control to port management after every non-terminal raid.",
+      "The game shall return control to port management after every successful defense."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.4 — Victory:** The run must end in victory when a clearly defined and visible prosperity milestone is reached. The implementation may choose the numeric threshold, but it must expose progress or the milestone condition to the player.",
+    "atomic": [
+      "The run shall end in victory when the prosperity milestone is reached.",
+      "The prosperity milestone shall be clearly defined.",
+      "The prosperity milestone shall be visible to the player.",
+      "The implementation shall expose progress toward the prosperity milestone or the milestone condition to the player."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.5 — Defeat:** The run must end in defeat when navy damage destroys the port or otherwise reduces it to the game's explicitly defined fallen state.",
+    "atomic": [
+      "The run shall end in defeat when navy damage destroys the port.",
+      "The game shall define a fallen port state.",
+      "The run shall end in defeat when navy damage reduces the port to the fallen state."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.6 — Results:** Victory and defeat must lead to a styled results screen that identifies the outcome and reports, at minimum, final gold, fleet size, and raids completed. It must offer a way to start a fresh run and/or return to the title screen.",
+    "atomic": [
+      "Victory shall lead to a styled results screen.",
+      "Defeat shall lead to a styled results screen.",
+      "The results screen shall identify the outcome.",
+      "The results screen shall report final gold.",
+      "The results screen shall report fleet size.",
+      "The results screen shall report raids completed.",
+      "The results screen shall offer a way to start a fresh run or return to the title screen."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.1 — Coastal playfield:** The main view must show an island build grid bordered by visible sea. Sand or other textured terrain, palm trees, rocky coastal details, and docks at the waterline must establish the tropical coastal setting.",
+    "atomic": [
+      "The main view shall show an island build grid.",
+      "The island build grid shall be bordered by visible sea.",
+      "The setting shall include sand or other textured terrain.",
+      "The setting shall include palm trees.",
+      "The setting shall include rocky coastal details.",
+      "The setting shall include docks at the waterline.",
+      "The visible setting shall establish a tropical coastal location."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.2 — Build interaction:** A dedicated build menu must be visually separated from the playfield. The player selects a building type and then a valid grid location to place it.",
+    "atomic": [
+      "The game shall provide a dedicated build menu.",
+      "The build menu shall be visually separated from the playfield.",
+      "The player shall be able to select a building type.",
+      "After selecting a building type, the player shall be able to select a valid grid location to place it."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.3 — Placement rules:** Placement succeeds only on an eligible, unoccupied grid cell (or footprint), and any water/shore placement restriction must match the building's function. Invalid placement must be rejected with visible feedback and must not spend gold.",
+    "atomic": [
+      "Building placement shall succeed only on an eligible grid cell or footprint.",
+      "Building placement shall succeed only on an unoccupied grid cell or footprint.",
+      "Water and shore placement restrictions shall match each building's function.",
+      "Invalid placement shall be rejected.",
+      "Invalid placement shall provide visible feedback.",
+      "Invalid placement shall not spend gold."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.4 — Construction cost:** Every building type must have a visible gold cost. A successful placement immediately deducts that cost and makes the structure visible on the selected location. If current gold is below the cost, construction must be prevented and the shortfall communicated.",
+    "atomic": [
+      "Every building type shall have a gold cost.",
+      "Every building type's gold cost shall be visible.",
+      "Successful building placement shall immediately deduct its gold cost.",
+      "Successful building placement shall make the structure visible at the selected location.",
+      "Construction shall be prevented when current gold is below the building cost.",
+      "When construction is prevented for insufficient gold, the gold shortfall shall be communicated."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.5 — Expansion:** The player must be able to place multiple structures over the run, subject to available gold and valid space; construction cannot be a one-time scripted event.",
+    "atomic": [
+      "The player shall be able to place multiple structures during a run.",
+      "Multiple structure placement shall be subject to available gold.",
+      "Multiple structure placement shall be subject to valid space.",
+      "Construction shall not be a one-time scripted event."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.6 — Building roster:** Include at least five functionally and visually distinct building types:\n  - **Dock:** provides ship berthing/fleet capacity or unlocks recruitment of larger ships; improved docks must help attract better ship classes.\n  - **Tavern:** attracts crews and improves crew morale; improved tavern quality must enable better crews and provide a stronger morale benefit.\n  - **Warehouse:** increases plunder/gold storage capacity or otherwise provides an explicit storage-related economic benefit.\n  - **Cannon tower:** attacks navy ships during defense encounters and can be upgraded to improve its defensive capability.\n  - **Shipyard:** repairs and upgrades vessels.",
+    "atomic": [
+      "The game shall include at least five building types.",
+      "Each building type shall be functionally distinct.",
+      "Each building type shall be visually distinct.",
+      "The game shall include a dock.",
+      "A dock shall provide ship berthing or fleet capacity, or unlock recruitment of larger ships.",
+      "Improved docks shall help attract better ship classes.",
+      "The game shall include a tavern.",
+      "A tavern shall attract crews.",
+      "A tavern shall improve crew morale.",
+      "Improved tavern quality shall enable better crews.",
+      "Improved tavern quality shall provide a stronger morale benefit.",
+      "The game shall include a warehouse.",
+      "A warehouse shall increase plunder or gold storage capacity, or provide an explicit storage-related economic benefit.",
+      "The game shall include a cannon tower.",
+      "A cannon tower shall attack navy ships during defense encounters.",
+      "A cannon tower shall be upgradeable to improve its defensive capability.",
+      "The game shall include a shipyard.",
+      "A shipyard shall repair vessels.",
+      "A shipyard shall upgrade vessels."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.7 — Walls and watchtowers:** The available defensive system must also represent walls and watchtowers. These may be separately placeable building types or explicit defense upgrades, but walls must absorb or impede incoming damage and watchtowers must provide a stated defensive benefit such as warning, range, or targeting.",
+    "atomic": [
+      "The defensive system shall represent walls.",
+      "The defensive system shall represent watchtowers.",
+      "Walls and watchtowers shall be separately placeable building types or explicit defense upgrades.",
+      "Walls shall absorb or impede incoming damage.",
+      "Watchtowers shall provide a stated defensive benefit.",
+      "A watchtower's stated defensive benefit shall include warning, range, targeting, or an equivalent benefit."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.8 — Visible functions:** Building selection/details must state each structure's cost, function, and upgrade effect where applicable. Placed buildings must have different authored silhouettes/sprites rather than being distinguished only by labels or color.",
+    "atomic": [
+      "Building selection or details shall state each structure's cost.",
+      "Building selection or details shall state each structure's function.",
+      "Building selection or details shall state each applicable structure's upgrade effect.",
+      "Placed buildings shall have different authored silhouettes or sprites.",
+      "Placed buildings shall not be distinguished only by labels or color."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.9 — Upgrades:** Docks, taverns, and defensive structures must support improvement. Upgrades cost gold, visibly change the relevant level/capability, and cannot be purchased without sufficient gold.",
+    "atomic": [
+      "Docks shall support improvement.",
+      "Taverns shall support improvement.",
+      "Defensive structures shall support improvement.",
+      "Upgrades shall cost gold.",
+      "Upgrades shall visibly change the relevant level or capability.",
+      "Upgrades shall not be purchasable without sufficient gold."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.1 — Persistent HUD:** During active gameplay, a clear non-overlapping HUD must continuously display current gold, notoriety, reputation, and crew/fleet count. The gold presentation must include a pirate-appropriate coin or skull icon; notoriety must use a wanted-poster-style meter or panel.",
+    "atomic": [
+      "During active gameplay, a HUD shall continuously display current gold.",
+      "During active gameplay, a HUD shall continuously display notoriety.",
+      "During active gameplay, a HUD shall continuously display reputation.",
+      "During active gameplay, a HUD shall continuously display crew or fleet count.",
+      "The HUD shall be clear.",
+      "The HUD shall not overlap itself.",
+      "The gold presentation shall include a pirate-appropriate coin or skull icon.",
+      "Notoriety shall use a wanted-poster-style meter or panel."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.2 — Gold flow:** Gold must be awarded by successful raids and spent on buildings, upgrades, repairs, and recurring crew upkeep. These changes must affect the single gold total shown in the HUD.",
+    "atomic": [
+      "Successful raids shall award gold.",
+      "Buildings shall cost gold.",
+      "Upgrades shall cost gold.",
+      "Repairs shall cost gold.",
+      "Recurring crew upkeep shall cost gold.",
+      "Gold changes from raids, buildings, upgrades, repairs, and upkeep shall affect the single gold total shown in the HUD."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.3 — Storage:** If warehouse capacity limits held plunder, raid rewards above the current limit must be explicitly capped or handled with a visible overflow rule; the game must never silently discard rewards.",
+    "atomic": [
+      "If warehouse capacity limits held plunder, raid rewards above the current limit shall be explicitly capped or handled with a visible overflow rule.",
+      "The game shall never silently discard raid rewards."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.4 — Crew arrival:** Crew recruitment/arrival must respond to reputation. Eligible crews can arrive only when the port meets their stated reputation and port-quality requirements; better crews require better taverns and/or docks.",
+    "atomic": [
+      "Crew recruitment or arrival shall respond to reputation.",
+      "A crew shall arrive only when the port meets that crew's stated reputation requirement.",
+      "A crew shall arrive only when the port meets that crew's stated port-quality requirement.",
+      "Better crews shall require better taverns, better docks, or both."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.5 — Crew variety:** Provide multiple visually distinct crew or ship types. Each type must expose and use different combat strength, speed, and upkeep values. Stronger or otherwise superior types must carry higher entry requirements and/or upkeep than basic types.",
+    "atomic": [
+      "The game shall provide multiple visually distinct crew or ship types.",
+      "Each crew or ship type shall expose a combat-strength value.",
+      "Each crew or ship type shall use its combat-strength value.",
+      "Each crew or ship type shall expose a speed value.",
+      "Each crew or ship type shall use its speed value.",
+      "Each crew or ship type shall expose an upkeep value.",
+      "Each crew or ship type shall use its upkeep value.",
+      "Stronger or otherwise superior types shall have higher entry requirements or upkeep than basic types."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.6 — Berthing:** Arriving ships must appear docked in the port, and fleet size must respect any dock-capacity rule communicated by the UI.",
+    "atomic": [
+      "Arriving ships shall appear docked in the port.",
+      "Fleet size shall respect every dock-capacity rule communicated by the UI."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.7 — Upkeep:** At defined, communicated intervals, active crews incur their upkeep cost. The player must be able to anticipate the next payment or current total upkeep.",
+    "atomic": [
+      "Active crews shall incur upkeep at defined intervals.",
+      "The upkeep intervals shall be communicated.",
+      "The player shall be able to anticipate the next upkeep payment or current total upkeep."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.8 — Insolvency:** Insufficient gold must prevent purchases. If upkeep cannot be paid, affected crew morale must fall and one or more crews must desert according to a visible, deterministic game rule; deserting crews are removed from the fleet and crew count.",
+    "atomic": [
+      "Insufficient gold shall prevent purchases.",
+      "If upkeep cannot be paid, affected crew morale shall fall.",
+      "If upkeep cannot be paid, one or more crews shall desert according to a deterministic game rule.",
+      "The unpaid-upkeep desertion rule shall be visible.",
+      "Deserting crews shall be removed from the fleet.",
+      "Deserting crews shall be removed from crew count."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.9 — Morale:** Each crew must have a readable morale state/value. Tavern quality and successful raids raise or sustain morale; failed raids and unpaid upkeep reduce it. Low morale must be capable of causing desertion, making tavern and pay investment mechanically necessary.",
+    "atomic": [
+      "Each crew shall have a readable morale state or value.",
+      "Tavern quality shall raise or sustain crew morale.",
+      "Successful raids shall raise or sustain crew morale.",
+      "Failed raids shall reduce crew morale.",
+      "Unpaid upkeep shall reduce crew morale.",
+      "Low morale shall be capable of causing desertion.",
+      "Tavern investment shall be mechanically necessary to manage morale or desertion.",
+      "Pay investment shall be mechanically necessary to manage morale or desertion."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.1 — Raid access:** The player must be able to open a trade-route map, select an available crew, and select a target before launching a raid. Launching must be blocked with an explanation if no eligible crew is available.",
+    "atomic": [
+      "The player shall be able to open a trade-route map.",
+      "The player shall be able to select an available crew before launching a raid.",
+      "The player shall be able to select a target before launching a raid.",
+      "Raid launching shall be blocked when no eligible crew is available.",
+      "When raid launching is blocked because no eligible crew is available, the game shall provide an explanation."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.2 — Target variety:** The map must offer at least three visually distinct target types with displayed risk, expected reward/value, and notoriety gain. Targets must have materially different profiles.",
+    "atomic": [
+      "The trade-route map shall offer at least three target types.",
+      "The target types shall be visually distinct.",
+      "Each target shall display risk.",
+      "Each target shall display expected reward or value.",
+      "Each target shall display notoriety gain.",
+      "Targets shall have materially different profiles."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.3 — Risk/reward ordering:** A richer target must offer more potential gold than a poorer target and must add more notoriety. Its raid risk must not be lower than the poorer target's risk.",
+    "atomic": [
+      "A richer target shall offer more potential gold than a poorer target.",
+      "A richer target shall add more notoriety than a poorer target.",
+      "A richer target's raid risk shall not be lower than a poorer target's raid risk."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.4 — Crew statistics:** The selected crew's combat strength and speed must affect automatic raid resolution, such as success probability, losses/damage, or travel/resolution time. The resolution may be simulated, but it must not ignore the selected crew's attributes.",
+    "atomic": [
+      "The selected crew's combat strength shall affect automatic raid resolution.",
+      "The selected crew's speed shall affect automatic raid resolution.",
+      "Automatic raid resolution shall not ignore the selected crew's attributes."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.5 — Departure and return:** Launching a raid must visibly show the assigned ship leaving the port or traversing the route. Resolution must show a return on survival/success and make the ship unavailable while deployed.",
+    "atomic": [
+      "Launching a raid shall visibly show the assigned ship leaving the port or traversing the route.",
+      "Raid resolution shall show the assigned ship returning on survival or success.",
+      "A deployed ship shall be unavailable while deployed."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.6 — Result summary:** Every raid must end with a readable summary stating the target, success or failure, gold gained, reputation change, notoriety added, and any crew morale, damage, or loss consequence.",
+    "atomic": [
+      "Every raid shall end with a readable summary.",
+      "Every raid summary shall state the target.",
+      "Every raid summary shall state success or failure.",
+      "Every raid summary shall state gold gained.",
+      "Every raid summary shall state reputation change.",
+      "Every raid summary shall state notoriety added.",
+      "Every raid summary shall state every crew morale, damage, or loss consequence."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.7 — State updates:** Raid rewards and consequences must be applied to the HUD and crew state. A successful raid increases the raids-completed statistic and benefits morale; failure must not grant the same reward as success and must reduce morale and/or damage or lose the participating vessel.",
+    "atomic": [
+      "Raid rewards shall be applied to the HUD.",
+      "Raid consequences shall be applied to the HUD.",
+      "Raid rewards shall be applied to crew state.",
+      "Raid consequences shall be applied to crew state.",
+      "A successful raid shall increase the raids-completed statistic.",
+      "A successful raid shall benefit morale.",
+      "A failed raid shall not grant the same reward as a successful raid.",
+      "A failed raid shall reduce morale, damage the participating vessel, or lose the participating vessel."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.8 — Notoriety feedback:** Each raid must increase notoriety by its advertised amount, with an animated meter change or other conspicuous feedback.",
+    "atomic": [
+      "Each raid shall increase notoriety by its advertised amount.",
+      "Each raid's notoriety increase shall have an animated meter change or other conspicuous feedback."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.1 — Attack trigger:** Navy attacks must occur when notoriety reaches defined thresholds. Thresholds must be visible or inferable from marked positions on the notoriety meter; notoriety cannot be cosmetic.",
+    "atomic": [
+      "Navy attacks shall occur when notoriety reaches defined thresholds.",
+      "Navy-attack notoriety thresholds shall be visible or inferable from marked positions on the notoriety meter.",
+      "Notoriety shall affect gameplay and shall not be cosmetic."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.2 — Advance warning:** Before combat begins, display a prominent navy warning with enough information for the player to recognize the incoming attack. A watchtower may improve this warning if that is its stated function.",
+    "atomic": [
+      "Before navy combat begins, display a prominent navy warning.",
+      "The navy warning shall include enough information for the player to recognize the incoming attack.",
+      "If improved warning is a watchtower's stated function, a watchtower shall improve the navy warning."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.3 — Defense encounter:** A navy attack must play as an observable tower-defense encounter in which incoming illustrated warships move toward or attack the port while placed cannons fire on them. Walls must absorb/impede damage, and the result must be based on the strength of the attack versus the player's actual placed/upgraded defenses.",
+    "atomic": [
+      "A navy attack shall play as an observable tower-defense encounter.",
+      "Incoming navy warships shall be illustrated.",
+      "Incoming navy warships shall move toward or attack the port during a defense encounter.",
+      "Placed cannons shall fire on incoming navy warships during a defense encounter.",
+      "Walls shall absorb or impede damage during a defense encounter.",
+      "The defense result shall be based on attack strength.",
+      "The defense result shall be based on the player's actual placed defenses.",
+      "The defense result shall be based on the player's actual upgraded defenses."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.4 — Escalation:** Later/higher-notoriety attacks must be stronger through additional ships, stronger vessel classes, increased durability/firepower, or a combination. The change must be visible and reflected in encounter calculations.",
+    "atomic": [
+      "Later or higher-notoriety navy attacks shall be stronger than earlier attacks.",
+      "Attack-strength increases shall be implemented through additional ships, stronger vessel classes, increased durability or firepower, or a combination.",
+      "The increased attack strength shall be visible.",
+      "The increased attack strength shall be reflected in defense-encounter calculations."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.5 — Defensive progression:** Cannon towers, walls, or other defenses must be upgradeable so the player can improve damage, durability, range, rate of fire, or another stated defense statistic against escalating attacks.",
+    "atomic": [
+      "Cannon towers, walls, or other defenses shall be upgradeable.",
+      "Defense upgrades shall improve damage, durability, range, rate of fire, or another stated defense statistic.",
+      "The improved defense statistic shall affect defense against escalating attacks."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.6 — Combat feedback:** Ships and defenses must visibly exchange fire. Cannon shots must have impact feedback and cannon smoke; damage or destruction must be visually apparent during the encounter.",
+    "atomic": [
+      "Ships and defenses shall visibly exchange fire.",
+      "Cannon shots shall have impact feedback.",
+      "Cannon shots shall show cannon smoke.",
+      "Damage shall be visually apparent during a defense encounter.",
+      "Destruction shall be visually apparent during a defense encounter."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.7 — Survival outcome:** If the defense succeeds, the port remains playable, a result summary is shown, and notoriety is reduced by a visible nonzero amount.",
+    "atomic": [
+      "If defense succeeds, the port shall remain playable.",
+      "If defense succeeds, a result summary shall be shown.",
+      "If defense succeeds, notoriety shall be reduced by a nonzero amount.",
+      "The notoriety reduction after successful defense shall be visible."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.8 — Failure outcome:** If the defense fails, the game must destroy/remove at least one existing building and at least one crew when available, update the corresponding view and counts, and communicate the losses. If this damage meets the port-fallen condition, transition to the defeat results screen; otherwise resume port management in the damaged state.",
+    "atomic": [
+      "If defense fails, the game shall destroy or remove at least one existing building.",
+      "If defense fails and at least one crew is available, the game shall destroy or remove at least one crew.",
+      "After a failed defense, the corresponding world view shall reflect building and crew losses.",
+      "After a failed defense, the corresponding counts shall reflect building and crew losses.",
+      "After a failed defense, the game shall communicate the losses.",
+      "If failed-defense damage meets the port-fallen condition, the game shall transition to the defeat results screen.",
+      "If failed-defense damage does not meet the port-fallen condition, the game shall resume port management in the damaged state."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.1 — Authored art:** Use real illustrated or pixel-art assets for buildings, pirate ships, navy ships, island terrain, sea, vegetation, UI chrome, and effects. Core objects must not be represented solely by solid rectangles, primitive geometry, unstyled labels, or default Godot widgets.",
+    "atomic": [
+      "Buildings shall use real illustrated or pixel-art assets.",
+      "Pirate ships shall use real illustrated or pixel-art assets.",
+      "Navy ships shall use real illustrated or pixel-art assets.",
+      "Island terrain shall use real illustrated or pixel-art assets.",
+      "The sea shall use real illustrated or pixel-art assets.",
+      "Vegetation shall use real illustrated or pixel-art assets.",
+      "UI chrome shall use real illustrated or pixel-art assets.",
+      "Effects shall use real illustrated or pixel-art assets.",
+      "Core objects shall not be represented solely by solid rectangles.",
+      "Core objects shall not be represented solely by primitive geometry.",
+      "Core objects shall not be represented solely by unstyled labels.",
+      "Core objects shall not be represented solely by default Godot widgets."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.2 — Art direction:** All assets must share a coherent swashbuckling Caribbean-pirate visual language with warm tropical tones, wooden/thatched port architecture, sails and hulls, rum-barrel details, stone defenses, and weathered materials.",
+    "atomic": [
+      "All assets shall share a coherent swashbuckling Caribbean-pirate visual language.",
+      "The art direction shall use warm tropical tones.",
+      "The art direction shall include wooden or thatched port architecture.",
+      "The art direction shall include sails and hulls.",
+      "The art direction shall include rum-barrel details.",
+      "The art direction shall include stone defenses.",
+      "The art direction shall include weathered materials."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.3 — UI theme:** Menus and panels must use weathered-wood/pirate-themed backgrounds and styled controls with legible text and consistent iconography. Build controls and the active playfield must not overlap.",
+    "atomic": [
+      "Menus and panels shall use weathered-wood or pirate-themed backgrounds.",
+      "Menus and panels shall use styled controls.",
+      "Control text shall be legible.",
+      "Menus and panels shall use consistent iconography.",
+      "Build controls shall not overlap the active playfield."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.4 — Readable world:** The grid, valid build region, surrounding sea, placed structures, docked ships, and incoming enemies must remain visually distinguishable at the normal gameplay camera scale.",
+    "atomic": [
+      "The grid shall be visually distinguishable at the normal gameplay camera scale.",
+      "The valid build region shall be visually distinguishable at the normal gameplay camera scale.",
+      "The surrounding sea shall be visually distinguishable at the normal gameplay camera scale.",
+      "Placed structures shall be visually distinguishable at the normal gameplay camera scale.",
+      "Docked ships shall be visually distinguishable at the normal gameplay camera scale.",
+      "Incoming enemies shall be visually distinguishable at the normal gameplay camera scale."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.5 — Ambient motion:** The active port must not appear static. Include animated waves at the shore/docks, ships rocking at anchor, tavern light/activity, warehouse loading/activity, and ambient tropical life such as moving palms, birds, or equivalent environmental motion.",
+    "atomic": [
+      "The active port shall not appear static.",
+      "The port shall include animated waves at the shore or docks.",
+      "Ships shall rock at anchor.",
+      "The tavern shall show light or activity.",
+      "The warehouse shall show loading or activity.",
+      "The port shall include moving palms, birds, or equivalent ambient tropical environmental motion."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.6 — Action feedback:** Construction must show the new building appearing; upgrades must visibly confirm the changed level; gold/reputation/notoriety changes must be indicated; raids must show departure and return; navy combat must show attacks and damage. Important feedback must remain visible long enough to be read.",
+    "atomic": [
+      "Construction shall show the new building appearing.",
+      "Upgrades shall visibly confirm the changed level.",
+      "Gold changes shall be indicated.",
+      "Reputation changes shall be indicated.",
+      "Notoriety changes shall be indicated.",
+      "Raids shall show departure.",
+      "Raids shall show return.",
+      "Navy combat shall show attacks.",
+      "Navy combat shall show damage.",
+      "Important feedback shall remain visible long enough to be read."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.7 — Audio-visual polish:** Where audio is included, feedback sounds must match the action and setting. The game must remain fully understandable through visible feedback if audio is muted.",
+    "atomic": [
+      "Where audio is included, feedback sounds shall match the action.",
+      "Where audio is included, feedback sounds shall match the setting.",
+      "The game shall remain fully understandable through visible feedback if audio is muted."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.1 — Engine/project:** Implement the game as a Godot 4 project located at `/workspace/game/` in the target execution environment.",
+    "atomic": [
+      "The game shall be implemented as a Godot 4 project.",
+      "The Godot 4 project shall be located at `/workspace/game/` in the target execution environment."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.2 — Launchability:** The project must start without fatal errors and remain stable for the title-to-results flow. It must pass `godot --headless --path /workspace/game --quit-after 5` with exit code 0.",
+    "atomic": [
+      "The project shall start without fatal errors.",
+      "The project shall remain stable for the title-to-results flow.",
+      "`godot --headless --path /workspace/game --quit-after 5` shall exit with code 0."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.3 — Input safety:** Controls must not permit duplicate purchases from one action, spending below zero gold, placing overlapping structures, assigning the same crew to simultaneous raids, or continuing to mutate a run after a terminal result.",
+    "atomic": [
+      "Controls shall not permit duplicate purchases from one action.",
+      "Controls shall not permit gold to be spent below zero.",
+      "Controls shall not permit overlapping structures to be placed.",
+      "Controls shall not permit the same crew to be assigned to simultaneous raids.",
+      "Controls shall not permit a terminal run to continue mutating."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.4 — Tunable balance:** Exact costs, rewards, thresholds, timings, and stat values may be chosen by implementation, but they must preserve all comparative relationships in this specification and allow a player to reach either ending in a micro-game-length run.",
+    "atomic": [
+      "Implementation may choose exact costs, rewards, thresholds, timings, and stat values.",
+      "Chosen balance values shall preserve all comparative relationships in this specification.",
+      "Chosen balance values shall allow a player to reach the victory ending in a micro-game-length run.",
+      "Chosen balance values shall allow a player to reach the defeat ending in a micro-game-length run."
+    ]
+  },
+  {
+    "requirement": "- **AC-M1 — Construction:** From the main port, the player can spend gold to place docks, taverns, warehouses, and defenses on valid coastal-grid locations. Gold falls by the advertised cost, each authored structure appears distinctly, its gameplay benefit takes effect, and additional structures can be built while space and gold remain. Covers FR-2.1–FR-2.9.",
+    "atomic": [
+      "From the main port, the player shall be able to spend gold to place docks on valid coastal-grid locations.",
+      "From the main port, the player shall be able to spend gold to place taverns on valid coastal-grid locations.",
+      "From the main port, the player shall be able to spend gold to place warehouses on valid coastal-grid locations.",
+      "From the main port, the player shall be able to spend gold to place defenses on valid coastal-grid locations.",
+      "Gold shall fall by the advertised construction cost.",
+      "Each authored structure shall appear distinctly after placement.",
+      "Each placed structure's gameplay benefit shall take effect.",
+      "Additional structures shall be buildable while valid space and gold remain."
+    ]
+  },
+  {
+    "requirement": "- **AC-M2 — Crews and raids:** Raising port reputation and improving taverns/docks enables crew arrivals. The player can choose a crew and one of at least three trade-route targets, observe departure and automatic resolution, receive target-dependent gold on success, and see notoriety rise by the advertised amount. Covers FR-3.4–FR-3.6 and FR-4.1–FR-4.8.",
+    "atomic": [
+      "Raising port reputation shall enable crew arrivals.",
+      "Improving taverns or docks shall enable crew arrivals.",
+      "The player shall be able to choose a crew for a raid.",
+      "The player shall be able to choose one of at least three trade-route targets.",
+      "The player shall be able to observe raid departure.",
+      "The player shall be able to observe automatic raid resolution.",
+      "A successful raid shall award target-dependent gold.",
+      "The player shall see notoriety rise by the advertised amount."
+    ]
+  },
+  {
+    "requirement": "- **AC-M3 — Navy consequence:** Crossing a marked notoriety threshold produces an advance warning and an observable navy-defense encounter. Placed/upgraded cannons and walls affect the result; success lowers notoriety, while failure visibly removes buildings and crews and can end the run. Covers FR-5.1–FR-5.8.",
+    "atomic": [
+      "Crossing a marked notoriety threshold shall produce an advance warning.",
+      "Crossing a marked notoriety threshold shall produce an observable navy-defense encounter.",
+      "Placed cannons shall affect the defense result.",
+      "Upgraded cannons shall affect the defense result.",
+      "Walls shall affect the defense result.",
+      "Successful defense shall lower notoriety.",
+      "Failed defense shall visibly remove buildings.",
+      "Failed defense shall visibly remove crews.",
+      "Failed defense shall be able to end the run."
+    ]
+  },
+  {
+    "requirement": "- **AC-M4 — Gold economy:** The gold counter remains visible throughout play. Raids add gold; construction, upgrades, repairs, and upkeep deduct it. Insufficient gold blocks purchases and unpaid upkeep can cause morale loss and crew desertion. Covers FR-3.1–FR-3.3 and FR-3.7–FR-3.9.",
+    "atomic": [
+      "The gold counter shall remain visible throughout play.",
+      "Raids shall add gold.",
+      "Construction shall deduct gold.",
+      "Upgrades shall deduct gold.",
+      "Repairs shall deduct gold.",
+      "Upkeep shall deduct gold.",
+      "Insufficient gold shall block purchases.",
+      "Unpaid upkeep shall be able to cause morale loss.",
+      "Unpaid upkeep shall be able to cause crew desertion."
+    ]
+  },
+  {
+    "requirement": "- **AC-M5 — Complete loop:** A tester can traverse title → new port → build/raid/defend cycles → prosperity victory or navy-caused defeat → results, with final gold, fleet size, and completed raids shown. Covers FR-1.1–FR-1.6.",
+    "atomic": [
+      "A tester shall be able to traverse from title to a new port.",
+      "A tester shall be able to traverse from a new port through build, raid, and defend cycles.",
+      "A tester shall be able to reach prosperity victory or navy-caused defeat from the cycles.",
+      "A tester shall be able to traverse from either terminal outcome to results.",
+      "Results shall show final gold.",
+      "Results shall show fleet size.",
+      "Results shall show completed raids."
+    ]
+  },
+  {
+    "requirement": "- **AC-D1 — Building depth:** At least dock, tavern, warehouse, cannon tower, and shipyard are present, have different functions, and use genuinely different illustrated/pixel-art structures; walls and watchtowers also have explicit defensive representation. Covers FR-2.6–FR-2.9.",
+    "atomic": [
+      "A dock shall be present.",
+      "A tavern shall be present.",
+      "A warehouse shall be present.",
+      "A cannon tower shall be present.",
+      "A shipyard shall be present.",
+      "Dock, tavern, warehouse, cannon tower, and shipyard shall have different functions.",
+      "Dock, tavern, warehouse, cannon tower, and shipyard shall use genuinely different illustrated or pixel-art structures.",
+      "Walls shall have explicit defensive representation.",
+      "Watchtowers shall have explicit defensive representation."
+    ]
+  },
+  {
+    "requirement": "- **AC-D2 — Raid depth:** The trade map contains at least three visually distinct targets. Their shown and applied profiles differ, and increasing target wealth corresponds to both greater potential gold and greater notoriety. Covers FR-4.2–FR-4.3.",
+    "atomic": [
+      "The trade map shall contain at least three visually distinct targets.",
+      "The targets' shown profiles shall differ.",
+      "The targets' applied profiles shall differ.",
+      "Increasing target wealth shall correspond to greater potential gold.",
+      "Increasing target wealth shall correspond to greater notoriety."
+    ]
+  },
+  {
+    "requirement": "- **AC-D3 — Fleet depth:** Multiple visually distinct crew/ship types have different combat strength, speed, and upkeep. At least one superior type is unavailable until its reputation and upgraded tavern/dock requirements are met. Covers FR-3.4–FR-3.6 and FR-4.4.",
+    "atomic": [
+      "Multiple crew or ship types shall be visually distinct.",
+      "Crew or ship types shall have different combat-strength values.",
+      "Crew or ship types shall have different speed values.",
+      "Crew or ship types shall have different upkeep values.",
+      "At least one superior crew or ship type shall be unavailable until its reputation requirement is met.",
+      "At least one superior crew or ship type shall be unavailable until its upgraded tavern or dock requirement is met."
+    ]
+  },
+  {
+    "requirement": "- **AC-D4 — Escalation:** Triggering successive/higher-tier navy attacks demonstrates a visible and calculated increase in attacking strength, while defense upgrades produce an observable improvement in defensive capability. Covers FR-5.4–FR-5.5.",
+    "atomic": [
+      "Successive or higher-tier navy attacks shall demonstrate a visible increase in attacking strength.",
+      "Successive or higher-tier navy attacks shall demonstrate a calculated increase in attacking strength.",
+      "Defense upgrades shall produce an observable improvement in defensive capability."
+    ]
+  },
+  {
+    "requirement": "- **AC-D5 — Morale:** Crew morale visibly changes in response to tavern quality, raid success/failure, and paid/unpaid upkeep. Leaving morale low causes the crew to desert and updates the fleet count. Covers FR-3.7–FR-3.9 and FR-4.7.",
+    "atomic": [
+      "Crew morale shall visibly change in response to tavern quality.",
+      "Crew morale shall visibly change in response to raid success.",
+      "Crew morale shall visibly change in response to raid failure.",
+      "Crew morale shall visibly change in response to paid upkeep.",
+      "Crew morale shall visibly change in response to unpaid upkeep.",
+      "Leaving morale low shall cause the crew to desert.",
+      "Crew desertion shall update fleet count."
+    ]
+  },
+  {
+    "requirement": "- **AC-V1 — HUD:** Gold, notoriety, crew/fleet count, and reputation are simultaneously readable in separate styled HUD regions, and an impending navy attack produces an unmistakable warning. Covers FR-3.1, FR-5.1–FR-5.2, and FR-6.3.",
+    "atomic": [
+      "Gold shall be readable in a styled HUD region.",
+      "Notoriety shall be readable in a styled HUD region.",
+      "Crew or fleet count shall be readable in a styled HUD region.",
+      "Reputation shall be readable in a styled HUD region.",
+      "Gold, notoriety, crew or fleet count, and reputation shall be simultaneously readable.",
+      "The HUD regions for gold, notoriety, crew or fleet count, and reputation shall be separate.",
+      "An impending navy attack shall produce an unmistakable warning."
+    ]
+  },
+  {
+    "requirement": "- **AC-V2 — Port readability:** At normal gameplay scale, a tester can distinguish the textured island and sea, build grid, every placed building type, docked vessels, and the separate build menu. Covers FR-2.1–FR-2.2 and FR-6.1–FR-6.4.",
+    "atomic": [
+      "At normal gameplay scale, a tester shall be able to distinguish the textured island and sea.",
+      "At normal gameplay scale, a tester shall be able to distinguish the build grid.",
+      "At normal gameplay scale, a tester shall be able to distinguish every placed building type.",
+      "At normal gameplay scale, a tester shall be able to distinguish docked vessels.",
+      "At normal gameplay scale, a tester shall be able to distinguish the separate build menu."
+    ]
+  },
+  {
+    "requirement": "- **AC-V3 — Visible response:** Building, upgrading, raiding, notoriety changes, ship departures/returns, and navy combat each produce immediate, observable world or UI feedback. Covers FR-4.5, FR-4.8, FR-5.6, and FR-6.6.",
+    "atomic": [
+      "Building shall produce immediate observable world or UI feedback.",
+      "Upgrading shall produce immediate observable world or UI feedback.",
+      "Raiding shall produce immediate observable world or UI feedback.",
+      "Notoriety changes shall produce immediate observable world or UI feedback.",
+      "Ship departures and returns shall produce immediate observable world or UI feedback.",
+      "Navy combat shall produce immediate observable world or UI feedback."
+    ]
+  },
+  {
+    "requirement": "- **AC-A1 — Coherent style:** A gameplay capture shows buildings, ships, terrain, UI, and effects in one warm tropical Caribbean-pirate art style, without default grey widgets or incompatible visual styles. Covers FR-6.1–FR-6.3.",
+    "atomic": [
+      "A gameplay capture shall show buildings in one warm tropical Caribbean-pirate art style.",
+      "A gameplay capture shall show ships in one warm tropical Caribbean-pirate art style.",
+      "A gameplay capture shall show terrain in one warm tropical Caribbean-pirate art style.",
+      "A gameplay capture shall show UI in one warm tropical Caribbean-pirate art style.",
+      "A gameplay capture shall show effects in one warm tropical Caribbean-pirate art style.",
+      "A gameplay capture shall not show default grey widgets.",
+      "A gameplay capture shall not show incompatible visual styles."
+    ]
+  },
+  {
+    "requirement": "- **AC-A2 — Illustrated objects:** Buildings and ships are authored illustrated/pixel-art assets with recognizable structural details—such as wood, thatch, stone, sails, and hulls—not plain colored shapes. Covers FR-2.8 and FR-6.1–FR-6.2.",
+    "atomic": [
+      "Buildings shall be authored illustrated or pixel-art assets.",
+      "Ships shall be authored illustrated or pixel-art assets.",
+      "Building and ship assets shall have recognizable structural details such as wood, thatch, stone, sails, or hulls.",
+      "Buildings and ships shall not be plain colored shapes."
+    ]
+  },
+  {
+    "requirement": "- **AC-A3 — Coastal environment:** The island includes textured sand/terrain, palm vegetation, rocky detail, and a visible sea backdrop; it does not read as a flat-color land mass. Covers FR-2.1 and FR-6.1–FR-6.2.",
+    "atomic": [
+      "The island shall include textured sand or terrain.",
+      "The island shall include palm vegetation.",
+      "The island shall include rocky detail.",
+      "The island shall include a visible sea backdrop.",
+      "The island shall not read as a flat-color land mass."
+    ]
+  },
+  {
+    "requirement": "- **AC-A4 — Pirate UI:** The HUD and menus use themed widgets, weathered-wood panels, coin/skull imagery for gold, and wanted-poster treatment for notoriety; no required interaction relies on unstyled default controls. Covers FR-3.1 and FR-6.3.",
+    "atomic": [
+      "The HUD shall use themed widgets.",
+      "Menus shall use themed widgets.",
+      "The HUD and menus shall use weathered-wood panels.",
+      "Gold shall use coin or skull imagery.",
+      "Notoriety shall use wanted-poster treatment.",
+      "No required interaction shall rely on unstyled default controls."
+    ]
+  },
+  {
+    "requirement": "- **AC-A5 — Living atmosphere:** During ordinary play, waves animate, docked ships rock, and buildings/environment show activity; during combat, cannon fire and smoke animate. Covers FR-5.6 and FR-6.5.",
+    "atomic": [
+      "During ordinary play, waves shall animate.",
+      "During ordinary play, docked ships shall rock.",
+      "During ordinary play, buildings or environment shall show activity.",
+      "During combat, cannon fire shall animate.",
+      "During combat, cannon smoke shall animate."
+    ]
+  },
+  {
+    "requirement": "- **AC-BUILD — Executable project:** Running `godot --headless --path /workspace/game --quit-after 5` exits with status 0 and reports no fatal error. Covers FR-7.1–FR-7.2.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with status 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal error."
+    ]
+  }
+]

@@ -1,0 +1,620 @@
+[
+  {
+    "requirement": "Escape Room is a complete, shippable narrative escape-room visual novel made in Godot 4. The player wakes without memories and explores first-person illustrated rooms, finds and uses objects, solves increasingly difficult puzzle chains, and makes deductions that alter the route through the rooms and the ending. The experience must combine the satisfaction of ordered puzzle solving with atmospheric suspense and the gradual discovery of why the player is confined.",
+    "atomic": [
+      "The game shall be a complete, shippable narrative escape-room visual novel made in Godot 4.",
+      "The player character shall wake without memories.",
+      "The game shall let the player explore first-person illustrated rooms.",
+      "The game shall let the player find objects.",
+      "The game shall let the player use objects.",
+      "The game shall contain increasingly difficult puzzle chains.",
+      "Player deductions shall alter the route through rooms.",
+      "Player deductions shall alter the ending.",
+      "The experience shall provide satisfaction from ordered puzzle solving.",
+      "The experience shall provide atmospheric suspense.",
+      "The experience shall gradually reveal why the player is confined."
+    ]
+  },
+  {
+    "requirement": "The game must run as a self-contained project at `/workspace/game/`. Normal startup begins at a styled title screen, and the playable loop proceeds without requiring an application restart: title screen → room exploration → puzzle and narrative segments → subsequent room or branch → escape/result screen. [Trace: BUILD, M5, V1, V2]",
+    "atomic": [
+      "The game shall run as a self-contained project at `/workspace/game/`.",
+      "Normal startup shall begin at a styled title screen.",
+      "The playable loop shall proceed without requiring an application restart.",
+      "The playable loop shall progress from the title screen to room exploration.",
+      "The playable loop shall progress from room exploration to puzzle and narrative segments.",
+      "The playable loop shall progress from puzzle and narrative segments to a subsequent room or branch.",
+      "The playable loop shall progress from a subsequent room or branch to an escape/result screen."
+    ]
+  },
+  {
+    "requirement": "The player's immediate goal is to escape each locked room by examining its environment and solving its puzzle chain. The larger goal is to reconstruct the truth behind the confinement. Completing every room and selecting the intended deduction choices produces the true ending; other valid choice combinations produce one or more incomplete endings that make clear that evidence or an interpretation was missed. [Trace: M4, M5, D4, D5]",
+    "atomic": [
+      "The player shall escape each locked room by examining its environment.",
+      "The player shall escape each locked room by solving its puzzle chain.",
+      "The game shall provide a larger goal of reconstructing the truth behind the confinement.",
+      "Completing every room shall be required for the true ending.",
+      "Selecting the intended deduction choices shall be required for the true ending.",
+      "Other valid choice combinations shall produce one or more incomplete endings.",
+      "Each incomplete ending shall make clear that evidence or an interpretation was missed."
+    ]
+  },
+  {
+    "requirement": "The intended tone is atmospheric suspense rather than action: dim lighting, locked-door imagery, cryptic written clues, confinement, and implied time pressure. A visible escape timer records elapsed play time for the result screen; it does not need to impose a failure deadline unless the game explicitly communicates one. [Trace: V1, A1, D5]",
+    "atomic": [
+      "The game tone shall be atmospheric suspense rather than action.",
+      "The game shall use dim lighting.",
+      "The game shall use locked-door imagery.",
+      "The game shall use cryptic written clues.",
+      "The game shall convey confinement.",
+      "The game shall convey implied time pressure.",
+      "A visible escape timer shall record elapsed play time for the result screen.",
+      "The escape timer shall not impose a failure deadline unless the game explicitly communicates one."
+    ]
+  },
+  {
+    "requirement": "The project shall launch successfully in Godot 4, including with `godot --headless --path /workspace/game --quit-after 5`, without fatal errors. [Trace: BUILD]",
+    "atomic": [
+      "The project shall launch successfully in Godot 4.",
+      "`godot --headless --path /workspace/game --quit-after 5` shall complete without fatal errors."
+    ]
+  },
+  {
+    "requirement": "Normal startup shall display a styled title screen containing the game title, a clear control to begin, and authored locked-room or locked-door imagery with dim, suspenseful lighting. It shall not open directly into gameplay or present default Godot controls as the finished interface. [Trace: V1, A1]",
+    "atomic": [
+      "Normal startup shall display a styled title screen.",
+      "The title screen shall contain the game title.",
+      "The title screen shall contain a clear control to begin.",
+      "The title screen shall contain authored locked-room or locked-door imagery.",
+      "The title-screen imagery shall use dim, suspenseful lighting.",
+      "Normal startup shall not open directly into gameplay.",
+      "The finished interface shall not present default Godot controls."
+    ]
+  },
+  {
+    "requirement": "Starting a game shall reset elapsed time, inventory, solved-puzzle state, examined-hotspot state, and narrative-choice state, then enter the first room. [Trace: M5, V2]",
+    "atomic": [
+      "Starting a game shall reset elapsed time.",
+      "Starting a game shall reset inventory.",
+      "Starting a game shall reset solved-puzzle state.",
+      "Starting a game shall reset examined-hotspot state.",
+      "Starting a game shall reset narrative-choice state.",
+      "Starting a game shall enter the first room."
+    ]
+  },
+  {
+    "requirement": "The complete playthrough shall connect title, room entry, exploration, puzzle interfaces, narrative choices, room transitions, and a result screen without restarting the application. [Trace: M5, V2]",
+    "atomic": [
+      "The complete playthrough shall connect the title screen to room entry without restarting the application.",
+      "The complete playthrough shall connect room entry to exploration without restarting the application.",
+      "The complete playthrough shall connect exploration to puzzle interfaces without restarting the application.",
+      "The complete playthrough shall connect puzzle interfaces to narrative choices without restarting the application.",
+      "The complete playthrough shall connect narrative choices to room transitions without restarting the application.",
+      "The complete playthrough shall connect room transitions to a result screen without restarting the application."
+    ]
+  },
+  {
+    "requirement": "A room exit shall remain unavailable until that room's required puzzle sequence is complete. Activating the unlocked exit shall advance to the route's next room or, after the final required room, resolve an ending. [Trace: M3, M5]",
+    "atomic": [
+      "A room exit shall remain unavailable until that room's required puzzle sequence is complete.",
+      "Activating an unlocked room exit shall advance to the route's next room when a next room exists.",
+      "Activating an unlocked room exit after the final required room shall resolve an ending."
+    ]
+  },
+  {
+    "requirement": "The game shall provide an escape outcome for every supported branch. It may include an explicitly authored fail outcome, but ordinary wrong puzzle attempts shall not end or deadlock the run. [Trace: M5]",
+    "atomic": [
+      "The game shall provide an escape outcome for every supported branch.",
+      "The game may include an explicitly authored fail outcome.",
+      "Ordinary wrong puzzle attempts shall not end the run.",
+      "Ordinary wrong puzzle attempts shall not deadlock the run."
+    ]
+  },
+  {
+    "requirement": "The game shall contain at least three playable rooms. They shall form a connected mystery, use distinct illustrated environments and object arrangements, and have distinct puzzle sets. Later required rooms shall demand more steps, more evidence, or more complex deductions than the first. [Trace: D1, A2]",
+    "atomic": [
+      "The game shall contain at least three playable rooms.",
+      "The playable rooms shall form a connected mystery.",
+      "Each playable room shall use a distinct illustrated environment.",
+      "Each playable room shall use a distinct object arrangement.",
+      "Each playable room shall have a distinct puzzle set.",
+      "Later required rooms shall demand more steps, more evidence, or more complex deductions than the first room."
+    ]
+  },
+  {
+    "requirement": "Each room shall present a first-person-style illustration with at least four clickable hotspots integrated into visible furniture, locks, paintings, drawers, notes, scattered objects, or hidden compartments. [Trace: M1, A2]",
+    "atomic": [
+      "Each room shall present a first-person-style illustration.",
+      "Each room shall contain at least four clickable hotspots.",
+      "Clickable hotspots shall be integrated into visible room objects."
+    ]
+  },
+  {
+    "requirement": "Selecting an available hotspot shall always produce an observable response: an examination description, close-up, clue, puzzle interface, item discovery, locked/blocked explanation, or revealed compartment. Decorative areas need not respond, but required interactive elements shall be distinguishable through cursor/highlight treatment or a consistent discoverable hover/focus cue. [Trace: M1, V2, V3]",
+    "atomic": [
+      "Selecting an available hotspot shall always produce an observable response.",
+      "An available hotspot response shall be an examination description, close-up, clue, puzzle interface, item discovery, locked/blocked explanation, or revealed compartment.",
+      "Decorative areas need not respond to selection.",
+      "Required interactive elements shall be distinguishable through cursor/highlight treatment or a consistent discoverable hover/focus cue."
+    ]
+  },
+  {
+    "requirement": "Hotspot state shall persist during the run. A collected item shall not be collectible twice, an opened compartment shall remain open, and a solved device shall not revert to an unsolved state. [Trace: M1, M3]",
+    "atomic": [
+      "Hotspot state shall persist during the run.",
+      "A collected item shall not be collectible twice during a run.",
+      "An opened compartment shall remain open during a run.",
+      "A solved device shall not revert to an unsolved state during a run."
+    ]
+  },
+  {
+    "requirement": "Progression shall reveal or enable later hotspots and puzzle interfaces when their prerequisites are satisfied. Before that point, interaction shall explain what is missing without exposing a later solution. [Trace: M3]",
+    "atomic": [
+      "Progression shall reveal or enable later hotspots when their prerequisites are satisfied.",
+      "Progression shall reveal or enable later puzzle interfaces when their prerequisites are satisfied.",
+      "Before a hotspot prerequisite is satisfied, interaction shall explain what is missing.",
+      "Before a puzzle-interface prerequisite is satisfied, interaction shall explain what is missing.",
+      "Pre-prerequisite interaction shall not expose a later solution."
+    ]
+  },
+  {
+    "requirement": "Room navigation and close-up interfaces shall provide a clear way to return to the main room view; the player shall not become trapped in an overlay. [Trace: V2, V3]",
+    "atomic": [
+      "Room navigation shall provide a clear way to return to the main room view.",
+      "Close-up interfaces shall provide a clear way to return to the main room view.",
+      "The player shall not become trapped in an overlay."
+    ]
+  },
+  {
+    "requirement": "A themed inventory bar shall remain visible or be reachable with one clearly labeled action throughout room exploration and puzzle views. It shall show every currently held item using a distinct authored sprite and a readable name on selection or hover. [Trace: M1, V2, A3, A4]",
+    "atomic": [
+      "A themed inventory bar shall remain visible or be reachable with one clearly labeled action throughout room exploration.",
+      "A themed inventory bar shall remain visible or be reachable with one clearly labeled action throughout puzzle views.",
+      "The inventory bar shall show every currently held item.",
+      "Each currently held item shall use a distinct authored sprite.",
+      "Each currently held item shall show a readable name on selection or hover."
+    ]
+  },
+  {
+    "requirement": "The complete game shall include at least five non-interchangeable inventory items. Every required item shall have a specific acquisition hotspot and a specific use in a puzzle, combination, or mechanism; generic items that solve unrelated locks are not permitted. [Trace: D3]",
+    "atomic": [
+      "The complete game shall include at least five non-interchangeable inventory items.",
+      "Every required item shall have a specific acquisition hotspot.",
+      "Every required item shall have a specific use in a puzzle, combination, or mechanism.",
+      "Generic items that solve unrelated locks shall not be permitted."
+    ]
+  },
+  {
+    "requirement": "The interaction model shall support both selecting an item and applying it to a hotspot and combining one inventory item with another. At least one required puzzle shall use an item on a room hotspot, and at least one required puzzle shall combine two inventory items or combine the information represented by two inventory objects. [Trace: M2, D2]",
+    "atomic": [
+      "The interaction model shall support selecting an item.",
+      "The interaction model shall support applying a selected item to a hotspot.",
+      "The interaction model shall support combining one inventory item with another.",
+      "At least one required puzzle shall use an item on a room hotspot.",
+      "At least one required puzzle shall combine two inventory items or combine the information represented by two inventory objects."
+    ]
+  },
+  {
+    "requirement": "A valid item use shall visibly change puzzle or room state, consume or mark the item as used when it has no further purpose, and advance the relevant puzzle sequence. An invalid use shall leave state unchanged and display a brief visual/text failure cue explaining that the objects do not work together. [Trace: M2, V4]",
+    "atomic": [
+      "A valid item use shall visibly change puzzle or room state.",
+      "A valid item use shall consume or mark the item as used when it has no further purpose.",
+      "A valid item use shall advance the relevant puzzle sequence.",
+      "An invalid item use shall leave state unchanged.",
+      "An invalid item use shall display a brief visual/text failure cue.",
+      "The invalid-item-use failure cue shall explain that the objects do not work together."
+    ]
+  },
+  {
+    "requirement": "Item selection shall be visually apparent. The player shall be able to cancel or replace a selection without losing the item. [Trace: V2, V3]",
+    "atomic": [
+      "Item selection shall be visually apparent.",
+      "The player shall be able to cancel an item selection without losing the item.",
+      "The player shall be able to replace an item selection without losing the item."
+    ]
+  },
+  {
+    "requirement": "Every room shall contain a sequence of at least three required puzzles. They shall be gated in a defined order: completing puzzle 1 reveals or enables puzzle 2, completing puzzle 2 reveals or enables puzzle 3, and completing the final puzzle unlocks the room exit or its concluding narrative beat. [Trace: M3]",
+    "atomic": [
+      "Every room shall contain a sequence of at least three required puzzles.",
+      "Each room's required puzzles shall be gated in a defined order.",
+      "Completing puzzle 1 shall reveal or enable puzzle 2.",
+      "Completing puzzle 2 shall reveal or enable puzzle 3.",
+      "Completing the final puzzle shall unlock the room exit or its concluding narrative beat."
+    ]
+  },
+  {
+    "requirement": "Across the game, at least three mechanically different puzzle types shall be implemented. The set shall include item use/combination plus at least two of: numeric or symbolic code entry, pattern matching/sequencing, hidden-object discovery, or logic deduction. Merely changing the answer to the same input screen does not count as a different mechanic. [Trace: D2]",
+    "atomic": [
+      "The game shall implement at least three mechanically different puzzle types.",
+      "The puzzle-type set shall include item use or combination.",
+      "The puzzle-type set shall include at least two of numeric or symbolic code entry, pattern matching/sequencing, hidden-object discovery, and logic deduction.",
+      "Changing only the answer to the same input screen shall not count as a different puzzle mechanic."
+    ]
+  },
+  {
+    "requirement": "Puzzle clues shall be obtainable within the current run through hotspot examination, inventory objects, or narrative evidence. Required solutions shall not rely on outside knowledge or random guessing. [Trace: M1, M3]",
+    "atomic": [
+      "Puzzle clues shall be obtainable within the current run through hotspot examination, inventory objects, or narrative evidence.",
+      "Required solutions shall not rely on outside knowledge.",
+      "Required solutions shall not rely on random guessing."
+    ]
+  },
+  {
+    "requirement": "Puzzle interfaces shall use room-appropriate authored artwork and physical-object styling, such as an illustrated lock face, cipher sheet, mechanical panel, or evidence board. They shall not be represented solely by default widgets, plain geometric placeholders, or text labels. [Trace: M2, M3, A3, A4]",
+    "atomic": [
+      "Puzzle interfaces shall use room-appropriate authored artwork.",
+      "Puzzle interfaces shall use physical-object styling.",
+      "Puzzle interfaces shall not be represented solely by default widgets.",
+      "Puzzle interfaces shall not be represented solely by plain geometric placeholders.",
+      "Puzzle interfaces shall not be represented solely by text labels."
+    ]
+  },
+  {
+    "requirement": "Correct solutions shall lock in, play a visible unlock/reveal animation or effect, and expose the next step. Incorrect entries shall produce a visible failure cue and permit another attempt without resetting unrelated progress. [Trace: V4]",
+    "atomic": [
+      "Correct solutions shall lock in.",
+      "Correct solutions shall play a visible unlock/reveal animation or effect.",
+      "Correct solutions shall expose the next step.",
+      "Incorrect entries shall produce a visible failure cue.",
+      "Incorrect entries shall permit another attempt.",
+      "Incorrect entries shall not reset unrelated progress."
+    ]
+  },
+  {
+    "requirement": "Later-room puzzles shall be observably harder through additional clue dependencies, longer patterns/codes, or multi-step logic; difficulty shall not be increased solely by making targets smaller or text less readable. [Trace: D1]",
+    "atomic": [
+      "Later-room puzzles shall be observably harder through additional clue dependencies, longer patterns/codes, or multi-step logic.",
+      "Later-room puzzle difficulty shall not be increased solely by making targets smaller.",
+      "Later-room puzzle difficulty shall not be increased solely by making text less readable."
+    ]
+  },
+  {
+    "requirement": "Narrative moments shall occur between puzzle segments rather than only before or after all gameplay. They shall reveal evidence about the confinement, character motives, or competing versions of events. [Trace: M4]",
+    "atomic": [
+      "Narrative moments shall occur between puzzle segments.",
+      "Narrative moments shall not occur only before or after all gameplay.",
+      "Narrative moments shall reveal evidence about the confinement, character motives, or competing versions of events."
+    ]
+  },
+  {
+    "requirement": "At least two narrative choice points shall present two or more clearly selectable responses or deductions. Once selected, each choice shall be recorded in run state and followed by a visible consequence preview or atmospheric transition. [Trace: M4, V4]",
+    "atomic": [
+      "At least two narrative choice points shall be present.",
+      "Each narrative choice point shall present two or more clearly selectable responses or deductions.",
+      "Each selected narrative choice shall be recorded in run state.",
+      "Each selected narrative choice shall be followed by a visible consequence preview or atmospheric transition."
+    ]
+  },
+  {
+    "requirement": "At least one tracked choice shall alter which room is entered next or the order in which rooms are encountered, creating at least two distinct playable paths. A choice must affect game state or content; alternate wording followed by an identical linear route is insufficient. [Trace: M4, D4]",
+    "atomic": [
+      "At least one tracked choice shall alter which room is entered next or the order in which rooms are encountered.",
+      "The tracked choice shall create at least two distinct playable paths.",
+      "A choice shall affect game state or content.",
+      "Alternate wording followed by an identical linear route shall be insufficient."
+    ]
+  },
+  {
+    "requirement": "Branch-specific content shall use meaningfully different illustrated room imagery, evidence, puzzle order, or puzzle content rather than only a color swap or route label. All routes shall remain completable. [Trace: D1, D4]",
+    "atomic": [
+      "Branch-specific content shall use meaningfully different illustrated room imagery, evidence, puzzle order, or puzzle content.",
+      "Branch-specific content shall not differ only by a color swap or route label.",
+      "All routes shall remain completable."
+    ]
+  },
+  {
+    "requirement": "The game shall define an explicit true-ending condition that requires completing all required rooms and selecting the specific deductions supported by the complete evidence. Any run that escapes without satisfying that condition shall resolve to an incomplete ending. [Trace: D4, M5]",
+    "atomic": [
+      "The game shall define an explicit true-ending condition.",
+      "The true-ending condition shall require completing all required rooms.",
+      "The true-ending condition shall require selecting the specific deductions supported by the complete evidence.",
+      "Any run that escapes without satisfying the true-ending condition shall resolve to an incomplete ending."
+    ]
+  },
+  {
+    "requirement": "At least two endings shall exist: one true ending and at least one incomplete ending. Their narrative text and ending imagery shall differ and explain the consequence of the player's accumulated deductions. [Trace: M5, D5]",
+    "atomic": [
+      "At least two endings shall exist.",
+      "The game shall include one true ending.",
+      "The game shall include at least one incomplete ending.",
+      "The narrative text of the endings shall differ.",
+      "The ending imagery of the endings shall differ.",
+      "Each ending shall explain the consequence of the player's accumulated deductions."
+    ]
+  },
+  {
+    "requirement": "On ending resolution, the game shall display a styled result screen showing: total elapsed escape time, puzzles solved as a numeric count (and total where applicable), the named ending reached, and a hint about evidence, choices, rooms, or paths not taken. [Trace: D5]",
+    "atomic": [
+      "On ending resolution, the game shall display a styled result screen.",
+      "The result screen shall show total elapsed escape time.",
+      "The result screen shall show puzzles solved as a numeric count.",
+      "The result screen shall show the total puzzle count where applicable.",
+      "The result screen shall show the named ending reached.",
+      "The result screen shall show a hint about evidence, choices, rooms, or paths not taken."
+    ]
+  },
+  {
+    "requirement": "Result wording and authored imagery shall vary by ending. The true ending shall acknowledge complete resolution of the mystery; an incomplete ending shall communicate that the player escaped but missed part of the truth and provide a non-spoiling replay hint. [Trace: D5]",
+    "atomic": [
+      "Result wording shall vary by ending.",
+      "Result authored imagery shall vary by ending.",
+      "The true ending shall acknowledge complete resolution of the mystery.",
+      "An incomplete ending shall communicate that the player escaped.",
+      "An incomplete ending shall communicate that the player missed part of the truth.",
+      "An incomplete ending shall provide a non-spoiling replay hint."
+    ]
+  },
+  {
+    "requirement": "The result screen shall provide a clear way to return to the title screen and begin a fresh run. A new run shall not inherit inventory, puzzle solutions, timer value, or narrative choices from the previous run. [Trace: M5, V2]",
+    "atomic": [
+      "The result screen shall provide a clear way to return to the title screen.",
+      "The result screen shall provide a clear way to begin a fresh run.",
+      "A new run shall not inherit inventory from the previous run.",
+      "A new run shall not inherit puzzle solutions from the previous run.",
+      "A new run shall not inherit timer value from the previous run.",
+      "A new run shall not inherit narrative choices from the previous run."
+    ]
+  },
+  {
+    "requirement": "All gameplay shall be composed for a 1280×720 viewport. At that resolution, room hotspots, inventory, puzzle controls, narrative text and choices, and result statistics shall fit without overlap, clipping, or unreadably small text. [Trace: V3]",
+    "atomic": [
+      "All gameplay shall be composed for a 1280×720 viewport.",
+      "At 1280×720, room hotspots shall fit without overlap, clipping, or unreadably small text.",
+      "At 1280×720, inventory shall fit without overlap, clipping, or unreadably small text.",
+      "At 1280×720, puzzle controls shall fit without overlap, clipping, or unreadably small text.",
+      "At 1280×720, narrative text and choices shall fit without overlap, clipping, or unreadably small text.",
+      "At 1280×720, result statistics shall fit without overlap, clipping, or unreadably small text."
+    ]
+  },
+  {
+    "requirement": "Room backgrounds shall be real illustrated environments with visible furniture, props, surface detail, and atmospheric lighting. Each room shall have a distinct visual identity; flat-color backgrounds, untextured geometry, and room identity conveyed only by a text label are insufficient. [Trace: D1, A1, A2]",
+    "atomic": [
+      "Room backgrounds shall be real illustrated environments.",
+      "Room backgrounds shall include visible furniture.",
+      "Room backgrounds shall include visible props.",
+      "Room backgrounds shall include visible surface detail.",
+      "Room backgrounds shall include atmospheric lighting.",
+      "Each room shall have a distinct visual identity.",
+      "Flat-color room backgrounds shall be insufficient.",
+      "Untextured room geometry shall be insufficient.",
+      "Room identity conveyed only by a text label shall be insufficient."
+    ]
+  },
+  {
+    "requirement": "Hotspot objects, inventory sprites, close-ups, puzzle faces, ending images, and effects shall use authored illustrated or pixel-art assets. Programmatic shapes, solid fills, generic icons, and default Godot controls may support layout but shall not be the primary finished visual representation. [Trace: M1, M2, M3, M4, M5, D1, D2, D3, D4, D5, V1, V2, V3, V4, A1, A2, A3, A4]",
+    "atomic": [
+      "Hotspot objects shall use authored illustrated or pixel-art assets.",
+      "Inventory sprites shall use authored illustrated or pixel-art assets.",
+      "Close-ups shall use authored illustrated or pixel-art assets.",
+      "Puzzle faces shall use authored illustrated or pixel-art assets.",
+      "Ending images shall use authored illustrated or pixel-art assets.",
+      "Effects shall use authored illustrated or pixel-art assets.",
+      "Programmatic shapes shall not be the primary finished visual representation.",
+      "Solid fills shall not be the primary finished visual representation.",
+      "Generic icons shall not be the primary finished visual representation.",
+      "Default Godot controls shall not be the primary finished visual representation."
+    ]
+  },
+  {
+    "requirement": "The art direction shall remain coherent across rooms, items, puzzles, UI, and effects: dim moody tones, restrained highlights, tactile aged or mechanical details, and suspense-oriented typography/chrome. Distinct room themes shall still appear to belong to the same game. [Trace: A1]",
+    "atomic": [
+      "The art direction shall remain coherent across rooms, items, puzzles, UI, and effects.",
+      "The art direction shall use dim moody tones.",
+      "The art direction shall use restrained highlights.",
+      "The art direction shall use tactile aged or mechanical details.",
+      "The art direction shall use suspense-oriented typography/chrome.",
+      "Distinct room themes shall appear to belong to the same game."
+    ]
+  },
+  {
+    "requirement": "Inventory frames, puzzle overlays, dialogue panels, choice buttons, and result panels shall use custom suspense-themed borders, textures, typography, and interaction states. Default Godot visual styling shall not appear in the shipped presentation. [Trace: A4]",
+    "atomic": [
+      "Inventory frames shall use custom suspense-themed borders, textures, typography, and interaction states.",
+      "Puzzle overlays shall use custom suspense-themed borders, textures, typography, and interaction states.",
+      "Dialogue panels shall use custom suspense-themed borders, textures, typography, and interaction states.",
+      "Choice buttons shall use custom suspense-themed borders, textures, typography, and interaction states.",
+      "Result panels shall use custom suspense-themed borders, textures, typography, and interaction states.",
+      "Default Godot visual styling shall not appear in the shipped presentation."
+    ]
+  },
+  {
+    "requirement": "Important actions shall provide immediate visible feedback: item discovery uses a pickup/discovery effect and inventory update; correct puzzle completion uses an unlock/reveal effect; wrong attempts use a failure flash, shake, sound-linked visual, or equivalent cue; narrative choices use a consequence preview or transition; and room changes use an atmospheric transition. [Trace: V4, A4]",
+    "atomic": [
+      "Important actions shall provide immediate visible feedback.",
+      "Item discovery shall use a pickup/discovery effect.",
+      "Item discovery shall update the inventory.",
+      "Correct puzzle completion shall use an unlock/reveal effect.",
+      "Wrong attempts shall use a failure flash, shake, sound-linked visual, or equivalent cue.",
+      "Narrative choices shall use a consequence preview or transition.",
+      "Room changes shall use an atmospheric transition."
+    ]
+  },
+  {
+    "requirement": "Text and interaction highlights shall maintain sufficient contrast against dim backgrounds. Hotspot highlighting shall identify interactive objects without permanently obscuring the room artwork. [Trace: V3]",
+    "atomic": [
+      "Text shall maintain sufficient contrast against dim backgrounds.",
+      "Interaction highlights shall maintain sufficient contrast against dim backgrounds.",
+      "Hotspot highlighting shall identify interactive objects.",
+      "Hotspot highlighting shall not permanently obscure the room artwork."
+    ]
+  },
+  {
+    "requirement": "The run state shall track at minimum: current room and route, examined/revealed hotspots, held/used items, solved puzzles, puzzle count, narrative choices, eligible ending, and elapsed time. [Trace: M3, M4, D5]",
+    "atomic": [
+      "The run state shall track the current room.",
+      "The run state shall track the current route.",
+      "The run state shall track examined/revealed hotspots.",
+      "The run state shall track held/used items.",
+      "The run state shall track solved puzzles.",
+      "The run state shall track puzzle count.",
+      "The run state shall track narrative choices.",
+      "The run state shall track the eligible ending.",
+      "The run state shall track elapsed time."
+    ]
+  },
+  {
+    "requirement": "Interactions attempted before their prerequisites, duplicate clicks during feedback animations, invalid item combinations, and incorrect puzzle answers shall not skip gates, duplicate rewards, corrupt the inventory, or deadlock progression. [Trace: M1, M2, M3]",
+    "atomic": [
+      "Interactions attempted before their prerequisites shall not skip gates, duplicate rewards, corrupt the inventory, or deadlock progression.",
+      "Duplicate clicks during feedback animations shall not skip gates, duplicate rewards, corrupt the inventory, or deadlock progression.",
+      "Invalid item combinations shall not skip gates, duplicate rewards, corrupt the inventory, or deadlock progression.",
+      "Incorrect puzzle answers shall not skip gates, duplicate rewards, corrupt the inventory, or deadlock progression."
+    ]
+  },
+  {
+    "requirement": "Only one modal puzzle, item close-up, dialogue choice, or result overlay shall accept input at a time. Background hotspots shall not activate through an open modal interface. [Trace: V3]",
+    "atomic": [
+      "Only one modal puzzle, item close-up, dialogue choice, or result overlay shall accept input at a time.",
+      "Background hotspots shall not activate through an open modal interface."
+    ]
+  },
+  {
+    "requirement": "Required clues and items shall remain available until obtained or used; no supported choice shall make its route unwinnable. [Trace: M3, D4]",
+    "atomic": [
+      "Required clues shall remain available until obtained or used.",
+      "Required items shall remain available until obtained or used.",
+      "No supported choice shall make its route unwinnable."
+    ]
+  },
+  {
+    "requirement": "1. **Build and startup:** Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with no fatal error. A normal launch opens on a styled, illustrated suspense title screen at 1280×720. [Trace: BUILD, V1]",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit successfully.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal error.",
+      "A normal launch shall open on a styled, illustrated suspense title screen.",
+      "A normal launch title screen shall be displayed at 1280×720."
+    ]
+  },
+  {
+    "requirement": "2. **Complete loop:** A tester can start from the title, enter the first room, explore, solve puzzles, make choices, traverse the selected route, reach an escape ending, view results, return to title, and start a clean run without restarting the application. [Trace: M5, V2]",
+    "atomic": [
+      "A tester shall be able to start from the title screen without restarting the application.",
+      "A tester shall be able to enter the first room without restarting the application.",
+      "A tester shall be able to explore without restarting the application.",
+      "A tester shall be able to solve puzzles without restarting the application.",
+      "A tester shall be able to make choices without restarting the application.",
+      "A tester shall be able to traverse the selected route without restarting the application.",
+      "A tester shall be able to reach an escape ending without restarting the application.",
+      "A tester shall be able to view results without restarting the application.",
+      "A tester shall be able to return to the title screen without restarting the application.",
+      "A tester shall be able to start a clean run without restarting the application."
+    ]
+  },
+  {
+    "requirement": "3. **Room quantity and identity:** At least three playable rooms can be encountered across the game's routes. Each has a different authored illustrated background, at least four functioning hotspots, a distinct puzzle set, and a required three-puzzle ordered chain. Later rooms have demonstrably more complex clue dependencies or puzzle steps. [Trace: M1, M3, D1, A2]",
+    "atomic": [
+      "At least three playable rooms shall be encounterable across the game's routes.",
+      "Each playable room shall have a different authored illustrated background.",
+      "Each playable room shall have at least four functioning hotspots.",
+      "Each playable room shall have a distinct puzzle set.",
+      "Each playable room shall have a required three-puzzle ordered chain.",
+      "Later rooms shall have demonstrably more complex clue dependencies or puzzle steps."
+    ]
+  },
+  {
+    "requirement": "4. **Hotspot behavior:** In every room, clicking each hotspot produces a clue, close-up, state explanation, puzzle, reveal, or item. Collectible hotspots update the inventory once, revealed compartments remain revealed, and required interactions are visually discoverable. [Trace: M1, V2, V3]",
+    "atomic": [
+      "In every room, clicking each hotspot shall produce a clue, close-up, state explanation, puzzle, reveal, or item.",
+      "Collectible hotspots shall update the inventory once.",
+      "Revealed compartments shall remain revealed.",
+      "Required interactions shall be visually discoverable."
+    ]
+  },
+  {
+    "requirement": "5. **Inventory behavior:** At least five visually distinct authored items can be collected across a complete content traversal. Each has a unique intended purpose. The tester can complete one item-on-hotspot puzzle and one two-item/information combination; correct uses advance progress and incorrect uses visibly fail without consuming the item. [Trace: M2, D3, V4, A3]",
+    "atomic": [
+      "At least five visually distinct authored items shall be collectible across a complete content traversal.",
+      "Each collected item shall have a unique intended purpose.",
+      "A tester shall be able to complete one item-on-hotspot puzzle.",
+      "A tester shall be able to complete one two-item/information combination.",
+      "Correct item uses shall advance progress.",
+      "Incorrect item uses shall visibly fail.",
+      "Incorrect item uses shall not consume the item."
+    ]
+  },
+  {
+    "requirement": "6. **Puzzle variety and gating:** Across the rooms, the tester encounters at least three distinct mechanics, including item interaction and two other mechanics such as code entry, pattern matching, hidden-object discovery, or logic deduction. In each room, later puzzles and the exit remain gated until their prerequisites are solved. [Trace: M3, D2]",
+    "atomic": [
+      "Across the rooms, a tester shall encounter at least three distinct puzzle mechanics.",
+      "The encountered puzzle mechanics shall include item interaction.",
+      "The encountered puzzle mechanics shall include two other mechanics such as code entry, pattern matching, hidden-object discovery, or logic deduction.",
+      "In each room, later puzzles shall remain gated until their prerequisites are solved.",
+      "In each room, the exit shall remain gated until its prerequisites are solved."
+    ]
+  },
+  {
+    "requirement": "7. **Branching:** At least two choice points are presented between puzzle segments and stored. Replaying with a different significant choice changes the next room, room order, or branch-specific playable content; both paths can reach an ending. [Trace: M4, D4]",
+    "atomic": [
+      "At least two choice points shall be presented between puzzle segments.",
+      "At least two choice points shall be stored.",
+      "Replaying with a different significant choice shall change the next room, room order, or branch-specific playable content.",
+      "Both paths shall be able to reach an ending."
+    ]
+  },
+  {
+    "requirement": "8. **Ending logic:** One documented combination of completing all required rooms and making the intended deductions yields the true ending. At least one other valid choice combination yields an incomplete ending. The endings use different text and imagery. [Trace: M5, D4, D5]",
+    "atomic": [
+      "One documented combination of completing all required rooms and making the intended deductions shall yield the true ending.",
+      "At least one other valid choice combination shall yield an incomplete ending.",
+      "The endings shall use different text.",
+      "The endings shall use different imagery."
+    ]
+  },
+  {
+    "requirement": "9. **Results:** Every ending result screen visibly reports elapsed escape time, numeric puzzles solved, the named ending, and a path-not-taken hint. Incomplete results signal missing truth; the true result signals full resolution. [Trace: D5]",
+    "atomic": [
+      "Every ending result screen shall visibly report elapsed escape time.",
+      "Every ending result screen shall visibly report numeric puzzles solved.",
+      "Every ending result screen shall visibly report the named ending.",
+      "Every ending result screen shall visibly report a path-not-taken hint.",
+      "Incomplete results shall signal missing truth.",
+      "The true result shall signal full resolution."
+    ]
+  },
+  {
+    "requirement": "10. **Feedback and recovery:** Item pickups, correct solutions, incorrect attempts, narrative selections, and room transitions each give visible feedback. Incorrect answers and invalid item uses can be retried and never erase unrelated progress or make the run unwinnable. [Trace: V4]",
+    "atomic": [
+      "Item pickups shall give visible feedback.",
+      "Correct solutions shall give visible feedback.",
+      "Incorrect attempts shall give visible feedback.",
+      "Narrative selections shall give visible feedback.",
+      "Room transitions shall give visible feedback.",
+      "Incorrect answers shall be retryable.",
+      "Invalid item uses shall be retryable.",
+      "Incorrect answers shall not erase unrelated progress or make the run unwinnable.",
+      "Invalid item uses shall not erase unrelated progress or make the run unwinnable."
+    ]
+  },
+  {
+    "requirement": "11. **Readability:** At 1280×720, no hotspot prompt, inventory entry, puzzle control, dialogue choice, or result field overlaps or clips. Selection, hover/focus, correct, incorrect, locked, and solved states are visually distinguishable. [Trace: V3]",
+    "atomic": [
+      "At 1280×720, no hotspot prompt shall overlap or clip.",
+      "At 1280×720, no inventory entry shall overlap or clip.",
+      "At 1280×720, no puzzle control shall overlap or clip.",
+      "At 1280×720, no dialogue choice shall overlap or clip.",
+      "At 1280×720, no result field shall overlap or clip.",
+      "Selection state shall be visually distinguishable.",
+      "Hover/focus state shall be visually distinguishable.",
+      "Correct state shall be visually distinguishable.",
+      "Incorrect state shall be visually distinguishable.",
+      "Locked state shall be visually distinguishable.",
+      "Solved state shall be visually distinguishable."
+    ]
+  },
+  {
+    "requirement": "12. **Presentation quality:** Rooms, physical items, puzzle interfaces, UI chrome, effects, and ending screens use coherent authored art in a dim atmospheric-suspense style. Finished screens do not rely primarily on flat fills, raw shapes, generic icons, or default Godot widgets. [Trace: A1, A2, A3, A4]",
+    "atomic": [
+      "Rooms shall use coherent authored art in a dim atmospheric-suspense style.",
+      "Physical items shall use coherent authored art in a dim atmospheric-suspense style.",
+      "Puzzle interfaces shall use coherent authored art in a dim atmospheric-suspense style.",
+      "UI chrome shall use coherent authored art in a dim atmospheric-suspense style.",
+      "Effects shall use coherent authored art in a dim atmospheric-suspense style.",
+      "Ending screens shall use coherent authored art in a dim atmospheric-suspense style.",
+      "Finished screens shall not rely primarily on flat fills.",
+      "Finished screens shall not rely primarily on raw shapes.",
+      "Finished screens shall not rely primarily on generic icons.",
+      "Finished screens shall not rely primarily on default Godot widgets."
+    ]
+  }
+]

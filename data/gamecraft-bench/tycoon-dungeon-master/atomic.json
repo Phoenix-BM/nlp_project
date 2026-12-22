@@ -1,0 +1,278 @@
+[
+  {
+    "requirement": "**FR-1.1 [M5]** The game shall open on a themed title screen that identifies the game as **Dungeon Master** and provides a control to start a new dungeon.",
+    "atomic": ["The game shall open on a themed title screen.", "The title screen shall identify the game as **Dungeon Master**.", "The title screen shall provide a control to start a new dungeon."]
+  },
+  {
+    "requirement": "**FR-1.2 [M5]** Starting a new dungeon shall initialize the gameplay view, starting resources, dungeon heart, surface entrance, undug earth, wave progression, fame, and an initial buildable/passable area.",
+    "atomic": ["Starting a new dungeon shall initialize the gameplay view.", "Starting a new dungeon shall initialize starting resources.", "Starting a new dungeon shall initialize the dungeon heart.", "Starting a new dungeon shall initialize the surface entrance.", "Starting a new dungeon shall initialize undug earth.", "Starting a new dungeon shall initialize wave progression.", "Starting a new dungeon shall initialize fame.", "Starting a new dungeon shall initialize an initial buildable/passable area."]
+  },
+  {
+    "requirement": "**FR-1.3 [M5]** The active gameplay loop shall support, in order and repeatedly, dungeon construction and management, a periodic hero invasion, resolution of hero movement/combat/traps, and a preparation opportunity for the next wave.",
+    "atomic": ["The active gameplay loop shall repeatedly support dungeon construction and management.", "The active gameplay loop shall repeatedly support a periodic hero invasion after dungeon construction and management.", "The active gameplay loop shall repeatedly support resolution of hero movement, combat, and traps after a hero invasion.", "The active gameplay loop shall repeatedly provide an opportunity to prepare for the next wave after resolution."]
+  },
+  {
+    "requirement": "**FR-1.4 [M5]** The run shall end immediately when heroes reduce the dungeon heart’s health to zero, producing a defeat result.",
+    "atomic": ["The run shall end immediately when heroes reduce the dungeon heart’s health to zero.", "A run ended because heroes reduced the dungeon heart’s health to zero shall produce a defeat result."]
+  },
+  {
+    "requirement": "**FR-1.5 [M5]** The run shall end when the player completes the configured wave-survival milestone with the dungeon heart still intact, producing a victory result.",
+    "atomic": ["The run shall end when the player completes the configured wave-survival milestone with the dungeon heart still intact.", "Completing the configured wave-survival milestone with the dungeon heart still intact shall produce a victory result."]
+  },
+  {
+    "requirement": "**FR-1.6 [M5]** Either end state shall display a styled results screen containing, at minimum, the outcome, waves survived, final gold, final creature count, fame/threat reached, and hero outcome statistics (defeated and escaped). The screen shall provide a way to start a fresh run or return to the title screen.",
+    "atomic": ["Either end state shall display a styled results screen.", "The results screen shall display the outcome.", "The results screen shall display waves survived.", "The results screen shall display final gold.", "The results screen shall display final creature count.", "The results screen shall display fame/threat reached.", "The results screen shall display defeated-hero statistics.", "The results screen shall display escaped-hero statistics.", "The results screen shall provide a way to start a fresh run.", "The results screen shall provide a way to return to the title screen."]
+  },
+  {
+    "requirement": "**FR-2.1 [M1]** The dungeon shall be arranged on a visible grid within a side-on cross-section of earth. Undug soil shall be visually and functionally distinct from excavated, passable space.",
+    "atomic": ["The dungeon shall be arranged on a visible grid.", "The dungeon grid shall be within a side-on cross-section of earth.", "Undug soil shall be visually distinct from excavated, passable space.", "Undug soil shall be functionally distinct from excavated, passable space."]
+  },
+  {
+    "requirement": "**FR-2.2 [M1, M4]** During management play, the player shall be able to select eligible soil grid cells and spend a stated amount of gold to excavate them. A successful dig shall deduct gold, remove the earth, create passable floor, and produce a visible debris/digging effect.",
+    "atomic": ["During management play, the player shall be able to select eligible soil grid cells.", "During management play, the player shall be able to spend a stated amount of gold to excavate selected eligible soil grid cells.", "A successful dig shall deduct gold.", "A successful dig shall remove earth.", "A successful dig shall create passable floor.", "A successful dig shall produce a visible debris/digging effect."]
+  },
+  {
+    "requirement": "**FR-2.3 [M1]** Excavation shall allow the player to design connected corridors and chambers rather than reveal an entirely pre-built dungeon. A new excavation shall be legal only when it maintains a traversable connection to the existing dungeon network; illegal cells shall not be excavated and shall receive clear feedback.",
+    "atomic": ["Excavation shall allow the player to design connected corridors.", "Excavation shall allow the player to design connected chambers.", "Excavation shall not reveal an entirely pre-built dungeon.", "A new excavation shall be legal only when it maintains a traversable connection to the existing dungeon network.", "An illegal cell shall not be excavated.", "An illegal excavation attempt shall receive clear feedback."]
+  },
+  {
+    "requirement": "**FR-2.4 [M4]** If the player lacks the displayed digging cost, the dig shall not alter the grid or gold balance and the UI shall visibly explain that more gold is required.",
+    "atomic": ["If the player lacks the displayed digging cost, the dig shall not alter the grid.", "If the player lacks the displayed digging cost, the dig shall not alter the gold balance.", "If the player lacks the displayed digging cost, the UI shall visibly explain that more gold is required."]
+  },
+  {
+    "requirement": "**FR-2.5 [D2]** The player shall be able to designate eligible excavated chambers as each of four room types: treasure room, trap room, barracks, and hatchery. Designation controls shall identify the selected type and any gold cost before confirmation.",
+    "atomic": ["The player shall be able to designate eligible excavated chambers as treasure rooms.", "The player shall be able to designate eligible excavated chambers as trap rooms.", "The player shall be able to designate eligible excavated chambers as barracks.", "The player shall be able to designate eligible excavated chambers as hatcheries.", "Designation controls shall identify the selected room type before confirmation.", "Designation controls shall identify any gold cost before confirmation."]
+  },
+  {
+    "requirement": "**FR-2.6 [D2, A3]** Each room type shall have a distinct authored visual treatment and function: treasure rooms contain visible treasure and attract heroes deeper; trap rooms support defensive trap use and damage-focused strategy; barracks house monsters and are a preferred environment for applicable monster types; hatcheries display eggs/food-production dressing and generate food over time.",
+    "atomic": ["Treasure rooms shall have a distinct authored visual treatment.", "Treasure rooms shall contain visible treasure.", "Treasure rooms shall attract heroes deeper.", "Trap rooms shall have a distinct authored visual treatment.", "Trap rooms shall support defensive trap use.", "Trap rooms shall support damage-focused strategy.", "Barracks shall have a distinct authored visual treatment.", "Barracks shall house monsters.", "Barracks shall be a preferred environment for applicable monster types.", "Hatcheries shall have a distinct authored visual treatment.", "Hatcheries shall display eggs or food-production dressing.", "Hatcheries shall generate food over time."]
+  },
+  {
+    "requirement": "**FR-2.7 [D2, V2]** Room boundaries and corridor connections shall remain readable in the cross-section. Treasure glints, barracks weapons/furnishings, hatchery eggs, and trap-room fixtures shall make room roles recognizable without depending only on labels or color changes.",
+    "atomic": ["Room boundaries shall remain readable in the cross-section.", "Corridor connections shall remain readable in the cross-section.", "Treasure glints shall make treasure-room roles recognizable without depending only on labels or color changes.", "Barracks weapons or furnishings shall make barracks roles recognizable without depending only on labels or color changes.", "Hatchery eggs shall make hatchery roles recognizable without depending only on labels or color changes.", "Trap-room fixtures shall make trap-room roles recognizable without depending only on labels or color changes."]
+  },
+  {
+    "requirement": "**FR-3.1 [M4, V1]** Gold shall be a finite gameplay resource. A permanently visible HUD counter with a coin icon shall show the current balance and update immediately after every gain or expense.",
+    "atomic": ["Gold shall be a finite gameplay resource.", "A HUD counter with a coin icon shall be permanently visible.", "The gold HUD counter shall show the current balance.", "The gold HUD counter shall update immediately after every gain.", "The gold HUD counter shall update immediately after every expense."]
+  },
+  {
+    "requirement": "**FR-3.2 [M4]** Gold shall be earned from loot dropped by defeated heroes and spent on excavation, monster recruitment, trap placement, and acquiring food. None of these actions shall be free.",
+    "atomic": ["Gold shall be earned from loot dropped by defeated heroes.", "Excavation shall spend gold.", "Monster recruitment shall spend gold.", "Trap placement shall spend gold.", "Acquiring food shall spend gold."]
+  },
+  {
+    "requirement": "**FR-3.3 [M4]** Before any purchase, the interface shall show its gold cost. An unaffordable action shall fail without changing game state and shall produce visible insufficient-gold feedback.",
+    "atomic": ["Before any purchase, the interface shall show its gold cost.", "An unaffordable action shall fail.", "An unaffordable action shall not change game state.", "An unaffordable action shall produce visible insufficient-gold feedback."]
+  },
+  {
+    "requirement": "**FR-3.4 [M2, M4]** Food shall be a tracked resource used for monster upkeep. Food shall be produced by hatcheries and may also be acquired by spending gold through an explicit player control.",
+    "atomic": ["Food shall be a tracked resource.", "Food shall be used for monster upkeep.", "Hatcheries shall produce food.", "The player shall be able to acquire food by spending gold through an explicit control."]
+  },
+  {
+    "requirement": "**FR-3.5 [M2]** At each defined upkeep interval, every recruited monster shall consume its stated food upkeep. If available food cannot cover upkeep, affected monsters shall lose happiness; the game shall never allow the food value to become negative.",
+    "atomic": ["At each defined upkeep interval, every recruited monster shall consume its stated food upkeep.", "If available food cannot cover upkeep, affected monsters shall lose happiness.", "The food value shall never become negative."]
+  },
+  {
+    "requirement": "**FR-4.1 [D1, A2]** The recruitment roster shall contain at least four monster types. Every type shall have its own authored character sprite or animation and a displayed name, positive gold cost, food-upkeep value, combat strength, and preferred room type.",
+    "atomic": ["The recruitment roster shall contain at least four monster types.", "Every monster type shall have its own authored character sprite or animation.", "Every monster type shall have a displayed name.", "Every monster type shall have a positive displayed gold cost.", "Every monster type shall have a displayed food-upkeep value.", "Every monster type shall have a displayed combat strength.", "Every monster type shall have a displayed preferred room type."]
+  },
+  {
+    "requirement": "**FR-4.2 [D1]** The four or more types shall differ meaningfully in costs and combat statistics, and their room preferences shall not all be identical. Their silhouettes, equipment, or creature designs shall distinguish them; text, primitive shapes, and simple recolors alone are insufficient.",
+    "atomic": ["The monster types shall differ meaningfully in costs.", "The monster types shall differ meaningfully in combat statistics.", "The monster types' room preferences shall not all be identical.", "Monster types shall be distinguished by their silhouettes, equipment, or creature designs.", "Text alone shall not be sufficient to distinguish monster types.", "Primitive shapes alone shall not be sufficient to distinguish monster types.", "Simple recolors alone shall not be sufficient to distinguish monster types."]
+  },
+  {
+    "requirement": "**FR-4.3 [M2, M4]** The player shall recruit a monster by selecting its illustrated roster card, paying its displayed gold cost, and placing it in a valid excavated room with available capacity. Successful placement shall deduct gold and visibly spawn that monster in the selected room.",
+    "atomic": ["The player shall select a monster's illustrated roster card to recruit it.", "Recruiting a monster shall require paying its displayed gold cost.", "The player shall place a recruited monster in a valid excavated room with available capacity.", "Successful monster placement shall deduct gold.", "Successful monster placement shall visibly spawn the selected monster in the selected room."]
+  },
+  {
+    "requirement": "**FR-4.4 [M2]** Recruitment shall fail with specific visible feedback if gold is insufficient, the target is not a valid room, or room capacity has been reached. Failed placement shall not deduct resources.",
+    "atomic": ["Recruitment shall fail with specific visible feedback if gold is insufficient.", "Recruitment shall fail with specific visible feedback if the target is not a valid room.", "Recruitment shall fail with specific visible feedback if room capacity has been reached.", "Failed monster placement shall not deduct resources."]
+  },
+  {
+    "requirement": "**FR-4.5 [M2, D2]** Each monster shall have a happiness value affected by room suitability and food upkeep. A monster in its preferred room with food supplied shall maintain or recover happiness; an unsuitable room, overcrowding, or missed upkeep shall reduce happiness over time.",
+    "atomic": ["Each monster shall have a happiness value.", "A monster's happiness shall be affected by room suitability.", "A monster's happiness shall be affected by food upkeep.", "A monster in its preferred room with food supplied shall maintain or recover happiness.", "An unsuitable room shall reduce a monster's happiness over time.", "Overcrowding shall reduce a monster's happiness over time.", "Missed upkeep shall reduce a monster's happiness over time."]
+  },
+  {
+    "requirement": "**FR-4.6 [M2, V1]** A permanently visible creature-happiness meter shall summarize current monster morale, and selection details shall make the causes of an individual monster’s morale state understandable. The HUD shall also show current creature count.",
+    "atomic": ["A creature-happiness meter shall be permanently visible.", "The creature-happiness meter shall summarize current monster morale.", "Monster selection details shall make the causes of that monster's morale state understandable.", "The HUD shall show current creature count."]
+  },
+  {
+    "requirement": "**FR-4.7 [M2]** A monster whose happiness remains at the minimum for a defined grace period shall desert: it shall visibly leave or disappear, cease fighting and consuming upkeep, reduce the creature count, and trigger a desertion notification. The grace period shall be long enough for the player to observe and correct the condition before desertion.",
+    "atomic": ["A monster whose happiness remains at the minimum for a defined grace period shall desert.", "A deserting monster shall visibly leave or disappear.", "A deserting monster shall cease fighting.", "A deserting monster shall cease consuming upkeep.", "A deserting monster shall reduce the creature count.", "A deserting monster shall trigger a desertion notification.", "The grace period shall be long enough for the player to observe the condition before desertion.", "The grace period shall be long enough for the player to correct the condition before desertion."]
+  },
+  {
+    "requirement": "**FR-4.8 [A5]** Outside combat, monsters shall use visible idle and/or short patrol animation within their assigned rooms.",
+    "atomic": ["Outside combat, monsters shall use visible idle and/or short patrol animation within their assigned rooms."]
+  },
+  {
+    "requirement": "**FR-5.1 [D4, M4]** The player shall be able to purchase and place traps on valid excavated cells in both corridors and rooms. Placement shall show the selected trap, its gold cost, and whether the target cell is valid.",
+    "atomic": ["The player shall be able to purchase traps.", "The player shall be able to place traps on valid excavated corridor cells.", "The player shall be able to place traps on valid excavated room cells.", "Trap placement shall show the selected trap.", "Trap placement shall show the selected trap's gold cost.", "Trap placement shall show whether the target cell is valid."]
+  },
+  {
+    "requirement": "**FR-5.2 [D4]** At least two trap types shall be available. They shall use different authored visuals and have mechanically different effects, such as direct damage versus slowing or repeated damage.",
+    "atomic": ["At least two trap types shall be available.", "Trap types shall use different authored visuals.", "Trap types shall have mechanically different effects."]
+  },
+  {
+    "requirement": "**FR-5.3 [D4, V3]** When a hero reaches an armed trap, the trap shall trigger, apply its stated effect to that hero, and display a recognizable activation animation/effect and resulting damage or status feedback.",
+    "atomic": ["When a hero reaches an armed trap, the trap shall trigger.", "When a hero reaches an armed trap, the trap shall apply its stated effect to that hero.", "When a hero reaches an armed trap, the trap shall display a recognizable activation animation or effect.", "When a hero reaches an armed trap, the trap shall display resulting damage or status feedback."]
+  },
+  {
+    "requirement": "**FR-5.4 [M4]** An invalid or unaffordable trap placement shall not place a trap or deduct gold and shall visibly state why the action failed.",
+    "atomic": ["An invalid trap placement shall not place a trap.", "An unaffordable trap placement shall not place a trap.", "An invalid trap placement shall not deduct gold.", "An unaffordable trap placement shall not deduct gold.", "An invalid or unaffordable trap placement shall visibly state why the action failed."]
+  },
+  {
+    "requirement": "**FR-6.1 [M3]** Hero waves shall begin periodically after a visible preparation countdown or equivalent clearly communicated timing. The start of every invasion shall produce a prominent on-screen alert.",
+    "atomic": ["Hero waves shall begin periodically.", "Hero waves shall begin after a visible preparation countdown or equivalent clearly communicated timing.", "The start of every invasion shall produce a prominent on-screen alert."]
+  },
+  {
+    "requirement": "**FR-6.2 [M3, V2]** Heroes shall enter through the visible surface entrance and navigate only through connected passable dungeon space, prioritizing a reachable treasure room and proceeding toward the dungeon heart as the ultimate destructive objective. They shall not move through undug earth.",
+    "atomic": ["Heroes shall enter through the visible surface entrance.", "Heroes shall navigate only through connected passable dungeon space.", "Heroes shall prioritize a reachable treasure room.", "Heroes shall proceed toward the dungeon heart as the ultimate destructive objective.", "Heroes shall not move through undug earth."]
+  },
+  {
+    "requirement": "**FR-6.3 [D3, A2]** The hero roster shall include at least warrior, mage, and rogue types. Each shall have a distinct authored sprite/animation, combat behavior, and vulnerability or weakness that changes the value of monster/trap choices.",
+    "atomic": ["The hero roster shall include a warrior type.", "The hero roster shall include a mage type.", "The hero roster shall include a rogue type.", "Each hero type shall have a distinct authored sprite or animation.", "Each hero type shall have a distinct combat behavior.", "Each hero type shall have a vulnerability or weakness that changes the value of monster or trap choices."]
+  },
+  {
+    "requirement": "**FR-6.4 [D3]** The warrior, mage, and rogue shall use observably different approaches—for example, close durable combat, ranged magical attacks, and fast/evasive or trap-resistant movement—while remaining subject to a distinct counter or weakness communicated through UI or feedback.",
+    "atomic": ["The warrior, mage, and rogue shall use observably different approaches.", "Each hero type shall be subject to a distinct counter or weakness.", "Each hero type's distinct counter or weakness shall be communicated through UI or feedback."]
+  },
+  {
+    "requirement": "**FR-6.5 [M3, V3]** On encountering monsters, heroes and monsters shall engage automatically. Combat shall use their combat statistics, visibly show attacks and impacts, update health or damage feedback, and remove defeated participants from active play.",
+    "atomic": ["On encountering monsters, heroes and monsters shall engage automatically.", "Combat shall use the participants' combat statistics.", "Combat shall visibly show attacks.", "Combat shall visibly show impacts.", "Combat shall update health or damage feedback.", "Combat shall remove defeated participants from active play."]
+  },
+  {
+    "requirement": "**FR-6.6 [M3, V3]** A defeated hero shall visibly drop loot; the loot shall then be collected or credited as gold with an observable coin/transfer effect and an immediate HUD update.",
+    "atomic": ["A defeated hero shall visibly drop loot.", "Loot dropped by a defeated hero shall be collected or credited as gold.", "Collecting or crediting defeated-hero loot shall show an observable coin or transfer effect.", "Collecting or crediting defeated-hero loot shall immediately update the HUD."]
+  },
+  {
+    "requirement": "**FR-6.7 [M3]** A surviving hero shall be able to escape by returning to the surface entrance. Escape shall trigger a clear notification, increment escaped-hero statistics, and increase dungeon fame.",
+    "atomic": ["A surviving hero shall be able to escape by returning to the surface entrance.", "A hero escape shall trigger a clear notification.", "A hero escape shall increment escaped-hero statistics.", "A hero escape shall increase dungeon fame."]
+  },
+  {
+    "requirement": "**FR-6.8 [M5]** Heroes that reach the dungeon heart shall attack it. Heart health and damage shall be visible, and reaching zero health shall transition to the defeat results screen.",
+    "atomic": ["Heroes that reach the dungeon heart shall attack it.", "Dungeon-heart health shall be visible.", "Damage to the dungeon heart shall be visible.", "Reaching zero dungeon-heart health shall transition to the defeat results screen."]
+  },
+  {
+    "requirement": "**FR-7.1 [D5, V1]** The HUD shall permanently show the current wave and fame/threat level in a clear region separate from gold and creature information.",
+    "atomic": ["The HUD shall permanently show the current wave.", "The HUD shall permanently show the fame/threat level.", "Wave and fame/threat information shall be in a clear region separate from gold information.", "Wave and fame/threat information shall be in a clear region separate from creature information."]
+  },
+  {
+    "requirement": "**FR-7.2 [M3, D5]** Each escaped hero shall increase fame by a defined, visible amount. Defeated heroes shall not produce this escape-based fame increase.",
+    "atomic": ["Each escaped hero shall increase fame by a defined amount.", "The fame increase from each escaped hero shall be visible.", "Defeated heroes shall not produce the escape-based fame increase."]
+  },
+  {
+    "requirement": "**FR-7.3 [D3, D5]** Later waves shall be stronger than early waves through increased party size, stronger hero statistics, more dangerous hero-type composition, or a combination of these. Fame gained from escapes shall further increase the strength of subsequent parties.",
+    "atomic": ["Later waves shall be stronger than early waves.", "Later waves shall become stronger through increased party size, stronger hero statistics, more dangerous hero-type composition, or a combination of these.", "Fame gained from escapes shall further increase the strength of subsequent parties."]
+  },
+  {
+    "requirement": "**FR-7.4 [D5]** Wave/fame escalation shall continue until the victory milestone, requiring the player to improve dungeon depth, trap coverage, monster strength, or creature support to keep pace.",
+    "atomic": ["Wave/fame escalation shall continue until the victory milestone.", "Wave/fame escalation shall require the player to improve dungeon depth, trap coverage, monster strength, or creature support to keep pace."]
+  },
+  {
+    "requirement": "**FR-7.5 [D5]** Between waves, the interface shall communicate the next wave number, current fame/threat, and an indication of the incoming party’s relative strength so the player can prepare.",
+    "atomic": ["Between waves, the interface shall communicate the next wave number.", "Between waves, the interface shall communicate current fame/threat.", "Between waves, the interface shall communicate an indication of the incoming party's relative strength."]
+  },
+  {
+    "requirement": "**FR-8.1 [V1, A4]** During gameplay, non-overlapping HUD regions shall continuously display gold with a coin icon, food, creature count, creature happiness, dungeon-heart health, current wave, and fame/threat.",
+    "atomic": ["During gameplay, a non-overlapping HUD region shall continuously display gold with a coin icon.", "During gameplay, a non-overlapping HUD region shall continuously display food.", "During gameplay, a non-overlapping HUD region shall continuously display creature count.", "During gameplay, a non-overlapping HUD region shall continuously display creature happiness.", "During gameplay, a non-overlapping HUD region shall continuously display dungeon-heart health.", "During gameplay, a non-overlapping HUD region shall continuously display the current wave.", "During gameplay, a non-overlapping HUD region shall continuously display fame/threat."]
+  },
+  {
+    "requirement": "**FR-8.2 [V2]** At normal gameplay scale, the cross-section shall clearly distinguish undug dirt, dug corridors, all four room types, the surface entrance, dungeon heart, monsters, heroes, and traps.",
+    "atomic": ["At normal gameplay scale, the cross-section shall clearly distinguish undug dirt.", "At normal gameplay scale, the cross-section shall clearly distinguish dug corridors.", "At normal gameplay scale, the cross-section shall clearly distinguish all four room types.", "At normal gameplay scale, the cross-section shall clearly distinguish the surface entrance.", "At normal gameplay scale, the cross-section shall clearly distinguish the dungeon heart.", "At normal gameplay scale, the cross-section shall clearly distinguish monsters.", "At normal gameplay scale, the cross-section shall clearly distinguish heroes.", "At normal gameplay scale, the cross-section shall clearly distinguish traps."]
+  },
+  {
+    "requirement": "**FR-8.3 [A1-A4]** The game shall use one coherent dark-fantasy pixel-art or illustrated visual language. Dirt, stone, carved floors, room dressing, characters, traps, and dungeon-stone UI chrome shall be authored/textured assets. Menus and controls shall be themed rather than default Godot widgets.",
+    "atomic": ["The game shall use one coherent dark-fantasy pixel-art or illustrated visual language.", "Dirt shall use authored or textured assets.", "Stone shall use authored or textured assets.", "Carved floors shall use authored or textured assets.", "Room dressing shall use authored or textured assets.", "Characters shall use authored or textured assets.", "Traps shall use authored or textured assets.", "Dungeon-stone UI chrome shall use authored or textured assets.", "Menus shall be themed rather than default Godot widgets.", "Controls shall be themed rather than default Godot widgets."]
+  },
+  {
+    "requirement": "**FR-8.4 [A4]** The monster roster shall use illustrated cards. Interactive build, room, trap, and recruitment controls shall visibly show selected, hovered, affordable/unaffordable, valid/invalid, and disabled states as applicable.",
+    "atomic": ["The monster roster shall use illustrated cards.", "Interactive build, room, trap, and recruitment controls shall visibly show selected states as applicable.", "Interactive build, room, trap, and recruitment controls shall visibly show hovered states as applicable.", "Interactive build, room, trap, and recruitment controls shall visibly show affordable and unaffordable states as applicable.", "Interactive build, room, trap, and recruitment controls shall visibly show valid and invalid states as applicable.", "Interactive build, room, trap, and recruitment controls shall visibly show disabled states as applicable."]
+  },
+  {
+    "requirement": "**FR-8.5 [V3]** Every material action shall have immediate observable feedback: debris and removed earth for digging; a spawn effect for monster placement; an invasion alert for hero entry; attack/impact effects for combat; an activation effect for traps; and visible loot/coin feedback for hero defeat.",
+    "atomic": ["Digging shall have immediate observable debris feedback.", "Digging shall have immediate observable removed-earth feedback.", "Monster placement shall have an immediate observable spawn effect.", "Hero entry shall have an immediate observable invasion alert.", "Combat shall have immediate observable attack or impact effects.", "Trap activation shall have an immediate observable activation effect.", "Hero defeat shall have immediate observable loot or coin feedback."]
+  },
+  {
+    "requirement": "**FR-8.6 [A5]** The active dungeon shall include animation and ambience: heroes walk and fight, monsters idle/patrol and fight, traps animate on activation, digging emits debris, and at least two ambient underground effects—such as flickering torchlight and dripping water—remain visible during play without obscuring state information.",
+    "atomic": ["The active dungeon shall include animation and ambience.", "Heroes shall walk during active play.", "Heroes shall fight during active play.", "Monsters shall idle or patrol during active play.", "Monsters shall fight during active play.", "Traps shall animate on activation.", "Digging shall emit debris.", "At least two ambient underground effects shall remain visible during play.", "Ambient underground effects shall not obscure state information."]
+  },
+  {
+    "requirement": "**FR-8.7 [V1-V3]** Visual effects, alerts, tooltips, and panels shall not cover the resource HUD or prevent the player from identifying rooms, units, traps, or actionable grid cells.",
+    "atomic": ["Visual effects, alerts, tooltips, and panels shall not cover the resource HUD.", "Visual effects, alerts, tooltips, and panels shall not prevent the player from identifying rooms.", "Visual effects, alerts, tooltips, and panels shall not prevent the player from identifying units.", "Visual effects, alerts, tooltips, and panels shall not prevent the player from identifying traps.", "Visual effects, alerts, tooltips, and panels shall not prevent the player from identifying actionable grid cells."]
+  },
+  {
+    "requirement": "**FR-9.1** Gold, food, unit health, heart health, and happiness shall not display values below zero.",
+    "atomic": ["Gold shall not display a value below zero.", "Food shall not display a value below zero.", "Unit health shall not display a value below zero.", "Heart health shall not display a value below zero.", "Happiness shall not display a value below zero."]
+  },
+  {
+    "requirement": "**FR-9.2** A grid cell shall not simultaneously hold incompatible structures; the game shall prevent overlapping room fixtures, traps, or unit placements where the placement rules disallow them.",
+    "atomic": ["A grid cell shall not simultaneously hold incompatible structures.", "The game shall prevent overlapping room fixtures where placement rules disallow them.", "The game shall prevent overlapping traps where placement rules disallow them.", "The game shall prevent overlapping unit placements where placement rules disallow them."]
+  },
+  {
+    "requirement": "**FR-9.3** Player construction and recruitment input shall be disabled after either end condition is reached and while the results screen is active.",
+    "atomic": ["Player construction input shall be disabled after either end condition is reached.", "Player recruitment input shall be disabled after either end condition is reached.", "Player construction input shall be disabled while the results screen is active.", "Player recruitment input shall be disabled while the results screen is active."]
+  },
+  {
+    "requirement": "**FR-9.4** Starting a new dungeon after a completed run shall reset resources, dungeon layout, units, traps, fame, wave number, timers, heart health, and run statistics to their initial values.",
+    "atomic": ["Starting a new dungeon after a completed run shall reset resources to their initial values.", "Starting a new dungeon after a completed run shall reset the dungeon layout to its initial value.", "Starting a new dungeon after a completed run shall reset units to their initial values.", "Starting a new dungeon after a completed run shall reset traps to their initial values.", "Starting a new dungeon after a completed run shall reset fame to its initial value.", "Starting a new dungeon after a completed run shall reset the wave number to its initial value.", "Starting a new dungeon after a completed run shall reset timers to their initial values.", "Starting a new dungeon after a completed run shall reset heart health to its initial value.", "Starting a new dungeon after a completed run shall reset run statistics to their initial values."]
+  },
+  {
+    "requirement": "**FR-9.5 [BUILD]** The Godot 4 project shall launch successfully from `/workspace/game/` using `godot --headless --path /workspace/game --quit-after 5`, exit with code 0, and emit no fatal errors.",
+    "atomic": ["The Godot 4 project shall launch successfully from `/workspace/game/` using `godot --headless --path /workspace/game --quit-after 5`.", "The specified Godot command shall exit with code 0.", "The specified Godot command shall emit no fatal errors."]
+  },
+  {
+    "requirement": "**AC-1 [BUILD]** Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with code 0 and no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` emits no fatal errors."]
+  },
+  {
+    "requirement": "**AC-2 [M5]** From launch, a tester can start at the title screen, begin a new dungeon, build and manage it, encounter at least one hero wave, and reach a styled results screen through either heart destruction or the configured survival milestone; the results screen reports the required run statistics and offers replay/title navigation.",
+    "atomic": ["From launch, a tester can start at the title screen.", "From launch, a tester can begin a new dungeon.", "From launch, a tester can build and manage the dungeon.", "From launch, a tester can encounter at least one hero wave.", "From launch, a tester can reach a styled results screen through heart destruction.", "From launch, a tester can reach a styled results screen through the configured survival milestone.", "The results screen reports the required run statistics.", "The results screen offers replay navigation.", "The results screen offers title-screen navigation."]
+  },
+  {
+    "requirement": "**AC-3 [M1, M4, V3]** With enough gold, selecting connected soil cells deducts the displayed cost and changes those cells from textured earth to connected passable corridors/chambers with debris feedback. An unconnected, invalid, or unaffordable dig leaves both terrain and gold unchanged and explains the failure.",
+    "atomic": ["With enough gold, selecting connected soil cells deducts the displayed cost.", "With enough gold, selecting connected soil cells changes those cells from textured earth to connected passable corridors or chambers.", "With enough gold, selecting connected soil cells produces debris feedback.", "An unconnected dig leaves terrain unchanged.", "An unconnected dig leaves gold unchanged.", "An unconnected dig explains the failure.", "An invalid dig leaves terrain unchanged.", "An invalid dig leaves gold unchanged.", "An invalid dig explains the failure.", "An unaffordable dig leaves terrain unchanged.", "An unaffordable dig leaves gold unchanged.", "An unaffordable dig explains the failure."]
+  },
+  {
+    "requirement": "**AC-4 [D2, A3]** A tester can designate treasure, trap, barracks, and hatchery rooms. Each has a recognizable authored treatment and its specified function: treasure attracts heroes, traps support defense, barracks support applicable monsters, and hatcheries produce food.",
+    "atomic": ["A tester can designate treasure rooms.", "A tester can designate trap rooms.", "A tester can designate barracks.", "A tester can designate hatchery rooms.", "Treasure rooms have a recognizable authored treatment.", "Trap rooms have a recognizable authored treatment.", "Barracks have a recognizable authored treatment.", "Hatcheries have a recognizable authored treatment.", "Treasure rooms attract heroes.", "Trap rooms support defense.", "Barracks support applicable monsters.", "Hatcheries produce food."]
+  },
+  {
+    "requirement": "**AC-5 [M4, V1]** Gold is always visible with a coin icon; digging, recruitment, trap placement, and food acquisition each charge gold; defeated heroes add gold; and every insufficient-gold attempt fails visibly without producing the purchase.",
+    "atomic": ["Gold is always visible with a coin icon.", "Digging charges gold.", "Recruitment charges gold.", "Trap placement charges gold.", "Food acquisition charges gold.", "Defeated heroes add gold.", "Every insufficient-gold attempt fails visibly.", "Every insufficient-gold attempt does not produce the purchase."]
+  },
+  {
+    "requirement": "**AC-6 [M2, D1]** The roster exposes at least four visually distinct monster types with different combat statistics, costs, upkeep, and room preferences. The tester can recruit and place them, and the HUD updates creature count and happiness immediately.",
+    "atomic": ["The roster exposes at least four visually distinct monster types.", "The roster's monster types have different combat statistics.", "The roster's monster types have different costs.", "The roster's monster types have different upkeep.", "The roster's monster types have different room preferences.", "The tester can recruit the roster's monster types.", "The tester can place recruited monsters.", "The HUD updates creature count immediately.", "The HUD updates happiness immediately."]
+  },
+  {
+    "requirement": "**AC-7 [M2]** Observing monsters through upkeep intervals confirms that food is consumed, a suitable and supplied monster stays happier than an overcrowded, unsuitable, or unfed one, and a monster left at minimum happiness through the grace period deserts and is removed from the count.",
+    "atomic": ["Observing monsters through upkeep intervals confirms that food is consumed.", "Observing monsters through upkeep intervals confirms that a suitable and supplied monster stays happier than an overcrowded monster.", "Observing monsters through upkeep intervals confirms that a suitable and supplied monster stays happier than an unsuitable monster.", "Observing monsters through upkeep intervals confirms that a suitable and supplied monster stays happier than an unfed monster.", "Observing monsters through upkeep intervals confirms that a monster left at minimum happiness through the grace period deserts.", "Observing monsters through upkeep intervals confirms that a monster that deserts is removed from the creature count."]
+  },
+  {
+    "requirement": "**AC-8 [D4]** At least two visually and mechanically distinct traps can be purchased and placed in valid rooms or corridors. A hero stepping on each trap suffers its advertised effect and the trap visibly activates.",
+    "atomic": ["At least two visually distinct traps can be purchased and placed in valid rooms or corridors.", "At least two mechanically distinct traps can be purchased and placed in valid rooms or corridors.", "A hero stepping on each trap suffers its advertised effect.", "A hero stepping on each trap visibly activates the trap."]
+  },
+  {
+    "requirement": "**AC-9 [M3, D3]** Periodic invasion alerts precede heroes entering at the surface. Warrior, mage, and rogue heroes are visually distinct and exhibit different combat approaches and weaknesses while following connected paths toward treasure and the heart.",
+    "atomic": ["Periodic invasion alerts precede heroes entering at the surface.", "Warrior, mage, and rogue heroes are visually distinct.", "Warrior, mage, and rogue heroes exhibit different combat approaches.", "Warrior, mage, and rogue heroes exhibit different weaknesses.", "Warrior, mage, and rogue heroes follow connected paths toward treasure and the heart."]
+  },
+  {
+    "requirement": "**AC-10 [M3, V3]** In a wave, heroes visibly fight monsters and trigger traps. Killing a hero visibly drops/credits gold; allowing one to survive and return to the entrance records an escape and increases fame.",
+    "atomic": ["In a wave, heroes visibly fight monsters.", "In a wave, heroes trigger traps.", "Killing a hero visibly drops or credits gold.", "Allowing a hero to survive and return to the entrance records an escape.", "Allowing a hero to survive and return to the entrance increases fame."]
+  },
+  {
+    "requirement": "**AC-11 [D3, D5]** Comparing early and later waves shows a measurable increase in party strength. Allowing heroes to escape raises the visible fame/threat value and makes a subsequent party stronger than it would be at the lower fame value.",
+    "atomic": ["Comparing early and later waves shows a measurable increase in party strength.", "Allowing heroes to escape raises the visible fame/threat value.", "Allowing heroes to escape makes a subsequent party stronger than it would be at the lower fame value."]
+  },
+  {
+    "requirement": "**AC-12 [V1, V2]** Throughout play, the non-overlapping HUD simultaneously communicates gold, food, creature count, happiness, heart health, wave, and fame/threat, while the dungeon view keeps terrain, entrance, heart, every room type, monsters, heroes, and traps visually distinguishable.",
+    "atomic": ["Throughout play, the non-overlapping HUD simultaneously communicates gold.", "Throughout play, the non-overlapping HUD simultaneously communicates food.", "Throughout play, the non-overlapping HUD simultaneously communicates creature count.", "Throughout play, the non-overlapping HUD simultaneously communicates happiness.", "Throughout play, the non-overlapping HUD simultaneously communicates heart health.", "Throughout play, the non-overlapping HUD simultaneously communicates wave.", "Throughout play, the non-overlapping HUD simultaneously communicates fame/threat.", "Throughout play, the dungeon view keeps terrain visually distinguishable.", "Throughout play, the dungeon view keeps the entrance visually distinguishable.", "Throughout play, the dungeon view keeps the heart visually distinguishable.", "Throughout play, the dungeon view keeps every room type visually distinguishable.", "Throughout play, the dungeon view keeps monsters visually distinguishable.", "Throughout play, the dungeon view keeps heroes visually distinguishable.", "Throughout play, the dungeon view keeps traps visually distinguishable."]
+  },
+  {
+    "requirement": "**AC-13 [A1-A5, V3]** Inspection confirms authored, coherent dark-fantasy art for characters, textured terrain, room dressing, traps, roster cards, menus, and HUD chrome. Digging, placement, invasion, walking, idle/patrol, combat, trap triggering, loot, torchlight, and water ambience all produce visible animation or effects; no required gameplay object is represented only by a primitive shape, flat fill, default widget, or text label.",
+    "atomic": ["Inspection confirms authored, coherent dark-fantasy art for characters.", "Inspection confirms textured terrain.", "Inspection confirms authored, coherent dark-fantasy art for room dressing.", "Inspection confirms authored, coherent dark-fantasy art for traps.", "Inspection confirms authored, coherent dark-fantasy art for roster cards.", "Inspection confirms authored, coherent dark-fantasy art for menus.", "Inspection confirms authored, coherent dark-fantasy art for HUD chrome.", "Digging produces visible animation or effects.", "Placement produces visible animation or effects.", "Invasion produces visible animation or effects.", "Walking produces visible animation or effects.", "Idle or patrol activity produces visible animation or effects.", "Combat produces visible animation or effects.", "Trap triggering produces visible animation or effects.", "Loot produces visible animation or effects.", "Torchlight produces visible animation or effects.", "Water ambience produces visible animation or effects.", "No required gameplay object is represented only by a primitive shape.", "No required gameplay object is represented only by a flat fill.", "No required gameplay object is represented only by a default widget.", "No required gameplay object is represented only by a text label."]
+  },
+  {
+    "requirement": "**AC-14 [M5]** Reducing heart health to zero produces defeat and disables play; completing the configured wave milestone with positive heart health produces victory. Starting again resets all run state.",
+    "atomic": ["Reducing heart health to zero produces defeat.", "Reducing heart health to zero disables play.", "Completing the configured wave milestone with positive heart health produces victory.", "Starting again resets all run state."]
+  }
+]

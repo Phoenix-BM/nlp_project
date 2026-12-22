@@ -1,0 +1,785 @@
+[
+  {
+    "requirement": "Space Station is a complete, playable 2D space-station management micro-game for Godot 4. The player commands a remote station across a run of at least 30 cycles, balancing limited power, crew skills and fatigue, system integrity, life support, resources, construction, research, and escalating random events. The game must be launchable as a Godot project at `/workspace/game/` and must present a polished vertical slice rather than a prototype or disconnected demonstration.",
+    "atomic": [
+      "Space Station is a complete, playable 2D space-station management micro-game for Godot 4.",
+      "A run lasts at least 30 cycles.",
+      "The player commands a remote station.",
+      "Gameplay includes limited-power management.",
+      "Gameplay includes crew-skill management.",
+      "Gameplay includes crew-fatigue management.",
+      "Gameplay includes system-integrity management.",
+      "Gameplay includes life-support management.",
+      "Gameplay includes resource management.",
+      "Gameplay includes construction.",
+      "Gameplay includes research.",
+      "Gameplay includes escalating random events.",
+      "The game is launchable as a Godot project at `/workspace/game/`.",
+      "The game presents a polished vertical slice rather than a prototype or disconnected demonstration."
+    ]
+  },
+  {
+    "requirement": "The primary play space is a readable cross-section of connected station modules. The starting layout contains the bridge, life support, power core, crew quarters, cargo bay, and docking port. Additional functional modules—including weapons and shields—become available through construction. Each module creates a distinct operational benefit, staffing demand, power demand, and potential point of failure.",
+    "atomic": [
+      "The primary play space is a readable cross-section of connected station modules.",
+      "The starting layout contains bridge, life support, power core, crew quarters, cargo bay, and docking port modules.",
+      "Additional functional modules become available through construction.",
+      "Weapons become available through construction.",
+      "Shields become available through construction.",
+      "Each module creates a distinct operational benefit.",
+      "Each module creates a staffing demand.",
+      "Each module creates a power demand.",
+      "Each module creates a potential point of failure."
+    ]
+  },
+  {
+    "requirement": "The intended experience is sustained command pressure. The player must decide which crew members are best suited to each job, which systems deserve scarce power, when tired crew should rest, and how to respond to threats and opportunities. Decisions must create visible and mechanical tradeoffs: assigning a skilled engineer to weapons can improve defense while leaving repairs understaffed; powering shields can force another system offline; accepting a rescue can gain crew or morale while consuming supplies.",
+    "atomic": [
+      "The intended experience creates sustained command pressure.",
+      "The player decides which crew members are best suited to each job.",
+      "The player decides which systems receive scarce power.",
+      "The player decides when tired crew rest.",
+      "The player decides how to respond to threats and opportunities.",
+      "Decisions create visible tradeoffs.",
+      "Decisions create mechanical tradeoffs.",
+      "Assigning a skilled engineer to weapons can improve defense while leaving repairs understaffed.",
+      "Powering shields can force another system offline.",
+      "Accepting a rescue can gain crew or morale while consuming supplies."
+    ]
+  },
+  {
+    "requirement": "A run ends in victory when the player survives the configured target of no fewer than 30 cycles with the station intact. A run ends in defeat when life support fails completely or every crew member is incapacitated. Both outcomes lead to a summary rather than abruptly terminating the application.",
+    "atomic": [
+      "A run ends in victory when the player survives the configured target of at least 30 cycles with the station intact.",
+      "A run ends in defeat when life support fails completely.",
+      "A run ends in defeat when every crew member is incapacitated.",
+      "Victory leads to a summary rather than abruptly terminating the application.",
+      "Defeat leads to a summary rather than abruptly terminating the application."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.1 — Startup:** Normal startup shall display a title screen before gameplay. It shall show the title “Space Station,” a station silhouette, an animated or layered starfield, and a clearly styled control that starts a run.",
+    "atomic": [
+      "Normal startup displays a title screen before gameplay.",
+      "The title screen displays the title “Space Station.”",
+      "The title screen displays a station silhouette.",
+      "The title screen displays an animated or layered starfield.",
+      "The title screen provides a clearly styled control that starts a run."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.2 — Continuous flow:** The application shall transition without an executable restart through title screen, station overview, crew and power management, event response dialogs, cycle results, and the final victory or defeat summary.",
+    "atomic": [
+      "The application transitions from the title screen without an executable restart.",
+      "The application transitions to the station overview without an executable restart.",
+      "The application transitions to crew management without an executable restart.",
+      "The application transitions to power management without an executable restart.",
+      "The application transitions to event response dialogs without an executable restart.",
+      "The application transitions to cycle results without an executable restart.",
+      "The application transitions to the final victory or defeat summary without an executable restart."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.3 — Paused decisions:** When a modal event choice or build/research decision requires input, cycle progression shall pause so that the event cannot resolve before the player responds.",
+    "atomic": [
+      "Cycle progression pauses while a modal event choice requires input.",
+      "Cycle progression pauses while a build decision requires input.",
+      "Cycle progression pauses while a research decision requires input.",
+      "An event cannot resolve before the player responds to its modal choice."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.4 — New run:** The final summary shall provide a way to begin a fresh run and a way to return to the title screen. A fresh run shall reset cycle count, station state, resources, crew state, event history, research, and construction.",
+    "atomic": [
+      "The final summary provides a way to begin a fresh run.",
+      "The final summary provides a way to return to the title screen.",
+      "A fresh run resets the cycle count.",
+      "A fresh run resets station state.",
+      "A fresh run resets resources.",
+      "A fresh run resets crew state.",
+      "A fresh run resets event history.",
+      "A fresh run resets research.",
+      "A fresh run resets construction."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.1 — Cross-section:** The main view shall depict connected module interiors as a coherent station cross-section, not as a text-only list. Each module type shall have distinct authored sprite or illustrated art that communicates its function.",
+    "atomic": [
+      "The main view depicts connected module interiors as a coherent station cross-section.",
+      "The main view is not a text-only module list.",
+      "Each module type uses distinct authored sprite or illustrated art.",
+      "Each module type’s art communicates its function."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.2 — Module status:** Every module shall visibly expose its name, powered/unpowered state, integrity, staffing assignment, and whether it is functioning, impaired, or failed. Status regions shall remain readable and non-overlapping at the target window size.",
+    "atomic": [
+      "Every module visibly exposes its name.",
+      "Every module visibly exposes its powered or unpowered state.",
+      "Every module visibly exposes its integrity.",
+      "Every module visibly exposes its staffing assignment.",
+      "Every module visibly exposes whether it is functioning, impaired, or failed.",
+      "Module status regions are readable at the target window size.",
+      "Module status regions do not overlap at the target window size."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.3 — Global status:** The overview shall continuously display the current cycle and victory target, available/used power, resources used for trade and construction, life-support state, and crew condition. Additional tracked values such as morale or supplies shall be labeled consistently wherever shown.",
+    "atomic": [
+      "The overview continuously displays the current cycle.",
+      "The overview continuously displays the victory target.",
+      "The overview continuously displays available power.",
+      "The overview continuously displays used power.",
+      "The overview continuously displays resources used for trade and construction.",
+      "The overview continuously displays life-support state.",
+      "The overview continuously displays crew condition.",
+      "Each additional tracked value is labeled consistently wherever it is shown."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.4 — Crew roster:** Crew portraits shall line the lower HUD. Each portrait shall display the crew member’s identity, skill icons or ratings, fatigue bar, health/incapacitation state, and current assignment or resting state.",
+    "atomic": [
+      "Crew portraits line the lower HUD.",
+      "Each crew portrait displays the crew member’s identity.",
+      "Each crew portrait displays skill icons or ratings.",
+      "Each crew portrait displays a fatigue bar.",
+      "Each crew portrait displays health or incapacitation state.",
+      "Each crew portrait displays the current assignment or resting state."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.5 — UI styling:** HUD panels, buttons, dialogs, tooltips, and menus shall use a consistent sci-fi console treatment, such as holographic frames, textured panels, custom icons, and themed typography. Raw default Godot controls shall not be the dominant presentation.",
+    "atomic": [
+      "HUD panels use a consistent sci-fi console treatment.",
+      "Buttons use a consistent sci-fi console treatment.",
+      "Dialogs use a consistent sci-fi console treatment.",
+      "Tooltips use a consistent sci-fi console treatment.",
+      "Menus use a consistent sci-fi console treatment.",
+      "Raw default Godot controls are not the dominant presentation."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.1 — Starting modules:** A new run shall contain six connected modules: bridge, life support, power core, crew quarters, cargo bay, and docking port.",
+    "atomic": [
+      "A new run contains six connected modules.",
+      "A new run contains a bridge module.",
+      "A new run contains a life-support module.",
+      "A new run contains a power-core module.",
+      "A new run contains a crew-quarters module.",
+      "A new run contains a cargo-bay module.",
+      "A new run contains a docking-port module."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.2 — Distinct functions:** Module functions shall differ mechanically. At minimum: the bridge supports command/station efficiency; life support preserves crew health; the power core supplies the station’s power budget; crew quarters allow rest and fatigue recovery; the cargo bay stores or supports resources/trade; the docking port enables ship interactions; weapons counter hostile targets; and shields absorb or reduce incoming damage.",
+    "atomic": [
+      "Module functions differ mechanically.",
+      "The bridge supports command or station efficiency.",
+      "Life support preserves crew health.",
+      "The power core supplies the station’s power budget.",
+      "Crew quarters allow rest and fatigue recovery.",
+      "The cargo bay stores or supports resources or trade.",
+      "The docking port enables ship interactions.",
+      "Weapons counter hostile targets.",
+      "Shields absorb or reduce incoming damage."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.3 — Staffing need:** Each operational module shall define its staffing requirement and relevant skill. A powered module without sufficient eligible staff shall be inactive or measurably impaired, and the UI shall identify understaffing.",
+    "atomic": [
+      "Each operational module defines its staffing requirement.",
+      "Each operational module defines its relevant skill.",
+      "A powered module without sufficient eligible staff is inactive or measurably impaired.",
+      "The UI identifies module understaffing."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.4 — Drag assignment:** The player shall assign or reassign a crew member by dragging the member’s portrait to a module. Valid drops shall update the assignment; invalid drops shall preserve the previous state and show rejection feedback. A crew member may have only one assignment at a time.",
+    "atomic": [
+      "The player can assign a crew member by dragging the member’s portrait to a module.",
+      "The player can reassign a crew member by dragging the member’s portrait to a module.",
+      "A valid crew-portrait drop updates the assignment.",
+      "An invalid crew-portrait drop preserves the previous state.",
+      "An invalid crew-portrait drop shows rejection feedback.",
+      "A crew member has no more than one assignment at a time."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.5 — Skill effects:** Crew shall have differentiated skill ratings. The rating relevant to the assigned module shall measurably affect outcomes such as output, repair rate, defense effectiveness, event success probability, or failure risk. The interface shall preview or report the effect so skill is not cosmetic.",
+    "atomic": [
+      "Crew have differentiated skill ratings.",
+      "A crew member’s skill rating relevant to an assigned module measurably affects an outcome.",
+      "The interface previews or reports the effect of the relevant skill rating."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.6 — Assignment feedback:** Successful assignment shall show the crew member moving toward or appearing within the destination module and shall immediately update the portrait and module status. Reassignment shall visibly remove the member from the prior module.",
+    "atomic": [
+      "A successful assignment shows the crew member moving toward or appearing within the destination module.",
+      "A successful assignment immediately updates the crew portrait.",
+      "A successful assignment immediately updates module status.",
+      "Reassignment visibly removes the crew member from the prior module."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.7 — Incapacitation:** Incapacitated crew cannot be assigned, contribute skills, or staff modules. Their portrait and station representation shall clearly show the unavailable state.",
+    "atomic": [
+      "An incapacitated crew member cannot be assigned.",
+      "An incapacitated crew member cannot contribute skills.",
+      "An incapacitated crew member cannot staff modules.",
+      "An incapacitated crew member’s portrait clearly shows the unavailable state.",
+      "An incapacitated crew member’s station representation clearly shows the unavailable state."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.1 — Limited budget:** The power core shall provide a finite power budget, and the combined demand of all available modules shall be capable of exceeding it. This constraint shall prevent all systems from remaining active simultaneously under at least some normal gameplay conditions.",
+    "atomic": [
+      "The power core provides a finite power budget.",
+      "The combined demand of all available modules can exceed the power budget.",
+      "Under at least some normal gameplay conditions, the power constraint prevents all systems from remaining active simultaneously."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.2 — Allocation interface:** A persistent or directly accessible allocation panel shall list modules, their power costs, their current allocation, and total power used versus available. The player shall be able to power modules on/off or adjust their allocation within the budget.",
+    "atomic": [
+      "A persistent or directly accessible power-allocation panel is available.",
+      "The power-allocation panel lists modules.",
+      "The power-allocation panel lists each module’s power cost.",
+      "The power-allocation panel lists each module’s current allocation.",
+      "The power-allocation panel displays total power used versus available.",
+      "The player can power modules on or off within the power budget.",
+      "The player can adjust module power allocation within the power budget."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.3 — Enforcement:** An allocation that exceeds available power shall not silently succeed. The interface shall reject it or require the player to depower another system before confirming.",
+    "atomic": [
+      "An allocation that exceeds available power does not silently succeed.",
+      "The interface rejects an allocation that exceeds available power or requires the player to depower another system before confirmation."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.4 — Operational dependency:** A module without its required power shall cease or reduce its function even when staffed. Restoring sufficient power shall restore function subject to integrity and staffing.",
+    "atomic": [
+      "A module without required power ceases or reduces its function even when staffed.",
+      "Restoring sufficient power restores module function when integrity and staffing permit it."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.5 — Feedback:** Power changes shall immediately update module lighting and status indicators. Power fluctuations and transitions shall use visible animation or effects, and any forced shutdown shall issue an alert.",
+    "atomic": [
+      "Power changes immediately update module lighting.",
+      "Power changes immediately update module status indicators.",
+      "Power fluctuations use visible animation or effects.",
+      "Power transitions use visible animation or effects.",
+      "Any forced shutdown issues an alert."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.1 — Fatigue accumulation:** Assigned crew shall accumulate fatigue as cycles pass or work is performed. More demanding conditions may increase the rate, but the active rate shall be represented by the fatigue bar or a tooltip.",
+    "atomic": [
+      "Assigned crew accumulate fatigue as cycles pass or work is performed.",
+      "More demanding conditions may increase fatigue accumulation rate.",
+      "The active fatigue accumulation rate is represented by the fatigue bar or a tooltip."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.2 — Rest:** Unassigned crew, or crew assigned to powered and functioning crew quarters, shall recover fatigue. Crew quarters shall provide a stronger or otherwise explicit rest benefit than continued work.",
+    "atomic": [
+      "Unassigned crew recover fatigue.",
+      "Crew assigned to powered and functioning crew quarters recover fatigue.",
+      "Crew quarters provide a stronger or otherwise explicit rest benefit than continued work."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.3 — Fatigue consequences:** High fatigue shall reduce performance and increase the chance of a visible work mistake. A mistake shall have a gameplay consequence such as integrity damage, lost output, resource loss, or a system malfunction; it shall be reported to the player rather than applied silently.",
+    "atomic": [
+      "High fatigue reduces performance.",
+      "High fatigue increases the chance of a visible work mistake.",
+      "A work mistake has a gameplay consequence.",
+      "A work mistake is reported to the player rather than applied silently."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.4 — Incapacitation:** Health shall be able to decrease due to life-support failure, attacks, accidents, or event outcomes. Reaching the incapacitation threshold shall remove that crew member from active duty.",
+    "atomic": [
+      "Crew health can decrease due to life-support failure.",
+      "Crew health can decrease due to attacks.",
+      "Crew health can decrease due to accidents.",
+      "Crew health can decrease due to event outcomes.",
+      "Reaching the incapacitation threshold removes the crew member from active duty."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.5 — Morale:** Crew morale shall be tracked and shall respond to relevant choices and outcomes. Morale shall affect at least one observable crew result, such as fatigue gain, recovery, or work performance.",
+    "atomic": [
+      "Crew morale is tracked.",
+      "Crew morale responds to relevant choices and outcomes.",
+      "Morale affects at least one observable crew result."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.1 — Integrity:** Modules shall have integrity that can be reduced by malfunctions, mistakes, attacks, and event outcomes. Damage shall visibly degrade the module through changed art, sparks, warning effects, and status indicators.",
+    "atomic": [
+      "Modules have integrity.",
+      "Module integrity can be reduced by malfunctions.",
+      "Module integrity can be reduced by mistakes.",
+      "Module integrity can be reduced by attacks.",
+      "Module integrity can be reduced by event outcomes.",
+      "Damage visibly degrades a module through changed art, sparks, warning effects, or status indicators."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.2 — Repair:** Damaged modules shall be repairable through an explicit crew response, resource expenditure, or both. Repair effectiveness shall depend on an applicable crew skill and shall restore integrity by a visible amount.",
+    "atomic": [
+      "Damaged modules are repairable through an explicit crew response, resource expenditure, or both.",
+      "Repair effectiveness depends on an applicable crew skill.",
+      "Repair restores module integrity by a visible amount."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.3 — Life-support operation:** Life support shall require adequate integrity, power, and staffing to maintain a safe station environment. Its current operational level and any unsafe state shall be continuously visible.",
+    "atomic": [
+      "Life support requires adequate integrity to maintain a safe station environment.",
+      "Life support requires adequate power to maintain a safe station environment.",
+      "Life support requires adequate staffing to maintain a safe station environment.",
+      "Life support’s current operational level is continuously visible.",
+      "Any unsafe life-support state is continuously visible."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.4 — Health degradation:** While life support is impaired or offline, crew health shall degrade at a defined rate and the HUD shall show warnings and health changes. More severe or prolonged failure shall produce greater danger.",
+    "atomic": [
+      "Crew health degrades at a defined rate while life support is impaired or offline.",
+      "The HUD shows warnings while life support is impaired or offline.",
+      "The HUD shows crew health changes while life support is impaired or offline.",
+      "More severe or prolonged life-support failure produces greater danger."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.5 — Defeat checks:** The game shall enter defeat when life support reaches its complete-failure condition or when all crew are incapacitated. The player shall receive a prominent reason for defeat.",
+    "atomic": [
+      "The game enters defeat when life support reaches its complete-failure condition.",
+      "The game enters defeat when all crew are incapacitated.",
+      "The player receives a prominent reason for defeat."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.1 — Cycle loop:** Gameplay shall advance through discrete cycles. Each cycle shall provide a management interval for assignments, power, rest, repair, construction, or research, followed by event resolution and a cycle result/update.",
+    "atomic": [
+      "Gameplay advances through discrete cycles.",
+      "Each cycle provides a management interval for assignments, power, rest, repair, construction, or research.",
+      "Each cycle’s management interval is followed by event resolution.",
+      "Each cycle’s event resolution is followed by a cycle result or update."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.2 — Run length:** The configured victory target shall be at least 30 completed cycles and shall be shown to the player. Completing the target without meeting a defeat condition shall trigger victory.",
+    "atomic": [
+      "The configured victory target is at least 30 completed cycles.",
+      "The configured victory target is shown to the player.",
+      "Completing the victory target without a defeat condition triggers victory."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.3 — Escalation:** Event severity shall increase by cycle band. Later cycles shall use measurably greater damage, costs, staffing/skill demands, hostile strength, compound problems, or shorter margins than early cycles. Late-cycle survival shall require effective use of staffing, power, repairs, and upgrades.",
+    "atomic": [
+      "Event severity increases by cycle band.",
+      "Later cycles use measurably greater event severity than early cycles.",
+      "Late-cycle survival requires effective use of staffing, power, repairs, and upgrades."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.4 — Fair signaling:** Threat severity, relevant system requirements, and likely or bounded choice costs shall be visible before confirmation when knowledge of them is part of the command decision.",
+    "atomic": [
+      "Threat severity is visible before confirmation when it is part of the command decision.",
+      "Relevant system requirements are visible before confirmation when they are part of the command decision.",
+      "Likely or bounded choice costs are visible before confirmation when knowledge of them is part of the command decision."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.1 — Periodic events:** Random events shall occur periodically during the cycle loop. Event selection shall vary across a run and shall respect escalation so the same event can have stronger later variants where appropriate.",
+    "atomic": [
+      "Random events occur periodically during the cycle loop.",
+      "Event selection varies across a run.",
+      "Event selection respects escalation.",
+      "An event can have a stronger later variant where appropriate."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.2 — Event dialog:** Each event shall use a themed choice dialog containing a title, distinct event illustration, situation text, at least two meaningful responses where applicable, relevant requirements/costs, and an alert animation or visual entrance.",
+    "atomic": [
+      "Each event uses a themed choice dialog.",
+      "Each event choice dialog contains a title.",
+      "Each event choice dialog contains a distinct event illustration.",
+      "Each event choice dialog contains situation text.",
+      "Each event choice dialog contains at least two meaningful responses where applicable.",
+      "Each event choice dialog contains relevant requirements or costs.",
+      "Each event choice dialog includes an alert animation or visual entrance."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.3 — Consequences:** Choices shall cause visible state changes and a result message. Consequences may alter resources, morale, crew health/fatigue, module integrity, staffing demands, research, power pressure, crew roster, or threat state. Different choices within an event shall not resolve identically.",
+    "atomic": [
+      "Event choices cause visible state changes.",
+      "Event choices produce a result message.",
+      "Event consequences can alter game state.",
+      "Different choices within an event do not resolve identically."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.4 — Event breadth:** The game shall implement at least eight mechanically distinct event types spanning all of the following categories:\n  - a supply ship with a resource trade;\n  - a distress signal with a rescue-or-ignore decision;\n  - a system malfunction requiring repair, staffing, or resource sacrifice;\n  - a pirate attack whose outcome depends on powered and staffed weapons and/or shields;\n  - a meteor shower that threatens module integrity or tests shields;\n  - a discovery or research opportunity;\n  - a medical, morale, or crew emergency;\n  - a docking, cargo, power, or environmental incident with its own requirement and consequence.",
+    "atomic": [
+      "The game implements at least eight mechanically distinct event types.",
+      "The event types include a supply-ship event with a resource trade.",
+      "The event types include a distress-signal event with a rescue-or-ignore decision.",
+      "The event types include a system-malfunction event requiring repair, staffing, or resource sacrifice.",
+      "The event types include a pirate-attack event whose outcome depends on powered and staffed weapons or shields.",
+      "The event types include a meteor-shower event that threatens module integrity or tests shields.",
+      "The event types include a discovery or research-opportunity event.",
+      "The event types include a medical, morale, or crew-emergency event.",
+      "The event types include a docking, cargo, power, or environmental incident with its own requirement and consequence."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.5 — Mechanical distinction:** The eight event types shall differ in more than wording. Across the set, they shall use different prerequisites, choice costs, skill/system checks, risks, or state outcomes. Event categories shall use visually distinct authored illustrations rather than text labels or color swaps alone.",
+    "atomic": [
+      "The eight event types differ in more than wording.",
+      "Across the event set, event types use different prerequisites, choice costs, skill or system checks, risks, or state outcomes.",
+      "Event categories use visually distinct authored illustrations.",
+      "Event category illustrations are not limited to text labels or color swaps."
+    ]
+  },
+  {
+    "requirement": "- **FR-8.6 — Combat readability:** During pirate attacks, the game shall clearly show whether weapons and shields are powered, staffed, and effective, animate the alert/attack, and report station damage or successful defense.",
+    "atomic": [
+      "During pirate attacks, the game clearly shows whether weapons are powered, staffed, and effective.",
+      "During pirate attacks, the game clearly shows whether shields are powered, staffed, and effective.",
+      "During pirate attacks, the game animates the alert or attack.",
+      "During pirate attacks, the game reports station damage or successful defense."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.1 — Resource economy:** Resources shall be gained and spent through events, trades, cycle outcomes, construction, repairs, and research. Every transaction shall update the HUD and identify the amount and resource affected.",
+    "atomic": [
+      "Resources can be gained and spent through events, trades, cycle outcomes, construction, repairs, and research.",
+      "Every resource transaction updates the HUD.",
+      "Every resource transaction identifies the amount affected.",
+      "Every resource transaction identifies the resource affected."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.2 — Construction access:** Between event resolutions, the player shall be able to open a build interface showing each available addition’s distinct art, function, resource cost, power demand, staffing need, and valid connection location.",
+    "atomic": [
+      "Between event resolutions, the player can open a build interface.",
+      "The build interface shows each available addition’s distinct art.",
+      "The build interface shows each available addition’s function.",
+      "The build interface shows each available addition’s resource cost.",
+      "The build interface shows each available addition’s power demand.",
+      "The build interface shows each available addition’s staffing need.",
+      "The build interface shows each available addition’s valid connection location."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.3 — Buildable additions:** At least three additions beyond the six-module starting layout shall be constructible with accumulated resources. The set shall include weapons and shields plus at least one other functionally distinct module or module addition.",
+    "atomic": [
+      "At least three additions beyond the six-module starting layout are constructible with accumulated resources.",
+      "The constructible additions include weapons.",
+      "The constructible additions include shields.",
+      "The constructible additions include at least one other functionally distinct module or module addition."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.4 — Station expansion:** Confirming an affordable valid build shall deduct its cost and add the new module to the station cross-section at a connected location. The addition shall then participate in power, staffing, integrity, damage, repair, and event rules. Unaffordable or invalid builds shall not alter state and shall explain why.",
+    "atomic": [
+      "Confirming an affordable valid build deducts its cost.",
+      "Confirming an affordable valid build adds the new module to the station cross-section at a connected location.",
+      "A constructed addition participates in power rules.",
+      "A constructed addition participates in staffing rules.",
+      "A constructed addition participates in integrity rules.",
+      "A constructed addition participates in damage rules.",
+      "A constructed addition participates in repair rules.",
+      "A constructed addition participates in event rules.",
+      "An unaffordable build does not alter state.",
+      "An invalid build does not alter state.",
+      "An unaffordable or invalid build explains why."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.5 — Distinct additions:** Buildable module types shall have different functions and staffing needs and shall use distinct authored sprites or illustrations; names or palette swaps alone are insufficient.",
+    "atomic": [
+      "Buildable module types have different functions.",
+      "Buildable module types have different staffing needs.",
+      "Buildable module types use distinct authored sprites or illustrations.",
+      "Buildable module types are not distinguished by names or palette swaps alone."
+    ]
+  },
+  {
+    "requirement": "- **FR-9.6 — Research:** Between event cycles, the player shall be able to spend resources on persistent upgrades for the current run. Each upgrade shall state its cost and concrete effect before purchase and shall visibly affect a mechanic such as power output, module efficiency/integrity, repair, life support, crew recovery, or defense.",
+    "atomic": [
+      "Between event cycles, the player can spend resources on persistent upgrades for the current run.",
+      "Each upgrade states its cost before purchase.",
+      "Each upgrade states its concrete effect before purchase.",
+      "Each purchased upgrade visibly affects a game mechanic."
+    ]
+  },
+  {
+    "requirement": "- **FR-10.1 — Authored assets:** Primary presentation elements—including the station silhouette, module interiors, crew portraits, skill/resource/equipment icons, event illustrations, and buildable additions—shall use authored sprite, pixel-art, or illustrated assets. Programmatic rectangles, flat fills, untextured geometry, and default widgets may support layout but shall not represent the primary game elements.",
+    "atomic": [
+      "Primary presentation elements use authored sprite, pixel-art, or illustrated assets.",
+      "The station silhouette uses an authored sprite, pixel-art, or illustrated asset.",
+      "Module interiors use authored sprite, pixel-art, or illustrated assets.",
+      "Crew portraits use authored sprite, pixel-art, or illustrated assets.",
+      "Skill, resource, and equipment icons use authored sprite, pixel-art, or illustrated assets.",
+      "Event illustrations use authored sprite, pixel-art, or illustrated assets.",
+      "Buildable additions use authored sprite, pixel-art, or illustrated assets.",
+      "Programmatic rectangles, flat fills, untextured geometry, and default widgets do not represent primary game elements."
+    ]
+  },
+  {
+    "requirement": "- **FR-10.2 — Cohesion:** Title screen, station view, characters, events, menus, and summaries shall share one consistent sci-fi visual language and palette. Art scale, outline/detail treatment, and UI framing shall remain consistent.",
+    "atomic": [
+      "The title screen, station view, characters, events, menus, and summaries share one consistent sci-fi visual language and palette.",
+      "Art scale remains consistent.",
+      "Outline and detail treatment remains consistent.",
+      "UI framing remains consistent."
+    ]
+  },
+  {
+    "requirement": "- **FR-10.3 — Ambient animation:** The active station view shall include multiple simultaneous forms of life, including starfield parallax, crew movement between modules, power/light fluctuation effects, event alert animation, and sparks or degradation effects on damaged modules.",
+    "atomic": [
+      "The active station view includes multiple simultaneous forms of life.",
+      "The active station view includes starfield parallax.",
+      "The active station view includes crew movement between modules.",
+      "The active station view includes power or light fluctuation effects.",
+      "The active station view includes event alert animation.",
+      "The active station view includes sparks or degradation effects on damaged modules."
+    ]
+  },
+  {
+    "requirement": "- **FR-10.4 — Action feedback:** Crew drops, rejected actions, power changes, resource transactions, construction, research, repairs, damage, event outcomes, cycle advancement, victory, and defeat shall each produce immediate visual feedback. Critical warnings shall remain visible long enough to identify the affected system.",
+    "atomic": [
+      "Crew drops produce immediate visual feedback.",
+      "Rejected actions produce immediate visual feedback.",
+      "Power changes produce immediate visual feedback.",
+      "Resource transactions produce immediate visual feedback.",
+      "Construction produces immediate visual feedback.",
+      "Research produces immediate visual feedback.",
+      "Repairs produce immediate visual feedback.",
+      "Damage produces immediate visual feedback.",
+      "Event outcomes produce immediate visual feedback.",
+      "Cycle advancement produces immediate visual feedback.",
+      "Victory produces immediate visual feedback.",
+      "Defeat produces immediate visual feedback.",
+      "Critical warnings remain visible long enough to identify the affected system."
+    ]
+  },
+  {
+    "requirement": "- **FR-11.1 — Cycle result:** At the end of a cycle, the game shall present or log the event handled and the material changes caused during that cycle before the next cycle begins.",
+    "atomic": [
+      "At the end of a cycle and before the next cycle begins, the game presents or logs the event handled.",
+      "At the end of a cycle and before the next cycle begins, the game presents or logs the material changes caused during that cycle."
+    ]
+  },
+  {
+    "requirement": "- **FR-11.2 — Final summary:** Victory and defeat shall both show a styled summary containing outcome and reason, cycles survived, number of events handled, final status of every crew member, number or list of modules built, and resources remaining.",
+    "atomic": [
+      "Victory shows a styled summary.",
+      "Defeat shows a styled summary.",
+      "Each final summary contains the outcome and reason.",
+      "Each final summary contains cycles survived.",
+      "Each final summary contains the number of events handled.",
+      "Each final summary contains final status of every crew member.",
+      "Each final summary contains the number or list of modules built.",
+      "Each final summary contains resources remaining."
+    ]
+  },
+  {
+    "requirement": "- **FR-11.3 — Summary consistency:** Summary values shall reflect the completed run and use the same names and units as the in-game HUD.",
+    "atomic": [
+      "Summary values reflect the completed run.",
+      "Summary values use the same names as the in-game HUD.",
+      "Summary values use the same units as the in-game HUD."
+    ]
+  },
+  {
+    "requirement": "- **AC-BUILD:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal error.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` reports no fatal error."
+    ]
+  },
+  {
+    "requirement": "- **AC-M1:** From the overview, dragging crew portraits successfully assigns and reassigns crew to modules; invalid drops are rejected; module output or risk changes according to relevant skill; movement and authored portrait/module art make the result visible. Traces to FR-2.4 and FR-3.3–FR-3.7.",
+    "atomic": [
+      "From the overview, dragging crew portraits successfully assigns crew to modules.",
+      "From the overview, dragging crew portraits successfully reassigns crew to modules.",
+      "Invalid crew-portrait drops are rejected.",
+      "Module output or risk changes according to relevant skill.",
+      "Movement and authored portrait or module art make assignment results visible."
+    ]
+  },
+  {
+    "requirement": "- **AC-M2:** The visible power panel shows demand exceeding supply in a reachable state, prevents or resolves over-allocation, and powering a module off disables or impairs its function while updating its indicators and effects. Traces to FR-4.1–FR-4.5.",
+    "atomic": [
+      "The visible power panel shows demand exceeding supply in a reachable state.",
+      "The visible power panel prevents or resolves over-allocation.",
+      "Powering a module off disables or impairs its function.",
+      "Powering a module off updates its indicators and effects."
+    ]
+  },
+  {
+    "requirement": "- **AC-M3:** During repeated play, periodic illustrated dialogs present supply, distress, malfunction, and pirate events; selecting different choices produces visibly different state consequences. Traces to FR-8.1–FR-8.6.",
+    "atomic": [
+      "During repeated play, periodic illustrated dialogs present supply events.",
+      "During repeated play, periodic illustrated dialogs present distress events.",
+      "During repeated play, periodic illustrated dialogs present malfunction events.",
+      "During repeated play, periodic illustrated dialogs present pirate events.",
+      "Selecting different event choices produces visibly different state consequences."
+    ]
+  },
+  {
+    "requirement": "- **AC-M4:** Working increases fatigue, rest reduces it, and high fatigue can cause a reported mistake with an actual system/resource consequence. Traces to FR-5.1–FR-5.3.",
+    "atomic": [
+      "Working increases fatigue.",
+      "Rest reduces fatigue.",
+      "High fatigue can cause a reported mistake.",
+      "A high-fatigue mistake has an actual system or resource consequence."
+    ]
+  },
+  {
+    "requirement": "- **AC-M5:** Disabling or critically damaging life support causes visible crew-health loss, and complete life-support failure or incapacitation of all crew leads to a defeat summary. Traces to FR-6.3–FR-6.5 and FR-11.2.",
+    "atomic": [
+      "Disabling life support causes visible crew-health loss.",
+      "Critically damaging life support causes visible crew-health loss.",
+      "Complete life-support failure leads to a defeat summary.",
+      "Incapacitation of all crew leads to a defeat summary."
+    ]
+  },
+  {
+    "requirement": "- **AC-D1:** The playable station contains at least six distinct functional module types and includes bridge, life support, power core, crew quarters, cargo bay, weapons, and shields across starting and constructed layouts; module types differ in function, staffing, and authored art. Traces to FR-3.1–FR-3.3 and FR-9.3–FR-9.5.",
+    "atomic": [
+      "The playable station contains at least six distinct functional module types.",
+      "Across starting and constructed layouts, the playable station includes bridge, life support, power core, crew quarters, cargo bay, weapons, and shields.",
+      "Module types differ in function.",
+      "Module types differ in staffing.",
+      "Module types differ in authored art."
+    ]
+  },
+  {
+    "requirement": "- **AC-D2:** At least eight event types can occur, cover trade, combat, repairs, rescue, and discovery, and differ in requirements/consequences and authored illustrations rather than text alone. Traces to FR-8.4–FR-8.5.",
+    "atomic": [
+      "At least eight event types can occur.",
+      "The event types cover trade, combat, repairs, rescue, and discovery.",
+      "The event types differ in requirements or consequences.",
+      "The event types use different authored illustrations rather than text alone."
+    ]
+  },
+  {
+    "requirement": "- **AC-D3:** The player can accumulate resources and construct at least three distinct additions beyond the starting station; each appears as a connected module and becomes fully operational under normal station rules. Traces to FR-9.1–FR-9.5.",
+    "atomic": [
+      "The player can accumulate resources.",
+      "The player can construct at least three distinct additions beyond the starting station.",
+      "Each constructed addition appears as a connected module.",
+      "Each constructed addition becomes fully operational under normal station rules."
+    ]
+  },
+  {
+    "requirement": "- **AC-D4:** A full run lasts at least 30 cycles, later-cycle threats are measurably harder than early threats, and surviving the target triggers victory. Traces to FR-7.1–FR-7.3.",
+    "atomic": [
+      "A full run lasts at least 30 cycles.",
+      "Later-cycle threats are measurably harder than early threats.",
+      "Surviving the target triggers victory."
+    ]
+  },
+  {
+    "requirement": "- **AC-D5:** The final screen reports cycles survived, events handled, crew status, modules built, and resources remaining for both victory and defeat. Traces to FR-11.1–FR-11.3.",
+    "atomic": [
+      "For both victory and defeat, the final screen reports cycles survived.",
+      "For both victory and defeat, the final screen reports events handled.",
+      "For both victory and defeat, the final screen reports crew status.",
+      "For both victory and defeat, the final screen reports modules built.",
+      "For both victory and defeat, the final screen reports resources remaining."
+    ]
+  },
+  {
+    "requirement": "- **AC-V1:** Normal startup first shows a styled title screen containing the game name, station silhouette, starfield imagery/animation, and a start control. Traces to FR-1.1 and FR-10.1–FR-10.3.",
+    "atomic": [
+      "Normal startup first shows a styled title screen.",
+      "The title screen contains the game name.",
+      "The title screen contains a station silhouette.",
+      "The title screen contains starfield imagery or animation.",
+      "The title screen contains a start control."
+    ]
+  },
+  {
+    "requirement": "- **AC-V2:** One executable session can move from title through overview, management, event response, cycle results, and final summary, then start a new run or return to title without broken transitions. Traces to FR-1.2–FR-1.4.",
+    "atomic": [
+      "One executable session can move from title through overview, management, event response, cycle results, and final summary.",
+      "From the final summary, one executable session can start a new run without broken transitions.",
+      "From the final summary, one executable session can return to title without broken transitions."
+    ]
+  },
+  {
+    "requirement": "- **AC-V3:** At the target resolution, module status, power allocation, crew assignments, fatigue/health, cycle progress, and resource levels are simultaneously discoverable in readable, non-overlapping regions. Traces to FR-2.1–FR-2.5.",
+    "atomic": [
+      "At the target resolution, module status is discoverable in a readable, non-overlapping region.",
+      "At the target resolution, power allocation is discoverable in a readable, non-overlapping region.",
+      "At the target resolution, crew assignments are discoverable in a readable, non-overlapping region.",
+      "At the target resolution, fatigue and health are discoverable in a readable, non-overlapping region.",
+      "At the target resolution, cycle progress is discoverable in a readable, non-overlapping region.",
+      "At the target resolution, resource levels are discoverable in a readable, non-overlapping region."
+    ]
+  },
+  {
+    "requirement": "- **AC-V4:** Assignment animates crew movement, power changes update module indicators, events animate alerts, and damage visibly degrades affected modules. Traces to FR-3.6, FR-4.5, FR-6.1, and FR-10.3–FR-10.4.",
+    "atomic": [
+      "Assignment animates crew movement.",
+      "Power changes update module indicators.",
+      "Events animate alerts.",
+      "Damage visibly degrades affected modules."
+    ]
+  },
+  {
+    "requirement": "- **AC-A1:** Title, station, modules, crew, events, menus, and summaries maintain a coherent authored sci-fi palette and visual treatment; mismatched placeholders and raw defaults do not dominate. Traces to FR-2.5 and FR-10.1–FR-10.2.",
+    "atomic": [
+      "Title, station, modules, crew, events, menus, and summaries maintain a coherent authored sci-fi palette and visual treatment.",
+      "Mismatched placeholders do not dominate the presentation.",
+      "Raw defaults do not dominate the presentation."
+    ]
+  },
+  {
+    "requirement": "- **AC-A2:** Modules, crew portraits, event scenes, resources, equipment, and additions use distinct real sprite/pixel/illustrated artwork rather than unstyled rectangles, text-only variants, or simple color swaps. Traces to FR-2.1, FR-8.2, FR-8.5, FR-9.5, and FR-10.1.",
+    "atomic": [
+      "Modules use distinct real sprite, pixel, or illustrated artwork.",
+      "Crew portraits use distinct real sprite, pixel, or illustrated artwork.",
+      "Event scenes use distinct real sprite, pixel, or illustrated artwork.",
+      "Resources use distinct real sprite, pixel, or illustrated artwork.",
+      "Equipment uses distinct real sprite, pixel, or illustrated artwork.",
+      "Additions use distinct real sprite, pixel, or illustrated artwork.",
+      "Primary visual elements are not unstyled rectangles, text-only variants, or simple color swaps."
+    ]
+  },
+  {
+    "requirement": "- **AC-A3:** The station view visibly includes crew movement, power fluctuation, event alerts, damage sparks, and starfield parallax; animation is not limited to a single element. Traces to FR-10.3–FR-10.4.",
+    "atomic": [
+      "The station view visibly includes crew movement.",
+      "The station view visibly includes power fluctuation.",
+      "The station view visibly includes event alerts.",
+      "The station view visibly includes damage sparks.",
+      "The station view visibly includes starfield parallax.",
+      "Animation is not limited to a single element."
+    ]
+  },
+  {
+    "requirement": "- **AC-A4:** All major HUD panels, dialogs, controls, build/research screens, and summaries use consistent sci-fi themed widgets and frames instead of raw Godot defaults. Traces to FR-2.5 and FR-10.2.",
+    "atomic": [
+      "All major HUD panels use consistent sci-fi themed widgets and frames.",
+      "All dialogs use consistent sci-fi themed widgets and frames.",
+      "All controls use consistent sci-fi themed widgets and frames.",
+      "All build and research screens use consistent sci-fi themed widgets and frames.",
+      "All summaries use consistent sci-fi themed widgets and frames.",
+      "Raw Godot defaults are not used as the presentation for these major UI elements."
+    ]
+  }
+]

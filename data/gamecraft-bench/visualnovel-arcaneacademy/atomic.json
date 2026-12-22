@@ -1,0 +1,553 @@
+[
+  {
+    "requirement": "**FR-1.1 [BUILD, M5]** The project shall run in Godot 4 from `/workspace/game/` and expose a connected, playable flow from title through an ending.",
+    "atomic": [
+      "The project shall run in Godot 4 from `/workspace/game/`.",
+      "The game shall provide a connected playable flow from the title to an ending."
+    ]
+  },
+  {
+    "requirement": "**FR-1.2 [M5, V3]** The game shall have visually distinguishable title, story, planning/training, and ending states. Each phase transition shall use explicit visual framing such as a heading, scene card, fade, or changed layout so the player can identify the current phase.",
+    "atomic": [
+      "The title state shall be visually distinguishable.",
+      "The story state shall be visually distinguishable.",
+      "The planning/training state shall be visually distinguishable.",
+      "The ending state shall be visually distinguishable.",
+      "Each phase transition shall use explicit visual framing.",
+      "The visual framing of each phase transition shall enable the player to identify the current phase."
+    ]
+  },
+  {
+    "requirement": "**FR-1.3 [M5]** Starting from the title shall initialize a new term, resetting all trainable stats, remaining resources, story progress, choice flags, and ending state to their defined starting values.",
+    "atomic": [
+      "Starting from the title shall initialize a new term.",
+      "Initializing a new term shall reset all trainable stats to their defined starting values.",
+      "Initializing a new term shall reset remaining resources to their defined starting values.",
+      "Initializing a new term shall reset story progress to its defined starting value.",
+      "Initializing a new term shall reset choice flags to their defined starting values.",
+      "Initializing a new term shall reset ending state to its defined starting value."
+    ]
+  },
+  {
+    "requirement": "**FR-1.4 [M5]** The term shall advance through multiple alternating story and planning/training phases. Term progress shall be visible and shall eventually lead to a final resolution; the player shall not become trapped in a phase with no enabled progression control.",
+    "atomic": [
+      "A term shall contain multiple story phases.",
+      "A term shall contain multiple planning/training phases.",
+      "Story phases and planning/training phases shall alternate during a term.",
+      "Term progress shall be visible to the player.",
+      "Term progress shall eventually lead to a final resolution.",
+      "Every phase shall provide at least one enabled progression control when progression is required."
+    ]
+  },
+  {
+    "requirement": "**FR-1.5 [M5]** Reaching an ending shall stop training and ordinary story progression and display an ending screen. That screen shall provide an in-game control to begin a new term or return to the title, without requiring an application relaunch.",
+    "atomic": [
+      "Reaching an ending shall stop training.",
+      "Reaching an ending shall stop ordinary story progression.",
+      "Reaching an ending shall display an ending screen.",
+      "The ending screen shall provide an in-game control to begin a new term.",
+      "The ending screen shall provide an in-game control to return to the title.",
+      "Beginning a new term or returning to the title from an ending shall not require an application relaunch."
+    ]
+  },
+  {
+    "requirement": "**FR-2.1 [M5, A1, A3]** The title screen shall prominently identify the game as “Arcane Academy,” use the same warm magic-academy visual language as the rest of the game, and provide a clear control for starting the term.",
+    "atomic": [
+      "The title screen shall prominently identify the game as “Arcane Academy.”",
+      "The title screen shall use the same warm magic-academy visual language as the rest of the game.",
+      "The title screen shall provide a clear control for starting the term."
+    ]
+  },
+  {
+    "requirement": "**FR-2.2 [M1, D4, D5]** Starting a term shall lead into an authored opening that depicts arrival at the academy and introduces the short term, the available fields of study, and relevant classmates and mentors through illustrated scenes, narration, and dialogue.",
+    "atomic": [
+      "Starting a term shall lead into an authored opening.",
+      "The authored opening shall depict arrival at the academy.",
+      "The authored opening shall introduce the short term.",
+      "The authored opening shall introduce the available fields of study.",
+      "The authored opening shall introduce relevant classmates and mentors.",
+      "The authored opening shall use illustrated scenes, narration, and dialogue."
+    ]
+  },
+  {
+    "requirement": "**FR-2.3 [D5]** Opening prose shall establish the school atmosphere and the pressure of limited time, rather than functioning only as instructions or placeholder exposition.",
+    "atomic": [
+      "Opening prose shall establish the school atmosphere.",
+      "Opening prose shall establish the pressure of limited time.",
+      "Opening prose shall contain more than instructions or placeholder exposition."
+    ]
+  },
+  {
+    "requirement": "**FR-3.1 [M1]** Dialogue and narration shall be presented one line or passage at a time. A click or documented keyboard control shall reveal or advance to the next passage; the game shall neither dump the complete scene at once nor force automatic scrolling.",
+    "atomic": [
+      "Dialogue and narration shall be presented one line or passage at a time.",
+      "A click shall reveal or advance to the next passage.",
+      "A documented keyboard control shall reveal or advance to the next passage.",
+      "The game shall not display a complete scene at once.",
+      "The game shall not force automatic scrolling."
+    ]
+  },
+  {
+    "requirement": "**FR-3.2 [M1, V1]** Every dialogue passage shall show a readable speaker name. Narration shall be explicitly identifiable as narration. Text and speaker labels shall remain legible and unclipped at 1280×720.",
+    "atomic": [
+      "Every dialogue passage shall show a readable speaker name.",
+      "Narration shall be explicitly identifiable as narration.",
+      "Text shall remain legible at 1280×720.",
+      "Text shall remain unclipped at 1280×720.",
+      "Speaker labels shall remain legible at 1280×720.",
+      "Speaker labels shall remain unclipped at 1280×720."
+    ]
+  },
+  {
+    "requirement": "**FR-3.3 [M1, A2]** Story passages shall appear over recognizable illustrated or pixel-art academy locations, including multiple settings such as halls, classrooms, or a library. Visible character portraits or sprites shall identify who is present and shall change as needed to support speaker, location, and mood.",
+    "atomic": [
+      "Story passages shall appear over recognizable illustrated or pixel-art academy locations.",
+      "Story passages shall use multiple academy settings.",
+      "Visible character portraits or sprites shall identify who is present.",
+      "Visible character portraits or sprites shall change as needed to support the speaker, location, and mood."
+    ]
+  },
+  {
+    "requirement": "**FR-3.4 [V2, A4]** Advancing dialogue shall produce immediate visible feedback by revealing new text and, when authored for that passage, changing the speaker, portrait, expression, background, or scene framing.",
+    "atomic": [
+      "Advancing dialogue shall immediately reveal new text.",
+      "Advancing dialogue shall immediately apply each authored change to the speaker, portrait, expression, background, or scene framing."
+    ]
+  },
+  {
+    "requirement": "**FR-3.5 [A4]** Dialogue text shall reveal progressively. Scene and character changes shall use brief fades, slides, or comparable transitions rather than relying exclusively on hard cuts.",
+    "atomic": [
+      "Dialogue text shall reveal progressively.",
+      "Scene changes shall use brief fades, slides, or comparable transitions.",
+      "Character changes shall use brief fades, slides, or comparable transitions.",
+      "Scene and character changes shall not rely exclusively on hard cuts."
+    ]
+  },
+  {
+    "requirement": "**FR-4.1 [M2, D1]** Each planning phase shall let the player choose among at least four separately tracked disciplines: elemental sorcery, runecraft, alchemy, and forbidden arts, or clearly equivalent named disciplines preserving those identities.",
+    "atomic": [
+      "Each planning phase shall let the player choose among at least four separately tracked disciplines.",
+      "The disciplines shall include elemental sorcery or a clearly equivalent named discipline preserving its identity.",
+      "The disciplines shall include runecraft or a clearly equivalent named discipline preserving its identity.",
+      "The disciplines shall include alchemy or a clearly equivalent named discipline preserving its identity.",
+      "The disciplines shall include forbidden arts or a clearly equivalent named discipline preserving its identity."
+    ]
+  },
+  {
+    "requirement": "**FR-4.2 [D1]** Each discipline shall have its own label, visual identity, current value, and gameplay consequences. Training one discipline shall modify that discipline rather than a shared generic ability.",
+    "atomic": [
+      "Each discipline shall have its own label.",
+      "Each discipline shall have its own visual identity.",
+      "Each discipline shall have its own current value.",
+      "Each discipline shall have its own gameplay consequences.",
+      "Training a discipline shall modify that discipline.",
+      "Training a discipline shall not modify a shared generic ability."
+    ]
+  },
+  {
+    "requirement": "**FR-4.3 [M2, V1]** The planning screen shall simultaneously and clearly show all trainable disciplines, their current stat values or bars, the remaining time/energy/action resource, and enough term-progress information to understand the scarcity of future opportunities.",
+    "atomic": [
+      "The planning screen shall simultaneously show all trainable disciplines.",
+      "The planning screen shall clearly show all trainable disciplines.",
+      "The planning screen shall show each trainable discipline's current stat value or bar.",
+      "The planning screen shall show the remaining time, energy, or action resource.",
+      "The planning screen shall show enough term-progress information for the player to understand the scarcity of future opportunities."
+    ]
+  },
+  {
+    "requirement": "**FR-4.4 [M2]** Selecting an enabled training action shall increase the corresponding persistent stat by a defined amount and consume a defined amount of the limited resource. The relevant stat change and resource cost shall occur exactly once per accepted action.",
+    "atomic": [
+      "Selecting an enabled training action shall increase its corresponding persistent stat by a defined amount.",
+      "Selecting an enabled training action shall consume a defined amount of the limited resource.",
+      "The relevant stat change shall occur exactly once per accepted training action.",
+      "The resource cost shall occur exactly once per accepted training action."
+    ]
+  },
+  {
+    "requirement": "**FR-4.5 [M2]** Training shall be unavailable when the player lacks the required resource. Disabled controls or a clear rejection message shall explain why an attempted action cannot occur; no stat shall increase in this case.",
+    "atomic": [
+      "Training shall be unavailable when the player lacks the required resource.",
+      "When training is unavailable for insufficient resources, disabled controls or a clear rejection message shall explain why the action cannot occur.",
+      "No stat shall increase after an attempted training action when the player lacks the required resource."
+    ]
+  },
+  {
+    "requirement": "**FR-4.6 [M2, M5]** The player shall have fewer total training opportunities than would be required to maximize every discipline, and the game shall prevent unlimited training within a single term.",
+    "atomic": [
+      "The total training opportunities in a term shall be fewer than the opportunities required to maximize every discipline.",
+      "The game shall prevent unlimited training within a single term."
+    ]
+  },
+  {
+    "requirement": "**FR-4.7 [V2, A4]** Accepted training shall visibly acknowledge the chosen discipline, animate its bar or value upward, and animate or otherwise clearly show the resource decreasing before the game proceeds.",
+    "atomic": [
+      "Accepted training shall visibly acknowledge the chosen discipline.",
+      "Accepted training shall animate the chosen discipline's bar or value upward.",
+      "Accepted training shall animate or clearly show the resource decreasing before the game proceeds."
+    ]
+  },
+  {
+    "requirement": "**FR-4.8 [A3]** The planning interface shall use themed icons, stat bars, ornamented panels, and styled controls consistent with a magical academy; primary controls shall not retain Godot’s raw default appearance.",
+    "atomic": [
+      "The planning interface shall use themed icons consistent with a magical academy.",
+      "The planning interface shall use stat bars consistent with a magical academy.",
+      "The planning interface shall use ornamented panels consistent with a magical academy.",
+      "The planning interface shall use styled controls consistent with a magical academy.",
+      "Primary controls shall not retain Godot’s raw default appearance."
+    ]
+  },
+  {
+    "requirement": "**FR-5.1 [M3]** Discipline values shall persist across every subsequent planning phase and story beat until the term ends. Later checks shall use the accumulated value, not only the most recent training selection.",
+    "atomic": [
+      "Discipline values shall persist across every subsequent planning phase until the term ends.",
+      "Discipline values shall persist across every subsequent story beat until the term ends.",
+      "Later checks shall use the accumulated discipline value.",
+      "Later checks shall not use only the most recent training selection."
+    ]
+  },
+  {
+    "requirement": "**FR-5.2 [M3, D2]** At least two different disciplines shall independently gate later authored content. For each gated check, meeting a defined threshold shall unlock an option, scene, event, dialogue branch, or ending condition that is unavailable when the threshold is not met.",
+    "atomic": [
+      "At least two different disciplines shall independently gate later authored content.",
+      "Each gated check shall have a defined threshold.",
+      "Meeting a gated check's defined threshold shall unlock authored content.",
+      "Authored content unlocked by a gated check shall be unavailable when its threshold is not met."
+    ]
+  },
+  {
+    "requirement": "**FR-5.3 [D1, D2]** Different specializations shall lead to materially different story possibilities. In particular, a runecraft-focused path and a forbidden-arts-focused path shall differ by more than a label, color, or single swapped sentence.",
+    "atomic": [
+      "Different specializations shall lead to materially different story possibilities.",
+      "A runecraft-focused path and a forbidden-arts-focused path shall differ by more than a label, color, or single swapped sentence."
+    ]
+  },
+  {
+    "requirement": "**FR-5.4 [M3, V1]** When a story choice is stat-gated, the interface shall make its state understandable: available options shall be selectable, while unavailable options shall be hidden or visibly locked/disabled with the required discipline and threshold communicated.",
+    "atomic": [
+      "The interface shall make the state of every stat-gated story choice understandable.",
+      "Available stat-gated story options shall be selectable.",
+      "Unavailable stat-gated story options shall be hidden or visibly locked or disabled.",
+      "Unavailable stat-gated story options that are visible shall communicate the required discipline and threshold."
+    ]
+  },
+  {
+    "requirement": "**FR-5.5 [D5]** The prose and character reactions following stat checks shall acknowledge the player’s developed abilities, making the trained identity perceptible beyond the statistics display.",
+    "atomic": [
+      "Prose following stat checks shall acknowledge the player’s developed abilities.",
+      "Character reactions following stat checks shall acknowledge the player’s developed abilities.",
+      "Prose and character reactions following stat checks shall make the trained identity perceptible beyond the statistics display."
+    ]
+  },
+  {
+    "requirement": "**FR-6.1 [M4]** Multiple story beats shall present at least two distinct player choices. The player shall deliberately select one option before the story continues.",
+    "atomic": [
+      "Multiple story beats shall each present at least two distinct player choices.",
+      "The player shall deliberately select one option before the story continues."
+    ]
+  },
+  {
+    "requirement": "**FR-6.2 [M4, V2]** A selected choice shall receive an immediate visible selected/highlighted state and acknowledgement, then continue into authored content reflecting that option.",
+    "atomic": [
+      "A selected choice shall immediately receive a visible selected or highlighted state.",
+      "A selected choice shall immediately receive visible acknowledgement.",
+      "After a selected choice, the game shall continue into authored content reflecting that option."
+    ]
+  },
+  {
+    "requirement": "**FR-6.3 [M4]** Different options shall cause at least one observable difference in the resulting scene, dialogue, character reaction, persistent choice flag, stat-gated opportunity, or ending path. Choices shall not all collapse immediately into identical content with no later consequence.",
+    "atomic": [
+      "Different options shall cause at least one observable difference in a resulting scene, dialogue, character reaction, persistent choice flag, stat-gated opportunity, or ending path.",
+      "Choices shall not all collapse immediately into identical content with no later consequence."
+    ]
+  },
+  {
+    "requirement": "**FR-6.4 [D4]** Across the term, playable authored scenes shall cover several distinct situations and stakes, including a rivalry, a mentor’s offer, a forbidden temptation, and a crisis threatening the school. These shall be actual scenes with decisions and reactions, not merely menu titles or brief summaries.",
+    "atomic": [
+      "Playable authored scenes across the term shall include a rivalry.",
+      "Playable authored scenes across the term shall include a mentor’s offer.",
+      "Playable authored scenes across the term shall include a forbidden temptation.",
+      "Playable authored scenes across the term shall include a crisis threatening the school.",
+      "These situations shall be actual scenes with decisions and reactions.",
+      "These situations shall not be merely menu titles or brief summaries."
+    ]
+  },
+  {
+    "requirement": "**FR-6.5 [D4, D5]** The cast shall include recognizable recurring classmates, at least one mentor, and a rival. Names, portraits/sprites, dialogue voices, and reactions shall remain consistent across their appearances.",
+    "atomic": [
+      "The cast shall include recognizable recurring classmates.",
+      "The cast shall include at least one mentor.",
+      "The cast shall include a rival.",
+      "Character names shall remain consistent across appearances.",
+      "Character portraits or sprites shall remain consistent across appearances.",
+      "Character dialogue voices shall remain consistent across appearances.",
+      "Character reactions shall remain consistent across appearances."
+    ]
+  },
+  {
+    "requirement": "**FR-6.6 [D5]** The narrative shall contain sustained authored prose with scene texture, escalation, and consequences. Dangerous or tempting decisions—especially involving forbidden arts—shall carry credible stakes and be capable of contributing to darker outcomes.",
+    "atomic": [
+      "The narrative shall contain sustained authored prose.",
+      "The narrative shall include scene texture.",
+      "The narrative shall include escalation.",
+      "The narrative shall include consequences.",
+      "Dangerous or tempting decisions shall carry credible stakes.",
+      "Dangerous or tempting decisions shall be capable of contributing to darker outcomes."
+    ]
+  },
+  {
+    "requirement": "**FR-7.1 [D3]** The term shall support at least four distinct authored ending outcomes matching the core vision: honored graduate, fallen to the forbidden arts, expelled in disgrace, and keeper of a hidden truth. Equivalent titles are allowed only if the outcomes preserve these materially different fates.",
+    "atomic": [
+      "The term shall support an authored ending outcome of honored graduate or an equivalent materially different fate.",
+      "The term shall support an authored ending outcome of fallen to the forbidden arts or an equivalent materially different fate.",
+      "The term shall support an authored ending outcome of expelled in disgrace or an equivalent materially different fate.",
+      "The term shall support an authored ending outcome of keeper of a hidden truth or an equivalent materially different fate.",
+      "The term shall support at least four distinct authored ending outcomes."
+    ]
+  },
+  {
+    "requirement": "**FR-7.2 [M3, D3]** Ending selection shall evaluate both persistent term state and relevant player choices. No single ending shall be the unavoidable result of every valid play path.",
+    "atomic": [
+      "Ending selection shall evaluate persistent term state.",
+      "Ending selection shall evaluate relevant player choices.",
+      "No single ending shall be the unavoidable result of every valid play path."
+    ]
+  },
+  {
+    "requirement": "**FR-7.3 [D3]** At minimum, two endings shall be reachable through demonstrably different normal play paths. Across all four endings, the conclusion text and presentation shall describe different outcomes, not merely reuse one conclusion under different titles.",
+    "atomic": [
+      "At least two endings shall be reachable through demonstrably different normal play paths.",
+      "The conclusion text for each of the four endings shall describe a different outcome.",
+      "The presentation for each of the four endings shall describe a different outcome.",
+      "The four endings shall not merely reuse one conclusion under different titles."
+    ]
+  },
+  {
+    "requirement": "**FR-7.4 [M5, V3]** An ending screen shall unmistakably identify itself as the term’s conclusion, name what the player became, summarize the consequence in authored prose, and visually distinguish the outcome from regular story scenes.",
+    "atomic": [
+      "An ending screen shall unmistakably identify itself as the term’s conclusion.",
+      "An ending screen shall name what the player became.",
+      "An ending screen shall summarize the consequence in authored prose.",
+      "An ending screen shall visually distinguish the outcome from regular story scenes."
+    ]
+  },
+  {
+    "requirement": "**FR-7.5 [M5]** Choosing to begin a new term after an ending shall reset state and return the player to the beginning of the playable loop, enabling a different specialization and ending.",
+    "atomic": [
+      "Choosing to begin a new term after an ending shall reset state.",
+      "Choosing to begin a new term after an ending shall return the player to the beginning of the playable loop.",
+      "A new term after an ending shall enable a different specialization and ending."
+    ]
+  },
+  {
+    "requirement": "**FR-8.1 [V1]** At 1280×720, dialogue, speaker names, choice labels, discipline names, stat values/bars, resources, phase headings, and ending controls shall not overlap, clip, or extend beyond the visible viewport.",
+    "atomic": [
+      "At 1280×720, dialogue shall not overlap, clip, or extend beyond the visible viewport.",
+      "At 1280×720, speaker names shall not overlap, clip, or extend beyond the visible viewport.",
+      "At 1280×720, choice labels shall not overlap, clip, or extend beyond the visible viewport.",
+      "At 1280×720, discipline names shall not overlap, clip, or extend beyond the visible viewport.",
+      "At 1280×720, stat values or bars shall not overlap, clip, or extend beyond the visible viewport.",
+      "At 1280×720, resources shall not overlap, clip, or extend beyond the visible viewport.",
+      "At 1280×720, phase headings shall not overlap, clip, or extend beyond the visible viewport.",
+      "At 1280×720, ending controls shall not overlap, clip, or extend beyond the visible viewport."
+    ]
+  },
+  {
+    "requirement": "**FR-8.2 [A1]** Title, planning, story, and ending screens shall share a deliberate warm magic-academy palette, compatible typography, and consistent storybook framing. No major screen shall look like a debug interface.",
+    "atomic": [
+      "Title, planning, story, and ending screens shall share a deliberate warm magic-academy palette.",
+      "Title, planning, story, and ending screens shall use compatible typography.",
+      "Title, planning, story, and ending screens shall share consistent storybook framing.",
+      "No major screen shall look like a debug interface."
+    ]
+  },
+  {
+    "requirement": "**FR-8.3 [A2]** Backgrounds and characters shall use finished illustrated or pixel-art assets rather than empty backdrops or geometric stand-ins such as plain rectangles, circles, and featureless silhouettes.",
+    "atomic": [
+      "Backgrounds shall use finished illustrated or pixel-art assets.",
+      "Characters shall use finished illustrated or pixel-art assets.",
+      "Backgrounds and characters shall not use empty backdrops or geometric stand-ins such as plain rectangles, circles, and featureless silhouettes."
+    ]
+  },
+  {
+    "requirement": "**FR-8.4 [A3]** Dialogue boxes, nameplates, choice menus, training/stat panels, title controls, and ending panels shall all receive themed styling with framed or ornamented treatments; unstyled default Godot widgets shall not be the dominant presentation.",
+    "atomic": [
+      "Dialogue boxes shall receive themed styling with framed or ornamented treatments.",
+      "Nameplates shall receive themed styling with framed or ornamented treatments.",
+      "Choice menus shall receive themed styling with framed or ornamented treatments.",
+      "Training or stat panels shall receive themed styling with framed or ornamented treatments.",
+      "Title controls shall receive themed styling with framed or ornamented treatments.",
+      "Ending panels shall receive themed styling with framed or ornamented treatments.",
+      "Unstyled default Godot widgets shall not be the dominant presentation."
+    ]
+  },
+  {
+    "requirement": "**FR-8.5 [A4]** Presentation shall include atmospheric motion beyond progressive text: animated stat changes and scene or character transitions are mandatory. Animation timing shall preserve readability and shall not prevent the player from advancing once content is ready.",
+    "atomic": [
+      "Presentation shall include atmospheric motion beyond progressive text.",
+      "Presentation shall include animated stat changes.",
+      "Presentation shall include scene or character transitions.",
+      "Animation timing shall preserve readability.",
+      "Animation timing shall not prevent the player from advancing once content is ready."
+    ]
+  },
+  {
+    "requirement": "**FR-8.6 [V2, V3]** Every accepted player input shall result in an observable state change or acknowledgement, and controls unavailable in the current phase shall not appear actionable.",
+    "atomic": [
+      "Every accepted player input shall result in an observable state change or acknowledgement.",
+      "Controls unavailable in the current phase shall not appear actionable."
+    ]
+  },
+  {
+    "requirement": "**AC-1 [BUILD]** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal errors."
+    ]
+  },
+  {
+    "requirement": "**AC-2 [M5, V3]** From a fresh launch, a tester can start at the styled title, complete the authored opening, alternate through multiple training and story phases, reach a styled ending, and start another term or return to the title using only in-game controls.",
+    "atomic": [
+      "From a fresh launch, a tester can start at the styled title using in-game controls.",
+      "From a fresh launch, a tester can complete the authored opening using in-game controls.",
+      "From a fresh launch, a tester can alternate through multiple training and story phases using in-game controls.",
+      "From a fresh launch, a tester can reach a styled ending using in-game controls.",
+      "From a reached ending, a tester can start another term using in-game controls.",
+      "From a reached ending, a tester can return to the title using in-game controls."
+    ]
+  },
+  {
+    "requirement": "**AC-3 [M5]** The ending halts ordinary term progression, and starting a new term resets stats, resources, progress, and prior choice effects.",
+    "atomic": [
+      "An ending shall halt ordinary term progression.",
+      "Starting a new term shall reset stats.",
+      "Starting a new term shall reset resources.",
+      "Starting a new term shall reset progress.",
+      "Starting a new term shall reset prior choice effects."
+    ]
+  },
+  {
+    "requirement": "**AC-4 [M1, V1]** During a story scene, only the current readable passage is presented; each player advance reveals or displays the next passage with an identifiable speaker or narration label, and no required text is clipped at 1280×720.",
+    "atomic": [
+      "During a story scene, only the current readable passage shall be presented.",
+      "Each player advance shall reveal or display the next passage.",
+      "Each revealed or displayed passage shall have an identifiable speaker or narration label.",
+      "No required text shall be clipped at 1280×720."
+    ]
+  },
+  {
+    "requirement": "**AC-5 [M1, A2, A4]** The opening and later beats visibly use academy background art, character art, progressive text, and scene/portrait transitions; advancing is not limited to replacing text in an otherwise empty static screen.",
+    "atomic": [
+      "The opening shall visibly use academy background art.",
+      "Later beats shall visibly use academy background art.",
+      "The opening and later beats shall visibly use character art.",
+      "The opening and later beats shall visibly use progressive text.",
+      "The opening and later beats shall visibly use scene or portrait transitions.",
+      "Advancing shall not be limited to replacing text in an otherwise empty static screen."
+    ]
+  },
+  {
+    "requirement": "**AC-6 [M4, V2]** At a choice beat, at least two options are shown. Selecting each option in separate runs visibly acknowledges the selection and produces different authored content or a persistent consequence that becomes observable later.",
+    "atomic": [
+      "At a choice beat, at least two options shall be shown.",
+      "Selecting each option in separate runs shall visibly acknowledge the selection.",
+      "Selecting each option in separate runs shall produce different authored content or a persistent consequence observable later."
+    ]
+  },
+  {
+    "requirement": "**AC-7 [D4, D5]** A complete term contains recognizable recurring classmates, mentor, and rival, and playable scenes for a rivalry, mentor offer, forbidden temptation, and school crisis, with distinct dilemmas, reactions, and escalating stakes.",
+    "atomic": [
+      "A complete term shall contain recognizable recurring classmates.",
+      "A complete term shall contain a mentor.",
+      "A complete term shall contain a rival.",
+      "A complete term shall contain a playable rivalry scene.",
+      "A complete term shall contain a playable mentor-offer scene.",
+      "A complete term shall contain a playable forbidden-temptation scene.",
+      "A complete term shall contain a playable school-crisis scene.",
+      "These scenes shall include distinct dilemmas, reactions, and escalating stakes."
+    ]
+  },
+  {
+    "requirement": "**AC-8 [M2, D1, V1]** The planning screen visibly presents at least four independently tracked disciplines plus the remaining resource. Training any one increases only its intended stat and reduces the resource exactly once.",
+    "atomic": [
+      "The planning screen shall visibly present at least four independently tracked disciplines.",
+      "The planning screen shall visibly present the remaining resource.",
+      "Training any discipline shall increase only its intended stat.",
+      "Training any discipline shall reduce the resource exactly once."
+    ]
+  },
+  {
+    "requirement": "**AC-9 [M2, V2, A4]** An accepted training action immediately identifies the chosen discipline and visibly animates or updates both its stat and the spent resource. With insufficient resources, training controls are unavailable or reject the action clearly, and values do not change.",
+    "atomic": [
+      "An accepted training action shall immediately identify the chosen discipline.",
+      "An accepted training action shall visibly animate or update its stat.",
+      "An accepted training action shall visibly animate or update the spent resource.",
+      "With insufficient resources, training controls shall be unavailable or clearly reject the action.",
+      "With insufficient resources, training values shall not change."
+    ]
+  },
+  {
+    "requirement": "**AC-10 [M2, M3]** After advancing through later story and planning phases, accumulated stat values remain unchanged except for explicit gameplay changes and are used by subsequent threshold checks.",
+    "atomic": [
+      "After advancing through later story phases, accumulated stat values shall remain unchanged except for explicit gameplay changes.",
+      "After advancing through later planning phases, accumulated stat values shall remain unchanged except for explicit gameplay changes.",
+      "Subsequent threshold checks shall use accumulated stat values."
+    ]
+  },
+  {
+    "requirement": "**AC-11 [M3, D2]** Two contrasting playthroughs—one specializing in runecraft and one in forbidden arts—expose at least two stat-dependent differences across options, scenes, lines, events, or endings. Content unlocked for one specialization is locked or absent when its threshold is not met, and the two paths differ by more than one substituted sentence.",
+    "atomic": [
+      "Contrasting runecraft-specialized and forbidden-arts-specialized playthroughs shall expose at least two stat-dependent differences across options, scenes, lines, events, or endings.",
+      "Content unlocked for one specialization shall be locked or absent when its threshold is not met.",
+      "Runecraft-specialized and forbidden-arts-specialized paths shall differ by more than one substituted sentence."
+    ]
+  },
+  {
+    "requirement": "**AC-12 [D1]** Training different disciplines can lead toward different story opportunities or conclusions; no implementation passes by merely storing four labels that feed one shared value or identical effects.",
+    "atomic": [
+      "Training different disciplines shall be able to lead toward different story opportunities or conclusions.",
+      "Discipline implementations shall not merely store four labels that feed one shared value or identical effects."
+    ]
+  },
+  {
+    "requirement": "**AC-13 [D3]** Normal play can reach at least two materially different endings through different training and choice paths, and inspection or additional play confirms conditions and authored conclusions for honored graduate, fallen to forbidden arts, expelled in disgrace, and keeper of a hidden truth.",
+    "atomic": [
+      "Normal play shall be able to reach at least two materially different endings through different training and choice paths.",
+      "Inspection or additional play shall confirm conditions and authored conclusions for the honored graduate ending.",
+      "Inspection or additional play shall confirm conditions and authored conclusions for the fallen to forbidden arts ending.",
+      "Inspection or additional play shall confirm conditions and authored conclusions for the expelled in disgrace ending.",
+      "Inspection or additional play shall confirm conditions and authored conclusions for the keeper of a hidden truth ending."
+    ]
+  },
+  {
+    "requirement": "**AC-14 [D3, V3]** Each reached ending has a distinct title and conclusion that names what the student became and explains the outcome; it cannot be mistaken for an ordinary dialogue screen.",
+    "atomic": [
+      "Each reached ending shall have a distinct title.",
+      "Each reached ending shall have a conclusion that names what the student became.",
+      "Each reached ending shall have a conclusion that explains the outcome.",
+      "A reached ending shall not be mistaken for an ordinary dialogue screen."
+    ]
+  },
+  {
+    "requirement": "**AC-15 [A1, A2, A3]** At 1280×720, title, story, training, choice, and ending screens exhibit a coherent warm academy style, finished background/character artwork, themed frames and controls, and no dominant use of raw default widgets or geometric placeholder art.",
+    "atomic": [
+      "At 1280×720, title, story, training, choice, and ending screens shall exhibit a coherent warm academy style.",
+      "At 1280×720, title, story, training, choice, and ending screens shall exhibit finished background and character artwork.",
+      "At 1280×720, title, story, training, choice, and ending screens shall exhibit themed frames and controls.",
+      "At 1280×720, title, story, training, choice, and ending screens shall not use raw default widgets or geometric placeholder art as the dominant presentation."
+    ]
+  },
+  {
+    "requirement": "**AC-16 [V1, V2]** All critical text, stats, resources, and controls remain readable and unobstructed, and dialogue advance, training, choices, phase transitions, and replay controls each produce clear immediate feedback.",
+    "atomic": [
+      "All critical text shall remain readable and unobstructed.",
+      "All stats shall remain readable and unobstructed.",
+      "All resources shall remain readable and unobstructed.",
+      "All controls shall remain readable and unobstructed.",
+      "Dialogue advance shall produce clear immediate feedback.",
+      "Training shall produce clear immediate feedback.",
+      "Choices shall produce clear immediate feedback.",
+      "Phase transitions shall produce clear immediate feedback.",
+      "Replay controls shall produce clear immediate feedback."
+    ]
+  }
+]

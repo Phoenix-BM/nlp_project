@@ -1,0 +1,666 @@
+[
+  {
+    "requirement": "The game shall be implemented as a Godot 4 project located at `/workspace/game/` in the implementation environment.",
+    "atomic": [
+      "The game shall be implemented as a Godot 4 project.",
+      "The Godot 4 project shall be located at `/workspace/game/` in the implementation environment."
+    ]
+  },
+  {
+    "requirement": "Launching the project shall show a styled title screen identifying the game as **Pactbound** and offering a control to set out.",
+    "atomic": [
+      "Launching the project shall show a styled title screen.",
+      "The title screen shall identify the game as **Pactbound**.",
+      "The title screen shall offer a control to set out."
+    ]
+  },
+  {
+    "requirement": "Selecting the start control shall begin an authored opening that establishes the player as a summoner, the road ahead, and the meaning and danger of making pacts.",
+    "atomic": [
+      "Selecting the start control shall begin an authored opening.",
+      "The opening shall establish the player as a summoner.",
+      "The opening shall establish the road ahead.",
+      "The opening shall establish the meaning of making pacts.",
+      "The opening shall establish the danger of making pacts."
+    ]
+  },
+  {
+    "requirement": "The journey shall proceed through multiple distinct scenes or chapters, including several spirit encounters and later situations that respond to prior choices.",
+    "atomic": [
+      "The journey shall proceed through multiple distinct scenes or chapters.",
+      "The journey shall include several spirit encounters.",
+      "The journey shall include later situations that respond to prior choices."
+    ]
+  },
+  {
+    "requirement": "Every required transition—title to opening, opening to journey, encounter to encounter, journey to ending, and ending to replay—shall be reachable through visible in-game controls.",
+    "atomic": [
+      "The title-to-opening transition shall be reachable through a visible in-game control.",
+      "The opening-to-journey transition shall be reachable through a visible in-game control.",
+      "Each encounter-to-encounter transition shall be reachable through a visible in-game control.",
+      "The journey-to-ending transition shall be reachable through a visible in-game control.",
+      "The ending-to-replay transition shall be reachable through a visible in-game control."
+    ]
+  },
+  {
+    "requirement": "Reaching an ending shall stop ordinary dialogue progression and display a dedicated conclusion screen that clearly names what the summoner became.",
+    "atomic": [
+      "Reaching an ending shall stop ordinary dialogue progression.",
+      "Reaching an ending shall display a dedicated conclusion screen.",
+      "The conclusion screen shall clearly name what the summoner became."
+    ]
+  },
+  {
+    "requirement": "Every ending screen shall provide a visible option to return to the title screen or start a new journey. Replaying shall reset all route-specific state, including pacts, refusals, deceptions, faction attitudes, and current narrative position.",
+    "atomic": [
+      "Every ending screen shall provide a visible option to return to the title screen.",
+      "Every ending screen shall provide a visible option to start a new journey.",
+      "Replaying shall reset all route-specific state.",
+      "Replaying shall reset pacts.",
+      "Replaying shall reset refusals.",
+      "Replaying shall reset deceptions.",
+      "Replaying shall reset faction attitudes.",
+      "Replaying shall reset the current narrative position."
+    ]
+  },
+  {
+    "requirement": "The complete loop shall be playable without closing or relaunching the application.",
+    "atomic": [
+      "The complete loop shall be playable without closing the application.",
+      "The complete loop shall be playable without relaunching the application."
+    ]
+  },
+  {
+    "requirement": "Story content shall be presented as authored narration and dialogue over recognizable illustrated journey and encounter scenes.",
+    "atomic": [
+      "Story content shall include authored narration.",
+      "Story content shall include authored dialogue.",
+      "Story content shall be presented over recognizable illustrated journey scenes.",
+      "Story content shall be presented over recognizable illustrated encounter scenes."
+    ]
+  },
+  {
+    "requirement": "Each dialogue beat shall identify its speaker; narration shall be explicitly distinguishable from character speech.",
+    "atomic": [
+      "Each dialogue beat shall identify its speaker.",
+      "Narration shall be explicitly distinguishable from character speech."
+    ]
+  },
+  {
+    "requirement": "Only the current dialogue or narration beat shall be presented as the active line. The player shall advance to the next beat by clicking/tapping the designated advance area or pressing a documented keyboard input.",
+    "atomic": [
+      "Only the current dialogue or narration beat shall be presented as the active line.",
+      "The player shall be able to advance to the next beat by clicking or tapping the designated advance area.",
+      "The player shall be able to advance to the next beat by pressing a documented keyboard input."
+    ]
+  },
+  {
+    "requirement": "Text shall reveal progressively. An advance input during revelation may complete the current line; a subsequent input shall move to the next beat. The game shall not auto-scroll past unread dialogue.",
+    "atomic": [
+      "Text shall reveal progressively.",
+      "An advance input during text revelation may complete the current line.",
+      "An advance input after the current line is complete shall move to the next beat.",
+      "The game shall not auto-scroll past unread dialogue."
+    ]
+  },
+  {
+    "requirement": "Advancing shall produce an observable change such as new text, speaker, expression or portrait, background, animation, choice state, or pact state.",
+    "atomic": [
+      "Advancing shall produce an observable change.",
+      "An observable change caused by advancing may be new text, speaker, expression or portrait, background, animation, choice state, or pact state."
+    ]
+  },
+  {
+    "requirement": "Scene and chapter changes shall include narrative and visual framing so the player can tell that the journey has moved to a new place or phase.",
+    "atomic": [
+      "Scene and chapter changes shall include narrative framing.",
+      "Scene and chapter changes shall include visual framing.",
+      "The framing shall allow the player to tell that the journey has moved to a new place or phase."
+    ]
+  },
+  {
+    "requirement": "The journey shall include multiple individually authored would-be familiars, including at minimum:",
+    "atomic": [
+      "The journey shall include multiple individually authored would-be familiars."
+    ]
+  },
+  {
+    "requirement": "a loyal, gentle hearth-spirit;",
+    "atomic": [
+      "The journey shall include a loyal, gentle hearth-spirit."
+    ]
+  },
+  {
+    "requirement": "a proud beast;",
+    "atomic": [
+      "The journey shall include a proud beast."
+    ]
+  },
+  {
+    "requirement": "a whispering demon; and",
+    "atomic": [
+      "The journey shall include a whispering demon."
+    ]
+  },
+  {
+    "requirement": "any additional spirits needed to provide narrative breadth and support the routes and endings.",
+    "atomic": [
+      "The journey shall include additional spirits needed to provide narrative breadth.",
+      "The journey shall include additional spirits needed to support the routes and endings."
+    ]
+  },
+  {
+    "requirement": "Each spirit shall have a distinct name, visual design, voice, temperament, offered power, requested price, and allegiance or faction implication. Encounter prose and consequences shall make these properties explicit rather than presenting interchangeable labels.",
+    "atomic": [
+      "Each spirit shall have a distinct name.",
+      "Each spirit shall have a distinct visual design.",
+      "Each spirit shall have a distinct voice.",
+      "Each spirit shall have a distinct temperament.",
+      "Each spirit shall have a distinct offered power.",
+      "Each spirit shall have a distinct requested price.",
+      "Each spirit shall have a distinct allegiance or faction implication.",
+      "Encounter prose shall make each spirit's name, visual design, voice, temperament, offered power, requested price, and allegiance or faction implication explicit.",
+      "Encounter consequences shall make each spirit's name, visual design, voice, temperament, offered power, requested price, and allegiance or faction implication explicit.",
+      "Spirits shall not be presented as interchangeable labels."
+    ]
+  },
+  {
+    "requirement": "Each encounter shall culminate in three clearly distinguishable choices: **Bind**, **Refuse**, and **Deceive**, or wording that is unmistakably equivalent in that encounter's context.",
+    "atomic": [
+      "Each encounter shall culminate in a clearly distinguishable Bind choice or an unmistakably equivalent contextual choice.",
+      "Each encounter shall culminate in a clearly distinguishable Refuse choice or an unmistakably equivalent contextual choice.",
+      "Each encounter shall culminate in a clearly distinguishable Deceive choice or an unmistakably equivalent contextual choice."
+    ]
+  },
+  {
+    "requirement": "Before the player commits, the encounter shall communicate enough information to understand the offered power and demanded price.",
+    "atomic": [
+      "Before the player commits, the encounter shall communicate enough information to understand the offered power.",
+      "Before the player commits, the encounter shall communicate enough information to understand the demanded price."
+    ]
+  },
+  {
+    "requirement": "Selecting a choice shall immediately show a selected or highlighted state, acknowledge the decision through an authored reaction or transition, and prevent duplicate selection while the result is resolving.",
+    "atomic": [
+      "Selecting a choice shall immediately show a selected or highlighted state.",
+      "Selecting a choice shall acknowledge the decision through an authored reaction or transition.",
+      "The game shall prevent duplicate selection while a choice result is resolving."
+    ]
+  },
+  {
+    "requirement": "The three choices shall have distinct effects:",
+    "atomic": [
+      "Bind, Refuse, and Deceive shall have distinct effects."
+    ]
+  },
+  {
+    "requirement": "**Bind** records the spirit as a carried pact and applies its power, price, and loyalty implications.",
+    "atomic": [
+      "Bind shall record the spirit as a carried pact.",
+      "Bind shall apply the spirit's power.",
+      "Bind shall apply the spirit's price.",
+      "Bind shall apply the spirit's loyalty implications."
+    ]
+  },
+  {
+    "requirement": "**Refuse** leaves the player unbound to that spirit and records the refusal for later narrative use.",
+    "atomic": [
+      "Refuse shall leave the player unbound to that spirit.",
+      "Refuse shall record the refusal for later narrative use."
+    ]
+  },
+  {
+    "requirement": "**Deceive** records a false bargain or betrayal and produces a later risk or consequence, rather than behaving as a bind or refusal with different wording.",
+    "atomic": [
+      "Deceive shall record a false bargain or betrayal.",
+      "Deceive shall produce a later risk or consequence.",
+      "Deceive shall not behave as a Bind choice with different wording.",
+      "Deceive shall not behave as a Refuse choice with different wording."
+    ]
+  },
+  {
+    "requirement": "At least one deceptive choice shall come due in a later scene or ending through an observable adverse reaction, lost option, betrayal outcome, or equivalent consequence.",
+    "atomic": [
+      "At least one deceptive choice shall have a consequence in a later scene or ending.",
+      "The later consequence of at least one deceptive choice shall be observable.",
+      "The observable later consequence shall be an adverse reaction, lost option, betrayal outcome, or equivalent consequence."
+    ]
+  },
+  {
+    "requirement": "The authored response immediately following a choice, and at least one later element of the journey, shall differ according to the selected option.",
+    "atomic": [
+      "The authored response immediately following a choice shall differ according to the selected option.",
+      "At least one later element of the journey shall differ according to the selected option."
+    ]
+  },
+  {
+    "requirement": "During a playthrough, the game shall persistently track every bound pact, refusal, and deception, together with any faction trust or hostility needed for branching.",
+    "atomic": [
+      "During a playthrough, the game shall persistently track every bound pact.",
+      "During a playthrough, the game shall persistently track every refusal.",
+      "During a playthrough, the game shall persistently track every deception.",
+      "During a playthrough, the game shall track any faction trust needed for branching.",
+      "During a playthrough, the game shall track any faction hostility needed for branching."
+    ]
+  },
+  {
+    "requirement": "Binding shall visibly add the pact to an always-accessible or clearly summonable carried-pact roster. The roster shall use the spirit's name and a distinct portrait, icon, or sigil.",
+    "atomic": [
+      "Binding shall visibly add the pact to the carried-pact roster.",
+      "The carried-pact roster shall be always accessible or clearly summonable.",
+      "Each roster entry shall use the spirit's name.",
+      "Each roster entry shall use a distinct portrait, icon, or sigil."
+    ]
+  },
+  {
+    "requirement": "Refusing shall not add that spirit to the carried-pact roster. Deception shall be tracked separately from a genuine bound pact unless the story deliberately presents it as an apparently active pact; in either case its false status must remain available to later logic.",
+    "atomic": [
+      "Refusing shall not add that spirit to the carried-pact roster.",
+      "Deception shall be tracked separately from a genuine bound pact unless the story deliberately presents it as an apparently active pact.",
+      "A deception's false status shall remain available to later logic."
+    ]
+  },
+  {
+    "requirement": "If the narrative permits a pact to be broken, breaking it shall remove or visibly mark it in the roster and update all dependent state. The game shall not imply that pact-breaking is available unless it is implemented.",
+    "atomic": [
+      "If the narrative permits a pact to be broken, breaking it shall remove or visibly mark it in the roster.",
+      "If the narrative permits a pact to be broken, breaking it shall update all dependent state.",
+      "The game shall not imply that pact-breaking is available unless pact-breaking is implemented."
+    ]
+  },
+  {
+    "requirement": "Pact changes shall produce immediate visual feedback, including an animated sigil, icon flourish, roster update, or comparable pact-specific effect.",
+    "atomic": [
+      "Pact changes shall produce immediate visual feedback.",
+      "The visual feedback for a pact change shall be an animated sigil, icon flourish, roster update, or comparable pact-specific effect."
+    ]
+  },
+  {
+    "requirement": "The accumulated state shall form a coherent summoner identity used by later narrative logic, including affinities such as gentle or hearth-aligned, monster or demon-aligned, unbound, deceptive, and conciliatory where applicable.",
+    "atomic": [
+      "The accumulated state shall form a coherent summoner identity.",
+      "Later narrative logic shall use the coherent summoner identity.",
+      "The summoner identity shall include a gentle or hearth-aligned affinity where applicable.",
+      "The summoner identity shall include a monster or demon-aligned affinity where applicable.",
+      "The summoner identity shall include an unbound affinity where applicable.",
+      "The summoner identity shall include a deceptive affinity where applicable.",
+      "The summoner identity shall include a conciliatory affinity where applicable."
+    ]
+  },
+  {
+    "requirement": "Later dialogue, choices, encounters, or endings shall query accumulated playthrough state rather than only the most recent selection.",
+    "atomic": [
+      "Later dialogue shall query accumulated playthrough state rather than only the most recent selection.",
+      "Later choices shall query accumulated playthrough state rather than only the most recent selection.",
+      "Later encounters shall query accumulated playthrough state rather than only the most recent selection.",
+      "Later endings shall query accumulated playthrough state rather than only the most recent selection."
+    ]
+  },
+  {
+    "requirement": "At least one later spirit or faction shall explicitly trust, distrust, welcome, reject, or challenge the player because of a pact made in an earlier encounter.",
+    "atomic": [
+      "At least one later spirit or faction shall explicitly react to the player because of a pact made in an earlier encounter.",
+      "The explicit reaction shall be trust, distrust, welcome, rejection, challenge, or an equivalent listed response."
+    ]
+  },
+  {
+    "requirement": "The game shall contain at least two materially different pact-dependent outcomes across alternate playthroughs. Each outcome shall change more than a single substituted sentence, such as by opening or closing a choice, changing a scene or confrontation, altering a character's participation, or unlocking a different ending route.",
+    "atomic": [
+      "The game shall contain at least two materially different pact-dependent outcomes across alternate playthroughs.",
+      "Each pact-dependent outcome shall change more than a single substituted sentence.",
+      "A pact-dependent outcome may open or close a choice, change a scene or confrontation, alter a character's participation, or unlock a different ending route."
+    ]
+  },
+  {
+    "requirement": "The journey shall include recurring or returning characters or factions so that earlier loyalties are felt after their initial encounter.",
+    "atomic": [
+      "The journey shall include recurring or returning characters or factions.",
+      "Earlier loyalties shall be felt after their initial encounter."
+    ]
+  },
+  {
+    "requirement": "Encounters and chapters shall pose varied dilemmas with distinct circumstances, costs, temptations, and consequences; they shall not repeat one generic pact scene with renamed characters.",
+    "atomic": [
+      "Encounters and chapters shall pose varied dilemmas.",
+      "The dilemmas shall have distinct circumstances.",
+      "The dilemmas shall have distinct costs.",
+      "The dilemmas shall have distinct temptations.",
+      "The dilemmas shall have distinct consequences.",
+      "Encounters and chapters shall not repeat one generic pact scene with renamed characters."
+    ]
+  },
+  {
+    "requirement": "The writing shall sustain an authored summoner's tale with scene texture, escalating stakes, distinct character voices, and explicit consequences for power, price, loyalty, refusal, and treachery. Placeholder or lorem-style narrative text is not permitted.",
+    "atomic": [
+      "The writing shall sustain an authored summoner's tale.",
+      "The writing shall include scene texture.",
+      "The writing shall include escalating stakes.",
+      "The writing shall include distinct character voices.",
+      "The writing shall include explicit consequences for power.",
+      "The writing shall include explicit consequences for price.",
+      "The writing shall include explicit consequences for loyalty.",
+      "The writing shall include explicit consequences for refusal.",
+      "The writing shall include explicit consequences for treachery.",
+      "Placeholder narrative text is not permitted.",
+      "Lorem-style narrative text is not permitted."
+    ]
+  },
+  {
+    "requirement": "Dark or treacherous choices shall be capable of producing darker later consequences, while compatible loyalties or restraint shall be capable of opening constructive outcomes.",
+    "atomic": [
+      "Dark or treacherous choices shall be capable of producing darker later consequences.",
+      "Compatible loyalties or restraint shall be capable of opening constructive outcomes."
+    ]
+  },
+  {
+    "requirement": "The game shall provide multiple genuinely distinct authored endings determined by the player's accumulated pacts and choices, including these four intended outcomes:",
+    "atomic": [
+      "The game shall provide multiple genuinely distinct authored endings.",
+      "Ending determination shall use the player's accumulated pacts and choices."
+    ]
+  },
+  {
+    "requirement": "**Crowned Among Monsters**, arising from a sufficiently monster- or demon-aligned route;",
+    "atomic": [
+      "The game shall provide the **Crowned Among Monsters** ending.",
+      "The **Crowned Among Monsters** ending shall arise from a sufficiently monster- or demon-aligned route."
+    ]
+  },
+  {
+    "requirement": "**Champion of the Unbound**, arising from a route defined by refusing pacts or preserving freedom;",
+    "atomic": [
+      "The game shall provide the **Champion of the Unbound** ending.",
+      "The **Champion of the Unbound** ending shall arise from a route defined by refusing pacts or preserving freedom."
+    ]
+  },
+  {
+    "requirement": "**Betrayer Alone**, arising from accumulated deception or broken trust;",
+    "atomic": [
+      "The game shall provide the **Betrayer Alone** ending.",
+      "The **Betrayer Alone** ending shall arise from accumulated deception or broken trust."
+    ]
+  },
+  {
+    "requirement": "**Peacemaker Between Worlds**, arising from a compatible combination of loyalties and conciliatory decisions.",
+    "atomic": [
+      "The game shall provide the **Peacemaker Between Worlds** ending.",
+      "The **Peacemaker Between Worlds** ending shall arise from a compatible combination of loyalties and conciliatory decisions."
+    ]
+  },
+  {
+    "requirement": "Ending selection shall evaluate the full relevant playthrough state and use explicit, consistent precedence so that every reachable state resolves to exactly one ending.",
+    "atomic": [
+      "Ending selection shall evaluate the full relevant playthrough state.",
+      "Ending selection shall use explicit precedence.",
+      "Ending selection shall use consistent precedence.",
+      "Every reachable state shall resolve to exactly one ending."
+    ]
+  },
+  {
+    "requirement": "Each ending shall be more than a retitled common screen: it shall have outcome-specific prose, visual treatment, and a clear statement of the summoner's resulting identity and fate.",
+    "atomic": [
+      "Each ending shall not be merely a retitled common screen.",
+      "Each ending shall have outcome-specific prose.",
+      "Each ending shall have outcome-specific visual treatment.",
+      "Each ending shall clearly state the summoner's resulting identity.",
+      "Each ending shall clearly state the summoner's fate."
+    ]
+  },
+  {
+    "requirement": "At least one ending shall require a particular combination of earlier decisions rather than being selectable from a final isolated choice.",
+    "atomic": [
+      "At least one ending shall require a particular combination of earlier decisions.",
+      "At least one ending shall not be selectable from a final isolated choice."
+    ]
+  },
+  {
+    "requirement": "All four ending routes shall be reachable through normal play without debug controls.",
+    "atomic": [
+      "All four ending routes shall be reachable through normal play.",
+      "All four ending routes shall be reachable without debug controls."
+    ]
+  },
+  {
+    "requirement": "The primary presentation shall be designed and verified at 1280×720. Dialogue, speaker names, choices, roster entries, and navigation controls shall remain readable, unobscured, and unclipped at that resolution.",
+    "atomic": [
+      "The primary presentation shall be designed at 1280×720.",
+      "The primary presentation shall be verified at 1280×720.",
+      "Dialogue shall remain readable, unobscured, and unclipped at 1280×720.",
+      "Speaker names shall remain readable, unobscured, and unclipped at 1280×720.",
+      "Choices shall remain readable, unobscured, and unclipped at 1280×720.",
+      "Roster entries shall remain readable, unobscured, and unclipped at 1280×720.",
+      "Navigation controls shall remain readable, unobscured, and unclipped at 1280×720."
+    ]
+  },
+  {
+    "requirement": "The interface shall visually distinguish title, narration/dialogue, pact-choice, transition, and ending phases.",
+    "atomic": [
+      "The interface shall visually distinguish the title phase.",
+      "The interface shall visually distinguish the narration/dialogue phase.",
+      "The interface shall visually distinguish the pact-choice phase.",
+      "The interface shall visually distinguish the transition phase.",
+      "The interface shall visually distinguish the ending phase."
+    ]
+  },
+  {
+    "requirement": "Dialogue shall appear in a themed framed panel with a separate styled speaker nameplate. Choice controls shall be visibly separate, legible, and provide hover/focus/selection feedback.",
+    "atomic": [
+      "Dialogue shall appear in a themed framed panel.",
+      "Dialogue shall have a separate styled speaker nameplate.",
+      "Choice controls shall be visibly separate.",
+      "Choice controls shall be legible.",
+      "Choice controls shall provide hover feedback.",
+      "Choice controls shall provide focus feedback.",
+      "Choice controls shall provide selection feedback."
+    ]
+  },
+  {
+    "requirement": "The pact roster shall remain readable without covering critical dialogue, portraits, or choice controls.",
+    "atomic": [
+      "The pact roster shall remain readable.",
+      "The pact roster shall not cover critical dialogue.",
+      "The pact roster shall not cover portraits.",
+      "The pact roster shall not cover choice controls."
+    ]
+  },
+  {
+    "requirement": "The title screen, dialogue frame, choice menu, pact roster, and ending screens shall share an authored ritual-fantasy visual language using ornamented panels, pact sigils or icons, coordinated typography, and a deliberate atmospheric palette. Raw default Godot controls shall not be visible in the shipped presentation.",
+    "atomic": [
+      "The title screen, dialogue frame, choice menu, pact roster, and ending screens shall share an authored ritual-fantasy visual language.",
+      "The shared visual language shall use ornamented panels.",
+      "The shared visual language shall use pact sigils or icons.",
+      "The shared visual language shall use coordinated typography.",
+      "The shared visual language shall use a deliberate atmospheric palette.",
+      "Raw default Godot controls shall not be visible in the shipped presentation."
+    ]
+  },
+  {
+    "requirement": "Journey and encounter scenes shall use illustrated or pixel-art backgrounds. Each major spirit shall be represented by a distinct illustrated sprite or portrait that conveys its nature and mood; plain rectangles, circles, silhouettes, or other geometric placeholders are not acceptable final assets.",
+    "atomic": [
+      "Journey scenes shall use illustrated or pixel-art backgrounds.",
+      "Encounter scenes shall use illustrated or pixel-art backgrounds.",
+      "Each major spirit shall be represented by a distinct illustrated sprite or portrait.",
+      "Each major spirit's sprite or portrait shall convey its nature.",
+      "Each major spirit's sprite or portrait shall convey its mood.",
+      "Plain rectangles, circles, silhouettes, or other geometric placeholders shall not be acceptable final assets."
+    ]
+  },
+  {
+    "requirement": "Visual styling shall remain coherent across all scenes and endings while allowing location, spirit, and outcome-specific imagery to distinguish them.",
+    "atomic": [
+      "Visual styling shall remain coherent across all scenes and endings.",
+      "Location-specific imagery shall distinguish scenes and endings.",
+      "Spirit-specific imagery shall distinguish scenes and endings.",
+      "Outcome-specific imagery shall distinguish scenes and endings."
+    ]
+  },
+  {
+    "requirement": "Scene and spirit entrances shall use fades, slides, dissolves, or comparable transitions. Pact binding shall use a dedicated animation, and progressive text revelation shall provide continuous reading feedback. Changes shall not rely exclusively on instant hard cuts.",
+    "atomic": [
+      "Scene entrances shall use fades, slides, dissolves, or comparable transitions.",
+      "Spirit entrances shall use fades, slides, dissolves, or comparable transitions.",
+      "Pact binding shall use a dedicated animation.",
+      "Progressive text revelation shall provide continuous reading feedback.",
+      "Changes shall not rely exclusively on instant hard cuts."
+    ]
+  },
+  {
+    "requirement": "Transitions and effects shall preserve input clarity: choices shall not remain active after selection, and the game shall not accept unintended progression while a blocking transition is in progress.",
+    "atomic": [
+      "Transitions and effects shall preserve input clarity.",
+      "Choices shall not remain active after selection.",
+      "The game shall not accept unintended progression while a blocking transition is in progress."
+    ]
+  },
+  {
+    "requirement": "1. **Build and launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal errors. `[BUILD]`",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "2. **Player-paced reading:** From the title, the player can begin the authored opening and advance readable, speaker-identified lines one beat at a time by click or key. Text reveals progressively and is not dumped or auto-scrolled. Journey backgrounds and visible character/spirit art accompany the prose. `[M1, A2, A4]`",
+    "atomic": [
+      "From the title, the player shall be able to begin the authored opening.",
+      "The player shall be able to advance readable lines one beat at a time by click.",
+      "The player shall be able to advance readable lines one beat at a time by key.",
+      "Each advanced line shall identify its speaker.",
+      "Text shall reveal progressively.",
+      "Text shall not be dumped.",
+      "Text shall not be auto-scrolled.",
+      "Journey backgrounds shall accompany the prose.",
+      "Visible character or spirit art shall accompany the prose."
+    ]
+  },
+  {
+    "requirement": "3. **Three-way bargains:** At each spirit encounter, Bind, Refuse, and Deceive (or clear contextual equivalents) are presented. A selection visibly highlights, receives a distinct authored response, and moves the story forward according to that decision. `[M2, V2]`",
+    "atomic": [
+      "Each spirit encounter shall present Bind or a clear contextual equivalent.",
+      "Each spirit encounter shall present Refuse or a clear contextual equivalent.",
+      "Each spirit encounter shall present Deceive or a clear contextual equivalent.",
+      "A selection shall visibly highlight.",
+      "A selection shall receive a distinct authored response.",
+      "A selection shall move the story forward according to that decision."
+    ]
+  },
+  {
+    "requirement": "4. **Visible persistent pacts:** Binding a spirit adds its named icon, sigil, or portrait to the carried-pact roster with animated feedback; refusing does not. The roster remains available and accurate throughout the route. `[M3, V1, V2]`",
+    "atomic": [
+      "Binding a spirit shall add its named icon, sigil, or portrait to the carried-pact roster.",
+      "Binding a spirit shall provide animated feedback.",
+      "Refusing a spirit shall not add its named icon, sigil, or portrait to the carried-pact roster.",
+      "The carried-pact roster shall remain available throughout the route.",
+      "The carried-pact roster shall remain accurate throughout the route."
+    ]
+  },
+  {
+    "requirement": "5. **Earlier choices matter later:** A later scene demonstrably changes because of an earlier pact—for example, a returning spirit or faction reacts to the player's company, or a choice is unlocked or blocked. The difference is based on accumulated state and changes more than one isolated line. `[M4, D2]`",
+    "atomic": [
+      "A later scene shall demonstrably change because of an earlier pact.",
+      "The later change shall be based on accumulated state.",
+      "The later change shall change more than one isolated line."
+    ]
+  },
+  {
+    "requirement": "6. **Connected replayable loop:** A player can traverse title → opening → multiple encounters → ending, stop on the styled ending screen, and use an in-game control to return or replay with reset state, without relaunching. `[M5, V3]`",
+    "atomic": [
+      "A player shall be able to traverse title → opening → multiple encounters → ending.",
+      "A player shall stop on the styled ending screen at an ending.",
+      "A player shall be able to use an in-game control to return with reset state.",
+      "A player shall be able to use an in-game control to replay with reset state.",
+      "The connected replayable loop shall work without relaunching."
+    ]
+  },
+  {
+    "requirement": "7. **Distinct spirits:** Normal play introduces at least the hearth-spirit, proud beast, and whispering demon. They have visibly different art and individually identifiable names, voices, temperaments, powers, prices, and loyalties. `[D1, A2]`",
+    "atomic": [
+      "Normal play shall introduce the hearth-spirit.",
+      "Normal play shall introduce the proud beast.",
+      "Normal play shall introduce the whispering demon.",
+      "The hearth-spirit, proud beast, and whispering demon shall have visibly different art.",
+      "The hearth-spirit, proud beast, and whispering demon shall have individually identifiable names, voices, temperaments, powers, prices, and loyalties."
+    ]
+  },
+  {
+    "requirement": "8. **Narrative breadth:** The route contains several distinct encounters or chapters, varied dilemmas, and at least one returning character or faction. Prose is sustained, authored, atmospheric, and communicates pact costs and escalating consequences. `[D4, D5]`",
+    "atomic": [
+      "The route shall contain several distinct encounters or chapters.",
+      "The route shall contain varied dilemmas.",
+      "The route shall contain at least one returning character or faction.",
+      "Prose shall be sustained.",
+      "Prose shall be authored.",
+      "Prose shall be atmospheric.",
+      "Prose shall communicate pact costs.",
+      "Prose shall communicate escalating consequences."
+    ]
+  },
+  {
+    "requirement": "9. **Divergent playthroughs:** Alternate pact paths expose at least two materially different downstream outcomes, such as different available choices, scenes, character participation, confrontations, or ending routes. `[D2, M4]`",
+    "atomic": [
+      "Alternate pact paths shall expose at least two materially different downstream outcomes.",
+      "A downstream outcome may change available choices, scenes, character participation, confrontations, or ending routes."
+    ]
+  },
+  {
+    "requirement": "10. **Multiple endings:** Normal play can reach Crowned Among Monsters, Champion of the Unbound, Betrayer Alone, and Peacemaker Between Worlds through different accumulated choices. Each conclusion has outcome-specific prose and visuals and names the summoner's fate. At least two can be demonstrated through visibly different complete routes. `[D3]`",
+    "atomic": [
+      "Normal play shall be able to reach Crowned Among Monsters through accumulated choices.",
+      "Normal play shall be able to reach Champion of the Unbound through accumulated choices.",
+      "Normal play shall be able to reach Betrayer Alone through accumulated choices.",
+      "Normal play shall be able to reach Peacemaker Between Worlds through accumulated choices.",
+      "Each conclusion shall have outcome-specific prose.",
+      "Each conclusion shall have outcome-specific visuals.",
+      "Each conclusion shall name the summoner's fate.",
+      "At least two conclusions shall be demonstrable through visibly different complete routes."
+    ]
+  },
+  {
+    "requirement": "11. **Stable readable layout:** At 1280×720, speaker, current dialogue, all offered choices, pact roster, and essential navigation controls are legible and do not overlap or clip. `[V1]`",
+    "atomic": [
+      "At 1280×720, the speaker shall be legible and shall not overlap or clip.",
+      "At 1280×720, the current dialogue shall be legible and shall not overlap or clip.",
+      "At 1280×720, all offered choices shall be legible and shall not overlap or clip.",
+      "At 1280×720, the pact roster shall be legible and shall not overlap or clip.",
+      "At 1280×720, essential navigation controls shall be legible and shall not overlap or clip."
+    ]
+  },
+  {
+    "requirement": "12. **Clear phases and feedback:** Title, encounters, choices, transitions, and endings are visually distinguishable. Advancing, selecting, binding, changing scenes, and reaching an ending each cause immediate, understandable visual feedback. `[V2, V3]`",
+    "atomic": [
+      "The title shall be visually distinguishable.",
+      "Encounters shall be visually distinguishable.",
+      "Choices shall be visually distinguishable.",
+      "Transitions shall be visually distinguishable.",
+      "Endings shall be visually distinguishable.",
+      "Advancing shall cause immediate, understandable visual feedback.",
+      "Selecting shall cause immediate, understandable visual feedback.",
+      "Binding shall cause immediate, understandable visual feedback.",
+      "Changing scenes shall cause immediate, understandable visual feedback.",
+      "Reaching an ending shall cause immediate, understandable visual feedback."
+    ]
+  },
+  {
+    "requirement": "13. **Authored presentation:** All principal screens use a coherent fantasy-journey palette, typography, ornamented UI, and pact imagery. Encounter backgrounds and spirit portraits are real illustrated or pixel-art assets rather than primitive stand-ins, and no raw default Godot interface dominates the presentation. `[A1, A2, A3]`",
+    "atomic": [
+      "All principal screens shall use a coherent fantasy-journey palette.",
+      "All principal screens shall use coherent fantasy-journey typography.",
+      "All principal screens shall use coherent fantasy-journey ornamented UI.",
+      "All principal screens shall use coherent fantasy-journey pact imagery.",
+      "Encounter backgrounds shall be real illustrated or pixel-art assets.",
+      "Spirit portraits shall be real illustrated or pixel-art assets.",
+      "Encounter backgrounds and spirit portraits shall not be primitive stand-ins.",
+      "No raw default Godot interface shall dominate the presentation."
+    ]
+  },
+  {
+    "requirement": "14. **Presentation motion:** Progressive text, scene/spirit transitions, and a pact-binding flourish are visibly animated and support the ritual journey atmosphere. `[A4]`",
+    "atomic": [
+      "Progressive text shall be visibly animated.",
+      "Scene transitions shall be visibly animated.",
+      "Spirit transitions shall be visibly animated.",
+      "A pact-binding flourish shall be visibly animated.",
+      "The presentation motion shall support the ritual journey atmosphere."
+    ]
+  }
+]

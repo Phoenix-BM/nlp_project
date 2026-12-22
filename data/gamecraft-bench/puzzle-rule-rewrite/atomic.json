@@ -1,0 +1,397 @@
+[
+  {
+    "requirement": "- **FR-1.1 Title screen:** On launch, the game shall show a styled title screen rather than entering a puzzle immediately. It shall display the title “Rule Rewrite,” stylized word-block imagery, and a clearly labeled way to begin.",
+    "atomic": [
+      "On launch, the game shall show a styled title screen rather than entering a puzzle immediately.",
+      "It shall display the title “Rule Rewrite,” stylized word-block imagery, and a clearly labeled way to begin."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.2 Level select:** Beginning the game shall lead to a styled level-select screen that groups levels by world or chapter. Each level entry shall show its progression state, including whether it has been completed.",
+    "atomic": [
+      "Beginning the game shall lead to a styled level-select screen that groups levels by world or chapter.",
+      "Each level entry shall show its progression state, including whether it has been completed."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.3 Level access:** The player shall be able to select an available level and revisit previously completed levels. Completing a level shall persist its completed status for the current installation and unlock or otherwise make the next campaign puzzle accessible.",
+    "atomic": [
+      "The player shall be able to select an available level and revisit previously completed levels.",
+      "Completing a level shall persist its completed status for the current installation and unlock or otherwise make the next campaign puzzle accessible."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.4 Gameplay navigation:** During gameplay, the player shall be able to undo, reset the current level, and return to level selection without restarting the application. These actions and their controls shall be visible in the gameplay interface.",
+    "atomic": [
+      "During gameplay, the player shall be able to undo, reset the current level, and return to level selection without restarting the application.",
+      "These actions and their controls shall be visible in the gameplay interface."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.5 Completion flow:** Meeting the win condition shall stop normal puzzle input, show a styled completion screen or overlay with a celebration effect, and provide clear controls to advance to the next puzzle, replay the completed puzzle, or return to level selection.",
+    "atomic": [
+      "Meeting the win condition shall stop normal puzzle input, show a styled completion screen or overlay with a celebration effect, and provide clear controls to advance to the next puzzle, replay the completed puzzle, or return to level selection."
+    ]
+  },
+  {
+    "requirement": "- **FR-1.6 Screen transitions:** Transitions among title, level select, gameplay, and completion states shall be animated and shall not leave stale gameplay input active during the transition.",
+    "atomic": [
+      "Transitions among title, level select, gameplay, and completion states shall be animated and shall not leave stale gameplay input active during the transition."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.1 Tile occupancy:** Every physical object and word-block shall occupy exactly one grid tile. Movement shall occur only in the four cardinal directions and by exactly one tile per accepted move; diagonal and free-form movement shall not occur.",
+    "atomic": [
+      "Every physical object and word-block shall occupy exactly one grid tile.",
+      "Movement shall occur only in the four cardinal directions and by exactly one tile per accepted move.",
+      "diagonal and free-form movement shall not occur."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.2 Player input:** Pressing an arrow key shall attempt one move in that direction for every object whose noun currently has the `YOU` property.",
+    "atomic": [
+      "Pressing an arrow key shall attempt one move in that direction for every object whose noun currently has the `YOU` property."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.3 Word-block pushing:** All word-blocks shall be pushable. When a controlled object attempts to enter a tile containing a word-block, it shall push that block one tile in the same direction if the destination can accept it.",
+    "atomic": [
+      "All word-blocks shall be pushable.",
+      "When a controlled object attempts to enter a tile containing a word-block, it shall push that block one tile in the same direction if the destination can accept it."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.4 Object pushing:** A physical object shall be pushable only while its noun has the active `PUSH` property. Pushable objects and word-blocks may form a contiguous chain; the move succeeds only if every member of the chain can move one tile in the requested direction.",
+    "atomic": [
+      "A physical object shall be pushable only while its noun has the active `PUSH` property.",
+      "Pushable objects and word-blocks may form a contiguous chain.",
+      "the move succeeds only if every member of the chain can move one tile in the requested direction."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.5 Blocked movement:** A push shall fail without moving any member of the chain if its destination is outside the playable grid, contains a non-pushable object with `STOP`, or otherwise cannot accept the pushed entity. Distinct word-blocks shall never finish a move on the same tile.",
+    "atomic": [
+      "A push shall fail without moving any member of the chain if its destination is outside the playable grid, contains a non-pushable object with `STOP`, or otherwise cannot accept the pushed entity.",
+      "Distinct word-blocks shall never finish a move on the same tile."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.6 Simultaneous control:** If multiple objects have `YOU`, all shall attempt the same directional move during one input turn. The engine shall resolve that turn deterministically, prevent invalid overlaps, and record the resulting world state as one move for undo purposes.",
+    "atomic": [
+      "If multiple objects have `YOU`, all shall attempt the same directional move during one input turn.",
+      "The engine shall resolve that turn deterministically, prevent invalid overlaps, and record the resulting world state as one move for undo purposes."
+    ]
+  },
+  {
+    "requirement": "- **FR-2.7 Movement feedback:** Accepted movement and pushes shall use a short, smooth tile-to-tile slide animation. Rejected movement shall give a brief visible response while leaving the logical state unchanged.",
+    "atomic": [
+      "Accepted movement and pushes shall use a short, smooth tile-to-tile slide animation.",
+      "Rejected movement shall give a brief visible response while leaving the logical state unchanged."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.1 Word categories:** Word-blocks shall support nouns, verbs, and properties. At minimum the vocabulary shall include noun blocks corresponding to six physical object types; the verbs `IS` and `HAS`; and the properties `STOP`, `WIN`, `PUSH`, `DEFEAT`, and `YOU`.",
+    "atomic": [
+      "Word-blocks shall support nouns, verbs, and properties.",
+      "At minimum the vocabulary shall include noun blocks corresponding to six physical object types.",
+      "the verbs `IS` and `HAS`.",
+      "the properties `STOP`, `WIN`, `PUSH`, `DEFEAT`, and `YOU`."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.2 Sentence recognition:** After each completed move and when a level first loads, the game shall scan the grid horizontally left-to-right and vertically top-to-bottom for valid contiguous word sequences. At minimum, `NOUN IS PROPERTY` and `NOUN IS NOUN` shall be recognized. Valid `HAS` constructions used by campaign levels shall also be recognized and evaluated consistently.",
+    "atomic": [
+      "After each completed move and when a level first loads, the game shall scan the grid horizontally left-to-right and vertically top-to-bottom for valid contiguous word sequences.",
+      "At minimum, `NOUN IS PROPERTY` and `NOUN IS NOUN` shall be recognized.",
+      "Valid `HAS` constructions used by campaign levels shall also be recognized and evaluated consistently."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.3 Live activation:** A valid aligned sentence shall activate immediately after the move that forms it. Moving any required word out of alignment shall deactivate it immediately. Rules shall not depend on a predetermined sentence location.",
+    "atomic": [
+      "A valid aligned sentence shall activate immediately after the move that forms it.",
+      "Moving any required word out of alignment shall deactivate it immediately.",
+      "Rules shall not depend on a predetermined sentence location."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.4 Multiple rules:** All valid sentences on the grid shall be active simultaneously. A noun may receive multiple compatible properties from separate sentences, and each applicable property shall take effect.",
+    "atomic": [
+      "All valid sentences on the grid shall be active simultaneously.",
+      "A noun may receive multiple compatible properties from separate sentences, and each applicable property shall take effect."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.5 Rule recomputation:** Rule evaluation and all resulting transformations or property changes shall reach a stable result before the next player input is accepted. Cascading changes shall be deterministic and shall not hang, recurse forever, or apply inconsistently when rules compete or form paradoxical cycles.",
+    "atomic": [
+      "Rule evaluation and all resulting transformations or property changes shall reach a stable result before the next player input is accepted.",
+      "Cascading changes shall be deterministic and shall not hang, recurse forever, or apply inconsistently when rules compete or form paradoxical cycles."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.6 Active-rule feedback:** Every word-block participating in an active sentence shall be visibly distinguished from inactive blocks by a themed glow, highlight, animated treatment, or visual connection. This indication shall update whenever rules activate or deactivate.",
+    "atomic": [
+      "Every word-block participating in an active sentence shall be visibly distinguished from inactive blocks by a themed glow, highlight, animated treatment, or visual connection.",
+      "This indication shall update whenever rules activate or deactivate."
+    ]
+  },
+  {
+    "requirement": "- **FR-3.7 Rule activation feedback:** Forming or breaking a rule shall trigger brief visual feedback distinct from ordinary movement, without obscuring the grid or word text.",
+    "atomic": [
+      "Forming or breaking a rule shall trigger brief visual feedback distinct from ordinary movement, without obscuring the grid or word text."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.1 `STOP`:** While `NOUN IS STOP` is active, physical objects of that noun shall block entry by controlled and pushed objects unless another active rule transforms those objects before collision resolution.",
+    "atomic": [
+      "While `NOUN IS STOP` is active, physical objects of that noun shall block entry by controlled and pushed objects unless another active rule transforms those objects before collision resolution."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.2 `PUSH`:** While `NOUN IS PUSH` is active, physical objects of that noun shall be movable through the same one-tile chain-pushing rules used for word-blocks. Removing the rule shall make those objects non-pushable unless another active rule still grants `PUSH`.",
+    "atomic": [
+      "While `NOUN IS PUSH` is active, physical objects of that noun shall be movable through the same one-tile chain-pushing rules used for word-blocks.",
+      "Removing the rule shall make those objects non-pushable unless another active rule still grants `PUSH`."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.3 `YOU`:** While `NOUN IS YOU` is active, every physical object of that noun shall respond to directional input. If a newly formed rule assigns `YOU` to a different noun and no active rule continues to assign it to the former noun, the former objects shall immediately become inert. Multiple active `NOUN IS YOU` rules shall control all matching objects simultaneously.",
+    "atomic": [
+      "While `NOUN IS YOU` is active, every physical object of that noun shall respond to directional input.",
+      "If a newly formed rule assigns `YOU` to a different noun and no active rule continues to assign it to the former noun, the former objects shall immediately become inert.",
+      "Multiple active `NOUN IS YOU` rules shall control all matching objects simultaneously."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.4 `WIN`:** If, after movement and rule recomputation, any object with `YOU` occupies the same tile as or makes contact with an object whose noun has `WIN`, the level shall enter its completed state. `WIN` shall cease to apply as soon as the supporting rule is broken.",
+    "atomic": [
+      "If, after movement and rule recomputation, any object with `YOU` occupies the same tile as or makes contact with an object whose noun has `WIN`, the level shall enter its completed state.",
+      "`WIN` shall cease to apply as soon as the supporting rule is broken."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.5 `DEFEAT`:** If an object with `YOU` occupies the same tile as or makes contact with an object whose noun has `DEFEAT`, that controlled object shall be removed. Other surviving `YOU` objects shall remain controllable. If none remain, the level shall remain recoverable through undo or reset and shall clearly communicate the failed state.",
+    "atomic": [
+      "If an object with `YOU` occupies the same tile as or makes contact with an object whose noun has `DEFEAT`, that controlled object shall be removed.",
+      "Other surviving `YOU` objects shall remain controllable.",
+      "If none remain, the level shall remain recoverable through undo or reset and shall clearly communicate the failed state."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.6 Transformation:** An active `NOUN_A IS NOUN_B` rule shall transform every physical `NOUN_A` object into `NOUN_B`, including its visual identity and its eligibility for rules that target `NOUN_B`. Transformation and any consequent rules shall be reflected within the same stable rule-resolution cycle.",
+    "atomic": [
+      "An active `NOUN_A IS NOUN_B` rule shall transform every physical `NOUN_A` object into `NOUN_B`, including its visual identity and its eligibility for rules that target `NOUN_B`.",
+      "Transformation and any consequent rules shall be reflected within the same stable rule-resolution cycle."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.7 `HAS`:** Campaign levels that use `NOUN_A HAS NOUN_B` shall cause a removed or transformed `NOUN_A` object to leave a `NOUN_B` object on its former tile when that event permits an object to occupy the tile. The result shall participate in the same rule-resolution cycle and use the normal visual identity and behavior of `NOUN_B`.",
+    "atomic": [
+      "Campaign levels that use `NOUN_A HAS NOUN_B` shall cause a removed or transformed `NOUN_A` object to leave a `NOUN_B` object on its former tile when that event permits an object to occupy the tile.",
+      "The result shall participate in the same rule-resolution cycle and use the normal visual identity and behavior of `NOUN_B`."
+    ]
+  },
+  {
+    "requirement": "- **FR-4.8 No active `YOU`:** A level with no active `NOUN IS YOU` rule shall accept undo, reset, and navigation controls but shall not move physical objects in response to directional input.",
+    "atomic": [
+      "A level with no active `NOUN IS YOU` rule shall accept undo, reset, and navigation controls but shall not move physical objects in response to directional input."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.1 Unlimited move history:** The game shall store every accepted gameplay turn for the current level without imposing an application-defined undo limit. Undo shall restore the complete state immediately before the most recent accepted turn, including positions, object types, removed objects, active rules, controlled objects, and completion/failure status.",
+    "atomic": [
+      "The game shall store every accepted gameplay turn for the current level without imposing an application-defined undo limit.",
+      "Undo shall restore the complete state immediately before the most recent accepted turn, including positions, object types, removed objects, active rules, controlled objects, and completion/failure status."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.2 Undo behavior:** Repeated use of undo shall step backward one accepted turn at a time until the initial level state is reached. Attempting undo at the initial state shall leave the state unchanged.",
+    "atomic": [
+      "Repeated use of undo shall step backward one accepted turn at a time until the initial level state is reached.",
+      "Attempting undo at the initial state shall leave the state unchanged."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.3 Reset behavior:** Reset shall restore the exact authored initial state of the current level, including entity positions and types, rules, and completion/failure state, and shall clear that run's undo history.",
+    "atomic": [
+      "Reset shall restore the exact authored initial state of the current level, including entity positions and types, rules, and completion/failure state, and shall clear that run's undo history."
+    ]
+  },
+  {
+    "requirement": "- **FR-5.4 Availability:** Undo and reset shall be accessible directly during gameplay, including after all `YOU` objects have been removed, without relaunching the game.",
+    "atomic": [
+      "Undo and reset shall be accessible directly during gameplay, including after all `YOU` objects have been removed, without relaunching the game."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.1 Level count and grouping:** The campaign shall contain at least 20 playable, completable levels grouped into named or visually identifiable worlds/chapters.",
+    "atomic": [
+      "The campaign shall contain at least 20 playable, completable levels grouped into named or visually identifiable worlds/chapters."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.2 Distinct puzzles:** Each level shall have a distinct authored grid layout, word-block placement, and intended rule-based solution. Levels shall not qualify as distinct solely through cosmetic recoloring or renaming.",
+    "atomic": [
+      "Each level shall have a distinct authored grid layout, word-block placement, and intended rule-based solution.",
+      "Levels shall not qualify as distinct solely through cosmetic recoloring or renaming."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.3 Progression:** Early levels shall teach movement, `YOU`, `WIN`, and forming or breaking a single rule. Middle levels shall require multiple simultaneous rules, reassignment of `YOU`, and combinations of `STOP`, `PUSH`, and `DEFEAT`. Late levels shall require planning across cascading rule changes and use at least one of `HAS`, `NOUN IS NOUN` transformation, conditional chains, or paradox/cycle resolution.",
+    "atomic": [
+      "Early levels shall teach movement, `YOU`, `WIN`, and forming or breaking a single rule.",
+      "Middle levels shall require multiple simultaneous rules, reassignment of `YOU`, and combinations of `STOP`, `PUSH`, and `DEFEAT`.",
+      "Late levels shall require planning across cascading rule changes and use at least one of `HAS`, `NOUN IS NOUN` transformation, conditional chains, or paradox/cycle resolution."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.4 Noun set:** At least six noun types shall exist both as noun word-blocks and as physical objects. The set shall include or be functionally comparable to `WALL`, `FLAG`, `ROCK`, `SKULL`, `KEY`, and `WATER`. Each noun's physical object shall have a unique, recognizable authored sprite or illustration rather than relying only on a label or color change.",
+    "atomic": [
+      "At least six noun types shall exist both as noun word-blocks and as physical objects.",
+      "The set shall include or be functionally comparable to `WALL`, `FLAG`, `ROCK`, `SKULL`, `KEY`, and `WATER`.",
+      "Each noun's physical object shall have a unique, recognizable authored sprite or illustration rather than relying only on a label or color change."
+    ]
+  },
+  {
+    "requirement": "- **FR-6.5 Solvability:** Every campaign level shall have at least one reachable solution using the rules and word-blocks present in that level, and no required solution shall depend on timing-sensitive input or undefined rule ordering.",
+    "atomic": [
+      "Every campaign level shall have at least one reachable solution using the rules and word-blocks present in that level, and no required solution shall depend on timing-sensitive input or undefined rule ordering."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.1 Readable board:** At 1280×720, the entire active puzzle grid and gameplay controls shall fit on screen. Floor, walls, physical objects, and word-blocks shall remain visually distinct, and word text shall be legible during play.",
+    "atomic": [
+      "At 1280×720, the entire active puzzle grid and gameplay controls shall fit on screen.",
+      "Floor, walls, physical objects, and word-blocks shall remain visually distinct, and word text shall be legible during play."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.2 Word styling:** Noun, verb, and property blocks shall each use a distinct, consistent color and/or illustrated frame treatment. Every block shall retain readable high-contrast text, including while highlighted as part of an active rule.",
+    "atomic": [
+      "Noun, verb, and property blocks shall each use a distinct, consistent color and/or illustrated frame treatment.",
+      "Every block shall retain readable high-contrast text, including while highlighted as part of an active rule."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.3 Authored assets:** Grid tiles shall use textured artwork; each physical noun object shall use recognizable authored sprite or illustrated artwork; and word-blocks shall use styled backgrounds and deliberate typography. Core gameplay and navigation shall not be presented solely with solid-color programmatic shapes, raw text labels, or default Godot controls.",
+    "atomic": [
+      "Grid tiles shall use textured artwork.",
+      "each physical noun object shall use recognizable authored sprite or illustrated artwork.",
+      "word-blocks shall use styled backgrounds and deliberate typography.",
+      "Core gameplay and navigation shall not be presented solely with solid-color programmatic shapes, raw text labels, or default Godot controls."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.4 Art direction:** Backgrounds, grid tiles, objects, word-blocks, effects, and UI shall share a coherent minimalist-whimsical visual language, a deliberate palette, and clean composition.",
+    "atomic": [
+      "Backgrounds, grid tiles, objects, word-blocks, effects, and UI shall share a coherent minimalist-whimsical visual language, a deliberate palette, and clean composition."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.5 World identity:** Campaign worlds/chapters shall have meaningful visual distinctions through authored backgrounds, tile art, decorations, or object variants rather than color swaps or text labels alone, while preserving the established visual language and gameplay readability.",
+    "atomic": [
+      "Campaign worlds/chapters shall have meaningful visual distinctions through authored backgrounds, tile art, decorations, or object variants rather than color swaps or text labels alone, while preserving the established visual language and gameplay readability."
+    ]
+  },
+  {
+    "requirement": "- **FR-7.6 Animation:** Blocks shall slide between tiles; active-rule formation shall animate or pulse; completion shall include a visible celebration; and screen changes shall animate. Logical state may resolve immediately, but input shall be gated as necessary so animation never causes ambiguous positions or duplicate turns.",
+    "atomic": [
+      "Blocks shall slide between tiles.",
+      "active-rule formation shall animate or pulse.",
+      "completion shall include a visible celebration.",
+      "screen changes shall animate.",
+      "Logical state may resolve immediately, but input shall be gated as necessary so animation never causes ambiguous positions or duplicate turns."
+    ]
+  },
+  {
+    "requirement": "- **AC-1 — Build and launch:** Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with code 0 and no fatal errors.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` exits successfully with code 0 and no fatal errors."
+    ]
+  },
+  {
+    "requirement": "- **AC-2 — Navigation:** Launching the game displays a styled title screen. A tester can enter a grouped level-select screen, start an available level, see completion status, return from gameplay, and revisit a completed level.",
+    "atomic": [
+      "Launching the game displays a styled title screen.",
+      "A tester can enter a grouped level-select screen, start an available level, see completion status, return from gameplay, and revisit a completed level."
+    ]
+  },
+  {
+    "requirement": "- **AC-3 — Grid movement and pushing:** In a playable level, each arrow-key input moves all eligible `YOU` objects by at most one cardinal tile. An adjacent word-block moves exactly one tile when space is available, cannot overlap another word-block, and does not move when its push chain is blocked by the grid boundary or a blocking object.",
+    "atomic": [
+      "In a playable level, each arrow-key input moves all eligible `YOU` objects by at most one cardinal tile.",
+      "An adjacent word-block moves exactly one tile when space is available, cannot overlap another word-block, and does not move when its push chain is blocked by the grid boundary or a blocking object."
+    ]
+  },
+  {
+    "requirement": "- **AC-4 — Dynamic sentences:** Aligning noun, `IS`, and property word-blocks contiguously in either horizontal or vertical order activates the corresponding rule on the next resolved state. Moving any constituent out of alignment removes the effect. Multiple valid sentences operate at the same time.",
+    "atomic": [
+      "Aligning noun, `IS`, and property word-blocks contiguously in either horizontal or vertical order activates the corresponding rule on the next resolved state.",
+      "Moving any constituent out of alignment removes the effect.",
+      "Multiple valid sentences operate at the same time."
+    ]
+  },
+  {
+    "requirement": "- **AC-5 — Mandatory properties:** Playable campaign situations demonstrate that `STOP` blocks movement, `PUSH` permits object pushing, `WIN` completes a level on contact, `DEFEAT` removes contacted `YOU` objects, and `YOU` assigns control. All five properties produce directly observable behavior rather than cosmetic feedback alone.",
+    "atomic": [
+      "Playable campaign situations demonstrate that `STOP` blocks movement, `PUSH` permits object pushing, `WIN` completes a level on contact, `DEFEAT` removes contacted `YOU` objects, and `YOU` assigns control.",
+      "All five properties produce directly observable behavior rather than cosmetic feedback alone."
+    ]
+  },
+  {
+    "requirement": "- **AC-6 — Reassignable control:** Forming a new `NOUN IS YOU` sentence makes every object of that noun respond to input. Objects of the former noun stop responding if their `YOU` rule is no longer active. Two simultaneous `IS YOU` rules cause both matching groups to respond in the same turn.",
+    "atomic": [
+      "Forming a new `NOUN IS YOU` sentence makes every object of that noun respond to input.",
+      "Objects of the former noun stop responding if their `YOU` rule is no longer active.",
+      "Two simultaneous `IS YOU` rules cause both matching groups to respond in the same turn."
+    ]
+  },
+  {
+    "requirement": "- **AC-7 — Advanced rules:** At least one campaign level visibly demonstrates a `NOUN IS NOUN` transformation, and late-game content demonstrably uses cascading, conditional, `HAS`, or competing-rule behavior with stable deterministic results.",
+    "atomic": [
+      "At least one campaign level visibly demonstrates a `NOUN IS NOUN` transformation, and late-game content demonstrably uses cascading, conditional, `HAS`, or competing-rule behavior with stable deterministic results."
+    ]
+  },
+  {
+    "requirement": "- **AC-8 — Undo and reset:** After several moves that push words, change rules, transform/remove objects, or alter control, repeated undo restores each preceding full state through the level's initial state. Reset restores the authored initial state and remains usable when no controllable object exists.",
+    "atomic": [
+      "After several moves that push words, change rules, transform/remove objects, or alter control, repeated undo restores each preceding full state through the level's initial state.",
+      "Reset restores the authored initial state and remains usable when no controllable object exists."
+    ]
+  },
+  {
+    "requirement": "- **AC-9 — Campaign breadth:** Level select exposes at least 20 completable levels grouped into worlds/chapters. Inspection and play confirm different layouts, word placements, and solution logic, with an observable progression from single-rule tutorials to multi-rule and cascading-rule puzzles.",
+    "atomic": [
+      "Level select exposes at least 20 completable levels grouped into worlds/chapters.",
+      "Inspection and play confirm different layouts, word placements, and solution logic, with an observable progression from single-rule tutorials to multi-rule and cascading-rule puzzles."
+    ]
+  },
+  {
+    "requirement": "- **AC-10 — Noun breadth:** At least six noun words have corresponding physical object types, and each type is recognizable from unique authored imagery without depending only on its text label.",
+    "atomic": [
+      "At least six noun words have corresponding physical object types, and each type is recognizable from unique authored imagery without depending only on its text label."
+    ]
+  },
+  {
+    "requirement": "- **AC-11 — Rule readability:** Active sentence blocks are visibly highlighted or linked and immediately lose that treatment when the sentence breaks. At 1280×720, all word text, object identities, terrain, and controls are distinguishable without overlap or clipping.",
+    "atomic": [
+      "Active sentence blocks are visibly highlighted or linked and immediately lose that treatment when the sentence breaks.",
+      "At 1280×720, all word text, object identities, terrain, and controls are distinguishable without overlap or clipping."
+    ]
+  },
+  {
+    "requirement": "- **AC-12 — Presentation quality:** Title, level select, gameplay, and completion views use a consistent minimalist-whimsical theme and authored assets. Movement slides smoothly, rule changes produce visual feedback, completion produces a celebration effect, and screen transitions are animated; none of the principal views rely on unstyled default controls or plain geometric placeholders.",
+    "atomic": [
+      "Title, level select, gameplay, and completion views use a consistent minimalist-whimsical theme and authored assets.",
+      "Movement slides smoothly, rule changes produce visual feedback, completion produces a celebration effect, and screen transitions are animated.",
+      "none of the principal views rely on unstyled default controls or plain geometric placeholders."
+    ]
+  },
+  {
+    "requirement": "- **AC-13 — Completion and recovery:** Contact between eligible `YOU` and `WIN` objects displays the completion state and offers next-level, replay, and level-select actions. Loss of the final `YOU` object provides visible feedback and leaves undo and reset functional.",
+    "atomic": [
+      "Contact between eligible `YOU` and `WIN` objects displays the completion state and offers next-level, replay, and level-select actions.",
+      "Loss of the final `YOU` object provides visible feedback and leaves undo and reset functional."
+    ]
+  }
+]

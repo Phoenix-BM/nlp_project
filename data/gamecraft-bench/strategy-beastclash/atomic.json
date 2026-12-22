@@ -1,0 +1,692 @@
+[
+  {
+    "requirement": "**FR-1.1:** Launching the project shall present a styled title screen from which the player can begin a game.",
+    "atomic": [
+      "Launching the project presents a title screen.",
+      "The title screen is styled.",
+      "The title screen provides a way for the player to begin a game."
+    ]
+  },
+  {
+    "requirement": "**FR-1.2:** Beginning a game shall open a kingdom-selection screen before entering battle.",
+    "atomic": [
+      "Beginning a game opens a kingdom-selection screen.",
+      "The kingdom-selection screen opens before battle is entered."
+    ]
+  },
+  {
+    "requirement": "**FR-1.3:** The selection screen shall offer at least three named animal kingdoms. Each option shall have distinct authored artwork and shall communicate its fighting temperament.",
+    "atomic": [
+      "The selection screen offers at least three animal kingdoms.",
+      "Each offered animal kingdom has a name.",
+      "Each kingdom option has authored artwork.",
+      "The artwork of each kingdom option is distinct from that of the other options.",
+      "Each kingdom option communicates its fighting temperament."
+    ]
+  },
+  {
+    "requirement": "**FR-1.4:** Each kingdom shall differ from the others through at least two observable gameplay properties, selected from creature roster, creature costs, food economy, evolution path, and battle tempo. Kingdoms shall not be cosmetic reskins.",
+    "atomic": [
+      "Each kingdom differs from every other kingdom in at least two observable gameplay properties.",
+      "A kingdom's observable gameplay differences may include its creature roster.",
+      "A kingdom's observable gameplay differences may include its creature costs.",
+      "A kingdom's observable gameplay differences may include its food economy.",
+      "A kingdom's observable gameplay differences may include its evolution path.",
+      "A kingdom's observable gameplay differences may include its battle tempo.",
+      "Kingdoms are not cosmetic reskins of one another."
+    ]
+  },
+  {
+    "requirement": "**FR-1.5:** Selecting a kingdom shall configure the player's faction and start the battle.",
+    "atomic": [
+      "Selecting a kingdom configures the player's faction.",
+      "Selecting a kingdom starts the battle."
+    ]
+  },
+  {
+    "requirement": "**FR-1.6:** Destroying the enemy den shall stop battle play and open a styled result screen with an unmistakable victory message.",
+    "atomic": [
+      "Destroying the enemy den stops battle play.",
+      "Destroying the enemy den opens a result screen.",
+      "The victory result screen is styled.",
+      "The victory result screen displays an unmistakable victory message."
+    ]
+  },
+  {
+    "requirement": "**FR-1.7:** Destruction of the player's den shall stop battle play and open a styled result screen with an unmistakable defeat message.",
+    "atomic": [
+      "Destruction of the player's den stops battle play.",
+      "Destruction of the player's den opens a result screen.",
+      "The defeat result screen is styled.",
+      "The defeat result screen displays an unmistakable defeat message."
+    ]
+  },
+  {
+    "requirement": "**FR-1.8:** The result screen shall allow the player to start another battle and shall provide a route back to the title flow without relaunching the executable.",
+    "atomic": [
+      "The result screen allows the player to start another battle.",
+      "The result screen provides a route back to the title flow.",
+      "The player can return to the title flow without relaunching the executable."
+    ]
+  },
+  {
+    "requirement": "**FR-2.1:** A battle shall take place on one side-scrolling, side-on lane bounded by the player's den at one end and the enemy den at the other.",
+    "atomic": [
+      "A battle takes place on one lane.",
+      "The battle lane is side-scrolling.",
+      "The battle lane has a side-on view.",
+      "The player's den bounds one end of the lane.",
+      "The enemy den bounds the other end of the lane."
+    ]
+  },
+  {
+    "requirement": "**FR-2.2:** The lane shall use textured or illustrated savanna-and-jungle terrain with visible surface detail. Each den shall be an illustrated structure visibly separate from the terrain.",
+    "atomic": [
+      "The lane uses textured or illustrated savanna-and-jungle terrain.",
+      "The lane terrain has visible surface detail.",
+      "Each den is an illustrated structure.",
+      "Each den is visibly separate from the terrain."
+    ]
+  },
+  {
+    "requirement": "**FR-2.3:** The player's den, creatures, and deployment area shall be immediately distinguishable from the enemy den, creatures, and deployment area through faction-specific silhouettes and artwork, not merely text or tint changes.",
+    "atomic": [
+      "The player's den is immediately distinguishable from the enemy den through faction-specific silhouettes and artwork.",
+      "Player creatures are immediately distinguishable from enemy creatures through faction-specific silhouettes and artwork.",
+      "The player's deployment area is immediately distinguishable from the enemy deployment area through faction-specific silhouettes and artwork.",
+      "Faction distinction does not rely solely on text or tint changes."
+    ]
+  },
+  {
+    "requirement": "**FR-2.4:** The battlefield and interface shall occupy framed, non-overlapping regions. Interface panels shall not obscure the active lane.",
+    "atomic": [
+      "The battlefield occupies a framed region.",
+      "The interface occupies a framed region.",
+      "The battlefield and interface regions do not overlap.",
+      "Interface panels do not obscure the active lane."
+    ]
+  },
+  {
+    "requirement": "**FR-2.5:** Both dens shall have health. Damage shall visibly reduce the corresponding den-health display, and zero health shall trigger the appropriate battle result.",
+    "atomic": [
+      "The player's den has health.",
+      "The enemy den has health.",
+      "Damage visibly reduces the corresponding den-health display.",
+      "Zero enemy-den health triggers the victory result.",
+      "Zero player-den health triggers the defeat result."
+    ]
+  },
+  {
+    "requirement": "**FR-3.1:** The player shall have a numeric food resource that increases automatically over battle time.",
+    "atomic": [
+      "The player has a numeric food resource.",
+      "The player's food resource increases automatically over battle time."
+    ]
+  },
+  {
+    "requirement": "**FR-3.2:** Gatherer creatures shall improve or supplement the player's food generation while performing their economy role.",
+    "atomic": [
+      "Gatherer creatures improve or supplement the player's food generation.",
+      "Gatherer creatures perform an economy role."
+    ]
+  },
+  {
+    "requirement": "**FR-3.3:** The battle interface shall provide a deployment control for every currently unlocked player creature. Each control shall show the creature's distinct icon or artwork and food cost.",
+    "atomic": [
+      "The battle interface provides a deployment control for every currently unlocked player creature.",
+      "Each deployment control shows its creature's distinct icon or artwork.",
+      "Each deployment control shows its creature's food cost."
+    ]
+  },
+  {
+    "requirement": "**FR-3.4:** Activating an affordable deployment control shall subtract exactly that creature's displayed cost, spawn the creature at the player's den, and visibly begin its movement into the lane.",
+    "atomic": [
+      "Activating an affordable deployment control subtracts exactly the selected creature's displayed cost from the player's food.",
+      "Activating an affordable deployment control spawns the selected creature at the player's den.",
+      "A creature spawned by an affordable deployment control visibly begins moving into the lane."
+    ]
+  },
+  {
+    "requirement": "**FR-3.5:** A creature shall not spawn when its cost exceeds the player's current food. The relevant control shall show an immediate, clear refusal such as a disabled state, red flash, or short message.",
+    "atomic": [
+      "A creature does not spawn when its cost exceeds the player's current food.",
+      "Attempting an unaffordable deployment produces immediate feedback on the relevant control.",
+      "The unaffordable-deployment feedback is clear."
+    ]
+  },
+  {
+    "requirement": "**FR-3.6:** The food counter and deployment-control affordability states shall update whenever food is gained or spent.",
+    "atomic": [
+      "The food counter updates whenever food is gained or spent.",
+      "Deployment-control affordability states update whenever food is gained or spent."
+    ]
+  },
+  {
+    "requirement": "**FR-4.1:** The player shall be able to field at least three functionally and visually distinct creature types: a front-line blocker, a ranged attacker, and an economy gatherer.",
+    "atomic": [
+      "The player can field at least three creature types.",
+      "The player can field a front-line blocker.",
+      "The player can field a ranged attacker.",
+      "The player can field an economy gatherer.",
+      "The required creature types are functionally distinct.",
+      "The required creature types are visually distinct."
+    ]
+  },
+  {
+    "requirement": "**FR-4.2:** Creature types shall have different silhouettes or sprites, costs, and behaviors; recoloring one common sprite is insufficient.",
+    "atomic": [
+      "Creature types have different silhouettes or sprites.",
+      "Creature types have different costs.",
+      "Creature types have different behaviors.",
+      "Recoloring one common sprite alone is insufficient to distinguish creature types."
+    ]
+  },
+  {
+    "requirement": "**FR-4.3:** Blockers shall be comparatively suited to absorbing damage and holding opposing units at the front line.",
+    "atomic": [
+      "Blockers are comparatively suited to absorbing damage.",
+      "Blockers are comparatively suited to holding opposing units at the front line."
+    ]
+  },
+  {
+    "requirement": "**FR-4.4:** Ranged attackers shall attack from behind friendly front-line units at a distance, making their placement behind blockers tactically useful.",
+    "atomic": [
+      "Ranged attackers can attack at a distance.",
+      "Ranged attackers attack from behind friendly front-line units when positioned there.",
+      "Positioning ranged attackers behind blockers is tactically useful."
+    ]
+  },
+  {
+    "requirement": "**FR-4.5:** Gatherers shall make a visible contribution to food production and shall represent an economic investment distinct from the blocker and ranged roles.",
+    "atomic": [
+      "Gatherers make a visible contribution to food production.",
+      "Gatherers represent an economic investment.",
+      "The gatherer role is distinct from the blocker role.",
+      "The gatherer role is distinct from the ranged role."
+    ]
+  },
+  {
+    "requirement": "**FR-4.6:** Once deployed, creatures shall be controlled by the game rather than directly piloted by the player. They shall continuously traverse intermediate lane positions toward the opposing den until combat, death, or battle end interrupts them.",
+    "atomic": [
+      "After deployment, creatures are controlled by the game.",
+      "After deployment, creatures cannot be directly piloted by the player.",
+      "Deployed creatures continuously move through intermediate lane positions toward the opposing den.",
+      "Combat interrupts a creature's advance toward the opposing den.",
+      "Death interrupts a creature's advance toward the opposing den.",
+      "Battle end interrupts a creature's advance toward the opposing den."
+    ]
+  },
+  {
+    "requirement": "**FR-4.7:** Creatures shall not teleport across the lane or pass through active opposing front-line creatures.",
+    "atomic": [
+      "Creatures do not teleport across the lane.",
+      "Creatures do not pass through active opposing front-line creatures."
+    ]
+  },
+  {
+    "requirement": "**FR-5.1:** When opposing creatures enter their valid attack ranges, they shall engage. Melee/front-line units shall stop or visibly slow while fighting; ranged units may attack from their defined distance.",
+    "atomic": [
+      "Opposing creatures engage when they enter their valid attack ranges.",
+      "Melee or front-line units stop or visibly slow while fighting.",
+      "Ranged units can attack from their defined distance."
+    ]
+  },
+  {
+    "requirement": "**FR-5.2:** Every creature shall have health that decreases when it receives valid attacks.",
+    "atomic": [
+      "Every creature has health.",
+      "A creature's health decreases when it receives a valid attack."
+    ]
+  },
+  {
+    "requirement": "**FR-5.3:** Attacks and hits shall have persistent visual feedback across multiple frames, using suitable combinations of attack animation, projectile motion, impact flashes, damage numbers, health-bar changes, particles, or screen shake.",
+    "atomic": [
+      "Attacks have visual feedback.",
+      "Hits have visual feedback.",
+      "Attack and hit visual feedback persists across multiple frames.",
+      "Attack and hit feedback uses one or more suitable visual effects."
+    ]
+  },
+  {
+    "requirement": "**FR-5.4:** A creature reaching zero health shall cease participating, play a visible death effect such as a fade, shrink, or particle burst, and then be removed.",
+    "atomic": [
+      "A creature at zero health ceases participating in battle.",
+      "A creature at zero health plays a visible death effect.",
+      "A creature at zero health is removed after its death effect."
+    ]
+  },
+  {
+    "requirement": "**FR-5.5:** Surviving units shall resume advancing after opposition is removed, causing the visible front line to move toward the side that is losing engagements.",
+    "atomic": [
+      "Surviving units resume advancing after opposition is removed.",
+      "After opposition is removed, the visible front line moves toward the side losing engagements."
+    ]
+  },
+  {
+    "requirement": "**FR-5.6:** A creature reaching an enemy den shall be able to attack it using the same readable attack and damage-feedback principles.",
+    "atomic": [
+      "A creature that reaches an enemy den can attack it.",
+      "Attacks on an enemy den have readable attack feedback.",
+      "Attacks on an enemy den have readable damage feedback."
+    ]
+  },
+  {
+    "requirement": "**FR-5.7:** Defeating enemy creatures shall contribute to the player's growth/evolution progress.",
+    "atomic": [
+      "Defeating an enemy creature contributes to the player's growth or evolution progress."
+    ]
+  },
+  {
+    "requirement": "**FR-6.1:** The computer opponent shall automatically spend its own battle economy or equivalent deployment budget to field creatures from its den.",
+    "atomic": [
+      "The computer opponent automatically spends its own battle economy or equivalent deployment budget.",
+      "The computer opponent uses that economy or budget to field creatures from its den."
+    ]
+  },
+  {
+    "requirement": "**FR-6.2:** Enemy forces shall include a mix of battlefield roles rather than repeatedly spawning one equivalent unit.",
+    "atomic": [
+      "Enemy forces include a mix of battlefield roles.",
+      "Enemy forces do not repeatedly spawn only one equivalent unit."
+    ]
+  },
+  {
+    "requirement": "**FR-6.3:** Enemy pressure shall increase as a battle progresses through higher deployment frequency, greater unit count, stronger units, evolution, or a combination of these observable changes.",
+    "atomic": [
+      "Enemy pressure increases as a battle progresses.",
+      "The increase in enemy pressure is observable through one or more gameplay changes."
+    ]
+  },
+  {
+    "requirement": "**FR-6.4:** Enemy unit artwork and behavior shall be visibly different from the player's units; enemy content shall not consist solely of renamed, recolored, or statistically altered copies with identical appearance and behavior.",
+    "atomic": [
+      "Enemy unit artwork is visibly different from player-unit artwork.",
+      "Enemy unit behavior is visibly different from player-unit behavior.",
+      "Enemy content does not consist solely of renamed copies of player content with identical appearance and behavior.",
+      "Enemy content does not consist solely of recolored copies of player content with identical appearance and behavior.",
+      "Enemy content does not consist solely of statistically altered copies of player content with identical appearance and behavior."
+    ]
+  },
+  {
+    "requirement": "**FR-6.5:** Enemy units shall use the same lane, collision, combat, health, death, and den-attack rules applicable to player units.",
+    "atomic": [
+      "Enemy units use the same lane rules as player units.",
+      "Enemy units use the same collision rules as player units.",
+      "Enemy units use the same combat rules as player units.",
+      "Enemy units use the same health rules as player units.",
+      "Enemy units use the same death rules as player units.",
+      "Enemy units use the same den-attack rules as player units."
+    ]
+  },
+  {
+    "requirement": "**FR-7.1:** The battle shall display the player's current era and a growth meter with its current progress and next threshold.",
+    "atomic": [
+      "The battle displays the player's current era.",
+      "The battle displays a growth meter.",
+      "The growth meter displays current progress.",
+      "The growth meter displays the next threshold."
+    ]
+  },
+  {
+    "requirement": "**FR-7.2:** Growth progress shall visibly increase from combat victories; it may additionally increase with time, but time alone shall not replace the combat-growth relationship.",
+    "atomic": [
+      "Growth progress visibly increases from combat victories.",
+      "If growth progress increases with time, combat victories still contribute to growth progress."
+    ]
+  },
+  {
+    "requirement": "**FR-7.3:** Reaching a threshold shall automatically advance the kingdom to a new era. At least one such transition shall be reachable and observable during ordinary play.",
+    "atomic": [
+      "Reaching a growth threshold automatically advances the kingdom to a new era.",
+      "At least one era transition is reachable during ordinary play.",
+      "At least one era transition is observable during ordinary play."
+    ]
+  },
+  {
+    "requirement": "**FR-7.4:** Evolution shall visibly update the era indicator and the player's den and shall unlock at least one new creature or role combination.",
+    "atomic": [
+      "Evolution visibly updates the era indicator.",
+      "Evolution visibly updates the player's den.",
+      "Evolution unlocks at least one new creature or role combination."
+    ]
+  },
+  {
+    "requirement": "**FR-7.5:** The newly available later-era content shall be both visually grander and meaningfully stronger than opening-era creatures. At least two clear power tiers shall be represented by distinct artwork, silhouettes, and tactical capabilities, not by a hidden statistic or label alone.",
+    "atomic": [
+      "Newly available later-era content is visually grander than opening-era creatures.",
+      "Newly available later-era content is meaningfully stronger than opening-era creatures.",
+      "At least two clear power tiers are represented.",
+      "Power tiers have distinct artwork.",
+      "Power tiers have distinct silhouettes.",
+      "Power tiers have distinct tactical capabilities.",
+      "Power tiers are not distinguished solely by a hidden statistic or label."
+    ]
+  },
+  {
+    "requirement": "**FR-7.6:** Evolution shall expand the player's tactical roster rather than remove all usefulness or availability of earlier choices.",
+    "atomic": [
+      "Evolution expands the player's tactical roster.",
+      "Evolution does not remove all usefulness of earlier choices.",
+      "Evolution does not remove all availability of earlier choices."
+    ]
+  },
+  {
+    "requirement": "**FR-7.7:** Evolution feedback shall persist across multiple frames and shall include a noticeable transition such as animation, particles, glow, den transformation, or screen shake.",
+    "atomic": [
+      "Evolution feedback persists across multiple frames.",
+      "Evolution feedback includes a noticeable transition."
+    ]
+  },
+  {
+    "requirement": "**FR-8.1:** Throughout active battle, the current food amount, growth/era progress, player-den health, and enemy-den health shall remain visible without opening another view.",
+    "atomic": [
+      "The current food amount remains visible throughout active battle without opening another view.",
+      "Growth or era progress remains visible throughout active battle without opening another view.",
+      "Player-den health remains visible throughout active battle without opening another view.",
+      "Enemy-den health remains visible throughout active battle without opening another view."
+    ]
+  },
+  {
+    "requirement": "**FR-8.2:** Food, evolution progress, and den health shall occupy distinct, readable, non-overlapping HUD regions.",
+    "atomic": [
+      "Food occupies a readable HUD region.",
+      "Evolution progress occupies a readable HUD region.",
+      "Den health occupies a readable HUD region.",
+      "The food, evolution-progress, and den-health HUD regions are distinct.",
+      "The food, evolution-progress, and den-health HUD regions do not overlap."
+    ]
+  },
+  {
+    "requirement": "**FR-8.3:** The HUD, deployment controls, and result screens shall use consistent themed chrome, custom panel backgrounds or illustrated frames, iconography, and a styled or custom font. No primary control or display shall appear as an unstyled default Godot widget.",
+    "atomic": [
+      "The HUD uses consistent themed chrome.",
+      "Deployment controls use consistent themed chrome.",
+      "Result screens use consistent themed chrome.",
+      "The HUD, deployment controls, and result screens use custom panel backgrounds or illustrated frames.",
+      "The HUD, deployment controls, and result screens use iconography.",
+      "The HUD, deployment controls, and result screens use a styled or custom font.",
+      "No primary control or display appears as an unstyled default Godot widget."
+    ]
+  },
+  {
+    "requirement": "**FR-8.4:** Resource changes, health changes, unit deployment, rejected purchases, evolution, and battle results shall each have immediate visual feedback. Important state changes shall remain observable across multiple rendered frames rather than appearing only as a momentary or disconnected text label.",
+    "atomic": [
+      "Resource changes have immediate visual feedback.",
+      "Health changes have immediate visual feedback.",
+      "Unit deployment has immediate visual feedback.",
+      "Rejected purchases have immediate visual feedback.",
+      "Evolution has immediate visual feedback.",
+      "Battle results have immediate visual feedback.",
+      "Important state changes remain observable across multiple rendered frames.",
+      "Important state changes do not appear only as a momentary or disconnected text label."
+    ]
+  },
+  {
+    "requirement": "**FR-8.5:** Result transitions shall be animated and shall clearly separate the ended battle state from the result state.",
+    "atomic": [
+      "Result transitions are animated.",
+      "Result transitions clearly separate the ended battle state from the result state."
+    ]
+  },
+  {
+    "requirement": "**FR-9.1:** All in-battle creatures shall use authored animal or creature sprites and shall visibly animate or move during marching, attacking, taking hits, and dying.",
+    "atomic": [
+      "All in-battle creatures use authored animal or creature sprites.",
+      "All in-battle creatures visibly animate or move while marching.",
+      "All in-battle creatures visibly animate or move while attacking.",
+      "All in-battle creatures visibly animate or move while taking hits.",
+      "All in-battle creatures visibly animate or move while dying."
+    ]
+  },
+  {
+    "requirement": "**FR-9.2:** Movement, attacks, deaths, den damage, evolution, food/health display changes, and screen transitions shall use animation, tweening, particles, shake, or another multi-frame effect instead of relying solely on instant state changes.",
+    "atomic": [
+      "Movement uses a multi-frame effect.",
+      "Attacks use a multi-frame effect.",
+      "Deaths use a multi-frame effect.",
+      "Den damage uses a multi-frame effect.",
+      "Evolution uses a multi-frame effect.",
+      "Food display changes use a multi-frame effect.",
+      "Health display changes use a multi-frame effect.",
+      "Screen transitions use a multi-frame effect.",
+      "These effects do not rely solely on instant state changes."
+    ]
+  },
+  {
+    "requirement": "**FR-9.3:** The battlefield shall include continuous ambient life, such as drifting particles, swaying foliage, moving atmospheric layers, or pulsing den details.",
+    "atomic": [
+      "The battlefield includes continuous ambient life."
+    ]
+  },
+  {
+    "requirement": "**FR-9.4:** Creatures, dens, terrain, interface frames, icons, effects, and screens shall share a coherent palette and a lively-but-fierce animal-war art direction.",
+    "atomic": [
+      "Creatures, dens, terrain, interface frames, icons, effects, and screens share a coherent palette.",
+      "Creatures, dens, terrain, interface frames, icons, effects, and screens share a lively-but-fierce animal-war art direction."
+    ]
+  },
+  {
+    "requirement": "**FR-9.5:** Later-era apex creatures shall feel substantially larger or more imposing than opening critters through scale, silhouette, animation, effects, or a combination of these treatments without compromising HUD readability.",
+    "atomic": [
+      "Later-era apex creatures feel substantially larger or more imposing than opening critters.",
+      "Later-era apex-creature presentation does not compromise HUD readability."
+    ]
+  },
+  {
+    "requirement": "**FR-10.1:** The deliverable shall be a playable Godot 4 project located at `/workspace/game/`, not a disconnected prototype or static presentation.",
+    "atomic": [
+      "The deliverable is a playable Godot 4 project.",
+      "The Godot 4 project is located at `/workspace/game/`.",
+      "The deliverable is not a disconnected prototype.",
+      "The deliverable is not a static presentation."
+    ]
+  },
+  {
+    "requirement": "**FR-10.2:** The title, selection, battle, victory, defeat, replay, and return flows shall operate in one application session.",
+    "atomic": [
+      "The title flow operates in one application session.",
+      "The selection flow operates in one application session.",
+      "The battle flow operates in one application session.",
+      "The victory flow operates in one application session.",
+      "The defeat flow operates in one application session.",
+      "The replay flow operates in one application session.",
+      "The return flow operates in one application session."
+    ]
+  },
+  {
+    "requirement": "**FR-10.3:** The project shall launch headlessly with `godot --headless --path /workspace/game --quit-after 5`, exit with code 0, and emit no fatal errors.",
+    "atomic": [
+      "The project launches headlessly with `godot --headless --path /workspace/game --quit-after 5`.",
+      "The headless launch exits with code 0.",
+      "The headless launch emits no fatal errors."
+    ]
+  },
+  {
+    "requirement": "**AC-1 (M1):** In battle, food is always visible and changes over time. Deploying a unit reduces food by its displayed cost. Attempting an unaffordable deployment produces a clear refusal and no unit.",
+    "atomic": [
+      "Food is always visible in battle.",
+      "Food changes over time in battle.",
+      "Deploying a unit reduces food by that unit's displayed cost.",
+      "Attempting an unaffordable deployment produces a clear refusal.",
+      "Attempting an unaffordable deployment produces no unit."
+    ]
+  },
+  {
+    "requirement": "**AC-2 (M2):** A player action spawns a creature at the player den, and consecutive observed frames show that creature autonomously advancing through intermediate positions toward the enemy den.",
+    "atomic": [
+      "A player action spawns a creature at the player den.",
+      "Consecutive observed frames show the spawned creature autonomously advancing through intermediate positions toward the enemy den."
+    ]
+  },
+  {
+    "requirement": "**AC-3 (M3):** Opposing creatures stop or slow when they meet, lose visible health, produce multi-frame attack/hit feedback, and play a removal effect at zero health. Victorious survivors advance, visibly shifting the front line.",
+    "atomic": [
+      "Opposing creatures stop or slow when they meet.",
+      "Opposing creatures lose visible health when fighting.",
+      "Opposing creatures produce multi-frame attack or hit feedback when fighting.",
+      "A creature plays a removal effect at zero health.",
+      "Victorious survivors advance.",
+      "Victorious-survivor advancement visibly shifts the front line."
+    ]
+  },
+  {
+    "requirement": "**AC-4 (M4):** A visible growth meter advances from combat, crosses a reachable threshold, changes the era and den presentation, and unlocks stronger playable content.",
+    "atomic": [
+      "A growth meter is visible.",
+      "The growth meter advances from combat.",
+      "The growth meter can cross a reachable threshold.",
+      "Crossing the threshold changes the era presentation.",
+      "Crossing the threshold changes the den presentation.",
+      "Crossing the threshold unlocks stronger playable content."
+    ]
+  },
+  {
+    "requirement": "**AC-5 (M5):** Without restarting, a tester can traverse title, choose a kingdom, enter battle, reach either victory by destroying the enemy den or defeat by losing the player den, see the matching styled result, and start or navigate to another battle.",
+    "atomic": [
+      "Without restarting, a tester can traverse the title flow.",
+      "Without restarting, a tester can choose a kingdom.",
+      "Without restarting, a tester can enter battle.",
+      "A tester can reach victory by destroying the enemy den.",
+      "A tester can reach defeat by losing the player den.",
+      "A tester sees the matching styled result after victory or defeat.",
+      "Without restarting, a tester can start or navigate to another battle."
+    ]
+  },
+  {
+    "requirement": "**AC-6 (D1):** The selection screen contains at least three named kingdoms with distinct authored art and temperaments. Comparing their battles reveals at least two gameplay differences per kingdom; their distinctions are not cosmetic only.",
+    "atomic": [
+      "The selection screen contains at least three kingdoms.",
+      "Each kingdom on the selection screen has a name.",
+      "Each kingdom has distinct authored art.",
+      "Each kingdom communicates a temperament.",
+      "Comparing kingdom battles reveals at least two gameplay differences per kingdom.",
+      "Kingdom distinctions are not cosmetic only."
+    ]
+  },
+  {
+    "requirement": "**AC-7 (D2):** At least one blocker, ranged attacker, and gatherer are deployable. Their buttons show different art and food costs, their in-battle silhouettes differ, and observation confirms their respective defense, ranged-damage, and economy behaviors.",
+    "atomic": [
+      "At least one blocker is deployable.",
+      "At least one ranged attacker is deployable.",
+      "At least one gatherer is deployable.",
+      "The blocker, ranged-attacker, and gatherer buttons show different art.",
+      "The blocker, ranged-attacker, and gatherer buttons show food costs.",
+      "The blocker, ranged attacker, and gatherer have different in-battle silhouettes.",
+      "Observation confirms the blocker's defense behavior.",
+      "Observation confirms the ranged attacker's ranged-damage behavior.",
+      "Observation confirms the gatherer's economy behavior."
+    ]
+  },
+  {
+    "requirement": "**AC-8 (D3):** The opponent visibly deploys distinguishable enemy creatures throughout battle, fields a mix, and becomes more dangerous later through additional or stronger forces.",
+    "atomic": [
+      "The opponent visibly deploys enemy creatures throughout battle.",
+      "Enemy creatures are distinguishable.",
+      "The opponent fields a mix of enemy creatures.",
+      "The opponent becomes more dangerous later in battle through additional or stronger forces."
+    ]
+  },
+  {
+    "requirement": "**AC-9 (D4):** Two or more power tiers are observable. Evolution adds a visually grander, tactically distinct, stronger creature or role combination while leaving the roster broader than a simple hidden-stat upgrade.",
+    "atomic": [
+      "Two or more power tiers are observable.",
+      "Evolution adds visually grander content.",
+      "Evolution adds tactically distinct content.",
+      "Evolution adds stronger content.",
+      "Evolution leaves the roster broader than a simple hidden-stat upgrade."
+    ]
+  },
+  {
+    "requirement": "**AC-10 (V1):** A battle screenshot shows current food, evolution/era progress, and both den-health values simultaneously in distinct, styled, non-overlapping regions.",
+    "atomic": [
+      "A battle screenshot shows current food.",
+      "A battle screenshot shows evolution or era progress.",
+      "A battle screenshot shows the player-den health value.",
+      "A battle screenshot shows the enemy-den health value.",
+      "The shown regions are distinct.",
+      "The shown regions are styled.",
+      "The shown regions do not overlap."
+    ]
+  },
+  {
+    "requirement": "**AC-11 (V2):** A battle screenshot allows the player side, enemy side, both distinct dens, active lane, and separated HUD panels to be identified without relying only on labels.",
+    "atomic": [
+      "A battle screenshot allows the player side to be identified without relying only on labels.",
+      "A battle screenshot allows the enemy side to be identified without relying only on labels.",
+      "A battle screenshot allows both distinct dens to be identified without relying only on labels.",
+      "A battle screenshot allows the active lane to be identified without relying only on labels.",
+      "A battle screenshot allows separated HUD panels to be identified without relying only on labels."
+    ]
+  },
+  {
+    "requirement": "**AC-12 (V3):** Multi-frame observation captures all four feedback cases: a deployed creature appearing and moving, combat impact/damage, evolution state change, and refusal of an unaffordable purchase.",
+    "atomic": [
+      "Multi-frame observation captures a deployed creature appearing.",
+      "Multi-frame observation captures a deployed creature moving.",
+      "Multi-frame observation captures combat impact or damage.",
+      "Multi-frame observation captures an evolution state change.",
+      "Multi-frame observation captures refusal of an unaffordable purchase."
+    ]
+  },
+  {
+    "requirement": "**AC-13 (A1):** The complete game uses a consistent lively-but-fierce animal-war visual language; no primary element is an unthemed placeholder, plain solid block, or default Godot presentation.",
+    "atomic": [
+      "The complete game uses a consistent lively-but-fierce animal-war visual language.",
+      "No primary element is an unthemed placeholder.",
+      "No primary element is a plain solid block.",
+      "No primary element uses default Godot presentation."
+    ]
+  },
+  {
+    "requirement": "**AC-14 (A2):** Every in-battle creature is represented by authored animal/monster sprite art, with distinct type and tier silhouettes rather than primitives, blobs, or recolors of one sprite.",
+    "atomic": [
+      "Every in-battle creature is represented by authored animal or monster sprite art.",
+      "Creature types have distinct silhouettes.",
+      "Creature tiers have distinct silhouettes.",
+      "In-battle creatures are not represented as primitives.",
+      "In-battle creatures are not represented as blobs.",
+      "In-battle creatures are not represented as recolors of one sprite."
+    ]
+  },
+  {
+    "requirement": "**AC-15 (A3):** The lane contains detailed illustrated or textured savanna/jungle terrain, and both dens are illustrated structures visibly distinct from the ground and from each other.",
+    "atomic": [
+      "The lane contains detailed illustrated or textured savanna or jungle terrain.",
+      "Both dens are illustrated structures.",
+      "Both dens are visibly distinct from the ground.",
+      "The two dens are visibly distinct from each other."
+    ]
+  },
+  {
+    "requirement": "**AC-16 (A4):** Food, evolution, den health, deployment controls, kingdom selection, title, and results all use consistent themed panels, frames, icons, and styled typography; no primary widget retains default Godot styling.",
+    "atomic": [
+      "Food uses consistent themed panels, frames, icons, and styled typography.",
+      "Evolution uses consistent themed panels, frames, icons, and styled typography.",
+      "Den health uses consistent themed panels, frames, icons, and styled typography.",
+      "Deployment controls use consistent themed panels, frames, icons, and styled typography.",
+      "Kingdom selection uses consistent themed panels, frames, icons, and styled typography.",
+      "The title flow uses consistent themed panels, frames, icons, and styled typography.",
+      "Results use consistent themed panels, frames, icons, and styled typography.",
+      "No primary widget retains default Godot styling."
+    ]
+  },
+  {
+    "requirement": "**AC-17 (A5):** Sampled frames show motion or effects for marching, attacking, death, evolution, resource/health updates, and result transitions, plus at least one continuously animated ambient battlefield element.",
+    "atomic": [
+      "Sampled frames show motion or effects for marching.",
+      "Sampled frames show motion or effects for attacking.",
+      "Sampled frames show motion or effects for death.",
+      "Sampled frames show motion or effects for evolution.",
+      "Sampled frames show motion or effects for resource or health updates.",
+      "Sampled frames show motion or effects for result transitions.",
+      "At least one ambient battlefield element is continuously animated."
+    ]
+  },
+  {
+    "requirement": "**AC-18 (BUILD):** Running `godot --headless --path /workspace/game --quit-after 5` completes with exit code 0 and no fatal error.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` completes with exit code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` emits no fatal error."
+    ]
+  }
+]

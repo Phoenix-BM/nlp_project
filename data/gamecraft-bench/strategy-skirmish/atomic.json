@@ -1,0 +1,619 @@
+[
+  {
+    "requirement": "- **FR-FLOW-01 — Title screen:** Launching the project shall show a styled title screen that establishes the dark-fantasy tone and provides an obvious command to begin the game.",
+    "atomic": [
+      "Launching the project shall show a title screen.",
+      "The title screen shall use styling that establishes a dark-fantasy tone.",
+      "The title screen shall provide an obvious command to begin the game."
+    ]
+  },
+  {
+    "requirement": "- **FR-FLOW-02 — Briefing:** Beginning the game shall show a styled tactical briefing before the battlefield. The briefing shall state the squad's objective, the threat, and the consequence of failure, and shall provide an obvious command to enter battle.",
+    "atomic": [
+      "Beginning the game shall show a tactical briefing before the battlefield.",
+      "The tactical briefing shall use styling.",
+      "The briefing shall state the squad's objective.",
+      "The briefing shall state the threat.",
+      "The briefing shall state the consequence of failure.",
+      "The briefing shall provide an obvious command to enter battle."
+    ]
+  },
+  {
+    "requirement": "- **FR-FLOW-03 — Continuous flow:** Title, briefing, battle, and result states shall transition within one running application. Transitions shall use a fade, tween, or equivalent authored motion rather than an unexplained hard cut.",
+    "atomic": [
+      "Title, briefing, battle, and result states shall transition within one running application.",
+      "Transitions between application states shall use a fade, tween, or equivalent authored motion.",
+      "Transitions between application states shall not use unexplained hard cuts."
+    ]
+  },
+  {
+    "requirement": "- **FR-FLOW-04 — Scenario availability:** At least two distinct battle layouts or scenario setups shall be reachable through normal game navigation. They may be selected explicitly or encountered in an authored sequence.",
+    "atomic": [
+      "At least two distinct battle layouts or scenario setups shall be reachable through normal game navigation."
+    ]
+  },
+  {
+    "requirement": "- **FR-FLOW-05 — Result navigation:** A battle result screen shall identify victory or defeat and provide functional controls to retry the concluded battle and return to the title screen. Neither action may require relaunching the application.",
+    "atomic": [
+      "A battle result screen shall identify whether the outcome is victory or defeat.",
+      "A battle result screen shall provide a functional control to retry the concluded battle.",
+      "A battle result screen shall provide a functional control to return to the title screen.",
+      "Retrying the concluded battle shall not require relaunching the application.",
+      "Returning to the title screen shall not require relaunching the application."
+    ]
+  },
+  {
+    "requirement": "- **FR-GRID-01 — Grid:** Each battle shall use a visible cell grid. Every cell shall have an unambiguous gameplay classification such as walkable, blocked, or hazardous, as applicable to the scenario.",
+    "atomic": [
+      "Each battle shall use a visible cell grid.",
+      "Every cell shall have an unambiguous gameplay classification applicable to its scenario."
+    ]
+  },
+  {
+    "requirement": "- **FR-GRID-02 — Occupancy:** A living unit shall occupy one cell. Living units and blocking terrain shall prevent movement through or onto their cells unless an explicitly presented ability overrides that rule. A dead unit shall vacate its cell and cease blocking it.",
+    "atomic": [
+      "A living unit shall occupy one cell.",
+      "Living units shall prevent movement through their cells unless an explicitly presented ability overrides that rule.",
+      "Living units shall prevent movement onto their cells unless an explicitly presented ability overrides that rule.",
+      "Blocking terrain shall prevent movement through its cells unless an explicitly presented ability overrides that rule.",
+      "Blocking terrain shall prevent movement onto its cells unless an explicitly presented ability overrides that rule.",
+      "A dead unit shall vacate its cell.",
+      "A dead unit shall cease blocking its vacated cell."
+    ]
+  },
+  {
+    "requirement": "- **FR-GRID-03 — Distinct layouts:** The two or more battle setups shall differ in obstacle placement, starting positions, enemy composition, or a combination of these. The differences shall change available routes or tactical priorities, not merely names, colors, or background art.",
+    "atomic": [
+      "The two or more battle setups shall differ in obstacle placement, starting positions, enemy composition, or a combination of these.",
+      "Differences between battle setups shall change available routes or tactical priorities.",
+      "Differences between battle setups shall not be limited to names, colors, or background art."
+    ]
+  },
+  {
+    "requirement": "- **FR-GRID-04 — Additional tactical system:** At least one visible system beyond basic movement and attacks shall affect decisions or outcomes. Valid implementations include mechanically blocking terrain, damaging environmental hazards, timed objectives, cooldown-based abilities, status effects, or consumable skills. If blockers are used, they shall alter pathfinding and legal movement; if hazards are used, their trigger and gameplay consequence shall be visibly communicated.",
+    "atomic": [
+      "At least one visible system beyond basic movement and attacks shall affect decisions or outcomes.",
+      "If blockers are used, they shall alter pathfinding.",
+      "If blockers are used, they shall alter legal movement.",
+      "If hazards are used, their trigger shall be visibly communicated.",
+      "If hazards are used, their gameplay consequence shall be visibly communicated."
+    ]
+  },
+  {
+    "requirement": "- **FR-SQUAD-01 — Squad composition:** Every battle shall begin with at least three controllable friendly units or unit types, and the enemy force shall initially contain more units than the player's squad.",
+    "atomic": [
+      "Every battle shall begin with at least three controllable friendly units or unit types.",
+      "At the beginning of every battle, the enemy force shall contain more units than the player's squad."
+    ]
+  },
+  {
+    "requirement": "- **FR-SQUAD-02 — Specialist differences:** At least three friendly specialists shall differ mechanically in one or more of maximum HP, movement range, attack range, damage, attack pattern, or special ability. Their differences shall create different legal actions or materially different combat outcomes.",
+    "atomic": [
+      "At least three friendly specialists shall differ mechanically in maximum HP, movement range, attack range, damage, attack pattern, special ability, or a combination of these.",
+      "Mechanical differences between friendly specialists shall create different legal actions or materially different combat outcomes."
+    ]
+  },
+  {
+    "requirement": "- **FR-SQUAD-03 — Identification:** Each specialist shall have a recognizable name or role and distinct authored character art or silhouette. Text labels or simple color swaps alone are insufficient differentiation.",
+    "atomic": [
+      "Each specialist shall have a recognizable name or role.",
+      "Each specialist shall have distinct authored character art or silhouette.",
+      "Text labels alone shall not be the only differentiation between specialists.",
+      "Simple color swaps alone shall not be the only differentiation between specialists."
+    ]
+  },
+  {
+    "requirement": "- **FR-SQUAD-04 — Persistent battle state:** Each unit's HP, alive/dead state, position, and per-turn action availability shall persist until changed by a game rule or until the battle is restarted. Lost squad members shall not return during the current battle.",
+    "atomic": [
+      "Each unit's HP shall persist until changed by a game rule or until the battle is restarted.",
+      "Each unit's alive/dead state shall persist until changed by a game rule or until the battle is restarted.",
+      "Each unit's position shall persist until changed by a game rule or until the battle is restarted.",
+      "Each unit's per-turn action availability shall persist until changed by a game rule or until the battle is restarted.",
+      "Lost squad members shall not return during the current battle."
+    ]
+  },
+  {
+    "requirement": "- **FR-MOVE-01 — Selection:** During the player phase, clicking or otherwise activating an action-ready friendly unit shall select it and visibly distinguish it from all other units.",
+    "atomic": [
+      "During the player phase, clicking or otherwise activating an action-ready friendly unit shall select it.",
+      "A selected friendly unit shall be visibly distinguished from all other units."
+    ]
+  },
+  {
+    "requirement": "- **FR-MOVE-02 — Legal movement display:** Selecting a friendly unit shall highlight all currently legal destination cells within that unit's limited movement range, accounting for terrain, occupancy, and the implemented pathfinding rules.",
+    "atomic": [
+      "Selecting a friendly unit shall highlight all currently legal destination cells within that unit's limited movement range.",
+      "The legal destination cells displayed for a selected friendly unit shall account for terrain.",
+      "The legal destination cells displayed for a selected friendly unit shall account for occupancy.",
+      "The legal destination cells displayed for a selected friendly unit shall account for the implemented pathfinding rules."
+    ]
+  },
+  {
+    "requirement": "- **FR-MOVE-03 — Move commitment:** Choosing a highlighted destination shall move the selected unit to that cell through visible interpolation or animation and update occupancy only once the move is committed.",
+    "atomic": [
+      "Choosing a highlighted destination shall move the selected unit to that cell.",
+      "Movement to a chosen destination shall use visible interpolation or animation.",
+      "Occupancy shall update only once the move is committed."
+    ]
+  },
+  {
+    "requirement": "- **FR-MOVE-04 — Invalid movement:** Input on a cell outside the legal movement set shall not move the unit, consume its action, change occupancy, or corrupt turn state. It shall produce a visible rejection cue.",
+    "atomic": [
+      "Input on a cell outside the legal movement set shall not move the unit.",
+      "Input on a cell outside the legal movement set shall not consume the unit's action.",
+      "Input on a cell outside the legal movement set shall not change occupancy.",
+      "Input on a cell outside the legal movement set shall not corrupt turn state.",
+      "Input on a cell outside the legal movement set shall produce a visible rejection cue."
+    ]
+  },
+  {
+    "requirement": "- **FR-MOVE-05 — Cancel and reselection:** Activating the selected unit again shall cancel its selection. Activating a different eligible friendly unit shall cancel the previous selection and select the new unit.",
+    "atomic": [
+      "Activating the selected unit again shall cancel its selection.",
+      "Activating a different eligible friendly unit shall cancel the previous selection.",
+      "Activating a different eligible friendly unit shall select the new unit."
+    ]
+  },
+  {
+    "requirement": "- **FR-MOVE-06 — Action economy:** The game shall track whether each friendly unit is action-ready or spent for the current player phase. A spent unit shall not repeat actions that its action economy disallows. Its availability shall reset when the next player phase begins.",
+    "atomic": [
+      "The game shall track whether each friendly unit is action-ready or spent for the current player phase.",
+      "A spent unit shall not repeat actions that its action economy disallows.",
+      "Each friendly unit's action availability shall reset when the next player phase begins."
+    ]
+  },
+  {
+    "requirement": "- **FR-COMBAT-01 — Attack legality:** An attack shall be legal only when a living hostile target is within the acting unit's defined attack pattern or range. Ranged attacks shall obey any line-of-sight rule the game presents.",
+    "atomic": [
+      "An attack shall be legal only when its target is a living hostile unit.",
+      "An attack shall be legal only when its target is within the acting unit's defined attack pattern or range.",
+      "Ranged attacks shall obey any line-of-sight rule the game presents."
+    ]
+  },
+  {
+    "requirement": "- **FR-COMBAT-02 — Target communication:** When an attack can be chosen, attackable cells or targets shall be clearly indicated and visually different from legal movement cells. The player shall be able to determine attack legality before committing.",
+    "atomic": [
+      "When an attack can be chosen, attackable cells or targets shall be clearly indicated.",
+      "Attackable cells or targets shall be visually different from legal movement cells.",
+      "The player shall be able to determine attack legality before committing an attack."
+    ]
+  },
+  {
+    "requirement": "- **FR-COMBAT-03 — Resolution:** A committed attack shall reduce the target's persistent HP by the attacker's defined damage and update the displayed health information. Attacks shall not be decorative-only effects.",
+    "atomic": [
+      "A committed attack shall reduce the target's persistent HP by the attacker's defined damage.",
+      "A committed attack shall update the target's displayed health information.",
+      "Attacks shall not be decorative-only effects."
+    ]
+  },
+  {
+    "requirement": "- **FR-COMBAT-04 — Feedback:** Attacks shall include authored attack motion or effects, a visible impact, and a target hit reaction. Feedback may include particles, tweening, flashes, or screen shake, provided it remains readable.",
+    "atomic": [
+      "Attacks shall include authored attack motion or effects.",
+      "Attacks shall include a visible impact.",
+      "Attacks shall include a target hit reaction.",
+      "Attack feedback shall remain readable."
+    ]
+  },
+  {
+    "requirement": "- **FR-COMBAT-05 — Death:** A unit whose HP reaches zero shall play a visible death effect and then be removed from the active board. It shall no longer occupy a cell, block movement, threaten targets, receive selection or targeting, or act in later phases.",
+    "atomic": [
+      "A unit whose HP reaches zero shall play a visible death effect.",
+      "A unit whose HP reaches zero shall be removed from the active board after its death effect.",
+      "A unit removed due to zero HP shall no longer occupy a cell.",
+      "A unit removed due to zero HP shall no longer block movement.",
+      "A unit removed due to zero HP shall no longer threaten targets.",
+      "A unit removed due to zero HP shall not receive selection.",
+      "A unit removed due to zero HP shall not receive targeting.",
+      "A unit removed due to zero HP shall not act in later phases."
+    ]
+  },
+  {
+    "requirement": "- **FR-COMBAT-06 — Invalid attacks:** An out-of-range, blocked, already-dead, or otherwise illegal target shall not take damage and shall not consume an action; the attempt shall produce a visible rejection cue.",
+    "atomic": [
+      "An out-of-range, blocked, already-dead, or otherwise illegal target shall not take damage.",
+      "An attempted attack against an out-of-range, blocked, already-dead, or otherwise illegal target shall not consume an action.",
+      "An attempted attack against an out-of-range, blocked, already-dead, or otherwise illegal target shall produce a visible rejection cue."
+    ]
+  },
+  {
+    "requirement": "- **FR-TURN-01 — Player phase:** Battles shall begin in a clearly identified player phase unless the scenario explicitly communicates otherwise. Player input shall control friendly selection, movement, and attacks only during this phase.",
+    "atomic": [
+      "Battles shall begin in a clearly identified player phase unless the scenario explicitly communicates otherwise.",
+      "Player input shall control friendly selection only during the player phase.",
+      "Player input shall control friendly movement only during the player phase.",
+      "Player input shall control friendly attacks only during the player phase."
+    ]
+  },
+  {
+    "requirement": "- **FR-TURN-02 — End Turn:** A persistent, clearly separated End Turn control shall allow the player to finish the player phase even if actions remain. Activating it shall prevent further player commands until the enemy phase finishes.",
+    "atomic": [
+      "An End Turn control shall persist during battle.",
+      "The End Turn control shall be clearly separated.",
+      "The End Turn control shall allow the player to finish the player phase even if actions remain.",
+      "Activating End Turn shall prevent further player commands until the enemy phase finishes."
+    ]
+  },
+  {
+    "requirement": "- **FR-TURN-03 — Enemy phase:** During the enemy phase, every living enemy that can act shall autonomously choose a tactically meaningful action. Enemies shall attack a living friendly unit when it is a legal target; otherwise they shall move purposefully to close distance, seek an attack position, or flank according to their type.",
+    "atomic": [
+      "During the enemy phase, every living enemy that can act shall autonomously choose a tactically meaningful action.",
+      "An enemy shall attack a living friendly unit when it is a legal target.",
+      "When no living friendly unit is a legal target, an enemy shall move purposefully to close distance, seek an attack position, or flank according to its type."
+    ]
+  },
+  {
+    "requirement": "- **FR-TURN-04 — Return of control:** After all eligible enemies finish acting, the game shall begin a new player phase, reset friendly action availability according to the action economy, and restore player control. The player-to-enemy-to-player cycle shall remain repeatable until the battle ends.",
+    "atomic": [
+      "After all eligible enemies finish acting, the game shall begin a new player phase.",
+      "After all eligible enemies finish acting, the game shall reset friendly action availability according to the action economy.",
+      "After all eligible enemies finish acting, the game shall restore player control.",
+      "The player-to-enemy-to-player cycle shall remain repeatable until the battle ends."
+    ]
+  },
+  {
+    "requirement": "- **FR-TURN-05 — Phase feedback:** The HUD and battlefield input state shall make current turn ownership unmistakable throughout both phases. Enemy actions shall animate in sequence or otherwise remain visually understandable rather than resolving as an unreadable instantaneous state change.",
+    "atomic": [
+      "The HUD shall make current turn ownership unmistakable throughout both phases.",
+      "The battlefield input state shall make current turn ownership unmistakable throughout both phases.",
+      "Enemy actions shall animate in sequence or otherwise remain visually understandable.",
+      "Enemy actions shall not resolve as an unreadable instantaneous state change."
+    ]
+  },
+  {
+    "requirement": "- **FR-ENEMY-01 — Types:** At least three mechanically distinct enemy types shall appear across the reachable battle setups.",
+    "atomic": [
+      "At least three mechanically distinct enemy types shall appear across the reachable battle setups."
+    ]
+  },
+  {
+    "requirement": "- **FR-ENEMY-02 — Tactical roles:** Enemy types shall require different player responses through differing statistics and behavior, such as fast melee pursuit, slow high-HP pressure, ranged attacks, or flanking movement. They shall not be stat-identical clones.",
+    "atomic": [
+      "Enemy types shall require different player responses through differing statistics and behavior.",
+      "Enemy types shall not be stat-identical clones."
+    ]
+  },
+  {
+    "requirement": "- **FR-ENEMY-03 — Visual identity:** Each enemy type shall use distinct authored character art or a distinct silhouette that communicates its role. Labels or recolors alone are insufficient.",
+    "atomic": [
+      "Each enemy type shall use distinct authored character art or a distinct silhouette.",
+      "Each enemy type's art or silhouette shall communicate its role.",
+      "Labels alone shall not be the only differentiation between enemy types.",
+      "Recolors alone shall not be the only differentiation between enemy types."
+    ]
+  },
+  {
+    "requirement": "- **FR-END-01 — Victory:** Immediately after an action leaves no living enemies, the battle shall end in victory and open a styled victory result screen.",
+    "atomic": [
+      "Immediately after an action leaves no living enemies, the battle shall end in victory.",
+      "Immediately after an action leaves no living enemies, the game shall open a styled victory result screen."
+    ]
+  },
+  {
+    "requirement": "- **FR-END-02 — Defeat:** Immediately after an action leaves no living friendly units, the battle shall end in defeat and open a styled defeat result screen.",
+    "atomic": [
+      "Immediately after an action leaves no living friendly units, the battle shall end in defeat.",
+      "Immediately after an action leaves no living friendly units, the game shall open a styled defeat result screen."
+    ]
+  },
+  {
+    "requirement": "- **FR-END-03 — Halt on outcome:** Once either terminal condition is met, remaining actions shall stop, board input and End Turn shall be disabled, and no unit may continue acting behind the result state.",
+    "atomic": [
+      "Once either terminal condition is met, remaining actions shall stop.",
+      "Once either terminal condition is met, board input shall be disabled.",
+      "Once either terminal condition is met, End Turn shall be disabled.",
+      "Once either terminal condition is met, no unit may continue acting behind the result state."
+    ]
+  },
+  {
+    "requirement": "- **FR-END-04 — Retry reset:** Retry shall reconstruct the concluded scenario in its initial state, including unit HP, positions, alive state, action availability, terrain effects, objectives, cooldowns, and turn ownership.",
+    "atomic": [
+      "Retry shall reconstruct the concluded scenario in its initial unit HP state.",
+      "Retry shall reconstruct the concluded scenario in its initial unit position state.",
+      "Retry shall reconstruct the concluded scenario in its initial unit alive state.",
+      "Retry shall reconstruct the concluded scenario in its initial action-availability state.",
+      "Retry shall reconstruct the concluded scenario in its initial terrain-effects state.",
+      "Retry shall reconstruct the concluded scenario in its initial objectives state.",
+      "Retry shall reconstruct the concluded scenario in its initial cooldowns state.",
+      "Retry shall reconstruct the concluded scenario in its initial turn-ownership state."
+    ]
+  },
+  {
+    "requirement": "- **FR-UI-01 — Battle readability:** At 1280×720, grid cells, walkable and blocked terrain, hazards if present, friendly and enemy factions, the selected unit, legal destinations, and attackable targets shall be simultaneously distinguishable without guessing.",
+    "atomic": [
+      "At 1280×720, grid cells shall be distinguishable without guessing.",
+      "At 1280×720, walkable terrain shall be distinguishable without guessing.",
+      "At 1280×720, blocked terrain shall be distinguishable without guessing.",
+      "At 1280×720, hazards shall be distinguishable without guessing when present.",
+      "At 1280×720, friendly and enemy factions shall be distinguishable without guessing.",
+      "At 1280×720, the selected unit shall be distinguishable without guessing.",
+      "At 1280×720, legal destinations shall be distinguishable without guessing.",
+      "At 1280×720, attackable targets shall be distinguishable without guessing.",
+      "At 1280×720, these battlefield elements shall be simultaneously distinguishable."
+    ]
+  },
+  {
+    "requirement": "- **FR-UI-02 — Persistent combat HUD:** Every living unit shall have an always-readable HP value or health bar. The HUD shall persistently show turn ownership, and every friendly unit shall visibly show action-ready versus spent state.",
+    "atomic": [
+      "Every living unit shall have an always-readable HP value or health bar.",
+      "The HUD shall persistently show turn ownership.",
+      "Every friendly unit shall visibly show whether it is action-ready or spent."
+    ]
+  },
+  {
+    "requirement": "- **FR-UI-03 — Layout:** HUD panels and the End Turn control shall be visually separated from playable cells and shall not conceal required battlefield information. Title text, briefing text, unit labels, buttons, and result overlays shall not overlap or clip at 1280×720.",
+    "atomic": [
+      "HUD panels shall be visually separated from playable cells.",
+      "The End Turn control shall be visually separated from playable cells.",
+      "HUD panels shall not conceal required battlefield information.",
+      "The End Turn control shall not conceal required battlefield information.",
+      "At 1280×720, title text shall not overlap or clip.",
+      "At 1280×720, briefing text shall not overlap or clip.",
+      "At 1280×720, unit labels shall not overlap or clip.",
+      "At 1280×720, buttons shall not overlap or clip.",
+      "At 1280×720, result overlays shall not overlap or clip."
+    ]
+  },
+  {
+    "requirement": "- **FR-UI-04 — Themed controls:** Title, briefing, HUD panels, End Turn, HP displays, labels, and result controls shall use custom dark-fantasy styling, including consistent frames, borders, typography, icons, or panel art. Primary UI shall not appear as default Godot controls or debug text.",
+    "atomic": [
+      "Title elements shall use custom dark-fantasy styling.",
+      "Briefing elements shall use custom dark-fantasy styling.",
+      "HUD panels shall use custom dark-fantasy styling.",
+      "End Turn shall use custom dark-fantasy styling.",
+      "HP displays shall use custom dark-fantasy styling.",
+      "Labels shall use custom dark-fantasy styling.",
+      "Result controls shall use custom dark-fantasy styling.",
+      "Custom dark-fantasy styling shall use consistent frames, borders, typography, icons, panel art, or a combination of these.",
+      "Primary UI shall not appear as default Godot controls.",
+      "Primary UI shall not appear as debug text."
+    ]
+  },
+  {
+    "requirement": "- **FR-UI-05 — Durable action feedback:** Selection highlights and legal-action overlays shall remain visible while the corresponding choice is active. Movement, attack, hit, death, and invalid-input feedback shall remain visible long enough to be recognized during ordinary play.",
+    "atomic": [
+      "Selection highlights shall remain visible while the corresponding choice is active.",
+      "Legal-action overlays shall remain visible while the corresponding choice is active.",
+      "Movement feedback shall remain visible long enough to be recognized during ordinary play.",
+      "Attack feedback shall remain visible long enough to be recognized during ordinary play.",
+      "Hit feedback shall remain visible long enough to be recognized during ordinary play.",
+      "Death feedback shall remain visible long enough to be recognized during ordinary play.",
+      "Invalid-input feedback shall remain visible long enough to be recognized during ordinary play."
+    ]
+  },
+  {
+    "requirement": "- **FR-ART-01 — Direction:** Backgrounds, terrain, units, UI, and effects shall share a coherent dark-fantasy visual language using a deliberate limited palette and strong value contrast.",
+    "atomic": [
+      "Backgrounds, terrain, units, UI, and effects shall share a coherent dark-fantasy visual language.",
+      "The visual language shall use a deliberate limited palette.",
+      "The visual language shall use strong value contrast."
+    ]
+  },
+  {
+    "requirement": "- **FR-ART-02 — Authored assets:** Battlefield terrain shall have illustrated or textured surface detail, and units shall use recognizable illustrated or pixel-art sprites. Plain geometric primitives, flat untextured fills, and colored boxes or circles shall not serve as final battlefield or character art.",
+    "atomic": [
+      "Battlefield terrain shall have illustrated or textured surface detail.",
+      "Units shall use recognizable illustrated or pixel-art sprites.",
+      "Plain geometric primitives shall not serve as final battlefield or character art.",
+      "Flat untextured fills shall not serve as final battlefield or character art.",
+      "Colored boxes or circles shall not serve as final battlefield or character art."
+    ]
+  },
+  {
+    "requirement": "- **FR-ART-03 — Faction readability:** Friendly and enemy art shall have distinct faction identity while remaining stylistically cohesive. Unit silhouettes and important state overlays shall remain legible against every reachable terrain tile.",
+    "atomic": [
+      "Friendly and enemy art shall have distinct faction identity.",
+      "Friendly and enemy art shall remain stylistically cohesive.",
+      "Unit silhouettes shall remain legible against every reachable terrain tile.",
+      "Important state overlays shall remain legible against every reachable terrain tile."
+    ]
+  },
+  {
+    "requirement": "- **FR-ART-04 — Motion polish:** Movement, attacks, hits, deaths, and major scene transitions shall each use multi-frame animation, tweening, particles, fades, screen shake, or equivalent authored motion. Major interactions shall not resolve solely as single-frame snaps.",
+    "atomic": [
+      "Movement shall use multi-frame animation, tweening, particles, fades, screen shake, or equivalent authored motion.",
+      "Attacks shall use multi-frame animation, tweening, particles, fades, screen shake, or equivalent authored motion.",
+      "Hits shall use multi-frame animation, tweening, particles, fades, screen shake, or equivalent authored motion.",
+      "Deaths shall use multi-frame animation, tweening, particles, fades, screen shake, or equivalent authored motion.",
+      "Major scene transitions shall use multi-frame animation, tweening, particles, fades, screen shake, or equivalent authored motion.",
+      "Major interactions shall not resolve solely as single-frame snaps."
+    ]
+  },
+  {
+    "requirement": "- **FR-TECH-01 — Platform:** The game shall be implemented as a Godot 4 project located at `/workspace/game/` in the evaluation environment.",
+    "atomic": [
+      "The game shall be implemented as a Godot 4 project.",
+      "In the evaluation environment, the Godot 4 project shall be located at `/workspace/game/`."
+    ]
+  },
+  {
+    "requirement": "- **FR-TECH-02 — Launch:** Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0 and produce no fatal errors.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "- **FR-TECH-03 — Input safety:** Input received during animations, enemy processing, scene transitions, or after a terminal outcome shall be ignored or safely queued and shall not produce duplicate actions, illegal occupancy, or phase corruption.",
+    "atomic": [
+      "Input received during animations, enemy processing, scene transitions, or after a terminal outcome shall be ignored or safely queued.",
+      "Input received during animations, enemy processing, scene transitions, or after a terminal outcome shall not produce duplicate actions.",
+      "Input received during animations, enemy processing, scene transitions, or after a terminal outcome shall not produce illegal occupancy.",
+      "Input received during animations, enemy processing, scene transitions, or after a terminal outcome shall not produce phase corruption."
+    ]
+  },
+  {
+    "requirement": "- **AC-01 (M1):** In a battle, select an action-ready friendly unit. The selected state and finite legal movement area appear. Choose a highlighted cell and observe animated movement to that cell. Then attempt a cell outside the range and verify that position, occupancy, and action availability remain valid and a rejection cue appears. Verify that reactivating the same unit cancels selection and selecting another eligible unit changes selection.",
+    "atomic": [
+      "In a battle, the player can select an action-ready friendly unit.",
+      "Selecting an action-ready friendly unit displays the selected state.",
+      "Selecting an action-ready friendly unit displays a finite legal movement area.",
+      "Choosing a highlighted cell moves the selected unit to that cell with animation.",
+      "Attempting a cell outside movement range preserves valid position.",
+      "Attempting a cell outside movement range preserves valid occupancy.",
+      "Attempting a cell outside movement range preserves valid action availability.",
+      "Attempting a cell outside movement range displays a rejection cue.",
+      "Reactivating the same selected unit cancels selection.",
+      "Selecting another eligible unit changes selection."
+    ]
+  },
+  {
+    "requirement": "- **AC-02 (M2):** Take or skip player actions, activate End Turn, and observe autonomous enemies make role-appropriate moves or legal attacks. Verify that the enemy phase completes, a new player phase is announced, friendly action availability resets, and the entire cycle can repeat.",
+    "atomic": [
+      "The player can take or skip player actions.",
+      "The player can activate End Turn.",
+      "After End Turn, autonomous enemies make role-appropriate moves or legal attacks.",
+      "The enemy phase completes.",
+      "A new player phase is announced after the enemy phase.",
+      "Friendly action availability resets after the enemy phase.",
+      "The entire turn cycle can repeat."
+    ]
+  },
+  {
+    "requirement": "- **AC-03 (M3):** Perform legal attacks and verify persistent visible HP loss, attack impact, and hit reaction. Reduce a unit to zero HP and verify its death effect and removal; in later turns, verify that it neither blocks cells nor acts, threatens, or accepts targeting.",
+    "atomic": [
+      "Legal attacks cause persistent visible HP loss.",
+      "Legal attacks display attack impact.",
+      "Legal attacks display a hit reaction.",
+      "Reducing a unit to zero HP displays its death effect.",
+      "Reducing a unit to zero HP removes it.",
+      "In later turns, a removed unit does not block cells.",
+      "In later turns, a removed unit does not act.",
+      "In later turns, a removed unit does not threaten targets.",
+      "In later turns, a removed unit does not accept targeting."
+    ]
+  },
+  {
+    "requirement": "- **AC-04 (M4):** Eliminate every enemy and verify a victory result that halts play. In a separate run, lose every friendly and verify a defeat result that halts play. From each outcome, verify Retry resets the battle and Return to Title navigates correctly without relaunch.",
+    "atomic": [
+      "Eliminating every enemy produces a victory result.",
+      "A victory result halts play.",
+      "Losing every friendly in a separate run produces a defeat result.",
+      "A defeat result halts play.",
+      "From each outcome, Retry resets the battle without relaunching the application.",
+      "From each outcome, Return to Title navigates correctly without relaunching the application."
+    ]
+  },
+  {
+    "requirement": "- **AC-05 (D1):** During reachable play, identify at least three visually distinct friendly specialists and demonstrate that differences in HP, movement, attack, damage, pattern, or ability change their legal choices or combat outcome.",
+    "atomic": [
+      "During reachable play, at least three visually distinct friendly specialists can be identified.",
+      "Differences in friendly specialist HP, movement, attack, damage, pattern, ability, or a combination of these change legal choices or combat outcome."
+    ]
+  },
+  {
+    "requirement": "- **AC-06 (D2):** Across reachable battles, identify at least three enemies with distinct authored silhouettes and demonstrate distinct statistics or decision behavior that warrants different player responses.",
+    "atomic": [
+      "Across reachable battles, at least three enemies with distinct authored silhouettes can be identified.",
+      "Enemy differences in statistics or decision behavior warrant different player responses."
+    ]
+  },
+  {
+    "requirement": "- **AC-07 (D3):** Reach at least two battle layouts and verify a meaningful difference in obstacles, starting positions, or enemy composition that alters routes or tactical priorities.",
+    "atomic": [
+      "At least two battle layouts are reachable.",
+      "Reachable battle layouts differ meaningfully in obstacles, starting positions, enemy composition, or a combination of these.",
+      "The meaningful differences between reachable battle layouts alter routes or tactical priorities."
+    ]
+  },
+  {
+    "requirement": "- **AC-08 (D4):** Demonstrate the additional tactical system in play and verify that it changes a legal action, damage result, unit state, route, timing decision, or battle outcome.",
+    "atomic": [
+      "The additional tactical system can be demonstrated in play.",
+      "The additional tactical system changes a legal action, damage result, unit state, route, timing decision, battle outcome, or a combination of these."
+    ]
+  },
+  {
+    "requirement": "- **AC-09 (V1):** At 1280×720, verify that grid cells, terrain classifications, both factions, selection, movement options, and attackable targets are visually distinct through themed presentation and real assets.",
+    "atomic": [
+      "At 1280×720, grid cells are visually distinct.",
+      "At 1280×720, terrain classifications are visually distinct.",
+      "At 1280×720, both factions are visually distinct.",
+      "At 1280×720, selection is visually distinct.",
+      "At 1280×720, movement options are visually distinct.",
+      "At 1280×720, attackable targets are visually distinct.",
+      "The visual distinction is provided through themed presentation and real assets."
+    ]
+  },
+  {
+    "requirement": "- **AC-10 (V2):** Throughout both player and enemy phases, verify that all living units' health, turn ownership, friendly readiness/spent state, and the separate End Turn control remain visible and readable without opening another panel.",
+    "atomic": [
+      "Throughout both player and enemy phases, all living units' health remains visible and readable without opening another panel.",
+      "Throughout both player and enemy phases, turn ownership remains visible and readable without opening another panel.",
+      "Throughout both player and enemy phases, friendly readiness or spent state remains visible and readable without opening another panel.",
+      "Throughout both player and enemy phases, the separate End Turn control remains visible and readable without opening another panel."
+    ]
+  },
+  {
+    "requirement": "- **AC-11 (V3):** Sample successful and invalid actions and verify recognizable spatial or animated feedback for selection, move preview, movement, attack impact, hit, death, and rejection.",
+    "atomic": [
+      "Successful and invalid actions provide recognizable spatial or animated selection feedback.",
+      "Successful and invalid actions provide recognizable spatial or animated move-preview feedback.",
+      "Successful and invalid actions provide recognizable spatial or animated movement feedback.",
+      "Successful and invalid actions provide recognizable spatial or animated attack-impact feedback.",
+      "Successful and invalid actions provide recognizable spatial or animated hit feedback.",
+      "Successful and invalid actions provide recognizable spatial or animated death feedback.",
+      "Successful and invalid actions provide recognizable spatial or animated rejection feedback."
+    ]
+  },
+  {
+    "requirement": "- **AC-12 (V4):** Inspect title, briefing, battle, victory, and defeat at 1280×720 and verify that no required text, control, label, panel, or overlay clips, overlaps another required element, hides necessary board information, or lacks readable contrast.",
+    "atomic": [
+      "At 1280×720, no required text, control, label, panel, or overlay clips.",
+      "At 1280×720, no required text, control, label, panel, or overlay overlaps another required element.",
+      "At 1280×720, no required text, control, label, panel, or overlay hides necessary board information.",
+      "At 1280×720, no required text, control, label, panel, or overlay lacks readable contrast."
+    ]
+  },
+  {
+    "requirement": "- **AC-13 (A1):** Verify that all visible scenes use a cohesive limited-palette, high-contrast dark-fantasy direction and contain no prototype placeholders, mismatched packs, or default-looking primary controls.",
+    "atomic": [
+      "All visible scenes use a cohesive dark-fantasy direction.",
+      "All visible scenes use a limited palette.",
+      "All visible scenes use high contrast.",
+      "Visible scenes contain no prototype placeholders.",
+      "Visible scenes contain no mismatched packs.",
+      "Visible scenes contain no default-looking primary controls."
+    ]
+  },
+  {
+    "requirement": "- **AC-14 (A2):** Verify that dungeon or ruin terrain contains authored surface detail and that friendly and enemy units use recognizable, faction-readable illustrated or pixel-art assets rather than programmatic primitives.",
+    "atomic": [
+      "Dungeon or ruin terrain contains authored surface detail.",
+      "Friendly units use recognizable, faction-readable illustrated or pixel-art assets.",
+      "Enemy units use recognizable, faction-readable illustrated or pixel-art assets.",
+      "Friendly and enemy units do not use programmatic primitives as their assets."
+    ]
+  },
+  {
+    "requirement": "- **AC-15 (A3):** Verify that title, briefing, HUD, End Turn, health displays, labels, and both outcomes use coherent custom frames, typography, borders, icons, or panel art and that no primary UI element retains default Godot styling.",
+    "atomic": [
+      "Title uses coherent custom frames, typography, borders, icons, panel art, or a combination of these.",
+      "Briefing uses coherent custom frames, typography, borders, icons, panel art, or a combination of these.",
+      "HUD uses coherent custom frames, typography, borders, icons, panel art, or a combination of these.",
+      "End Turn uses coherent custom frames, typography, borders, icons, panel art, or a combination of these.",
+      "Health displays use coherent custom frames, typography, borders, icons, panel art, or a combination of these.",
+      "Labels use coherent custom frames, typography, borders, icons, panel art, or a combination of these.",
+      "Both outcomes use coherent custom frames, typography, borders, icons, panel art, or a combination of these.",
+      "No primary UI element retains default Godot styling."
+    ]
+  },
+  {
+    "requirement": "- **AC-16 (A4):** Verify visible authored motion in movement, attack, hit, death, and scene transitions, with no major interaction relying only on an unexplained single-frame snap or hard cut.",
+    "atomic": [
+      "Movement has visible authored motion.",
+      "Attack has visible authored motion.",
+      "Hit has visible authored motion.",
+      "Death has visible authored motion.",
+      "Scene transitions have visible authored motion.",
+      "No major interaction relies only on an unexplained single-frame snap or hard cut."
+    ]
+  },
+  {
+    "requirement": "- **AC-17 (BUILD):** Execute `godot --headless --path /workspace/game --quit-after 5`; the command exits with status 0 and reports no fatal error.",
+    "atomic": [
+      "Executing `godot --headless --path /workspace/game --quit-after 5` exits with status 0.",
+      "Executing `godot --headless --path /workspace/game --quit-after 5` reports no fatal error."
+    ]
+  }
+]

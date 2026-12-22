@@ -1,0 +1,310 @@
+[
+  {
+    "requirement": "Neon Arena is a complete, polished twin-stick arena shooter built in Godot 4. The player pilots a neon ship inside a sealed geometric arena, survives escalating enemy waves, and pursues a high score by chaining kills under time pressure. Aggressive play preserves and increases the score multiplier; taking damage breaks the chain. Limited bombs provide emergency screen clearing at the cost of enemies that could otherwise extend the chain. Multiple arenas, changing hazards, upgrades, and recurring bosses require the player to adapt throughout a run.",
+    "atomic": [
+      "The game shall be a twin-stick arena shooter built in Godot 4.",
+      "The player shall pilot a neon ship.",
+      "The player ship shall operate inside a sealed geometric arena.",
+      "The game shall contain escalating enemy waves.",
+      "The game shall support high-score pursuit through kill chaining under time pressure.",
+      "Aggressive play shall preserve the score multiplier.",
+      "Aggressive play shall increase the score multiplier.",
+      "Player damage shall break the kill chain.",
+      "The player shall have a limited bomb supply.",
+      "Bombs shall clear the screen in an emergency.",
+      "The game shall provide multiple arenas.",
+      "The game shall include changing hazards.",
+      "The game shall include upgrades.",
+      "The game shall include recurring bosses."
+    ]
+  },
+  {
+    "requirement": "The game shall present a cohesive neon-wireframe visual identity across gameplay, menus, HUD, effects, and all content. Primary game objects and content variants shall use authored sprite or illustrated assets, carefully composed textured visuals, and distinct silhouettes rather than relying entirely on untextured primitives, solid-color rectangles, raw geometric drawing, or default Godot controls.",
+    "atomic": [
+      "Gameplay shall use a cohesive neon-wireframe visual identity.",
+      "Menus shall use a cohesive neon-wireframe visual identity.",
+      "The HUD shall use a cohesive neon-wireframe visual identity.",
+      "Effects shall use a cohesive neon-wireframe visual identity.",
+      "All content shall use a cohesive neon-wireframe visual identity.",
+      "Primary game objects shall use authored sprite or illustrated assets.",
+      "Content variants shall use authored sprite or illustrated assets.",
+      "Primary game objects shall use carefully composed textured visuals.",
+      "Content variants shall use carefully composed textured visuals.",
+      "Primary game objects shall have distinct silhouettes.",
+      "Content variants shall have distinct silhouettes.",
+      "The presentation shall not rely entirely on untextured primitives, solid-color rectangles, raw geometric drawing, or default Godot controls."
+    ]
+  },
+  {
+    "requirement": "The game shall deliver a short, replayable score-attack experience in which the player balances survival against the risk of maintaining a kill chain. A complete run shall support the uninterrupted flow from title screen through arena selection, gameplay, between-wave upgrades, boss encounters, and a final performance summary without requiring the executable to restart.",
+    "atomic": [
+      "The game shall deliver a short, replayable score-attack experience.",
+      "The score-attack experience shall require the player to balance survival against maintaining a kill chain.",
+      "A complete run shall flow from the title screen to arena selection without restarting the executable.",
+      "A complete run shall flow from arena selection to gameplay without restarting the executable.",
+      "A complete run shall include between-wave upgrades without restarting the executable.",
+      "A complete run shall include boss encounters without restarting the executable.",
+      "A complete run shall end with a final performance summary without restarting the executable."
+    ]
+  },
+  {
+    "requirement": "- **FR-01 — Startup:** Normal startup shall open on a pulsing, animated title screen that prominently displays the name **Neon Arena** and neon-geometric themed imagery. It shall not begin directly in gameplay.",
+    "atomic": ["Normal startup shall open on a pulsing title screen.", "Normal startup shall open on an animated title screen.", "The title screen shall prominently display the name Neon Arena.", "The title screen shall display neon-geometric themed imagery.", "Normal startup shall not begin directly in gameplay."]
+  },
+  {
+    "requirement": "- **FR-02 — Arena selection:** The title flow shall provide an arena-selection interface containing at least three selectable arenas. Each selection shall communicate the arena's distinct layout or hazards visually before play begins.",
+    "atomic": ["The title flow shall provide an arena-selection interface.", "The arena-selection interface shall contain at least three selectable arenas.", "Each arena selection shall visually communicate its arena's distinct layout or hazards before play begins."]
+  },
+  {
+    "requirement": "- **FR-03 — Run start:** Confirming an arena shall start gameplay in that arena immediately, with the player ship initially positioned near the arena center.",
+    "atomic": ["Confirming an arena shall start gameplay in that arena immediately.", "When gameplay starts, the player ship shall be initially positioned near the selected arena's center."]
+  },
+  {
+    "requirement": "- **FR-04 — Continuous flow:** The game shall transition between the title screen, arena selection, gameplay, upgrade prompts, resumed gameplay, and game-over summary within one running session. Transitions shall remain visually styled and shall not expose incomplete scenes or require workarounds.",
+    "atomic": ["The game shall transition from the title screen to arena selection within one running session.", "The game shall transition from arena selection to gameplay within one running session.", "The game shall transition from gameplay to upgrade prompts within one running session.", "The game shall transition from upgrade prompts to resumed gameplay within one running session.", "The game shall transition from gameplay to the game-over summary within one running session.", "Transitions shall remain visually styled.", "Transitions shall not expose incomplete scenes.", "Transitions shall not require workarounds."]
+  },
+  {
+    "requirement": "- **FR-05 — Replay navigation:** From game over, the player shall be able to begin another run or return to arena selection without restarting the executable.",
+    "atomic": ["From game over, the player shall be able to begin another run without restarting the executable.", "From game over, the player shall be able to return to arena selection without restarting the executable."]
+  },
+  {
+    "requirement": "- **FR-06 — Movement:** The player ship shall move freely and responsively in all directions within the traversable bounds of the selected arena. Arena walls shall prevent the ship from leaving the playable area.",
+    "atomic": ["The player ship shall move in all directions within the traversable bounds of the selected arena.", "Player ship movement shall be responsive.", "Arena walls shall prevent the player ship from leaving the playable area."]
+  },
+  {
+    "requirement": "- **FR-07 — Independent aiming:** Movement and aiming shall be independent. Keyboard controls shall support WASD for movement and arrow keys for aim direction; equivalent twin-stick gamepad input shall use one stick for movement and the other for aiming.",
+    "atomic": ["Movement and aiming shall be independent.", "Keyboard controls shall support WASD for movement.", "Keyboard controls shall support arrow keys for aim direction.", "Gamepad input shall use one stick for movement.", "Gamepad input shall use the other stick for aiming."]
+  },
+  {
+    "requirement": "- **FR-08 — Continuous fire:** While a non-zero aim direction is supplied, the ship shall fire continuously in that direction at the currently configured fire rate. Aim direction shall not be locked to movement direction.",
+    "atomic": ["While a non-zero aim direction is supplied, the ship shall fire continuously.", "The ship shall fire in the supplied aim direction.", "The ship shall fire at the currently configured fire rate.", "Aim direction shall not be locked to movement direction."]
+  },
+  {
+    "requirement": "- **FR-09 — Weapons:** Player shots shall damage hostile targets on contact. The default weapon and every upgraded form shall provide visible projectile art and trails that make direction, spread, and special behavior readable.",
+    "atomic": ["Player shots shall damage hostile targets on contact.", "The default weapon shall provide visible projectile art.", "Every upgraded weapon form shall provide visible projectile art.", "The default weapon shall provide visible projectile trails.", "Every upgraded weapon form shall provide visible projectile trails.", "Projectile visuals shall make direction readable.", "Projectile visuals shall make spread readable.", "Projectile visuals shall make special behavior readable."]
+  },
+  {
+    "requirement": "- **FR-10 — Bomb activation:** The player shall have an explicit bomb input. Activating it when bomb stock is greater than zero shall consume exactly one bomb and clear active enemies and hostile projectiles from the playfield.",
+    "atomic": ["The player shall have an explicit bomb input.", "Activating the bomb with stock greater than zero shall consume exactly one bomb.", "Activating the bomb with stock greater than zero shall clear active enemies from the playfield.", "Activating the bomb with stock greater than zero shall clear hostile projectiles from the playfield."]
+  },
+  {
+    "requirement": "- **FR-11 — Bomb limits and replenishment:** Bomb use shall be limited by a small visible stock. Stock shall not regenerate freely; it may be replenished by collectible bomb pickups or the extra-bomb upgrade. Bomb stock shall never exceed the implementation's clearly defined maximum.",
+    "atomic": ["Bomb use shall be limited by a visible stock.", "Bomb stock shall be small.", "Bomb stock shall not regenerate freely.", "Collectible bomb pickups may replenish bomb stock.", "The extra-bomb upgrade may replenish bomb stock.", "The implementation shall clearly define a maximum bomb stock.", "Bomb stock shall never exceed the defined maximum."]
+  },
+  {
+    "requirement": "- **FR-12 — Bomb feedback:** A bomb shall produce a dramatic, screen-wide neon effect that is visibly distinct from ordinary shots and explosions. Attempting to activate a bomb with zero stock shall not clear the screen or reduce stock below zero.",
+    "atomic": ["A bomb shall produce a dramatic screen-wide neon effect.", "The bomb effect shall be visibly distinct from ordinary shots.", "The bomb effect shall be visibly distinct from explosions.", "Attempting to activate a bomb with zero stock shall not clear the screen.", "Attempting to activate a bomb with zero stock shall not reduce stock below zero."]
+  },
+  {
+    "requirement": "- **FR-13 — Damage sources:** Contact with an enemy, hostile projectile, or active damaging arena hazard shall cost one life unless the player is currently protected by respawn invulnerability.",
+    "atomic": ["Contact with an enemy shall cost one life unless the player has respawn invulnerability.", "Contact with a hostile projectile shall cost one life unless the player has respawn invulnerability.", "Contact with an active damaging arena hazard shall cost one life unless the player has respawn invulnerability."]
+  },
+  {
+    "requirement": "- **FR-14 — Damage response:** A hit shall trigger a clearly visible hit/death effect, remove one life, reset the active kill-chain bonus to zero, and return the effective score multiplier to its 1× baseline.",
+    "atomic": ["A hit shall trigger a clearly visible hit or death effect.", "A hit shall remove one life.", "A hit shall reset the active kill-chain bonus to zero.", "A hit shall return the effective score multiplier to its 1× baseline."]
+  },
+  {
+    "requirement": "- **FR-15 — Respawn:** If at least one life remains after a hit, the ship shall respawn at a valid safe position with a visible respawn animation and a brief, visibly indicated invulnerability period that prevents immediate repeated life loss.",
+    "atomic": ["If at least one life remains after a hit, the ship shall respawn.", "The respawn position shall be valid and safe.", "Respawn shall have a visible animation.", "Respawn shall grant a brief invulnerability period.", "The respawn invulnerability period shall be visibly indicated.", "The respawn invulnerability period shall prevent immediate repeated life loss."]
+  },
+  {
+    "requirement": "- **FR-16 — Game over:** If no lives remain, active play shall stop and the game shall transition to the game-over summary. Lives shall never display a negative value.",
+    "atomic": ["If no lives remain, active play shall stop.", "If no lives remain, the game shall transition to the game-over summary.", "Lives shall never display a negative value."]
+  },
+  {
+    "requirement": "- **FR-17 — Score:** Destroying an enemy shall award points. Awarded kill points shall be multiplied by the effective multiplier active at the moment of the kill, and the HUD score shall update immediately.",
+    "atomic": ["Destroying an enemy shall award points.", "Kill points shall be multiplied by the effective multiplier active at the moment of the kill.", "The HUD score shall update immediately when kill points are awarded."]
+  },
+  {
+    "requirement": "- **FR-18 — Kill chain:** Each consecutive kill made before the chain timer expires shall increase the visible chain and score multiplier. The multiplier shall therefore produce observably larger point awards for otherwise equivalent kills.",
+    "atomic": ["Each consecutive qualifying kill before the chain timer expires shall increase the visible chain.", "Each consecutive qualifying kill before the chain timer expires shall increase the score multiplier.", "The multiplier shall produce observably larger point awards for otherwise equivalent kills."]
+  },
+  {
+    "requirement": "- **FR-19 — Chain window:** Every qualifying kill shall refill or restart a short, visible multiplier timer. A continuously depleting timer bar shall show the remaining chain window.",
+    "atomic": ["Every qualifying kill shall refill or restart the multiplier timer.", "The multiplier timer shall be short.", "The multiplier timer shall be visible.", "A continuously depleting timer bar shall show the remaining chain window."]
+  },
+  {
+    "requirement": "- **FR-20 — Chain expiration:** If the chain timer reaches zero before another qualifying kill, the accumulated chain bonus shall end and the effective scoring multiplier shall return to 1×. Taking any player damage shall perform the same reset immediately, regardless of remaining timer.",
+    "atomic": ["If the chain timer reaches zero before another qualifying kill, the accumulated chain bonus shall end.", "If the chain timer reaches zero before another qualifying kill, the effective scoring multiplier shall return to 1×.", "Taking any player damage shall immediately end the accumulated chain bonus.", "Taking any player damage shall immediately return the effective scoring multiplier to 1× regardless of remaining timer."]
+  },
+  {
+    "requirement": "- **FR-21 — Multiplier feedback:** Multiplier increases and resets shall animate or flash prominently in the HUD so that the player can distinguish them during combat.",
+    "atomic": ["Multiplier increases shall animate or flash prominently in the HUD.", "Multiplier resets shall animate or flash prominently in the HUD.", "The HUD feedback shall let the player distinguish multiplier increases from resets during combat."]
+  },
+  {
+    "requirement": "- **FR-22 — Graze bonus:** A hostile projectile passing within a defined near-miss radius of the ship without hitting it shall count as a graze and add to a secondary graze bonus. A projectile shall award at most one graze per pass, and an actual hit shall not also award a graze. The current graze result shall be visible during play and included in scoring or the final score breakdown.",
+    "atomic": ["The implementation shall define a near-miss radius for grazes.", "A hostile projectile passing within the near-miss radius without hitting the ship shall count as a graze.", "A graze shall add to a secondary graze bonus.", "A projectile shall award at most one graze per pass.", "An actual hit shall not award a graze.", "The current graze result shall be visible during play.", "The current graze result shall be included in scoring or the final score breakdown."]
+  },
+  {
+    "requirement": "- **FR-23 — Run statistics:** During a run, the game shall track at minimum final score, multiplier-related performance, highest kill chain, waves survived, graze performance, selected arena, and arena-specific leaderboard position or performance rank.",
+    "atomic": ["During a run, the game shall track final score.", "During a run, the game shall track multiplier-related performance.", "During a run, the game shall track highest kill chain.", "During a run, the game shall track waves survived.", "During a run, the game shall track graze performance.", "During a run, the game shall track the selected arena.", "During a run, the game shall track arena-specific leaderboard position or performance rank."]
+  },
+  {
+    "requirement": "- **FR-24 — Wave structure:** Enemies shall enter in discrete numbered waves. Every wave shall begin with a clear, readable wave-start announcement before or as spawning begins.",
+    "atomic": ["Enemies shall enter in discrete waves.", "Waves shall be numbered.", "Every wave shall begin with a clear, readable wave-start announcement.", "The wave-start announcement shall occur before or as spawning begins."]
+  },
+  {
+    "requirement": "- **FR-25 — Edge spawning:** Regular enemies shall spawn from arena edges or designated edge entry points, not directly on top of the player. Spawn placement shall preserve a reaction opportunity and shall not place an enemy inside blocking geometry.",
+    "atomic": ["Regular enemies shall spawn from arena edges or designated edge entry points.", "Regular enemies shall not spawn directly on top of the player.", "Regular enemy spawn placement shall preserve a reaction opportunity.", "Regular enemy spawn placement shall not place an enemy inside blocking geometry."]
+  },
+  {
+    "requirement": "- **FR-26 — Escalation:** Later waves shall increase challenge through greater enemy counts, tougher combinations, new enemy types, faster or denser attacks, or compatible combinations of these factors.",
+    "atomic": ["Later waves shall increase challenge through one or more of greater enemy counts, tougher combinations, new enemy types, or faster or denser attacks."]
+  },
+  {
+    "requirement": "- **FR-27 — Enemy roster:** The game shall include at least five visually distinct enemy types with genuinely different behavior:\n  - darts that rush or charge the player;\n  - hexagons that split into smaller threats when destroyed;\n  - diamonds that home toward the player;\n  - shielded rings whose shield visibly blocks damage until its protection is bypassed or broken;\n  - ranged shooters that circle, strafe, or maintain distance while firing hostile projectiles.",
+    "atomic": ["The game shall include at least five visually distinct enemy types with genuinely different behavior.", "The game shall include darts that rush or charge the player.", "The game shall include hexagons that split into smaller threats when destroyed.", "The game shall include diamonds that home toward the player.", "The game shall include shielded rings whose shield visibly blocks damage until its protection is bypassed or broken.", "The game shall include ranged shooters that circle, strafe, or maintain distance while firing hostile projectiles."]
+  },
+  {
+    "requirement": "- **FR-28 — Enemy readability:** Each enemy type shall have distinct authored artwork or composed visuals, silhouette, movement cues, and attack feedback sufficient to identify its behavior during combat. Merely recoloring behaviorally identical enemies shall not constitute a distinct type.",
+    "atomic": ["Each enemy type shall have distinct authored artwork or composed visuals.", "Each enemy type shall have a distinct silhouette.", "Each enemy type shall have distinct movement cues.", "Each enemy type shall have distinct attack feedback.", "Each enemy type's visuals and cues shall be sufficient to identify its behavior during combat.", "Merely recoloring behaviorally identical enemies shall not constitute a distinct enemy type."]
+  },
+  {
+    "requirement": "- **FR-29 — Defeat feedback:** Enemy destruction shall immediately remove or transform the defeated threat, award its scoring result, and trigger a visible neon explosion or equivalent destruction animation.",
+    "atomic": ["Enemy destruction shall immediately remove or transform the defeated threat.", "Enemy destruction shall award the defeated threat's scoring result.", "Enemy destruction shall trigger a visible neon explosion or equivalent destruction animation."]
+  },
+  {
+    "requirement": "- **FR-30 — Arena roster:** The game shall provide at least three playable arenas. The arenas shall differ in traversable layout, wall configuration, and hazard placement, not solely in name or color.",
+    "atomic": ["The game shall provide at least three playable arenas.", "The arenas shall differ in traversable layout.", "The arenas shall differ in wall configuration.", "The arenas shall differ in hazard placement.", "The arenas shall not differ solely in name or color."]
+  },
+  {
+    "requirement": "- **FR-31 — Strategic differences:** Each arena's geometry and hazards shall require a meaningfully different movement strategy, such as navigating lanes or obstacles, avoiding periodically unsafe regions, or compensating for localized movement forces.",
+    "atomic": ["Each arena's geometry and hazards shall require a meaningfully different movement strategy."]
+  },
+  {
+    "requirement": "- **FR-32 — Authored presentation:** Each arena shall use visually distinct authored background, wall, and hazard assets or carefully composed textured elements while retaining the common neon-geometric art direction.",
+    "atomic": ["Each arena shall use visually distinct authored background assets or carefully composed textured background elements.", "Each arena shall use visually distinct authored wall assets or carefully composed textured wall elements.", "Each arena shall use visually distinct authored hazard assets or carefully composed textured hazard elements.", "Each arena shall retain the common neon-geometric art direction."]
+  },
+  {
+    "requirement": "- **FR-33 — Arena shifts:** During gameplay, an arena may change state through clearly telegraphed events including retracting walls, igniting hazard zones, or appearing gravity wells. Any geometry change shall avoid trapping the player in blocking geometry.",
+    "atomic": ["Arena state changes during gameplay shall be clearly telegraphed.", "Arena state changes may include retracting walls.", "Arena state changes may include igniting hazard zones.", "Arena state changes may include appearing gravity wells.", "Any geometry change shall avoid trapping the player in blocking geometry."]
+  },
+  {
+    "requirement": "- **FR-34 — Hazard telegraphing:** Damaging or movement-altering hazards shall visually warn the player before activation, visibly distinguish inactive, warning, and active states, and animate while active. Gravity wells shall visibly communicate their area and pull direction or effect.",
+    "atomic": ["Damaging hazards shall visually warn the player before activation.", "Movement-altering hazards shall visually warn the player before activation.", "Hazards shall visibly distinguish inactive, warning, and active states.", "Hazards shall animate while active.", "Gravity wells shall visibly communicate their area.", "Gravity wells shall visibly communicate their pull direction or effect."]
+  },
+  {
+    "requirement": "- **FR-35 — Upgrade timing:** At designated wave completions, gameplay shall pause or otherwise prevent combat damage while a brief, styled upgrade prompt is displayed. Resolving the prompt shall resume the same run in the next wave.",
+    "atomic": ["At designated wave completions, a brief styled upgrade prompt shall be displayed.", "While the upgrade prompt is displayed, gameplay shall pause or otherwise prevent combat damage.", "Resolving the upgrade prompt shall resume the same run in the next wave."]
+  },
+  {
+    "requirement": "- **FR-36 — Upgrade choice:** The prompt shall offer a clear choice among available upgrades and shall describe each option's effect. The player shall be able to select one offered upgrade using supported input.",
+    "atomic": ["The upgrade prompt shall offer a clear choice among available upgrades.", "The upgrade prompt shall describe each offered option's effect.", "The player shall be able to select one offered upgrade using supported input."]
+  },
+  {
+    "requirement": "- **FR-37 — Upgrade variety:** The upgrade system shall contain at least four distinct, functional modifications drawn from the following set, with at least four represented in a run's upgrade pool:\n  - wider spread, adding or widening multiple projectile paths;\n  - faster fire rate, reducing time between shots;\n  - piercing shots, allowing shots to pass through and damage additional targets;\n  - homing shots, visibly steering shots toward valid hostile targets;\n  - extra bomb, immediately increasing bomb stock by one up to its maximum.",
+    "atomic": ["The upgrade system shall contain at least four distinct functional modifications.", "At least four of the listed modification types shall be represented in a run's upgrade pool.", "A wider-spread upgrade shall add or widen multiple projectile paths.", "A faster-fire-rate upgrade shall reduce time between shots.", "A piercing-shots upgrade shall allow shots to pass through and damage additional targets.", "A homing-shots upgrade shall visibly steer shots toward valid hostile targets.", "An extra-bomb upgrade shall immediately increase bomb stock by one up to its maximum."]
+  },
+  {
+    "requirement": "- **FR-38 — Observable effects:** A selected upgrade shall alter gameplay immediately and visibly; upgrades shall not be cosmetic or text-only. Weapon upgrades shall be reflected in projectile patterns, timing, trajectories, or hit behavior, and bomb upgrades shall update the HUD stock.",
+    "atomic": ["A selected upgrade shall alter gameplay immediately.", "A selected upgrade shall alter gameplay visibly.", "Upgrades shall not be cosmetic only.", "Upgrades shall not be text-only.", "Weapon upgrades shall be reflected in projectile patterns, timing, trajectories, or hit behavior.", "Bomb upgrades shall update the HUD stock."]
+  },
+  {
+    "requirement": "- **FR-39 — Upgrade art:** Upgrade choices shall use styled panels and distinct icons or illustrated elements consistent with the neon theme rather than raw default widgets or plain text alone.",
+    "atomic": ["Upgrade choices shall use styled panels.", "Upgrade choices shall use distinct icons or illustrated elements.", "Upgrade-choice visuals shall be consistent with the neon theme.", "Upgrade choices shall not use raw default widgets.", "Upgrade choices shall not use plain text alone."]
+  },
+  {
+    "requirement": "- **FR-40 — Boss cadence:** A boss encounter shall occur every few waves according to a consistent cadence that is communicated through the wave flow.",
+    "atomic": ["A boss encounter shall occur every few waves.", "Boss encounters shall follow a consistent cadence.", "The boss cadence shall be communicated through the wave flow."]
+  },
+  {
+    "requirement": "- **FR-41 — Boss identity:** A boss shall be visually and behaviorally distinct from regular enemies, with authored boss visuals, a clear entrance, and visible health or phase-state feedback.",
+    "atomic": ["A boss shall be visually distinct from regular enemies.", "A boss shall be behaviorally distinct from regular enemies.", "A boss shall have authored visuals.", "A boss shall have a clear entrance.", "A boss shall have visible health or phase-state feedback."]
+  },
+  {
+    "requirement": "- **FR-42 — Multi-phase behavior:** Each boss encounter shall contain at least two discernibly different phases. A health threshold, elapsed phase interval, or equivalent defined trigger shall transition the boss to a new attack pattern.",
+    "atomic": ["Each boss encounter shall contain at least two discernibly different phases.", "A defined trigger shall transition the boss to a new attack pattern."]
+  },
+  {
+    "requirement": "- **FR-43 — Patterned attacks:** Boss attacks shall use recognizable projectile or movement patterns distinct from ordinary enemy behavior. Phase changes shall alter the pattern, timing, movement, or compatible combination and provide a visible transition cue.",
+    "atomic": ["Boss attacks shall use recognizable projectile or movement patterns.", "Boss attack patterns shall be distinct from ordinary enemy behavior.", "Boss phase changes shall alter attack pattern, timing, movement, or a compatible combination.", "Boss phase changes shall provide a visible transition cue."]
+  },
+  {
+    "requirement": "- **FR-44 — Combat HUD:** During gameplay, the HUD shall simultaneously and legibly display score, effective multiplier, multiplier timer bar, remaining lives, bomb stock, and current wave number in stable, non-overlapping screen regions. Graze status shall also be visible without obscuring required information or the playfield.",
+    "atomic": ["During gameplay, the HUD shall display score.", "During gameplay, the HUD shall display the effective multiplier.", "During gameplay, the HUD shall display a multiplier timer bar.", "During gameplay, the HUD shall display remaining lives.", "During gameplay, the HUD shall display bomb stock.", "During gameplay, the HUD shall display the current wave number.", "Required HUD information shall be simultaneously legible.", "Required HUD information shall occupy stable, non-overlapping screen regions.", "Graze status shall be visible during gameplay.", "Graze status shall not obscure required HUD information.", "Graze status shall not obscure the playfield."]
+  },
+  {
+    "requirement": "- **FR-45 — HUD styling:** HUD panels, prompts, and buttons shall use a coherent custom neon theme with glowing borders, custom or deliberately styled fonts, icons, and authored decorative elements. Raw Godot default controls shall not remain visible in the shipped presentation.",
+    "atomic": ["HUD panels shall use a coherent custom neon theme.", "Prompts shall use a coherent custom neon theme.", "Buttons shall use a coherent custom neon theme.", "The custom neon theme shall include glowing borders.", "The custom neon theme shall include custom or deliberately styled fonts.", "The custom neon theme shall include icons.", "The custom neon theme shall include authored decorative elements.", "Raw Godot default controls shall not remain visible in the shipped presentation."]
+  },
+  {
+    "requirement": "- **FR-46 — Game-over summary:** The game-over screen shall show a readable breakdown containing final score, multiplier statistics, highest chain, waves survived, graze performance, the selected arena, and the player's arena-specific leaderboard position or performance rank. It shall show more than a single total-score value.",
+    "atomic": ["The game-over screen shall show a readable final-score breakdown.", "The game-over screen shall show multiplier statistics.", "The game-over screen shall show the highest chain.", "The game-over screen shall show waves survived.", "The game-over screen shall show graze performance.", "The game-over screen shall show the selected arena.", "The game-over screen shall show the player's arena-specific leaderboard position or performance rank.", "The game-over screen shall show more than a single total-score value."]
+  },
+  {
+    "requirement": "- **FR-47 — Visual feedback:** Firing shall show projectile trails; kills shall show explosions; multiplier changes shall pulse or flash; player damage and respawn shall show dedicated effects; bombs shall have screen-wide payoff; and active hazards and enemies shall animate.",
+    "atomic": ["Firing shall show projectile trails.", "Kills shall show explosions.", "Multiplier changes shall pulse or flash.", "Player damage shall show dedicated effects.", "Player respawn shall show dedicated effects.", "Bombs shall have screen-wide payoff.", "Active hazards shall animate.", "Enemies shall animate."]
+  },
+  {
+    "requirement": "- **FR-48 — Visual consistency:** Title, arena selection, arenas, player, enemies, projectiles, effects, HUD, upgrade prompt, and game-over screen shall share a consistent neon-wireframe/geometric palette and rendering style. Gameplay actors shall have distinct, readable silhouettes.",
+    "atomic": ["The title screen shall share the consistent neon-wireframe/geometric palette and rendering style.", "Arena selection shall share the consistent neon-wireframe/geometric palette and rendering style.", "Arenas shall share the consistent neon-wireframe/geometric palette and rendering style.", "The player shall share the consistent neon-wireframe/geometric palette and rendering style.", "Enemies shall share the consistent neon-wireframe/geometric palette and rendering style.", "Projectiles shall share the consistent neon-wireframe/geometric palette and rendering style.", "Effects shall share the consistent neon-wireframe/geometric palette and rendering style.", "The HUD shall share the consistent neon-wireframe/geometric palette and rendering style.", "The upgrade prompt shall share the consistent neon-wireframe/geometric palette and rendering style.", "The game-over screen shall share the consistent neon-wireframe/geometric palette and rendering style.", "Gameplay actors shall have distinct, readable silhouettes."]
+  },
+  {
+    "requirement": "- **FR-49 — Paused overlays:** While an upgrade prompt or game-over overlay is active, ordinary gameplay input shall not move, fire, damage, or otherwise advance the player state behind the overlay.",
+    "atomic": ["While an upgrade prompt is active, ordinary gameplay input shall not move the player state behind the overlay.", "While an upgrade prompt is active, ordinary gameplay input shall not fire behind the overlay.", "While an upgrade prompt is active, ordinary gameplay input shall not damage the player state behind the overlay.", "While an upgrade prompt is active, ordinary gameplay input shall not otherwise advance the player state behind the overlay.", "While a game-over overlay is active, ordinary gameplay input shall not move the player state behind the overlay.", "While a game-over overlay is active, ordinary gameplay input shall not fire behind the overlay.", "While a game-over overlay is active, ordinary gameplay input shall not damage the player state behind the overlay.", "While a game-over overlay is active, ordinary gameplay input shall not otherwise advance the player state behind the overlay."]
+  },
+  {
+    "requirement": "- **FR-50 — Playfield integrity:** Player movement, enemy spawning, respawning, pickups, and dynamic arena changes shall respect current walls and playable boundaries.",
+    "atomic": ["Player movement shall respect current walls and playable boundaries.", "Enemy spawning shall respect current walls and playable boundaries.", "Respawning shall respect current walls and playable boundaries.", "Pickups shall respect current walls and playable boundaries.", "Dynamic arena changes shall respect current walls and playable boundaries."]
+  },
+  {
+    "requirement": "- **FR-51 — Runtime stability:** The Godot 4 project shall launch successfully from `/workspace/game/`, enter its normal startup flow, and run without fatal errors.",
+    "atomic": ["The Godot 4 project shall launch successfully from `/workspace/game/`.", "The Godot 4 project shall enter its normal startup flow.", "The Godot 4 project shall run without fatal errors."]
+  },
+  {
+    "requirement": "- **AC-01 (FR-01–FR-05, V1–V2):** Launching the game displays a pulsing, styled **Neon Arena** title screen; a tester can select one of at least three arenas, play, receive an upgrade prompt, reach game over, and navigate to another run without restarting the executable.",
+    "atomic": ["Launching the game shall display a pulsing, styled Neon Arena title screen.", "A tester shall be able to select one of at least three arenas.", "A tester shall be able to play after selecting an arena.", "A tester shall receive an upgrade prompt during a run.", "A tester shall be able to reach game over.", "From game over, a tester shall be able to navigate to another run without restarting the executable."]
+  },
+  {
+    "requirement": "- **AC-02 (FR-06–FR-09, M1):** Using WASD moves the ship horizontally, vertically, and diagonally within the arena while arrow-key aim independently changes the continuous firing direction. Equivalent gamepad twin-stick control is available, and walls contain the ship.",
+    "atomic": ["Using WASD shall move the ship horizontally within the arena.", "Using WASD shall move the ship vertically within the arena.", "Using WASD shall move the ship diagonally within the arena.", "Arrow-key aim shall independently change continuous firing direction.", "Equivalent gamepad twin-stick control shall be available.", "Walls shall contain the ship."]
+  },
+  {
+    "requirement": "- **AC-03 (FR-17–FR-21, M2):** Consecutive kills before the visible timer expires increase the displayed multiplier and increase awarded points. Timer expiration or one damaging hit clears the accumulated bonus and returns scoring to 1×; the HUD visibly signals each change.",
+    "atomic": ["Consecutive kills before the visible timer expires shall increase the displayed multiplier.", "Consecutive kills before the visible timer expires shall increase awarded points.", "Timer expiration shall clear the accumulated bonus.", "Timer expiration shall return scoring to 1×.", "One damaging hit shall clear the accumulated bonus.", "One damaging hit shall return scoring to 1×.", "The HUD shall visibly signal multiplier increases and resets."]
+  },
+  {
+    "requirement": "- **AC-04 (FR-24–FR-29, M3, D2):** Waves are numbered and announced, spawn threats from arena edges, and demonstrably escalate. Across play, at least five distinct enemies exhibit rushing, splitting, homing, shielded, and ranged/circling behaviors with distinguishable authored visuals.",
+    "atomic": ["Waves shall be numbered.", "Waves shall be announced.", "Waves shall spawn threats from arena edges.", "Waves shall demonstrably escalate.", "Across play, at least five distinct enemies shall exhibit rushing, splitting, homing, shielded, and ranged or circling behaviors.", "The distinct enemies shall have distinguishable authored visuals."]
+  },
+  {
+    "requirement": "- **AC-05 (FR-10–FR-12, M4):** A bomb with available stock consumes one unit, removes active enemies and hostile projectiles, and plays a dramatic screen-wide effect. With zero stock, the input performs no clear. A pickup or extra-bomb upgrade can replenish stock.",
+    "atomic": ["A bomb with available stock shall consume one unit.", "A bomb with available stock shall remove active enemies.", "A bomb with available stock shall remove hostile projectiles.", "A bomb with available stock shall play a dramatic screen-wide effect.", "With zero stock, bomb input shall perform no clear.", "A pickup can replenish bomb stock.", "An extra-bomb upgrade can replenish bomb stock."]
+  },
+  {
+    "requirement": "- **AC-06 (FR-13–FR-16, M5):** Enemy contact, a hostile projectile, or an active damaging hazard removes one life and produces visible death/hit and respawn feedback. Temporary respawn protection prevents immediate repeat damage. Losing the last life opens game over.",
+    "atomic": ["Enemy contact shall remove one life and produce visible death or hit feedback.", "A hostile projectile shall remove one life and produce visible death or hit feedback.", "An active damaging hazard shall remove one life and produce visible death or hit feedback.", "Respawn shall produce visible feedback.", "Temporary respawn protection shall prevent immediate repeat damage.", "Losing the last life shall open game over."]
+  },
+  {
+    "requirement": "- **AC-07 (FR-22–FR-23):** Passing close to a hostile projectile without collision visibly awards one graze at most for that projectile; a collision does not award a graze, and graze performance is retained for the run summary.",
+    "atomic": ["Passing close to a hostile projectile without collision shall visibly award a graze.", "A hostile projectile shall award at most one graze.", "A collision shall not award a graze.", "Graze performance shall be retained for the run summary."]
+  },
+  {
+    "requirement": "- **AC-08 (FR-30–FR-34, D1):** At least three selectable arenas have demonstrably different wall layouts and hazard placements, distinct authored presentation, telegraphed animated hazards, and different viable movement routes. They are not identical layouts with color swaps.",
+    "atomic": ["At least three selectable arenas shall have demonstrably different wall layouts.", "At least three selectable arenas shall have demonstrably different hazard placements.", "At least three selectable arenas shall have distinct authored presentation.", "At least three selectable arenas shall have telegraphed animated hazards.", "At least three selectable arenas shall have different viable movement routes.", "The arenas shall not be identical layouts with color swaps."]
+  },
+  {
+    "requirement": "- **AC-09 (FR-35–FR-39, D3):** A protected between-wave prompt offers functional choices from a pool containing at least four of spread, fire-rate, piercing, homing, and extra-bomb upgrades. Selecting each available option produces an immediate, observable combat or stock change.",
+    "atomic": ["A protected between-wave prompt shall offer functional choices.", "The upgrade pool shall contain at least four of spread, fire-rate, piercing, homing, and extra-bomb upgrades.", "Selecting each available option shall produce an immediate combat or stock change.", "Selecting each available option shall produce an observable combat or stock change."]
+  },
+  {
+    "requirement": "- **AC-10 (FR-40–FR-43, D4):** A boss enters after a defined multi-wave interval, presents boss-specific patterned attacks, and visibly transitions through at least two distinct attack phases.",
+    "atomic": ["A boss shall enter after a defined multi-wave interval.", "A boss shall present boss-specific patterned attacks.", "A boss shall visibly transition through at least two distinct attack phases."]
+  },
+  {
+    "requirement": "- **AC-11 (FR-44–FR-46, V3, D5):** During play, score, multiplier, multiplier timer, lives, bombs, wave number, and graze status remain readable and non-overlapping. Game over reports final score, multiplier performance, highest chain, waves survived, graze performance, selected arena, and arena-specific position or rank.",
+    "atomic": ["During play, score shall remain readable and non-overlapping.", "During play, multiplier shall remain readable and non-overlapping.", "During play, multiplier timer shall remain readable and non-overlapping.", "During play, lives shall remain readable and non-overlapping.", "During play, bombs shall remain readable and non-overlapping.", "During play, wave number shall remain readable and non-overlapping.", "During play, graze status shall remain readable and non-overlapping.", "Game over shall report final score.", "Game over shall report multiplier performance.", "Game over shall report highest chain.", "Game over shall report waves survived.", "Game over shall report graze performance.", "Game over shall report the selected arena.", "Game over shall report arena-specific position or rank."]
+  },
+  {
+    "requirement": "- **AC-12 (FR-47–FR-48, V4, A1–A4):** The complete game uses a coherent neon-geometric art direction and styled UI. Player, enemy, projectile, arena, and content variants use distinct authored or carefully composed textured visuals; firing trails, explosions, multiplier pulses, damage/respawn effects, screen-wide bomb effects, movement animation, and hazard animation are visibly present. Default widgets, unstyled rectangles, and untextured programmatic shapes do not dominate the presentation.",
+    "atomic": ["The complete game shall use a coherent neon-geometric art direction.", "The complete game shall use styled UI.", "Player variants shall use distinct authored or carefully composed textured visuals.", "Enemy variants shall use distinct authored or carefully composed textured visuals.", "Projectile variants shall use distinct authored or carefully composed textured visuals.", "Arena variants shall use distinct authored or carefully composed textured visuals.", "Content variants shall use distinct authored or carefully composed textured visuals.", "Firing trails shall be visibly present.", "Explosions shall be visibly present.", "Multiplier pulses shall be visibly present.", "Damage and respawn effects shall be visibly present.", "Screen-wide bomb effects shall be visibly present.", "Movement animation shall be visibly present.", "Hazard animation shall be visibly present.", "Default widgets shall not dominate the presentation.", "Unstyled rectangles shall not dominate the presentation.", "Untextured programmatic shapes shall not dominate the presentation."]
+  },
+  {
+    "requirement": "- **AC-13 (FR-49–FR-50):** Upgrade and game-over overlays prevent hidden gameplay activity, and no player spawn, enemy spawn, pickup, or arena shift places an entity outside bounds or inside blocking geometry.",
+    "atomic": ["Upgrade overlays shall prevent hidden gameplay activity.", "Game-over overlays shall prevent hidden gameplay activity.", "No player spawn shall place an entity outside bounds.", "No player spawn shall place an entity inside blocking geometry.", "No enemy spawn shall place an entity outside bounds.", "No enemy spawn shall place an entity inside blocking geometry.", "No pickup shall place an entity outside bounds.", "No pickup shall place an entity inside blocking geometry.", "No arena shift shall place an entity outside bounds.", "No arena shift shall place an entity inside blocking geometry."]
+  },
+  {
+    "requirement": "- **AC-14 (FR-51, BUILD):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and produces no fatal errors.",
+    "atomic": ["Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.", "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."]
+  }
+]

@@ -1,0 +1,616 @@
+[
+  {
+    "requirement": "Open-World Archaeology is a complete, playable 2D Godot 4 micro-game about exploring remote ruins, excavating buried artefacts, deciphering inscriptions, surviving environmental hazards, and building a museum collection. The intended experience is one of patient revelation and calculated risk: deeper layers contain rarer, more fragile finds, while careless tool use and site-specific dangers can damage discoveries or force the archaeologist to retreat.",
+    "atomic": [
+      "Open-World Archaeology shall be a complete micro-game.",
+      "Open-World Archaeology shall be playable.",
+      "Open-World Archaeology shall be two-dimensional.",
+      "Open-World Archaeology shall use Godot 4.",
+      "The game shall allow the player to explore remote ruins.",
+      "The game shall allow the player to excavate buried artefacts.",
+      "The game shall allow the player to decipher inscriptions.",
+      "The game shall require the player to survive environmental hazards.",
+      "The game shall allow the player to build a museum collection.",
+      "The intended experience shall emphasize patient revelation.",
+      "The intended experience shall emphasize calculated risk.",
+      "Deeper layers shall contain rarer finds.",
+      "Deeper layers shall contain more fragile finds.",
+      "Careless tool use shall be able to damage discoveries.",
+      "Site-specific dangers shall be able to damage discoveries.",
+      "Site-specific dangers shall be able to force the archaeologist to retreat."
+    ]
+  },
+  {
+    "requirement": "The game shall provide one uninterrupted progression loop: enter from a styled title screen, explore a multi-biome world, excavate and discover an artefact, return to the museum, earn research points, and spend or apply those points to unlock a new site or improve an excavation tool. All parts of this loop shall be reachable through in-game controls and interfaces without restarting the executable.",
+    "atomic": [
+      "The game shall provide one uninterrupted progression loop.",
+      "The progression loop shall begin at a styled title screen.",
+      "The progression loop shall allow the player to explore a multi-biome world.",
+      "The progression loop shall allow the player to excavate an artefact.",
+      "The progression loop shall allow the player to discover an artefact.",
+      "The progression loop shall allow the player to return to the museum.",
+      "The progression loop shall allow the player to earn research points.",
+      "The progression loop shall allow research points to unlock a new site.",
+      "The progression loop shall allow research points to improve an excavation tool.",
+      "Every part of the progression loop shall be reachable through in-game controls and interfaces.",
+      "The progression loop shall be completable without restarting the executable."
+    ]
+  },
+  {
+    "requirement": "**FR-01 — Executable project:** The delivered Godot 4 project shall launch successfully from `/workspace/game/` with `godot --headless --path /workspace/game --quit-after 5`, exit without fatal errors, and support normal interactive play.",
+    "atomic": [
+      "The delivered project shall be a Godot 4 project.",
+      "The project shall launch successfully from `/workspace/game/` with `godot --headless --path /workspace/game --quit-after 5`.",
+      "The launch command shall exit without fatal errors.",
+      "The project shall support normal interactive play."
+    ]
+  },
+  {
+    "requirement": "**FR-02 — Title screen:** Initial launch shall show a styled title screen containing the game name and an obvious start control. Its authored artwork, typography, palette, and motion shall establish a mysterious archaeological setting using elements such as torchlit stone, weathered maps, drifting sand, or glyphs; it shall not be an unstyled default Godot interface.",
+    "atomic": [
+      "Initial launch shall show a styled title screen.",
+      "The title screen shall contain the game name.",
+      "The title screen shall contain an obvious start control.",
+      "The title screen shall use authored artwork.",
+      "The title screen shall use authored typography.",
+      "The title screen shall use an authored palette.",
+      "The title screen shall use authored motion.",
+      "The title screen presentation shall establish a mysterious archaeological setting.",
+      "The title screen shall not be an unstyled default Godot interface."
+    ]
+  },
+  {
+    "requirement": "**FR-03 — Connected navigation:** Starting an expedition shall enter the overworld. In-game controls shall allow the player to enter dig sites, return from sites to the overworld or base camp, open the museum, and resume exploration. Scene changes shall use a brief fade or slide rather than an instantaneous cut.",
+    "atomic": [
+      "Starting an expedition shall enter the overworld.",
+      "In-game controls shall allow the player to enter dig sites.",
+      "In-game controls shall allow the player to return from sites to the overworld or base camp.",
+      "In-game controls shall allow the player to open the museum.",
+      "In-game controls shall allow the player to resume exploration.",
+      "Scene changes shall use a brief fade or slide.",
+      "Scene changes shall not use an instantaneous cut."
+    ]
+  },
+  {
+    "requirement": "**FR-04 — Persistent run state:** Collected artefacts, research points, solved chambers, tool improvements, and unlocked sites shall remain available while navigating among gameplay scenes during the current run.",
+    "atomic": [
+      "Collected artefacts shall remain available while navigating among gameplay scenes during the current run.",
+      "Research points shall remain available while navigating among gameplay scenes during the current run.",
+      "Solved chambers shall remain solved while navigating among gameplay scenes during the current run.",
+      "Tool improvements shall remain available while navigating among gameplay scenes during the current run.",
+      "Unlocked sites shall remain available while navigating among gameplay scenes during the current run."
+    ]
+  },
+  {
+    "requirement": "**FR-05 — Open world:** The overworld shall allow the archaeologist to travel between the base camp and at least four dig-site biomes. Any site that is currently unlocked shall be freely revisitable without restarting the game.",
+    "atomic": [
+      "The overworld shall allow the archaeologist to travel between the base camp and at least four dig-site biomes.",
+      "Every currently unlocked site shall be freely revisitable.",
+      "Revisiting an unlocked site shall not require restarting the game."
+    ]
+  },
+  {
+    "requirement": "**FR-06 — Required biomes:** The four required biomes are a desert temple, jungle ruin, underwater site, and mountain tomb. Each shall have a distinct palette, terrain texture, backdrop, ambient mood, and illustrated environmental details: respectively desert/stone and sand, moss/vines, water/coral or sunken architecture, and ice/snow.",
+    "atomic": [
+      "The game shall include a desert temple biome.",
+      "The game shall include a jungle ruin biome.",
+      "The game shall include an underwater site biome.",
+      "The game shall include a mountain tomb biome.",
+      "Each required biome shall have a distinct palette.",
+      "Each required biome shall have a distinct terrain texture.",
+      "Each required biome shall have a distinct backdrop.",
+      "Each required biome shall have a distinct ambient mood.",
+      "Each required biome shall have distinct illustrated environmental details.",
+      "The desert temple shall depict desert or stone and sand details.",
+      "The jungle ruin shall depict moss and vines.",
+      "The underwater site shall depict water and coral or sunken architecture.",
+      "The mountain tomb shall depict ice and snow."
+    ]
+  },
+  {
+    "requirement": "**FR-07 — Site identity:** On entering or approaching a site, the game shall clearly display its biome or site name and visually communicate whether it is available or locked. Research progression shall unlock at least one previously unavailable site.",
+    "atomic": [
+      "On entering or approaching a site, the game shall clearly display its biome or site name.",
+      "On entering or approaching a site, the game shall visually communicate whether the site is available or locked.",
+      "Research progression shall unlock at least one previously unavailable site."
+    ]
+  },
+  {
+    "requirement": "**FR-08 — Ambient life:** Each biome shall contain continuous or recurring ambient animation appropriate to it, such as drifting sand, swaying vines, bubbles or moving water, and falling snow.",
+    "atomic": ["Each biome shall contain continuous or recurring ambient animation appropriate to that biome."]
+  },
+  {
+    "requirement": "**FR-09 — Readable HUD:** During exploration and excavation, a themed HUD shall display the active excavation tool, a health or safety gauge, the current biome/site name, and either collected artefact count, research points, or both. These elements shall occupy clear, non-overlapping regions and remain legible against every biome.",
+    "atomic": [
+      "A themed HUD shall be displayed during exploration.",
+      "A themed HUD shall be displayed during excavation.",
+      "The HUD shall display the active excavation tool.",
+      "The HUD shall display a health or safety gauge.",
+      "The HUD shall display the current biome or site name.",
+      "The HUD shall display collected artefact count, research points, or both.",
+      "The HUD elements shall occupy clear regions.",
+      "The HUD elements shall not overlap.",
+      "The HUD elements shall remain legible against every biome."
+    ]
+  },
+  {
+    "requirement": "**FR-10 — Safety outcomes:** Hazard effects shall reduce the safety gauge. When the gauge reaches zero, the current expedition shall end or the player shall be forced to retreat to a safe location; the game shall communicate this outcome and permit continued play without an executable restart. Already catalogued finds shall not silently disappear.",
+    "atomic": [
+      "Hazard effects shall reduce the safety gauge.",
+      "When the safety gauge reaches zero, the current expedition shall end or the player shall be forced to retreat to a safe location.",
+      "The game shall communicate the outcome of the safety gauge reaching zero.",
+      "The game shall permit continued play after the safety gauge reaches zero without restarting the executable.",
+      "Already catalogued finds shall not silently disappear."
+    ]
+  },
+  {
+    "requirement": "**FR-11 — Tool set:** Dig sites shall provide at least three immediately switchable excavation tools: brush, trowel, and pickaxe. The active tool shall have a persistent on-screen indicator and a visually distinct authored icon or sprite; the excavation cursor shall also reflect the selected tool.",
+    "atomic": [
+      "Dig sites shall provide a brush excavation tool.",
+      "Dig sites shall provide a trowel excavation tool.",
+      "Dig sites shall provide a pickaxe excavation tool.",
+      "The excavation tools shall be immediately switchable.",
+      "The active tool shall have a persistent on-screen indicator.",
+      "Each active tool shall have a visually distinct authored icon or sprite.",
+      "The excavation cursor shall reflect the selected tool."
+    ]
+  },
+  {
+    "requirement": "**FR-12 — Differentiated behavior:** Each tool shall remove material with observably different speed, power, or precision. The brush shall be the most precise and appropriate near fragile finds, the trowel shall handle packed earth at moderate speed and risk, and the pickaxe shall remove solid material fastest while creating the greatest risk of artefact damage. The tools shall not be functionally identical.",
+    "atomic": [
+      "Each tool shall remove material with observably different speed, power, or precision.",
+      "The brush shall be the most precise tool.",
+      "The brush shall be appropriate for use near fragile finds.",
+      "The trowel shall handle packed earth.",
+      "The trowel shall operate at moderate speed.",
+      "The trowel shall create moderate risk.",
+      "The pickaxe shall remove solid material faster than the other tools.",
+      "The pickaxe shall create the greatest risk of artefact damage.",
+      "The tools shall not be functionally identical."
+    ]
+  },
+  {
+    "requirement": "**FR-13 — Targeted digging:** A player excavation input shall act on a visible targeted portion of the dig area. Valid actions shall produce immediate dust/debris or strike feedback; invalid or already-cleared targets shall not award discoveries or remove unrelated material.",
+    "atomic": [
+      "A player excavation input shall act on a visible targeted portion of the dig area.",
+      "Valid excavation actions shall produce immediate dust, debris, or strike feedback.",
+      "Invalid targets shall not award discoveries.",
+      "Already-cleared targets shall not award discoveries.",
+      "Invalid targets shall not remove unrelated material.",
+      "Already-cleared targets shall not remove unrelated material."
+    ]
+  },
+  {
+    "requirement": "**FR-14 — Layered depth:** Every excavation area shall show multiple material layers. Removing material shall progressively change colour, texture, and/or opacity so the current depth and cleared regions are visually apparent. Layer artwork shall include authored surface detail such as cracks, carvings, roots, moss, or coral rather than plain rectangles.",
+    "atomic": [
+      "Every excavation area shall show multiple material layers.",
+      "Removing material shall progressively change colour, texture, or opacity.",
+      "The current excavation depth shall be visually apparent.",
+      "Cleared excavation regions shall be visually apparent.",
+      "Layer artwork shall include authored surface detail.",
+      "Layer artwork shall not consist of plain rectangles."
+    ]
+  },
+  {
+    "requirement": "**FR-15 — Progressive reveal:** Artefacts shall be placed at defined depths and initially concealed. Excavation shall expose an edge or portion before full extraction; an artefact shall never jump directly from fully hidden to collected. Layer removal and reveal changes shall animate over multiple frames.",
+    "atomic": [
+      "Artefacts shall be placed at defined depths.",
+      "Artefacts shall initially be concealed.",
+      "Excavation shall expose an artefact edge or portion before full extraction.",
+      "An artefact shall not transition directly from fully hidden to collected.",
+      "Layer removal shall animate over multiple frames.",
+      "Artefact reveal changes shall animate over multiple frames."
+    ]
+  },
+  {
+    "requirement": "**FR-16 — Fragility and depth:** Rare finds shall generally occur deeper than common finds and require careful tool choice. Using excessive force on an exposed fragile artefact shall visibly damage or destroy it, prevent an undamaged collection result, and clearly explain what happened.",
+    "atomic": [
+      "Rare finds shall generally occur deeper than common finds.",
+      "Rare finds shall require careful tool choice.",
+      "Using excessive force on an exposed fragile artefact shall visibly damage or destroy it.",
+      "An exposed fragile artefact subjected to excessive force shall not produce an undamaged collection result.",
+      "The game shall clearly explain damage or destruction caused by excessive force."
+    ]
+  },
+  {
+    "requirement": "**FR-17 — Excavation readability:** Material layers, tool cursor, possible artefact glimmers/edges, and hazard warnings shall differ in both colour and silhouette sufficiently for the player to distinguish them during play.",
+    "atomic": [
+      "Material layers, the tool cursor, possible artefact glimmers or edges, and hazard warnings shall differ sufficiently in colour to be distinguishable during play.",
+      "Material layers, the tool cursor, possible artefact glimmers or edges, and hazard warnings shall differ sufficiently in silhouette to be distinguishable during play."
+    ]
+  },
+  {
+    "requirement": "**FR-18 — Artefact catalogue:** The game shall contain at least six distinct artefact types, including examples equivalent to pottery shards, golden idols, stone tablets, jewellery, bone fragments, and ancient coins. Every type shall use a different authored sprite or illustration, not one shared sprite or a mere colour swap.",
+    "atomic": [
+      "The game shall contain at least six distinct artefact types.",
+      "The artefact catalogue shall include a type equivalent to pottery shards.",
+      "The artefact catalogue shall include a type equivalent to golden idols.",
+      "The artefact catalogue shall include a type equivalent to stone tablets.",
+      "The artefact catalogue shall include a type equivalent to jewellery.",
+      "The artefact catalogue shall include a type equivalent to bone fragments.",
+      "The artefact catalogue shall include a type equivalent to ancient coins.",
+      "Every artefact type shall use a different authored sprite or illustration.",
+      "Artefact types shall not be represented by one shared sprite.",
+      "Artefact types shall not be represented by mere colour swaps."
+    ]
+  },
+  {
+    "requirement": "**FR-19 — Metadata:** Every collectible artefact shall have a name, rarity tier spanning a system from common through legendary, culture and/or era classification, and a short historical description.",
+    "atomic": [
+      "Every collectible artefact shall have a name.",
+      "Every collectible artefact shall have a rarity tier.",
+      "The rarity system shall span from common through legendary.",
+      "Every collectible artefact shall have a culture classification, an era classification, or both.",
+      "Every collectible artefact shall have a short historical description."
+    ]
+  },
+  {
+    "requirement": "**FR-20 — Discovery presentation:** Fully uncovering an intact artefact shall trigger an animated highlight or glow and a discovery view that presents its sprite, name, rarity, and historical description before or as it is added to the collection.",
+    "atomic": [
+      "Fully uncovering an intact artefact shall trigger an animated highlight or glow.",
+      "Fully uncovering an intact artefact shall trigger a discovery view.",
+      "The discovery view shall present the artefact's sprite.",
+      "The discovery view shall present the artefact's name.",
+      "The discovery view shall present the artefact's rarity.",
+      "The discovery view shall present the artefact's historical description.",
+      "The discovery view shall appear before or as the artefact is added to the collection."
+    ]
+  },
+  {
+    "requirement": "**FR-21 — Reward uncertainty:** Sites shall contain discoveries of different rarity and shall not expose the full identity of a buried find before it has been sufficiently uncovered. Deeper or sealed areas shall provide better odds or a guarantee of rare finds.",
+    "atomic": [
+      "Sites shall contain discoveries of different rarity.",
+      "A buried find's full identity shall not be exposed before it has been sufficiently uncovered.",
+      "Deeper or sealed areas shall provide better odds or a guarantee of rare finds."
+    ]
+  },
+  {
+    "requirement": "**FR-22 — Puzzle gates:** At least two sites shall contain a sealed chamber or passage gated by an interactive inscription puzzle. A chamber shall remain visibly sealed until its associated puzzle is solved.",
+    "atomic": [
+      "At least two sites shall contain a sealed chamber or passage gated by an interactive inscription puzzle.",
+      "A gated chamber shall remain visibly sealed until its associated puzzle is solved."
+    ]
+  },
+  {
+    "requirement": "**FR-23 — Puzzle variety:** The game shall implement at least two mechanically distinct puzzle types selected from symbol matching, ring rotation, pattern tracing, or sequence recall. The two types shall require different player interactions, use distinct authored symbol/puzzle artwork, provide visible state changes for manipulation, and have an objectively checkable solution.",
+    "atomic": [
+      "The game shall implement at least two mechanically distinct puzzle types selected from symbol matching, ring rotation, pattern tracing, or sequence recall.",
+      "The two puzzle types shall require different player interactions.",
+      "The two puzzle types shall use distinct authored symbol or puzzle artwork.",
+      "Puzzle manipulation shall produce visible state changes.",
+      "Each puzzle type shall have an objectively checkable solution."
+    ]
+  },
+  {
+    "requirement": "**FR-24 — Puzzle correction:** An incomplete or incorrect puzzle state shall leave the chamber sealed and permit further attempts; it shall not falsely award the chamber reward.",
+    "atomic": [
+      "An incomplete puzzle state shall leave the chamber sealed.",
+      "An incorrect puzzle state shall leave the chamber sealed.",
+      "An incomplete puzzle state shall permit further attempts.",
+      "An incorrect puzzle state shall permit further attempts.",
+      "An incomplete puzzle state shall not falsely award the chamber reward.",
+      "An incorrect puzzle state shall not falsely award the chamber reward."
+    ]
+  },
+  {
+    "requirement": "**FR-25 — Unlock feedback:** Solving a puzzle shall trigger a visible multi-frame seal-breaking or door-opening animation, with fitting rumble/particle feedback, and reveal a traversable passage or chamber. The revealed area shall contain a guaranteed rare artefact or a new explorable wing.",
+    "atomic": [
+      "Solving a puzzle shall trigger a visible multi-frame seal-breaking or door-opening animation.",
+      "Solving a puzzle shall trigger fitting rumble or particle feedback.",
+      "Solving a puzzle shall reveal a traversable passage or chamber.",
+      "The revealed area shall contain a guaranteed rare artefact or a new explorable wing."
+    ]
+  },
+  {
+    "requirement": "**FR-26 — Biome hazards:** Every required biome shall have a distinct gameplay hazard: desert sandstorms obscure visibility, jungle floors collapse or become unsafe underfoot, underwater oxygen continuously depletes while submerged, and mountain avalanches threaten the player. These shall affect play rather than serve as decoration.",
+    "atomic": [
+      "Desert sandstorms shall obscure visibility.",
+      "Jungle floors shall collapse or become unsafe underfoot.",
+      "Underwater oxygen shall continuously deplete while the player is submerged.",
+      "Mountain avalanches shall threaten the player.",
+      "Each required biome's hazard shall affect play.",
+      "The required biome hazards shall not serve only as decoration."
+    ]
+  },
+  {
+    "requirement": "**FR-27 — Different behaviors:** At least two hazard types shall be observably mechanically different—for example, an oxygen timer applies continuous pressure while a collapse or avalanche is a spatially avoidable event. Hazards shall either reduce safety on contact/expiration or force retreat.",
+    "atomic": [
+      "At least two hazard types shall be observably mechanically different.",
+      "Each hazard shall reduce safety on contact or expiration, or force retreat."
+    ]
+  },
+  {
+    "requirement": "**FR-28 — Warning and impact feedback:** Imminent hazards shall display a legible warning before avoidable damage. A damaging event shall update the safety gauge and produce a visible flash, shake, environmental effect, or combination thereof.",
+    "atomic": [
+      "Imminent hazards shall display a legible warning before avoidable damage.",
+      "A damaging event shall update the safety gauge.",
+      "A damaging event shall produce a visible flash, shake, environmental effect, or combination thereof."
+    ]
+  },
+  {
+    "requirement": "**FR-29 — Excavation impact:** Hazards shall meaningfully change excavation decisions by obscuring the dig area, limiting safe time, making positions unsafe, interrupting digging, or forcing retreat. At least one item of scavenged or research-unlocked safety gear or tool improvement shall help the player push farther on a later expedition.",
+    "atomic": [
+      "Hazards shall meaningfully change excavation decisions by obscuring the dig area, limiting safe time, making positions unsafe, interrupting digging, or forcing retreat.",
+      "At least one item of scavenged or research-unlocked safety gear or tool improvement shall help the player push farther on a later expedition."
+    ]
+  },
+  {
+    "requirement": "**FR-30 — Museum display:** Base camp shall contain a museum tent or collection screen with authored shelves or pedestals. Every intact collected artefact shall appear there with its own sprite and a readable label; empty collection capacity may be visibly represented before discoveries.",
+    "atomic": [
+      "Base camp shall contain a museum tent or collection screen.",
+      "The museum tent or collection screen shall contain authored shelves or pedestals.",
+      "Every intact collected artefact shall appear in the museum tent or collection screen.",
+      "Every displayed intact collected artefact shall use its own sprite.",
+      "Every displayed intact collected artefact shall have a readable label."
+    ]
+  },
+  {
+    "requirement": "**FR-31 — Collection inspection:** The player shall be able to inspect a collected item to view its name, rarity, culture/era, and historical description.",
+    "atomic": [
+      "The player shall be able to inspect a collected item to view its name.",
+      "The player shall be able to inspect a collected item to view its rarity.",
+      "The player shall be able to inspect a collected item to view its culture or era.",
+      "The player shall be able to inspect a collected item to view its historical description."
+    ]
+  },
+  {
+    "requirement": "**FR-32 — Organization:** The collection shall provide an explicit view, grouping, sorting, or arrangement by at least one of culture, era, or rarity. The chosen organization and the artefacts within it shall be visually apparent.",
+    "atomic": [
+      "The collection shall provide an explicit view, grouping, sorting, or arrangement by at least one of culture, era, or rarity.",
+      "The chosen collection organization shall be visually apparent.",
+      "The artefacts within the chosen collection organization shall be visually apparent."
+    ]
+  },
+  {
+    "requirement": "**FR-33 — Research rewards:** Discoveries and/or meaningful museum arrangements shall award a visible, deterministic number of research points. The museum shall show the current total and communicate points gained.",
+    "atomic": [
+      "Discoveries, meaningful museum arrangements, or both shall award research points.",
+      "The number of awarded research points shall be visible.",
+      "The number of awarded research points shall be deterministic.",
+      "The museum shall show the current research-point total.",
+      "The museum shall communicate research points gained."
+    ]
+  },
+  {
+    "requirement": "**FR-34 — Unlock effects:** Research points shall be usable by or automatically applied through a clear progression interface to unlock at least one improved tool or safety capability and at least one new dig site/content area. Locked items shall show their requirement; successful unlocks shall visibly change availability or capability and persist for the run.",
+    "atomic": [
+      "A clear progression interface shall use or automatically apply research points.",
+      "Research progression shall unlock at least one improved tool or safety capability.",
+      "Research progression shall unlock at least one new dig site or content area.",
+      "Locked items shall show their unlock requirement.",
+      "Successful unlocks shall visibly change availability or capability.",
+      "Successful unlocks shall persist for the run."
+    ]
+  },
+  {
+    "requirement": "**FR-35 — Museum growth feedback:** Adding or arranging a display shall animate over multiple frames and visibly make the museum fuller, so successive expeditions chart the player’s growing historical timeline.",
+    "atomic": [
+      "Adding or arranging a museum display shall animate over multiple frames.",
+      "Adding or arranging a museum display shall visibly make the museum fuller.",
+      "Successive expeditions shall chart the player's growing historical timeline through museum growth."
+    ]
+  },
+  {
+    "requirement": "**FR-36 — Authored visual assets:** The player avatar, three tools, six artefact types, puzzle elements, excavation layers, biome environments, museum furniture, HUD, and title screen shall use coherent illustrated, pixel-art, or hand-drawn assets. Core content shall not be represented solely by ColorRects, untextured primitives, programmatic solid fills, text labels, or default Godot widgets.",
+    "atomic": [
+      "The player avatar shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "The three tools shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "The six artefact types shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "Puzzle elements shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "Excavation layers shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "Biome environments shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "Museum furniture shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "The HUD shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "The title screen shall use coherent illustrated, pixel-art, or hand-drawn assets.",
+      "Core content shall not be represented solely by ColorRects, untextured primitives, programmatic solid fills, text labels, or default Godot widgets."
+    ]
+  },
+  {
+    "requirement": "**FR-37 — Visual language:** All scenes and interface elements shall share a consistent earthy, ancient visual language while retaining the biome distinctions. The presentation shall avoid placeholder art, incompatible asset styles, and default grey UI.",
+    "atomic": [
+      "All scenes shall share a consistent earthy, ancient visual language.",
+      "All interface elements shall share a consistent earthy, ancient visual language.",
+      "The visual language shall retain biome distinctions.",
+      "The presentation shall avoid placeholder art.",
+      "The presentation shall avoid incompatible asset styles.",
+      "The presentation shall avoid default grey UI."
+    ]
+  },
+  {
+    "requirement": "**FR-38 — Animation and feedback:** Tool strikes, dust, layer removal, progressive artefact reveal, discoveries, puzzle manipulation, chamber opening, hazard activity/impact, museum placement, ambient effects, and scene transitions shall visibly animate. State-changing elements shall use multi-frame animation or eased tweening rather than snapping in a single frame.",
+    "atomic": [
+      "Tool strikes shall visibly animate.",
+      "Dust shall visibly animate.",
+      "Layer removal shall visibly animate.",
+      "Progressive artefact reveal shall visibly animate.",
+      "Discoveries shall visibly animate.",
+      "Puzzle manipulation shall visibly animate.",
+      "Chamber opening shall visibly animate.",
+      "Hazard activity and impact shall visibly animate.",
+      "Museum placement shall visibly animate.",
+      "Ambient effects shall visibly animate.",
+      "Scene transitions shall visibly animate.",
+      "State-changing elements shall use multi-frame animation or eased tweening.",
+      "State-changing elements shall not snap in a single frame."
+    ]
+  },
+  {
+    "requirement": "**FR-39 — Input affordance:** Every actionable control shall have a visible themed affordance or instruction. Tool switching, digging, puzzle manipulation, travel, collection inspection, purchasing/unlocking, retreating, and returning to exploration shall be operable through the game UI or documented gameplay inputs.",
+    "atomic": [
+      "Every actionable control shall have a visible themed affordance or instruction.",
+      "Tool switching shall be operable through the game UI or documented gameplay inputs.",
+      "Digging shall be operable through the game UI or documented gameplay inputs.",
+      "Puzzle manipulation shall be operable through the game UI or documented gameplay inputs.",
+      "Travel shall be operable through the game UI or documented gameplay inputs.",
+      "Collection inspection shall be operable through the game UI or documented gameplay inputs.",
+      "Purchasing and unlocking shall be operable through the game UI or documented gameplay inputs.",
+      "Retreating shall be operable through the game UI or documented gameplay inputs.",
+      "Returning to exploration shall be operable through the game UI or documented gameplay inputs."
+    ]
+  },
+  {
+    "requirement": "**AC-01 (BUILD, FR-01):** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and reports no fatal errors.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall report no fatal errors."
+    ]
+  },
+  {
+    "requirement": "**AC-02 (V4, FR-02–FR-03):** Launch shows a polished archaeology-themed title screen with the game name, authored art, and a working start control; starting transitions into the overworld with a fade or slide.",
+    "atomic": [
+      "Launch shall show a polished archaeology-themed title screen.",
+      "The title screen shall show the game name.",
+      "The title screen shall show authored art.",
+      "The title screen shall provide a working start control.",
+      "Activating the start control shall transition into the overworld.",
+      "The transition into the overworld shall use a fade or slide."
+    ]
+  },
+  {
+    "requirement": "**AC-03 (M5, FR-03–FR-04, FR-20, FR-30, FR-33–FR-34):** In one executable session, a tester can complete the chain title → overworld → dig site → excavation → artefact discovery → museum return → research award → new site or capability unlock, using only available in-game controls.",
+    "atomic": [
+      "In one executable session, a tester shall be able to progress from the title to the overworld.",
+      "In one executable session, a tester shall be able to progress from the overworld to a dig site.",
+      "In one executable session, a tester shall be able to begin excavation at a dig site.",
+      "In one executable session, a tester shall be able to discover an artefact through excavation.",
+      "In one executable session, a tester shall be able to return to the museum after discovering an artefact.",
+      "In one executable session, a tester shall be able to receive a research award after returning to the museum.",
+      "In one executable session, a tester shall be able to unlock a new site or capability after receiving a research award.",
+      "The entire progression chain shall be completable using only available in-game controls."
+    ]
+  },
+  {
+    "requirement": "**AC-04 (D1, FR-05–FR-08):** A tester can visit and revisit desert temple, jungle ruin, underwater site, and mountain tomb. Each has different authored terrain and backdrop assets, environmental details, palette, and ambient animation, rather than labels or colour swaps alone.",
+    "atomic": [
+      "A tester shall be able to visit and revisit the desert temple.",
+      "A tester shall be able to visit and revisit the jungle ruin.",
+      "A tester shall be able to visit and revisit the underwater site.",
+      "A tester shall be able to visit and revisit the mountain tomb.",
+      "Each required biome shall have different authored terrain assets.",
+      "Each required biome shall have different authored backdrop assets.",
+      "Each required biome shall have different environmental details.",
+      "Each required biome shall have a different palette.",
+      "Each required biome shall have different ambient animation.",
+      "Biome distinctions shall not rely only on labels or colour swaps."
+    ]
+  },
+  {
+    "requirement": "**AC-05 (M1, FR-11–FR-13):** Brush, trowel, and pickaxe can each be selected during excavation; the HUD and cursor immediately identify the selection, and observed removal speed/power/precision differs among all three.",
+    "atomic": [
+      "The brush shall be selectable during excavation.",
+      "The trowel shall be selectable during excavation.",
+      "The pickaxe shall be selectable during excavation.",
+      "The HUD shall immediately identify the selected tool.",
+      "The cursor shall immediately identify the selected tool.",
+      "Observed removal speed, power, or precision shall differ among all three tools."
+    ]
+  },
+  {
+    "requirement": "**AC-06 (M2, V2, FR-14–FR-17):** Excavating visibly removes textured layers and communicates depth. A buried artefact is seen partially before extraction, and its edge remains distinguishable from layers, cursor, and warnings.",
+    "atomic": [
+      "Excavating shall visibly remove textured layers.",
+      "Excavating shall communicate depth.",
+      "A buried artefact shall be seen partially before extraction.",
+      "A buried artefact's edge shall remain distinguishable from layers.",
+      "A buried artefact's edge shall remain distinguishable from the cursor.",
+      "A buried artefact's edge shall remain distinguishable from warnings."
+    ]
+  },
+  {
+    "requirement": "**AC-07 (D2, FR-18–FR-21):** At least six named artefact types have non-shared authored sprites, rarity classifications from common through legendary, and historical descriptions visible on discovery. At least one artefact requires a deeper, careful excavation.",
+    "atomic": [
+      "The game shall have at least six named artefact types.",
+      "Each of at least six artefact types shall have a non-shared authored sprite.",
+      "Each of at least six artefact types shall have a rarity classification.",
+      "Artefact rarity classifications shall span from common through legendary.",
+      "Each of at least six artefact types shall have a historical description visible on discovery.",
+      "At least one artefact shall require deeper excavation.",
+      "At least one artefact shall require careful excavation."
+    ]
+  },
+  {
+    "requirement": "**AC-08 (M3, D5, FR-22–FR-25):** At least two puzzles require different interactions. Incorrect states remain retryable and sealed; correct states visibly animate a seal or door opening and expose a passage, rare artefact, or new wing.",
+    "atomic": [
+      "At least two puzzles shall require different interactions.",
+      "Incorrect puzzle states shall remain retryable.",
+      "Incorrect puzzle states shall keep the associated chamber sealed.",
+      "Correct puzzle states shall visibly animate a seal or door opening.",
+      "Correct puzzle states shall expose a passage, rare artefact, or new wing."
+    ]
+  },
+  {
+    "requirement": "**AC-09 (M4, D4, FR-09–FR-10, FR-26–FR-29):** All four biomes exhibit their specified distinct hazard. At least two hazards demonstrate different mechanics, reduce the visible safety gauge or force retreat, change excavation pressure, and show warning and impact feedback.",
+    "atomic": [
+      "All four biomes shall exhibit their specified distinct hazard.",
+      "At least two hazards shall demonstrate different mechanics.",
+      "At least two hazards shall reduce the visible safety gauge or force retreat.",
+      "At least two hazards shall change excavation pressure.",
+      "At least two hazards shall show warning feedback.",
+      "At least two hazards shall show impact feedback."
+    ]
+  },
+  {
+    "requirement": "**AC-10 (D3, FR-30–FR-35):** Every collected intact artefact appears on an authored shelf or pedestal with a label and inspectable metadata. The collection can be organized by culture, era, or rarity; research points visibly increase and cause both a tool/safety improvement and a content/site unlock.",
+    "atomic": [
+      "Every collected intact artefact shall appear on an authored shelf or pedestal.",
+      "Every collected intact artefact shall appear with a label.",
+      "Every collected intact artefact shall have inspectable metadata.",
+      "The collection shall be organizable by culture, era, or rarity.",
+      "Research points shall visibly increase.",
+      "Research points shall cause a tool or safety improvement.",
+      "Research points shall cause a content or site unlock."
+    ]
+  },
+  {
+    "requirement": "**AC-11 (V1, FR-09):** At a gameplay glance, the active tool, safety gauge, current location, and artefact count or research total are all visible, themed, legible, and non-overlapping.",
+    "atomic": [
+      "At a gameplay glance, the active tool shall be visible, themed, and legible.",
+      "At a gameplay glance, the safety gauge shall be visible, themed, and legible.",
+      "At a gameplay glance, the current location shall be visible, themed, and legible.",
+      "At a gameplay glance, the artefact count or research total shall be visible, themed, and legible.",
+      "At a gameplay glance, the active tool, safety gauge, current location, and artefact count or research total shall not overlap."
+    ]
+  },
+  {
+    "requirement": "**AC-12 (V3, A4, FR-03, FR-20, FR-25, FR-28, FR-35, FR-38):** Excavation strikes emit effects, removed layers animate, discoveries glow, puzzle pieces move, chamber doors animate, hazard hits flash or shake, museum placement animates, ambient effects remain active, and scene transitions are not instant cuts.",
+    "atomic": [
+      "Excavation strikes shall emit effects.",
+      "Removed layers shall animate.",
+      "Discoveries shall glow.",
+      "Puzzle pieces shall move.",
+      "Chamber doors shall animate.",
+      "Hazard hits shall flash or shake.",
+      "Museum placement shall animate.",
+      "Ambient effects shall remain active.",
+      "Scene transitions shall not be instant cuts."
+    ]
+  },
+  {
+    "requirement": "**AC-13 (A1–A3, FR-06, FR-11, FR-18, FR-23, FR-30, FR-36–FR-37):** Inspection of the title, player, environments, tools, artefacts, puzzles, museum, and HUD finds coherent authored sprite/illustration assets with surface detail and no reliance on unthemed placeholder rectangles or raw default UI for the scored presentation.",
+    "atomic": [
+      "Inspection of the title shall find coherent authored sprite or illustration assets with surface detail.",
+      "Inspection of the player shall find coherent authored sprite or illustration assets with surface detail.",
+      "Inspection of the environments shall find coherent authored sprite or illustration assets with surface detail.",
+      "Inspection of the tools shall find coherent authored sprite or illustration assets with surface detail.",
+      "Inspection of the artefacts shall find coherent authored sprite or illustration assets with surface detail.",
+      "Inspection of the puzzles shall find coherent authored sprite or illustration assets with surface detail.",
+      "Inspection of the museum shall find coherent authored sprite or illustration assets with surface detail.",
+      "Inspection of the HUD shall find coherent authored sprite or illustration assets with surface detail.",
+      "The scored presentation shall not rely on unthemed placeholder rectangles.",
+      "The scored presentation shall not rely on raw default UI."
+    ]
+  },
+  {
+    "requirement": "**AC-14 (FR-10, FR-13, FR-16, FR-24, FR-34):** Boundary behavior is explicit and recoverable: empty safety forces a communicated retreat, cleared ground cannot yield duplicate discoveries, excessive force can damage a fragile find with feedback, wrong puzzle attempts can be retried, and unaffordable unlocks remain locked with their requirement shown.",
+    "atomic": [
+      "Empty safety shall force a retreat.",
+      "A retreat caused by empty safety shall be communicated.",
+      "Cleared ground shall not yield duplicate discoveries.",
+      "Excessive force shall be able to damage a fragile find.",
+      "Damage to a fragile find from excessive force shall produce feedback.",
+      "Wrong puzzle attempts shall be retryable.",
+      "Unaffordable unlocks shall remain locked.",
+      "Unaffordable unlocks shall show their requirement."
+    ]
+  }
+]

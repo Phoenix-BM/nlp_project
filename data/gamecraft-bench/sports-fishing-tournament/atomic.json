@@ -1,0 +1,759 @@
+[
+  {
+    "requirement": "Sports Fishing Tournament is a polished Godot 4 micro-game about competitive angling. The player enters timed tournament matches, studies the venue and changing weather, equips a rod, line, and lure, and uses casting and line-tension skill to land fish. Catches contribute weight to the current match, update a persistent species logbook, and earn prize money used to purchase stronger or more specialized equipment. Winning matches advances the player through a visible tournament bracket; completing the species logbook unlocks bonus tournaments.",
+    "atomic": [
+      "The game shall be a Godot 4 micro-game about competitive angling.",
+      "The player shall be able to enter timed tournament matches.",
+      "The player shall be able to study the selected venue.",
+      "The player shall be able to study changing weather.",
+      "The player shall be able to equip a rod.",
+      "The player shall be able to equip a line.",
+      "The player shall be able to equip a lure.",
+      "The player shall use casting and line-tension skill to land fish.",
+      "A landed catch shall contribute weight to the current match.",
+      "A landed catch shall update a persistent species logbook.",
+      "A landed catch shall earn prize money.",
+      "Prize money shall be usable to purchase stronger or more specialized equipment.",
+      "Winning a match shall advance the player through a visible tournament bracket.",
+      "Completing the species logbook shall unlock bonus tournaments."
+    ]
+  },
+  {
+    "requirement": "The game shall present one coherent outdoor/nature art direction throughout. Lakes, fish, equipment, interface panels, and weather effects shall use compatible illustrated or textured artwork with a natural green-and-blue palette. Primary screens and controls shall be themed rather than left as default Godot UI.",
+    "atomic": [
+      "The game shall use one coherent outdoor/nature art direction throughout.",
+      "Lakes shall use artwork compatible with the game's outdoor/nature art direction.",
+      "Fish shall use artwork compatible with the game's outdoor/nature art direction.",
+      "Equipment shall use artwork compatible with the game's outdoor/nature art direction.",
+      "Interface panels shall use artwork compatible with the game's outdoor/nature art direction.",
+      "Weather effects shall use artwork compatible with the game's outdoor/nature art direction.",
+      "The artwork shall be illustrated or textured.",
+      "The artwork shall use a natural green-and-blue palette.",
+      "Primary screens shall be themed rather than default Godot UI.",
+      "Primary controls shall be themed rather than default Godot UI."
+    ]
+  },
+  {
+    "requirement": "The game shall deliver the fantasy of tournament angling under time pressure. Success shall require both preparation—choosing a lake- and weather-appropriate loadout—and execution—casting into productive areas and managing a fighting fish without snapping the line or allowing it to escape. The player shall be able to complete the entire title-to-tournament-progression loop in one application session without restarting.",
+    "atomic": [
+      "The game shall present tournament angling under time pressure.",
+      "Success shall require choosing a lake-appropriate loadout.",
+      "Success shall require choosing a weather-appropriate loadout.",
+      "Success shall require casting into productive areas.",
+      "Success shall require managing a fighting fish without snapping the line.",
+      "Success shall require managing a fighting fish without allowing it to escape.",
+      "The player shall be able to complete the title-to-tournament-progression loop in one application session without restarting."
+    ]
+  },
+  {
+    "requirement": "The deliverable shall be a Godot 4 project located at `/workspace/game/` and shall launch without fatal errors using `godot --headless --path /workspace/game --quit-after 5`.",
+    "atomic": [
+      "The deliverable shall be a Godot 4 project.",
+      "The Godot 4 project shall be located at `/workspace/game/`.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall launch the project without fatal errors."
+    ]
+  },
+  {
+    "requirement": "The initial screen shall be a title screen showing the game name in rustic/outdoors-styled lettering, a non-default lakeside dawn or fishing-themed background, and an interactive Play control styled as a tackle-box latch.",
+    "atomic": [
+      "The initial screen shall be a title screen.",
+      "The title screen shall show the game name.",
+      "The game name shall use rustic/outdoors-styled lettering.",
+      "The title screen shall have a non-default lakeside-dawn or fishing-themed background.",
+      "The title screen shall provide an interactive Play control.",
+      "The Play control shall be styled as a tackle-box latch."
+    ]
+  },
+  {
+    "requirement": "Activating Play shall transition to the tournament bracket. Screen changes shall use brief fade animations rather than hard cuts.",
+    "atomic": [
+      "Activating Play shall transition to the tournament bracket.",
+      "Screen changes shall use brief fade animations.",
+      "Screen changes shall not use hard cuts."
+    ]
+  },
+  {
+    "requirement": "From the appropriate game screens, the player shall be able to inspect the bracket, tackle shop/loadout, lake choices, and species logbook without restarting the application.",
+    "atomic": [
+      "From appropriate game screens, the player shall be able to inspect the bracket without restarting the application.",
+      "From appropriate game screens, the player shall be able to inspect the tackle shop/loadout without restarting the application.",
+      "From appropriate game screens, the player shall be able to inspect lake choices without restarting the application.",
+      "From appropriate game screens, the player shall be able to inspect the species logbook without restarting the application."
+    ]
+  },
+  {
+    "requirement": "The connected progression path shall be: title screen → tournament bracket → gear selection/shop → lake selection and fishing → catch details as catches occur → tournament results → bracket advancement or match outcome → gear purchasing and the next playable match.",
+    "atomic": [
+      "The progression path shall begin at the title screen.",
+      "The title screen shall lead to the tournament bracket.",
+      "The tournament bracket shall lead to gear selection/shop.",
+      "Gear selection/shop shall lead to lake selection and fishing.",
+      "Fishing shall lead to catch details when catches occur.",
+      "Fishing shall lead to tournament results.",
+      "Tournament results shall lead to bracket advancement or match outcome.",
+      "Bracket advancement or match outcome shall lead to gear purchasing and the next playable match."
+    ]
+  },
+  {
+    "requirement": "The bracket shall visibly identify the current tournament, matchups, named or otherwise distinct AI opponents, target species, prize money, completed results, and the player's current position.",
+    "atomic": [
+      "The bracket shall visibly identify the current tournament.",
+      "The bracket shall visibly identify matchups.",
+      "The bracket shall visibly identify named or otherwise distinct AI opponents.",
+      "The bracket shall visibly identify target species.",
+      "The bracket shall visibly identify prize money.",
+      "The bracket shall visibly identify completed results.",
+      "The bracket shall visibly identify the player's current position."
+    ]
+  },
+  {
+    "requirement": "Each match shall have a visible countdown timer. The player and the current AI opponent shall accumulate total caught weight while time remains.",
+    "atomic": [
+      "Each match shall have a visible countdown timer.",
+      "The player shall accumulate total caught weight while match time remains.",
+      "The current AI opponent shall accumulate total caught weight while match time remains."
+    ]
+  },
+  {
+    "requirement": "A catch shall count toward the player's match total only after it is successfully landed. The bracket or fishing HUD shall visibly update the player's weight and current ranking after each successful catch.",
+    "atomic": [
+      "A catch shall count toward the player's match total only after it is successfully landed.",
+      "After each successful catch, the bracket or fishing HUD shall visibly update the player's weight.",
+      "After each successful catch, the bracket or fishing HUD shall visibly update the player's current ranking."
+    ]
+  },
+  {
+    "requirement": "When time expires, the game shall stop accepting new casts, resolve the opponent's total, and show a tournament-results presentation containing both totals and a clear win/loss outcome.",
+    "atomic": [
+      "When time expires, the game shall stop accepting new casts.",
+      "When time expires, the game shall resolve the opponent's total.",
+      "When time expires, the game shall show a tournament-results presentation.",
+      "The tournament-results presentation shall contain the player's total.",
+      "The tournament-results presentation shall contain the opponent's total.",
+      "The tournament-results presentation shall contain a clear win/loss outcome."
+    ]
+  },
+  {
+    "requirement": "The player advances in the bracket only when the player's qualifying total weight exceeds the opponent's total weight. The implementation shall define and consistently display the handling of an exact tie without treating a tie as outperforming the opponent.",
+    "atomic": [
+      "The player shall advance in the bracket only when the player's qualifying total weight exceeds the opponent's total weight.",
+      "The implementation shall define the handling of an exact tie.",
+      "The implementation shall consistently display the handling of an exact tie.",
+      "An exact tie shall not be treated as the player outperforming the opponent."
+    ]
+  },
+  {
+    "requirement": "Winning shall award the displayed prize money and unlock the next bracket match or tournament node. A non-winning result shall not advance the bracket and shall provide a visible route to retry or otherwise continue from a valid game state.",
+    "atomic": [
+      "Winning shall award the displayed prize money.",
+      "Winning shall unlock the next bracket match or tournament node.",
+      "A non-winning result shall not advance the bracket.",
+      "A non-winning result shall provide a visible route to retry or otherwise continue from a valid game state."
+    ]
+  },
+  {
+    "requirement": "Tournament results and bracket advancement shall animate over multiple frames rather than appear instantaneously.",
+    "atomic": [
+      "Tournament results shall animate over multiple frames.",
+      "Bracket advancement shall animate over multiple frames.",
+      "Tournament results shall not appear instantaneously.",
+      "Bracket advancement shall not appear instantaneously."
+    ]
+  },
+  {
+    "requirement": "Lake selection shall offer at least these three playable venues, each with a displayed difficulty and gameplay description:",
+    "atomic": [
+      "Lake selection shall offer at least three playable venues.",
+      "Each offered venue shall display a difficulty.",
+      "Each offered venue shall display a gameplay description."
+    ]
+  },
+  {
+    "requirement": "**Shallow Pond — Easy:** shallow habitat with predominantly small fish.",
+    "atomic": [
+      "Lake selection shall offer the playable venue Shallow Pond.",
+      "Shallow Pond shall have Easy difficulty.",
+      "Shallow Pond shall be a shallow habitat.",
+      "Shallow Pond shall contain predominantly small fish."
+    ]
+  },
+  {
+    "requirement": "**Deep Reservoir — Medium:** deep water with a broader, varied species population.",
+    "atomic": [
+      "Lake selection shall offer the playable venue Deep Reservoir.",
+      "Deep Reservoir shall have Medium difficulty.",
+      "Deep Reservoir shall have deep water.",
+      "Deep Reservoir shall have a broader, varied species population."
+    ]
+  },
+  {
+    "requirement": "**Mountain Stream — Hard:** moving mountain water containing rare trophy fish.",
+    "atomic": [
+      "Lake selection shall offer the playable venue Mountain Stream.",
+      "Mountain Stream shall have Hard difficulty.",
+      "Mountain Stream shall have moving mountain water.",
+      "Mountain Stream shall contain rare trophy fish."
+    ]
+  },
+  {
+    "requirement": "Each venue shall use a recognizably different environment composition, water treatment, shoreline/background treatment, and fish population. Changing only a label or tint is insufficient.",
+    "atomic": [
+      "Each venue shall use a recognizably different environment composition.",
+      "Each venue shall use a recognizably different water treatment.",
+      "Each venue shall use a recognizably different shoreline/background treatment.",
+      "Each venue shall use a recognizably different fish population.",
+      "Changing only a label or tint shall not be sufficient to differentiate venues."
+    ]
+  },
+  {
+    "requirement": "Lake choice shall determine which fish species can be encountered and shall interact with weather-specific availability rules. Casting location or distance shall also influence encounter opportunities so the player can search for productive or hidden trophy spots.",
+    "atomic": [
+      "Lake choice shall determine which fish species can be encountered.",
+      "Lake choice shall interact with weather-specific availability rules.",
+      "Casting location shall influence encounter opportunities.",
+      "Casting distance shall influence encounter opportunities.",
+      "Encounter opportunities shall allow the player to search for productive or hidden trophy spots."
+    ]
+  },
+  {
+    "requirement": "Water surfaces shall be textured, illustrated, or animated; they shall not be uniform single-color fills.",
+    "atomic": [
+      "Water surfaces shall be textured, illustrated, or animated.",
+      "Water surfaces shall not be uniform single-color fills."
+    ]
+  },
+  {
+    "requirement": "Before entering a fishing session, the player shall choose exactly one rod, one line, and one lure from a visible tackle-shop/loadout interface.",
+    "atomic": [
+      "Before entering a fishing session, the player shall choose exactly one rod from a visible tackle-shop/loadout interface.",
+      "Before entering a fishing session, the player shall choose exactly one line from a visible tackle-shop/loadout interface.",
+      "Before entering a fishing session, the player shall choose exactly one lure from a visible tackle-shop/loadout interface."
+    ]
+  },
+  {
+    "requirement": "The shop shall show each item's category, name, owned/locked state, price where applicable, and gameplay-relevant attributes or suitability. Equipment shall use detailed, category-recognizable icons.",
+    "atomic": [
+      "The shop shall show each item's category.",
+      "The shop shall show each item's name.",
+      "The shop shall show each item's owned/locked state.",
+      "The shop shall show each item's price where applicable.",
+      "The shop shall show each item's gameplay-relevant attributes or suitability.",
+      "Equipment shall use detailed icons.",
+      "Equipment icons shall be recognizable by category."
+    ]
+  },
+  {
+    "requirement": "The player shall always have an owned starter option in each category, ensuring that a valid loadout can be assembled without a purchase.",
+    "atomic": [
+      "The player shall always have an owned starter rod option.",
+      "The player shall always have an owned starter line option.",
+      "The player shall always have an owned starter lure option.",
+      "A valid loadout shall be assemblable without a purchase."
+    ]
+  },
+  {
+    "requirement": "Rod choice shall affect casting distance. Line choice shall affect line strength and therefore the safe tension range or resistance to snapping. Lure choice shall affect fish attraction, including bite likelihood and/or which species and conditions it suits.",
+    "atomic": [
+      "Rod choice shall affect casting distance.",
+      "Line choice shall affect line strength.",
+      "Line choice shall affect the safe tension range or resistance to snapping.",
+      "Lure choice shall affect fish attraction.",
+      "Lure choice shall affect bite likelihood and/or the species and conditions it suits."
+    ]
+  },
+  {
+    "requirement": "Different equipment options shall produce observable gameplay differences; gear shall not be cosmetic-only. The loadout shall matter to species, lake, and/or weather strategy.",
+    "atomic": [
+      "Different equipment options shall produce observable gameplay differences.",
+      "Gear shall not be cosmetic-only.",
+      "The loadout shall matter to species, lake, and/or weather strategy."
+    ]
+  },
+  {
+    "requirement": "Unowned gear may be purchased only when the player has at least its displayed price. A successful purchase shall deduct tournament winnings and make the item selectable. An unaffordable purchase shall leave currency and ownership unchanged and provide visible feedback.",
+    "atomic": [
+      "Unowned gear may be purchased only when the player has at least its displayed price.",
+      "A successful purchase shall deduct tournament winnings.",
+      "A successful purchase shall make the item selectable.",
+      "An unaffordable purchase shall leave currency unchanged.",
+      "An unaffordable purchase shall leave ownership unchanged.",
+      "An unaffordable purchase shall provide visible feedback."
+    ]
+  },
+  {
+    "requirement": "The player's current winnings balance and equipped rod, line, and lure shall remain visible in the shop and shall persist while navigating the current game session.",
+    "atomic": [
+      "The player's current winnings balance shall remain visible in the shop.",
+      "The equipped rod shall remain visible in the shop.",
+      "The equipped line shall remain visible in the shop.",
+      "The equipped lure shall remain visible in the shop.",
+      "The player's current winnings balance shall persist while navigating the current game session.",
+      "The equipped rod shall persist while navigating the current game session.",
+      "The equipped line shall persist while navigating the current game session.",
+      "The equipped lure shall persist while navigating the current game session."
+    ]
+  },
+  {
+    "requirement": "Fishing gameplay shall support sunny, overcast, and rainy weather. The current condition shall always be named or iconically identified by a visible weather indicator.",
+    "atomic": [
+      "Fishing gameplay shall support sunny weather.",
+      "Fishing gameplay shall support overcast weather.",
+      "Fishing gameplay shall support rainy weather.",
+      "The current weather condition shall always be identified by a visible weather indicator.",
+      "The weather indicator shall identify the current condition by name or icon."
+    ]
+  },
+  {
+    "requirement": "Weather shall change at least once during a sufficiently long tournament fishing session, rather than remaining fixed for all gameplay.",
+    "atomic": [
+      "Weather shall change at least once during a sufficiently long tournament fishing session.",
+      "Weather shall not remain fixed for all gameplay."
+    ]
+  },
+  {
+    "requirement": "A weather transition shall visibly animate the environment over multiple frames, such as through lighting, cloud, rain, water, and ambience changes.",
+    "atomic": [
+      "A weather transition shall visibly animate the environment over multiple frames.",
+      "A weather transition shall visibly change one or more of lighting, cloud, rain, water, or ambience."
+    ]
+  },
+  {
+    "requirement": "Weather shall modify fish activity and encounter probabilities or availability according to these rules:",
+    "atomic": [
+      "Weather shall modify fish activity.",
+      "Weather shall modify encounter probabilities or availability."
+    ]
+  },
+  {
+    "requirement": "Overcast weather shall increase surface activity.",
+    "atomic": [
+      "Overcast weather shall increase surface activity."
+    ]
+  },
+  {
+    "requirement": "Rain shall activate or increase bottom-feeder activity.",
+    "atomic": [
+      "Rain shall activate or increase bottom-feeder activity."
+    ]
+  },
+  {
+    "requirement": "Sunny weather shall make fish favor shaded areas.",
+    "atomic": [
+      "Sunny weather shall make fish favor shaded areas."
+    ]
+  },
+  {
+    "requirement": "At least some species shall have measurably different activity between weather states. Rare-species eligibility shall require both the designated lake and designated weather condition.",
+    "atomic": [
+      "At least some species shall have measurably different activity between weather states.",
+      "Rare-species eligibility shall require the designated lake.",
+      "Rare-species eligibility shall require the designated weather condition."
+    ]
+  },
+  {
+    "requirement": "During an active match, the player shall be able to initiate a cast. The cast shall show a smooth multi-frame casting arc and line deployment; selected rod attributes shall affect reachable casting distance.",
+    "atomic": [
+      "During an active match, the player shall be able to initiate a cast.",
+      "A cast shall show a smooth multi-frame casting arc.",
+      "A cast shall show line deployment.",
+      "Selected rod attributes shall affect reachable casting distance."
+    ]
+  },
+  {
+    "requirement": "After the lure lands, the game shall enter a waiting-for-bite state. A bite shall occur after a nonzero wait when the current lake, location/distance, weather, lure, and eligible fish population produce an encounter. Waiting and bite states shall have distinct visual feedback.",
+    "atomic": [
+      "After the lure lands, the game shall enter a waiting-for-bite state.",
+      "A bite shall occur only after a nonzero wait.",
+      "A bite encounter shall be determined by the current lake.",
+      "A bite encounter shall be determined by casting location and/or distance.",
+      "A bite encounter shall be determined by current weather.",
+      "A bite encounter shall be determined by the selected lure.",
+      "A bite encounter shall be determined by the eligible fish population.",
+      "Waiting and bite states shall have distinct visual feedback."
+    ]
+  },
+  {
+    "requirement": "When a fish bites, the game shall enter a reel mini-game; a fish shall never be awarded immediately on bite.",
+    "atomic": [
+      "When a fish bites, the game shall enter a reel mini-game.",
+      "A fish shall never be awarded immediately on bite."
+    ]
+  },
+  {
+    "requirement": "The reel mini-game shall show a continuously updating tension meter with clearly distinguishable low/safe/high regions, plus visible fish-fight and line/reel motion.",
+    "atomic": [
+      "The reel mini-game shall show a continuously updating tension meter.",
+      "The tension meter shall have clearly distinguishable low, safe, and high regions.",
+      "The reel mini-game shall show visible fish-fight motion.",
+      "The reel mini-game shall show visible line/reel motion."
+    ]
+  },
+  {
+    "requirement": "Reeling shall make progress toward landing the fish while increasing line tension. Releasing or pausing the reel shall reduce tension but shall allow the fish to pull away or reduce landing progress. The player must alternate these actions based on tension and fish behavior.",
+    "atomic": [
+      "Reeling shall make progress toward landing the fish.",
+      "Reeling shall increase line tension.",
+      "Releasing or pausing the reel shall reduce tension.",
+      "Releasing or pausing the reel shall allow the fish to pull away or reduce landing progress.",
+      "The player shall need to alternate reeling with releasing or pausing based on tension and fish behavior."
+    ]
+  },
+  {
+    "requirement": "If tension exceeds the upper failure threshold for the implemented grace interval, the line shall snap and the fish shall be lost. If tension remains below the lower failure threshold while the fish escapes beyond its limit, the fish shall escape. Both failures shall provide distinct visible feedback and return the player to a valid fishing state while match time continues.",
+    "atomic": [
+      "If tension exceeds the upper failure threshold for the implemented grace interval, the line shall snap.",
+      "When the line snaps, the fish shall be lost.",
+      "If tension remains below the lower failure threshold while the fish escapes beyond its limit, the fish shall escape.",
+      "A line snap shall provide visible feedback distinct from a fish escape.",
+      "A line snap shall return the player to a valid fishing state while match time continues.",
+      "A fish escape shall return the player to a valid fishing state while match time continues."
+    ]
+  },
+  {
+    "requirement": "Landing progress reaching its success threshold before either failure condition shall land the fish and open the catch screen.",
+    "atomic": [
+      "Landing progress reaching its success threshold before either failure condition shall land the fish.",
+      "Landing progress reaching its success threshold before either failure condition shall open the catch screen."
+    ]
+  },
+  {
+    "requirement": "Larger/heavier fish shall fight harder through stronger, faster, or less predictable pulls and/or a narrower effective tension margin. Selected line strength shall observably affect the player's ability to withstand those pulls.",
+    "atomic": [
+      "Larger/heavier fish shall fight harder through stronger, faster, or less predictable pulls and/or a narrower effective tension margin.",
+      "Selected line strength shall observably affect the player's ability to withstand larger/heavier fish pulls."
+    ]
+  },
+  {
+    "requirement": "Casting, line tension, fish fighting, and reel operation shall each be represented with smooth multi-frame animation or tweening rather than single-frame position/state changes.",
+    "atomic": [
+      "Casting shall be represented with smooth multi-frame animation or tweening.",
+      "Line tension shall be represented with smooth multi-frame animation or tweening.",
+      "Fish fighting shall be represented with smooth multi-frame animation or tweening.",
+      "Reel operation shall be represented with smooth multi-frame animation or tweening.",
+      "Casting, line tension, fish fighting, and reel operation shall not use single-frame position/state changes."
+    ]
+  },
+  {
+    "requirement": "The game shall include at least five distinct fish species. Each species shall have its own recognizable sprite or illustration, size/weight range, habitat/lake eligibility, and fight characteristics.",
+    "atomic": [
+      "The game shall include at least five distinct fish species.",
+      "Each fish species shall have its own recognizable sprite or illustration.",
+      "Each fish species shall have a size/weight range.",
+      "Each fish species shall have habitat/lake eligibility.",
+      "Each fish species shall have fight characteristics."
+    ]
+  },
+  {
+    "requirement": "Species populations shall differ between lakes; no two lakes shall expose an identical complete population.",
+    "atomic": [
+      "Species populations shall differ between lakes.",
+      "No two lakes shall expose an identical complete population."
+    ]
+  },
+  {
+    "requirement": "At least one species shall be rare. Every rare species shall be encounterable only in its specified lake and specified weather condition, and those restrictions shall be enforced by encounter generation.",
+    "atomic": [
+      "At least one species shall be rare.",
+      "Every rare species shall be encounterable only in its specified lake.",
+      "Every rare species shall be encounterable only in its specified weather condition.",
+      "Encounter generation shall enforce each rare species' lake restriction.",
+      "Encounter generation shall enforce each rare species' weather restriction."
+    ]
+  },
+  {
+    "requirement": "A successfully landed fish shall receive a weight within that species' defined range. Its visual scale/size and reel difficulty shall correspond to its generated size or weight.",
+    "atomic": [
+      "A successfully landed fish shall receive a weight within that species' defined range.",
+      "A successfully landed fish's visual scale/size shall correspond to its generated size or weight.",
+      "A successfully landed fish's reel difficulty shall correspond to its generated size or weight."
+    ]
+  },
+  {
+    "requirement": "The catch screen shall display the species name, catch weight, lake record status/value, and updated tournament total or ranking. It shall include a clear control to continue fishing while match time remains.",
+    "atomic": [
+      "The catch screen shall display the species name.",
+      "The catch screen shall display the catch weight.",
+      "The catch screen shall display the lake record status/value.",
+      "The catch screen shall display the updated tournament total or ranking.",
+      "The catch screen shall include a clear control to continue fishing while match time remains."
+    ]
+  },
+  {
+    "requirement": "The catch reveal and celebration shall animate over multiple frames.",
+    "atomic": [
+      "The catch reveal shall animate over multiple frames.",
+      "The catch celebration shall animate over multiple frames."
+    ]
+  },
+  {
+    "requirement": "The logbook shall list every species represented in the game. Uncaught species shall appear as undiscovered silhouettes or equivalent concealed entries; caught species shall show their name and artwork.",
+    "atomic": [
+      "The logbook shall list every species represented in the game.",
+      "Uncaught species shall appear as undiscovered silhouettes or equivalent concealed entries.",
+      "Caught species shall show their name.",
+      "Caught species shall show their artwork."
+    ]
+  },
+  {
+    "requirement": "For each caught species, the logbook shall store and display the largest successfully landed weight. A smaller later catch shall not replace that record; a larger catch shall replace it and trigger visible “new record” feedback on the catch screen.",
+    "atomic": [
+      "For each caught species, the logbook shall store the largest successfully landed weight.",
+      "For each caught species, the logbook shall display the largest successfully landed weight.",
+      "A smaller later catch shall not replace the species record.",
+      "A larger catch shall replace the species record.",
+      "A larger catch shall trigger visible “new record” feedback on the catch screen."
+    ]
+  },
+  {
+    "requirement": "Successfully landed catches shall update the logbook immediately. Snapped-line and escaped fish shall not be recorded.",
+    "atomic": [
+      "Successfully landed catches shall update the logbook immediately.",
+      "Snapped-line fish shall not be recorded.",
+      "Escaped fish shall not be recorded."
+    ]
+  },
+  {
+    "requirement": "The logbook shall communicate rare-species lake/weather clues sufficiently for completion to be achievable through play without revealing an uncaught fish as already collected.",
+    "atomic": [
+      "The logbook shall communicate rare-species lake clues.",
+      "The logbook shall communicate rare-species weather clues.",
+      "The rare-species clues shall make completion achievable through play.",
+      "The logbook shall not reveal an uncaught fish as already collected."
+    ]
+  },
+  {
+    "requirement": "When every species entry has been caught at least once, the game shall visibly announce completion and unlock at least one bonus tournament. The bonus tournament shall become visible and selectable through the tournament interface.",
+    "atomic": [
+      "When every species entry has been caught at least once, the game shall visibly announce completion.",
+      "When every species entry has been caught at least once, the game shall unlock at least one bonus tournament.",
+      "An unlocked bonus tournament shall become visible through the tournament interface.",
+      "An unlocked bonus tournament shall become selectable through the tournament interface."
+    ]
+  },
+  {
+    "requirement": "Fish shall use distinct, recognizable species artwork rather than identical sprites or solid-color primitives.",
+    "atomic": [
+      "Fish shall use distinct, recognizable species artwork.",
+      "Fish shall not use identical sprites.",
+      "Fish shall not use solid-color primitives."
+    ]
+  },
+  {
+    "requirement": "Interface panels, buttons, meters, bracket nodes, shop cards, catch cards, and timers shall use a consistent fishing/outdoors theme and readable typography; primary UI shall not appear as raw default Godot widgets.",
+    "atomic": [
+      "Interface panels shall use a consistent fishing/outdoors theme and readable typography.",
+      "Buttons shall use a consistent fishing/outdoors theme and readable typography.",
+      "Meters shall use a consistent fishing/outdoors theme and readable typography.",
+      "Bracket nodes shall use a consistent fishing/outdoors theme and readable typography.",
+      "Shop cards shall use a consistent fishing/outdoors theme and readable typography.",
+      "Catch cards shall use a consistent fishing/outdoors theme and readable typography.",
+      "Timers shall use a consistent fishing/outdoors theme and readable typography.",
+      "Primary UI shall not appear as raw default Godot widgets."
+    ]
+  },
+  {
+    "requirement": "The fishing HUD shall simultaneously communicate match time, player/opponent standings or weight, current weather, equipped lure or loadout access, and the current fishing action state.",
+    "atomic": [
+      "The fishing HUD shall communicate match time.",
+      "The fishing HUD shall communicate player/opponent standings or weight.",
+      "The fishing HUD shall communicate current weather.",
+      "The fishing HUD shall communicate the equipped lure or provide loadout access.",
+      "The fishing HUD shall communicate the current fishing action state.",
+      "The fishing HUD shall communicate these items simultaneously."
+    ]
+  },
+  {
+    "requirement": "Player actions and state changes—including purchase success/failure, cast, bite, reel input, dangerous tension, line snap, fish escape, landed catch, record update, match result, prize award, and unlock—shall each produce visible feedback.",
+    "atomic": [
+      "Purchase success shall produce visible feedback.",
+      "Purchase failure shall produce visible feedback.",
+      "A cast shall produce visible feedback.",
+      "A bite shall produce visible feedback.",
+      "Reel input shall produce visible feedback.",
+      "Dangerous tension shall produce visible feedback.",
+      "A line snap shall produce visible feedback.",
+      "A fish escape shall produce visible feedback.",
+      "A landed catch shall produce visible feedback.",
+      "A record update shall produce visible feedback.",
+      "A match result shall produce visible feedback.",
+      "A prize award shall produce visible feedback.",
+      "An unlock shall produce visible feedback."
+    ]
+  },
+  {
+    "requirement": "Weather effects, casting, fish fighting, reeling, catch celebration, tournament results, and scene transitions shall be continuous multi-frame animations. Animation shall not prevent input from resuming after the presentation completes.",
+    "atomic": [
+      "Weather effects shall be continuous multi-frame animations.",
+      "Casting shall be a continuous multi-frame animation.",
+      "Fish fighting shall be a continuous multi-frame animation.",
+      "Reeling shall be a continuous multi-frame animation.",
+      "Catch celebration shall be a continuous multi-frame animation.",
+      "Tournament results shall be a continuous multi-frame animation.",
+      "Scene transitions shall be continuous multi-frame animations.",
+      "Animation shall not prevent input from resuming after the presentation completes."
+    ]
+  },
+  {
+    "requirement": "**BUILD — Project execution:** Running `godot --headless --path /workspace/game --quit-after 5` exits with code 0 and no fatal errors.",
+    "atomic": [
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall exit with code 0.",
+      "Running `godot --headless --path /workspace/game --quit-after 5` shall produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "**M1 — Fishing mechanic:** A tester can cast, wait for a bite, and enter a non-instant reel mini-game. Reeling raises tension and advances landing; releasing lowers tension while risking lost progress. Excessive tension snaps the line, insufficient control permits escape, and balanced control lands the fish.",
+    "atomic": [
+      "A tester shall be able to cast.",
+      "A tester shall be able to wait for a bite.",
+      "A tester shall enter a non-instant reel mini-game after a bite.",
+      "Reeling shall raise tension.",
+      "Reeling shall advance landing progress.",
+      "Releasing shall lower tension.",
+      "Releasing shall risk lost landing progress.",
+      "Excessive tension shall snap the line.",
+      "Insufficient control shall permit fish escape.",
+      "Balanced control shall land the fish."
+    ]
+  },
+  {
+    "requirement": "**M2 — Gear system:** Before fishing, a tester can choose a rod, line, and lure in a tackle-shop interface. Changing rod changes cast distance, changing line changes tension tolerance, and changing lure changes attraction or eligible/likely catches. Purchasable improvements use tournament winnings.",
+    "atomic": [
+      "Before fishing, a tester shall be able to choose a rod in a tackle-shop interface.",
+      "Before fishing, a tester shall be able to choose a line in a tackle-shop interface.",
+      "Before fishing, a tester shall be able to choose a lure in a tackle-shop interface.",
+      "Changing the rod shall change cast distance.",
+      "Changing the line shall change tension tolerance.",
+      "Changing the lure shall change attraction or eligible/likely catches.",
+      "Purchasable improvements shall use tournament winnings."
+    ]
+  },
+  {
+    "requirement": "**M3 — Weather system:** Sunny, overcast, and rainy conditions are visibly identified; weather visibly transitions during gameplay; and encounter behavior changes so surface fish favor overcast, bottom feeders favor rain, and fish seek shade in sun.",
+    "atomic": [
+      "Sunny conditions shall be visibly identified.",
+      "Overcast conditions shall be visibly identified.",
+      "Rainy conditions shall be visibly identified.",
+      "Weather shall visibly transition during gameplay.",
+      "Encounter behavior shall make surface fish favor overcast conditions.",
+      "Encounter behavior shall make bottom feeders favor rain.",
+      "Encounter behavior shall make fish seek shade in sun."
+    ]
+  },
+  {
+    "requirement": "**D1 — Lake depth:** The lake selector exposes the Shallow Pond, Deep Reservoir, and Mountain Stream with easy, medium, and hard characteristics respectively. Each has unique environmental art and a non-identical fish population.",
+    "atomic": [
+      "The lake selector shall expose Shallow Pond with Easy characteristics.",
+      "The lake selector shall expose Deep Reservoir with Medium characteristics.",
+      "The lake selector shall expose Mountain Stream with Hard characteristics.",
+      "Each lake shall have unique environmental art.",
+      "Each lake shall have a non-identical fish population."
+    ]
+  },
+  {
+    "requirement": "**D2 — Tournament:** A visible bracket shows AI matchups and results. A timed match compares accumulated catch weight, only a greater player total advances, results are shown, and winnings are awarded as advertised.",
+    "atomic": [
+      "A visible bracket shall show AI matchups.",
+      "A visible bracket shall show results.",
+      "A timed match shall compare accumulated catch weight.",
+      "Only a greater player total shall advance.",
+      "Match results shall be shown.",
+      "Winnings shall be awarded as advertised."
+    ]
+  },
+  {
+    "requirement": "**D3 — Species depth:** At least five species have distinct appearances, habitats, weights, and size ranges. The catch screen names the species, weight, and lake record, and a larger fish is observably harder to land.",
+    "atomic": [
+      "At least five species shall have distinct appearances.",
+      "At least five species shall have distinct habitats.",
+      "At least five species shall have distinct weights.",
+      "At least five species shall have distinct size ranges.",
+      "The catch screen shall name the species.",
+      "The catch screen shall show the fish weight.",
+      "The catch screen shall show the lake record.",
+      "A larger fish shall be observably harder to land."
+    ]
+  },
+  {
+    "requirement": "**D4 — Collection:** The logbook distinguishes caught from uncaught species and preserves the largest catch per species. Rare fish are obtainable only under their configured lake-and-weather combinations. Catching every species visibly unlocks selectable bonus tournament content.",
+    "atomic": [
+      "The logbook shall distinguish caught from uncaught species.",
+      "The logbook shall preserve the largest catch per species.",
+      "Rare fish shall be obtainable only under their configured lake combination.",
+      "Rare fish shall be obtainable only under their configured weather combination.",
+      "Catching every species shall visibly unlock bonus tournament content.",
+      "Unlocked bonus tournament content shall be selectable."
+    ]
+  },
+  {
+    "requirement": "**V1 — Complete fishing loop:** In one connected run, a tester can select gear, choose a lake, cast, wait for a bite, manage reel tension, land a fish, view catch details, and confirm the logbook update, with a visible state change at every step.",
+    "atomic": [
+      "In one connected run, a tester shall be able to select gear.",
+      "In one connected run, a tester shall be able to choose a lake.",
+      "In one connected run, a tester shall be able to cast.",
+      "In one connected run, a tester shall be able to wait for a bite.",
+      "In one connected run, a tester shall be able to manage reel tension.",
+      "In one connected run, a tester shall be able to land a fish.",
+      "In one connected run, a tester shall be able to view catch details.",
+      "In one connected run, a tester shall be able to confirm the logbook update.",
+      "Each step in the fishing loop shall have a visible state change."
+    ]
+  },
+  {
+    "requirement": "**V2 — Complete game loop:** Without restarting, a tester can proceed from title to bracket, gear selection, lake fishing, catches, tournament result, bracket advancement, and purchase/use of improved gear.",
+    "atomic": [
+      "Without restarting, a tester shall be able to proceed from title to bracket.",
+      "Without restarting, a tester shall be able to proceed from bracket to gear selection.",
+      "Without restarting, a tester shall be able to proceed from gear selection to lake fishing.",
+      "Without restarting, a tester shall be able to proceed from lake fishing to catches.",
+      "Without restarting, a tester shall be able to proceed from catches to tournament result.",
+      "Without restarting, a tester shall be able to proceed from tournament result to bracket advancement.",
+      "Without restarting, a tester shall be able to purchase and use improved gear."
+    ]
+  },
+  {
+    "requirement": "**A1 — Title presentation:** The game opens on a lakeside-dawn or fishing-image title screen with rustic game lettering and a working, tackle-box-latch-styled Play control; it does not launch directly into fishing.",
+    "atomic": [
+      "The game shall open on a lakeside-dawn or fishing-image title screen.",
+      "The title screen shall have rustic game lettering.",
+      "The title screen shall have a working Play control styled as a tackle-box latch.",
+      "The game shall not launch directly into fishing."
+    ]
+  },
+  {
+    "requirement": "**A2 — Visual coherence:** All inspected lake, fish, gear, weather, and UI art shares an illustrated/textured outdoor style and natural green-and-blue palette without incompatible neon, unrelated photorealism, or obvious placeholder geometry.",
+    "atomic": [
+      "All inspected lake art shall share an illustrated/textured outdoor style and natural green-and-blue palette.",
+      "All inspected fish art shall share an illustrated/textured outdoor style and natural green-and-blue palette.",
+      "All inspected gear art shall share an illustrated/textured outdoor style and natural green-and-blue palette.",
+      "All inspected weather art shall share an illustrated/textured outdoor style and natural green-and-blue palette.",
+      "All inspected UI art shall share an illustrated/textured outdoor style and natural green-and-blue palette.",
+      "Inspected art shall not include incompatible neon.",
+      "Inspected art shall not include unrelated photorealism.",
+      "Inspected art shall not include obvious placeholder geometry."
+    ]
+  },
+  {
+    "requirement": "**A3 — Asset and UI quality:** Water has visible texture or illustration, every species is recognizable from its artwork, gear has detailed icons, and primary controls/panels are custom themed rather than unstyled defaults.",
+    "atomic": [
+      "Water shall have visible texture or illustration.",
+      "Every species shall be recognizable from its artwork.",
+      "Gear shall have detailed icons.",
+      "Primary controls shall be custom themed rather than unstyled defaults.",
+      "Primary panels shall be custom themed rather than unstyled defaults."
+    ]
+  },
+  {
+    "requirement": "**A4 — Motion polish:** Casting arc, tension response, fish fight, reel motion, weather changes, catch celebration, tournament result, and scene fades each visibly interpolate over multiple frames; none of these required moments is an instantaneous snap or hard cut.",
+    "atomic": [
+      "Casting arc shall visibly interpolate over multiple frames.",
+      "Tension response shall visibly interpolate over multiple frames.",
+      "Fish fight shall visibly interpolate over multiple frames.",
+      "Reel motion shall visibly interpolate over multiple frames.",
+      "Weather changes shall visibly interpolate over multiple frames.",
+      "Catch celebration shall visibly interpolate over multiple frames.",
+      "Tournament result shall visibly interpolate over multiple frames.",
+      "Scene fades shall visibly interpolate over multiple frames.",
+      "No required motion-polish moment shall be an instantaneous snap or hard cut."
+    ]
+  }
+]

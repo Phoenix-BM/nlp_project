@@ -1,0 +1,1 @@
+Build a polished single-player fantasy auto-chess game.

@@ -1,0 +1,527 @@
+[
+  {
+    "requirement": "- On normal startup, the game shall display a styled title screen rather than entering a puzzle immediately. The screen shall show the name **Puzzle Magnet Lab**, a clearly identifiable Start control, and authored laboratory or magnetic imagery. Activating Start shall enter the first available level. [V1]",
+    "atomic": [
+      "On normal startup, the game shall display a styled title screen.",
+      "On normal startup, the game shall not enter a puzzle immediately.",
+      "The title screen shall show the name **Puzzle Magnet Lab**.",
+      "The title screen shall include a clearly identifiable Start control.",
+      "The title screen shall include authored laboratory or magnetic imagery.",
+      "Activating Start shall enter the first available level."
+    ]
+  },
+  {
+    "requirement": "- During gameplay, a persistent themed HUD shall show the current level identity, the number of counted moves made in the current attempt, and a concise objective telling the player to guide the energy core to the exit. [V2]",
+    "atomic": [
+      "During gameplay, a persistent themed HUD shall show the current level identity.",
+      "During gameplay, a persistent themed HUD shall show the number of counted moves made in the current attempt.",
+      "During gameplay, a persistent themed HUD shall show a concise objective telling the player to guide the energy core to the exit."
+    ]
+  },
+  {
+    "requirement": "- The gameplay screen shall expose both Undo and Reset controls without requiring the executable to be restarted. Their input bindings, if any, shall also be communicated on screen. [V3]",
+    "atomic": [
+      "The gameplay screen shall expose an Undo control without requiring the executable to be restarted.",
+      "The gameplay screen shall expose a Reset control without requiring the executable to be restarted.",
+      "Any input binding for Undo or Reset shall be communicated on screen."
+    ]
+  },
+  {
+    "requirement": "- Solving a level shall stop normal puzzle input and display a styled completion screen that identifies the solve and offers the next level when one remains, plus title navigation. On the final level, the completion screen shall celebrate completion of the full set and offer replay or title navigation. [V3]",
+    "atomic": [
+      "Solving a level shall stop normal puzzle input.",
+      "Solving a level shall display a styled completion screen.",
+      "The completion screen shall identify the solve.",
+      "When a next level remains, the completion screen shall offer that next level.",
+      "The completion screen shall offer title navigation.",
+      "On the final level, the completion screen shall celebrate completion of the full set.",
+      "On the final level, the completion screen shall offer replay or title navigation."
+    ]
+  },
+  {
+    "requirement": "- Entering a defined failure state shall stop normal puzzle input and display a styled failure screen with Retry and title navigation. Retry shall reload the current level's initial state without restarting the executable. [V3]",
+    "atomic": [
+      "Entering a defined failure state shall stop normal puzzle input.",
+      "Entering a defined failure state shall display a styled failure screen.",
+      "The failure screen shall offer Retry.",
+      "The failure screen shall offer title navigation.",
+      "Retry shall reload the current level's initial state without restarting the executable."
+    ]
+  },
+  {
+    "requirement": "- Menus, HUD, controls, and result screens shall use a deliberate laboratory-themed visual style rather than default Godot control styling. [V1, V2, V3, A1]",
+    "atomic": [
+      "Menus shall use a deliberate laboratory-themed visual style rather than default Godot control styling.",
+      "The HUD shall use a deliberate laboratory-themed visual style rather than default Godot control styling.",
+      "Controls shall use a deliberate laboratory-themed visual style rather than default Godot control styling.",
+      "Result screens shall use a deliberate laboratory-themed visual style rather than default Godot control styling."
+    ]
+  },
+  {
+    "requirement": "- Every puzzle chamber shall present a visible, regular 2D tile grid whose walls, traversable floor, blocked cells, hazards, gates, interactive tiles, movable objects, energy core, player-controlled magnetic source, and exit can be distinguished at a glance. [M1]",
+    "atomic": [
+      "Every puzzle chamber shall present a visible, regular 2D tile grid.",
+      "Walls shall be distinguishable from other grid elements at a glance.",
+      "Traversable floor shall be distinguishable from other grid elements at a glance.",
+      "Blocked cells shall be distinguishable from other grid elements at a glance.",
+      "Hazards shall be distinguishable from other grid elements at a glance.",
+      "Gates shall be distinguishable from other grid elements at a glance.",
+      "Interactive tiles shall be distinguishable from other grid elements at a glance.",
+      "Movable objects shall be distinguishable from other grid elements at a glance.",
+      "The energy core shall be distinguishable from other grid elements at a glance.",
+      "The player-controlled magnetic source shall be distinguishable from other grid elements at a glance.",
+      "The exit shall be distinguishable from other grid elements at a glance."
+    ]
+  },
+  {
+    "requirement": "- Player or energy-core traversal shall occur only in whole-tile increments. No controllable game piece may move freely between arbitrary world positions. [M1]",
+    "atomic": [
+      "Player or energy-core traversal shall occur only in whole-tile increments.",
+      "No controllable game piece may move freely between arbitrary world positions."
+    ]
+  },
+  {
+    "requirement": "- A movement command shall attempt to move the player-controlled piece by exactly one orthogonally adjacent tile; diagonal traversal is not permitted. A move into a wall, closed gate, blocked cell, or otherwise occupied non-enterable tile shall not pass through that obstacle. [M1]",
+    "atomic": [
+      "A movement command shall attempt to move the player-controlled piece by exactly one orthogonally adjacent tile.",
+      "Diagonal traversal is not permitted.",
+      "A move into a wall shall not pass through the wall.",
+      "A move into a closed gate shall not pass through the gate.",
+      "A move into a blocked cell shall not pass through the blocked cell.",
+      "A move into an otherwise occupied non-enterable tile shall not pass through that tile."
+    ]
+  },
+  {
+    "requirement": "- Puzzle state shall advance in discrete turns. Magnetic reactions caused by a committed action shall resolve in a deterministic order before another player action is accepted, so identical states and inputs produce identical results.",
+    "atomic": [
+      "Puzzle state shall advance in discrete turns.",
+      "Magnetic reactions caused by a committed action shall resolve in a deterministic order.",
+      "Magnetic reactions caused by a committed action shall resolve before another player action is accepted.",
+      "Identical states and inputs shall produce identical results."
+    ]
+  },
+  {
+    "requirement": "- The move counter shall increment for each committed action that changes puzzle state, including successful grid movement and player-controlled polarity changes. Rejected inputs that leave the state unchanged shall not increment it.",
+    "atomic": [
+      "The move counter shall increment for each committed action that changes puzzle state.",
+      "The move counter shall increment for successful grid movement.",
+      "The move counter shall increment for player-controlled polarity changes.",
+      "Rejected inputs that leave the state unchanged shall not increment the move counter."
+    ]
+  },
+  {
+    "requirement": "- Movable objects shall remain aligned to grid cells and shall not overlap walls, closed gates, or other solid objects. Magnetic motion shall stop at the last legal cell when the next cell is blocked; objects shall never pass through blockers.",
+    "atomic": [
+      "Movable objects shall remain aligned to grid cells.",
+      "Movable objects shall not overlap walls.",
+      "Movable objects shall not overlap closed gates.",
+      "Movable objects shall not overlap other solid objects.",
+      "Magnetic motion shall stop at the last legal cell when the next cell is blocked.",
+      "Objects shall never pass through blockers."
+    ]
+  },
+  {
+    "requirement": "- The player-controlled magnetic source shall always have one of two polarity states, positive or negative. Each magnetic movable object that participates in attraction or repulsion shall likewise have an explicit positive or negative polarity. [M2, D3]",
+    "atomic": [
+      "The player-controlled magnetic source shall always have one of two polarity states.",
+      "The player-controlled magnetic source polarity states shall be positive and negative.",
+      "Each magnetic movable object that participates in attraction or repulsion shall have an explicit polarity.",
+      "Each magnetic movable object that participates in attraction or repulsion shall have a positive or negative polarity."
+    ]
+  },
+  {
+    "requirement": "- When the source interacts magnetically with an aligned object of the same polarity, the object shall move away from the source along the applicable grid axis, subject to collision and hazard rules. When it interacts with an aligned object of the opposite polarity, the object shall move toward the source along that axis, subject to the same rules. These two alignments shall produce visibly different object motion rather than cosmetic-only changes. [M2]",
+    "atomic": [
+      "When the source interacts magnetically with an aligned object of the same polarity, the object shall move away from the source along the applicable grid axis.",
+      "Same-polarity magnetic motion shall be subject to collision rules.",
+      "Same-polarity magnetic motion shall be subject to hazard rules.",
+      "When the source interacts magnetically with an aligned object of the opposite polarity, the object shall move toward the source along the applicable grid axis.",
+      "Opposite-polarity magnetic motion shall be subject to collision rules.",
+      "Opposite-polarity magnetic motion shall be subject to hazard rules.",
+      "Same-polarity and opposite-polarity alignments shall produce visibly different object motion.",
+      "Same-polarity and opposite-polarity alignments shall not produce cosmetic-only changes."
+    ]
+  },
+  {
+    "requirement": "- Magnetic interaction shall be capable of moving an object without conventional contact pushing. Direct physical pushing alone shall not substitute for attraction and repulsion. [M2]",
+    "atomic": [
+      "Magnetic interaction shall be capable of moving an object without conventional contact pushing.",
+      "Direct physical pushing alone shall not substitute for attraction and repulsion."
+    ]
+  },
+  {
+    "requirement": "- The player shall have a deliberate polarity-flip action that toggles the source between positive and negative. After a flip, the changed polarity shall govern the next magnetic interaction; an object that was repelled before the flip shall be attracted afterward when all other conditions are unchanged, and vice versa. [M3]",
+    "atomic": [
+      "The player shall have a deliberate polarity-flip action.",
+      "The polarity-flip action shall toggle the source between positive and negative.",
+      "After a flip, the changed polarity shall govern the next magnetic interaction.",
+      "When all other conditions are unchanged, an object that was repelled before the flip shall be attracted afterward.",
+      "When all other conditions are unchanged, an object that was attracted before the flip shall be repelled afterward."
+    ]
+  },
+  {
+    "requirement": "- If a level contains a polarity-swap switch, activating it shall invert the player's polarity and shall use the same state and feedback rules as the deliberate polarity flip. [M3]",
+    "atomic": [
+      "If a level contains a polarity-swap switch, activating it shall invert the player's polarity.",
+      "If a level contains a polarity-swap switch, activating it shall use the same state rules as the deliberate polarity flip.",
+      "If a level contains a polarity-swap switch, activating it shall use the same feedback rules as the deliberate polarity flip."
+    ]
+  },
+  {
+    "requirement": "- The current polarity of the player/source and every magnetic object shall be continuously visible through combined non-text indicators, such as distinct pole colors together with plus/minus marks, directional field graphics, or equivalent illustrated cues. Text may supplement but shall not be the only polarity indicator. [D3]",
+    "atomic": [
+      "The current polarity of the player/source shall be continuously visible through combined non-text indicators.",
+      "The current polarity of every magnetic object shall be continuously visible through combined non-text indicators.",
+      "Text may supplement polarity indicators.",
+      "Text shall not be the only polarity indicator."
+    ]
+  },
+  {
+    "requirement": "- A magnetic reaction shall visibly animate the affected object traveling from its old cell to its new cell. Attraction and repulsion shall be distinguishable with themed feedback such as field lines, trails, directional pulses, sparks, or polarity flashes. A polarity flip shall produce an immediate visible state-change effect. [A2]",
+    "atomic": [
+      "A magnetic reaction shall visibly animate the affected object traveling from its old cell to its new cell.",
+      "Attraction and repulsion shall be distinguishable with themed feedback.",
+      "A polarity flip shall produce an immediate visible state-change effect."
+    ]
+  },
+  {
+    "requirement": "- Where a move triggers multiple magnetic or environmental consequences, the complete cascade shall resolve and be shown before input resumes. The final board state shall reflect every legal consequence in the chain. [D2, A2]",
+    "atomic": [
+      "Where a move triggers multiple magnetic or environmental consequences, the complete cascade shall resolve before input resumes.",
+      "Where a move triggers multiple magnetic or environmental consequences, the complete cascade shall be shown before input resumes.",
+      "The final board state shall reflect every legal consequence in the chain."
+    ]
+  },
+  {
+    "requirement": "- At least one puzzle shall contain a pressure plate or equivalent placement switch whose state is controlled by a designated magnetic object occupying it. Placing the correct object on the control shall visibly activate it and open or otherwise unblock its linked gate. Removing the object, where the puzzle permits removal, shall visibly deactivate the control and return the linked gate to its closed state unless that level explicitly presents the control as latched. [M4]",
+    "atomic": [
+      "At least one puzzle shall contain a pressure plate or equivalent placement switch.",
+      "The pressure plate or equivalent placement switch state shall be controlled by a designated magnetic object occupying it.",
+      "Placing the correct object on the control shall visibly activate the control.",
+      "Placing the correct object on the control shall open or otherwise unblock its linked gate.",
+      "Where the puzzle permits removal, removing the object shall visibly deactivate the control unless that level explicitly presents the control as latched.",
+      "Where the puzzle permits removal, removing the object shall return the linked gate to its closed state unless that level explicitly presents the control as latched."
+    ]
+  },
+  {
+    "requirement": "- Open and closed gates shall have clearly different appearances and collision states. A closed gate shall block traversal and magnetic objects; an open gate shall expose a traversable path. Gate changes shall use a readable laboratory-themed animation such as sliding panels, illumination, or powered mechanisms. [M4, A2]",
+    "atomic": [
+      "Open and closed gates shall have clearly different appearances.",
+      "Open and closed gates shall have clearly different collision states.",
+      "A closed gate shall block traversal.",
+      "A closed gate shall block magnetic objects.",
+      "An open gate shall expose a traversable path.",
+      "Gate changes shall use a readable laboratory-themed animation."
+    ]
+  },
+  {
+    "requirement": "- Each exit shall be visually distinct from ordinary floor. A level shall be solved only when the energy core occupies the exit cell after all consequences of the current turn have resolved.",
+    "atomic": [
+      "Each exit shall be visually distinct from ordinary floor.",
+      "A level shall be solved only when the energy core occupies the exit cell.",
+      "A level shall be solved only after all consequences of the current turn have resolved."
+    ]
+  },
+  {
+    "requirement": "- Hazard cells shall be visually distinct before they are entered. If the energy core or another level-critical object is moved into a hazard, the attempt shall enter a clear failure state. Failure shall never leave the player trapped without Retry, Reset, or title navigation.",
+    "atomic": [
+      "Hazard cells shall be visually distinct before they are entered.",
+      "If the energy core is moved into a hazard, the attempt shall enter a clear failure state.",
+      "If another level-critical object is moved into a hazard, the attempt shall enter a clear failure state.",
+      "Failure shall never leave the player trapped without Retry, Reset, or title navigation."
+    ]
+  },
+  {
+    "requirement": "- Objects and controls shall provide immediate visual feedback when activated, deactivated, blocked, damaged, or destroyed, so the cause of success, failure, or a changed route is observable. [A2]",
+    "atomic": [
+      "Objects and controls shall provide immediate visual feedback when activated.",
+      "Objects and controls shall provide immediate visual feedback when deactivated.",
+      "Objects and controls shall provide immediate visual feedback when blocked.",
+      "Objects and controls shall provide immediate visual feedback when damaged.",
+      "Objects and controls shall provide immediate visual feedback when destroyed.",
+      "The cause of success shall be observable.",
+      "The cause of failure shall be observable.",
+      "The cause of a changed route shall be observable."
+    ]
+  },
+  {
+    "requirement": "- Before every committed state-changing action, the game shall retain enough state to restore the entire preceding puzzle state, including all piece positions and polarities, switch and gate states, hazard-relevant state, completion/failure state, and move count.",
+    "atomic": [
+      "Before every committed state-changing action, the game shall retain enough state to restore the entire preceding puzzle state.",
+      "The retained state shall include all piece positions.",
+      "The retained state shall include all piece polarities.",
+      "The retained state shall include switch states.",
+      "The retained state shall include gate states.",
+      "The retained state shall include hazard-relevant state.",
+      "The retained state shall include completion/failure state.",
+      "The retained state shall include move count."
+    ]
+  },
+  {
+    "requirement": "- Undo shall restore exactly the state before the most recent committed action and shall support repeated use back to the level's initial state. Undo shall not reload the executable or advance the level. [V3]",
+    "atomic": [
+      "Undo shall restore exactly the state before the most recent committed action.",
+      "Undo shall support repeated use back to the level's initial state.",
+      "Undo shall not reload the executable.",
+      "Undo shall not advance the level."
+    ]
+  },
+  {
+    "requirement": "- Reset shall restore the current level's authored initial state, clear its undo history, reset its move count, and dismiss any transient puzzle feedback. [V3]",
+    "atomic": [
+      "Reset shall restore the current level's authored initial state.",
+      "Reset shall clear the current level's undo history.",
+      "Reset shall reset the current level's move count.",
+      "Reset shall dismiss any transient puzzle feedback."
+    ]
+  },
+  {
+    "requirement": "- Retry from a failure screen shall produce the same board, polarity, gate, switch, object, and counter state as Reset.",
+    "atomic": [
+      "Retry from a failure screen shall produce the same board state as Reset.",
+      "Retry from a failure screen shall produce the same polarity state as Reset.",
+      "Retry from a failure screen shall produce the same gate state as Reset.",
+      "Retry from a failure screen shall produce the same switch state as Reset.",
+      "Retry from a failure screen shall produce the same object state as Reset.",
+      "Retry from a failure screen shall produce the same counter state as Reset."
+    ]
+  },
+  {
+    "requirement": "- The shipped game shall contain at least three distinct, selectable or sequentially accessible puzzle levels with materially different chamber layouts and authored visual details. They shall not be copies distinguished only by labels, primitive geometry, or palette swaps. [D1]",
+    "atomic": [
+      "The shipped game shall contain at least three distinct puzzle levels.",
+      "The puzzle levels shall be selectable or sequentially accessible.",
+      "The puzzle levels shall have materially different chamber layouts.",
+      "The puzzle levels shall have authored visual details.",
+      "The puzzle levels shall not be copies distinguished only by labels, primitive geometry, or palette swaps."
+    ]
+  },
+  {
+    "requirement": "- The introductory level shall teach a basic magnetic relationship through a solvable arrangement in which the player uses same-polarity repulsion to clear or reposition an object, or opposite-polarity attraction to place an object on a control.",
+    "atomic": [
+      "The introductory level shall teach a basic magnetic relationship.",
+      "The introductory level shall provide a solvable arrangement in which the player uses same-polarity repulsion to clear or reposition an object, or opposite-polarity attraction to place an object on a control."
+    ]
+  },
+  {
+    "requirement": "- A later level shall require the player to change polarity so that an interaction changes from attraction to repulsion or from repulsion to attraction, and shall combine that change with a gate, pressure plate, hazard, or constrained route. [M3, D1]",
+    "atomic": [
+      "A later level shall require the player to change polarity.",
+      "The polarity change in a later level shall change an interaction from attraction to repulsion or from repulsion to attraction.",
+      "A later level shall combine the polarity change with a gate, pressure plate, hazard, or constrained route."
+    ]
+  },
+  {
+    "requirement": "- At least one advanced level shall combine multiple objects or gates with hazards and require a genuine multi-step setup: an earlier positioning or polarity choice shall enable a later gate opening, safe route, pull, push, or chain reaction. The puzzle shall not be solvable by one action or by merely repeating a single obvious action along a corridor. [D2]",
+    "atomic": [
+      "At least one advanced level shall combine multiple objects or gates with hazards.",
+      "At least one advanced level shall require a genuine multi-step setup.",
+      "In at least one advanced level, an earlier positioning or polarity choice shall enable a later gate opening, safe route, pull, push, or chain reaction.",
+      "The advanced puzzle shall not be solvable by one action.",
+      "The advanced puzzle shall not be solvable by merely repeating a single obvious action along a corridor."
+    ]
+  },
+  {
+    "requirement": "- Across the level set, the playable content shall demonstrate push/repel, pull/attract, polarity swap, reactive gates or controls, hazard avoidance, and sequencing. Multiple mechanics shall be combined in later rooms rather than isolated in identical one-mechanic layouts. [D1]",
+    "atomic": [
+      "Across the level set, the playable content shall demonstrate push/repel.",
+      "Across the level set, the playable content shall demonstrate pull/attract.",
+      "Across the level set, the playable content shall demonstrate polarity swap.",
+      "Across the level set, the playable content shall demonstrate reactive gates or controls.",
+      "Across the level set, the playable content shall demonstrate hazard avoidance.",
+      "Across the level set, the playable content shall demonstrate sequencing.",
+      "Multiple mechanics shall be combined in later rooms.",
+      "Later rooms shall not isolate mechanics in identical one-mechanic layouts."
+    ]
+  },
+  {
+    "requirement": "- The title, chambers, floor grid, walls, magnetic pieces, energy core, gates, controls, hazards, exit, HUD, and result screens shall share a coherent clean-laboratory art direction, consistent scale, palette, iconography, and rendering style. [A1]",
+    "atomic": [
+      "The title, chambers, floor grid, walls, magnetic pieces, energy core, gates, controls, hazards, exit, HUD, and result screens shall share a coherent clean-laboratory art direction.",
+      "The title, chambers, floor grid, walls, magnetic pieces, energy core, gates, controls, hazards, exit, HUD, and result screens shall use a consistent scale.",
+      "The title, chambers, floor grid, walls, magnetic pieces, energy core, gates, controls, hazards, exit, HUD, and result screens shall use a consistent palette.",
+      "The title, chambers, floor grid, walls, magnetic pieces, energy core, gates, controls, hazards, exit, HUD, and result screens shall use consistent iconography.",
+      "The title, chambers, floor grid, walls, magnetic pieces, energy core, gates, controls, hazards, exit, HUD, and result screens shall use a consistent rendering style."
+    ]
+  },
+  {
+    "requirement": "- Primary game visuals shall use real authored sprites, textures, pixel art, or illustrations. Default Godot widgets, untextured geometry, solid-color rectangles, and programmatic primitive shapes shall not be the dominant representation of gameplay, content variants, or UI. [M1, M2, M3, M4, D1, D2, D3, V1, V2, V3, A1]",
+    "atomic": [
+      "Primary game visuals shall use real authored sprites, textures, pixel art, or illustrations.",
+      "Default Godot widgets shall not be the dominant representation of gameplay, content variants, or UI.",
+      "Untextured geometry shall not be the dominant representation of gameplay, content variants, or UI.",
+      "Solid-color rectangles shall not be the dominant representation of gameplay, content variants, or UI.",
+      "Programmatic primitive shapes shall not be the dominant representation of gameplay, content variants, or UI."
+    ]
+  },
+  {
+    "requirement": "- Different object categories and level variants shall use recognizable authored asset differences, not only text labels or color swaps. Polarity colors shall remain consistent throughout all screens and levels. [D1, D3, A1]",
+    "atomic": [
+      "Different object categories shall use recognizable authored asset differences.",
+      "Level variants shall use recognizable authored asset differences.",
+      "Recognizable authored asset differences shall not consist only of text labels or color swaps.",
+      "Polarity colors shall remain consistent throughout all screens and levels."
+    ]
+  },
+  {
+    "requirement": "- Movement, magnetic forces, polarity changes, control activation, gate motion, success, and failure shall have readable visual transitions rather than silently snapping between states. Effects shall remain aligned with the laboratory and magnet theme and shall not obscure the grid or final piece positions. [A2]",
+    "atomic": [
+      "Movement shall have readable visual transitions rather than silently snapping between states.",
+      "Magnetic forces shall have readable visual transitions rather than silently snapping between states.",
+      "Polarity changes shall have readable visual transitions rather than silently snapping between states.",
+      "Control activation shall have readable visual transitions rather than silently snapping between states.",
+      "Gate motion shall have readable visual transitions rather than silently snapping between states.",
+      "Success shall have readable visual transitions rather than silently snapping between states.",
+      "Failure shall have readable visual transitions rather than silently snapping between states.",
+      "Effects shall remain aligned with the laboratory and magnet theme.",
+      "Effects shall not obscure the grid.",
+      "Effects shall not obscure final piece positions."
+    ]
+  },
+  {
+    "requirement": "- Sound effects and music, if included, shall not be required to understand polarity, object motion, gate state, success, or failure; all essential information shall remain visually available.",
+    "atomic": [
+      "Sound effects and music, if included, shall not be required to understand polarity.",
+      "Sound effects and music, if included, shall not be required to understand object motion.",
+      "Sound effects and music, if included, shall not be required to understand gate state.",
+      "Sound effects and music, if included, shall not be required to understand success.",
+      "Sound effects and music, if included, shall not be required to understand failure.",
+      "All essential information shall remain visually available."
+    ]
+  },
+  {
+    "requirement": "- The implementation shall be a Godot 4 project located at `/workspace/game/` in its evaluation environment.",
+    "atomic": [
+      "The implementation shall be a Godot 4 project.",
+      "The project shall be located at `/workspace/game/` in its evaluation environment."
+    ]
+  },
+  {
+    "requirement": "- The project shall launch via `godot --headless --path /workspace/game --quit-after 5`, exit successfully, and produce no fatal errors. [BUILD]",
+    "atomic": [
+      "The project shall launch via `godot --headless --path /workspace/game --quit-after 5`.",
+      "The specified project launch shall exit successfully.",
+      "The specified project launch shall produce no fatal errors."
+    ]
+  },
+  {
+    "requirement": "- Input shall be ignored while a movement, cascade, gate transition, success transition, or failure transition is resolving, preventing two actions from corrupting or overlapping the turn state.",
+    "atomic": [
+      "Input shall be ignored while a movement is resolving.",
+      "Input shall be ignored while a cascade is resolving.",
+      "Input shall be ignored while a gate transition is resolving.",
+      "Input shall be ignored while a success transition is resolving.",
+      "Input shall be ignored while a failure transition is resolving.",
+      "Two actions shall not corrupt or overlap the turn state."
+    ]
+  },
+  {
+    "requirement": "- A level configuration that leaves a required destination occupied or a movable object blocked shall resolve predictably under the collision rules and shall never place two solid entities in one cell.",
+    "atomic": [
+      "A level configuration that leaves a required destination occupied shall resolve predictably under the collision rules.",
+      "A level configuration that leaves a movable object blocked shall resolve predictably under the collision rules.",
+      "A level configuration shall never place two solid entities in one cell."
+    ]
+  },
+  {
+    "requirement": "- **Launch and presentation:** The Godot 4 project passes the specified headless launch check. Normal visual startup presents a styled Puzzle Magnet Lab title screen with a Start control and authored magnetic/laboratory imagery. [BUILD, V1]",
+    "atomic": [
+      "The Godot 4 project passes the specified headless launch check.",
+      "Normal visual startup presents a styled Puzzle Magnet Lab title screen.",
+      "The title screen has a Start control.",
+      "The title screen has authored magnetic/laboratory imagery."
+    ]
+  },
+  {
+    "requirement": "- **Grid behavior:** In gameplay, the grid and obstacles are plainly visible; controlled motion occurs one orthogonal tile at a time; and walls, closed gates, and occupied cells prevent illegal traversal. [M1]",
+    "atomic": [
+      "In gameplay, the grid is plainly visible.",
+      "In gameplay, obstacles are plainly visible.",
+      "Controlled motion occurs one orthogonal tile at a time.",
+      "Walls prevent illegal traversal.",
+      "Closed gates prevent illegal traversal.",
+      "Occupied cells prevent illegal traversal."
+    ]
+  },
+  {
+    "requirement": "- **Magnetic rule:** From equivalent arrangements, matching poles visibly move a magnetic object away while opposite poles visibly move it toward the source, without requiring contact pushing. [M2]",
+    "atomic": [
+      "From equivalent arrangements, matching poles visibly move a magnetic object away from the source.",
+      "From equivalent arrangements, opposite poles visibly move a magnetic object toward the source.",
+      "Magnetic object movement shall not require contact pushing."
+    ]
+  },
+  {
+    "requirement": "- **Polarity control:** The player can visibly toggle polarity, and the next applicable interaction demonstrates the corresponding reversal between attraction and repulsion. Both player and object poles remain visually identifiable without relying on text alone. [M3, D3]",
+    "atomic": [
+      "The player can visibly toggle polarity.",
+      "The next applicable interaction demonstrates the corresponding reversal between attraction and repulsion.",
+      "Player poles remain visually identifiable without relying on text alone.",
+      "Object poles remain visually identifiable without relying on text alone."
+    ]
+  },
+  {
+    "requirement": "- **Reactive puzzle elements:** Placing the intended magnetic object on a pressure plate or switch visibly changes its linked gate from blocking to open, with corresponding collision and animation changes. [M4]",
+    "atomic": [
+      "Placing the intended magnetic object on a pressure plate or switch visibly changes its linked gate from blocking to open.",
+      "Placing the intended magnetic object on a pressure plate or switch changes the linked gate's collision state.",
+      "Placing the intended magnetic object on a pressure plate or switch produces a linked-gate animation change."
+    ]
+  },
+  {
+    "requirement": "- **Content depth:** At least three visually and spatially distinct levels are playable. Collectively they exercise push, pull, polarity change, gates or controls, hazards, and sequencing; at least one requires an early setup move to enable a later result. [D1, D2]",
+    "atomic": [
+      "At least three visually and spatially distinct levels are playable.",
+      "Collectively, the levels exercise push.",
+      "Collectively, the levels exercise pull.",
+      "Collectively, the levels exercise polarity change.",
+      "Collectively, the levels exercise gates or controls.",
+      "Collectively, the levels exercise hazards.",
+      "Collectively, the levels exercise sequencing.",
+      "At least one level requires an early setup move to enable a later result."
+    ]
+  },
+  {
+    "requirement": "- **HUD and recovery:** Gameplay always shows level identity, current move count, and objective. Undo visibly restores the complete prior state, Reset restores the initial state, and neither requires an executable restart. [V2, V3]",
+    "atomic": [
+      "Gameplay always shows level identity.",
+      "Gameplay always shows current move count.",
+      "Gameplay always shows an objective.",
+      "Undo visibly restores the complete prior state.",
+      "Reset restores the initial state.",
+      "Undo does not require an executable restart.",
+      "Reset does not require an executable restart."
+    ]
+  },
+  {
+    "requirement": "- **Outcomes:** Moving the energy core onto the exit produces a styled completion screen with valid onward navigation. Triggering a defined hazard failure produces a styled failure screen with Retry and title navigation, and Retry restores a playable initial state. [V3]",
+    "atomic": [
+      "Moving the energy core onto the exit produces a styled completion screen.",
+      "The completion screen has valid onward navigation.",
+      "Triggering a defined hazard failure produces a styled failure screen.",
+      "The failure screen has Retry.",
+      "The failure screen has title navigation.",
+      "Retry restores a playable initial state."
+    ]
+  },
+  {
+    "requirement": "- **Art direction:** Gameplay assets, level variants, UI, title, and result screens form one authored laboratory visual language and are not predominantly default controls, flat fills, labels, or programmatic primitives. [A1]",
+    "atomic": [
+      "Gameplay assets, level variants, UI, title, and result screens form one authored laboratory visual language.",
+      "Gameplay assets, level variants, UI, title, and result screens are not predominantly default controls.",
+      "Gameplay assets, level variants, UI, title, and result screens are not predominantly flat fills.",
+      "Gameplay assets, level variants, UI, title, and result screens are not predominantly labels.",
+      "Gameplay assets, level variants, UI, title, and result screens are not predominantly programmatic primitives."
+    ]
+  },
+  {
+    "requirement": "- **Interaction feedback:** At least magnetic movement, polarity flipping, gate transitions, success, and failure visibly animate or display themed effects that clearly communicate what changed. [A2]",
+    "atomic": [
+      "Magnetic movement visibly animates or displays themed effects that clearly communicate what changed.",
+      "Polarity flipping visibly animates or displays themed effects that clearly communicate what changed.",
+      "Gate transitions visibly animate or display themed effects that clearly communicate what changed.",
+      "Success visibly animates or displays themed effects that clearly communicate what changed.",
+      "Failure visibly animates or displays themed effects that clearly communicate what changed."
+    ]
+  }
+]

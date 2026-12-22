@@ -1,0 +1,253 @@
+audit_id,rater_label,rater_note
+D01-1,fully_covered,"""2D side-on cross-section showing the dungeon grid, rooms, corridors, monsters, traps, and invading heroes"""
+D01-2,missing,
+D01-3,fully_covered,"""At least two trap types with distinct mechanics"""
+D01-4,missing,dark-fantasy aesthetic stated but no roster cards
+D01-5,missing,
+D01-6,fully_covered,"""Looted from defeated heroes; possibly passive from Treasure Rooms"""
+D02-1,fully_covered,"""Grounded acceleration (running from standstill to max speed)."""
+D02-2,fully_covered,"BORDERLINE: ""player can influence trajectory while airborne within limits"" / ""height/distance influenced by current speed"" (takeoff-momentum preservation only implied by these two lines)"
+D02-3,fully_covered,"""Labs unlock sequentially upon completing the preceding lab's levels"""
+D02-4,missing,
+D02-5,missing,
+D02-6,missing,
+D03-1,missing,
+D03-2,fully_covered,"""When both sides have passed, the round ends immediately."""
+D03-3,fully_covered,"""The interface enforces the 25-card minimum and 3-copy maximum."" (saving not mentioned explicitly)"
+D03-4,fully_covered,"BORDERLINE: ""Total strength of all Unit cards on each side's rows is compared."" (row total for normal units only implicit)"
+D03-5,missing,
+D03-6,missing,only round/match transitions are animated
+D03-7,missing,25-card limit enforced but no live count
+D04-1,missing,only ambient tape hiss audio
+D04-2,missing,
+D04-3,fully_covered,"""reveals evidence nodes and connections through smooth multi-frame animations as anomalies are confirmed"""
+D04-4,missing,
+D04-5,missing,
+D04-6,missing,"nodes, connections and narrative covered but no investigation-progress increase"
+D04-7,violated,"BORDERLINE: ""dimly lit VHS archive room with flickering fluorescent lights"" (conflicts with single desk lamp; other room items absent)"
+D05-1,missing,
+D05-2,missing,
+D05-3,fully_covered,"""The player can sell creatures from the bench or board for in-match currency."""
+D05-4,missing,only says row affects behavior or targeting
+D05-5,fully_covered,"""The UI shall clearly communicate: shop offerings, currency, bench, board layout (front/back rows), creature stats/abilities, health"""
+D05-6,missing,BORDERLINE: only implied by remaining competitors proceeding to next round
+D06-1,fully_covered,"""Breaking the first phase reveals new case information and advances to a harder second phase."""
+D06-2,missing,
+D06-3,fully_covered,"""At least six evidence cards are collectible across all locations."""
+D06-4,missing,"illustration/icon required, no case-file frame"
+D06-5,missing,
+D06-6,fully_covered,"""The player must have a clear action to proceed from investigation to the debate phase."""
+D07-1,fully_covered,"""Momentum-based physics requiring speed management to perform tricks"" (non-constant speed implied by momentum/speed management)"
+D07-2,missing,
+D07-3,fully_covered,"""Momentum-based physics requiring speed management to perform tricks"""
+D07-4,missing,
+D07-5,missing,BORDERLINE: sessions exist but single-application-run not stated
+D07-6,missing,
+D07-7,missing,
+D08-1,fully_covered,"BORDERLINE: ""Show connection errors with dashed red lines and tooltip explanations"" (specific invalid cases not enumerated)"
+D08-2,missing,BORDERLINE: error-state wires described; never says invalid wires are not created
+D08-3,fully_covered,"""Efficiency metric: Gate count compared to target benchmark (passing does not require optimality)"""
+D08-4,missing,
+D08-5,missing,only invalid-placement feedback specified
+D08-6,missing,XOR not listed; rejection not stated
+D08-7,missing,only signal-flow animation
+D09-1,missing,
+D09-2,fully_covered,"""each with its own setting, narrative voice, central dilemma, and concealed truth"""
+D09-3,fully_covered,"""Routes must diverge meaningfully in narrative content and cannot be brief detours that quickly reconverge."""
+D09-4,missing,
+D09-5,fully_covered,"""Every new playthrough resets all persistent state; no carry-over between runs."""
+D09-6,fully_covered,"BORDERLINE: ""Visually grounded hotspots allow the player to inspect elements of each scene."" (no explicit distinct investigation state)"
+D10-1,missing,
+D10-2,fully_covered,"""All interactions provide immediate visual feedback (placement confirmation, invalid placement indication, etc.)."""
+D10-3,fully_covered,"""Order fulfillment feedback (success animation/effect when an order is completed)."""
+D10-4,missing,
+D10-5,fully_covered,"""Visual feedback for order status (timer urgency, fulfillment success)."""
+D10-6,missing,
+D11-1,missing,
+D11-2,fully_covered,"""5+ distinct endings based on player choices"""
+D11-3,missing,BORDERLINE: consequences shown after a 3-second delay; no interpretation options
+D11-4,missing,"BORDERLINE: endings based on player choices, reachability not stated"
+D11-5,violated,"BORDERLINE: ""Persistent choice tracking across playthroughs"" (choices carried across runs; NG+ resets only story progression)"
+D11-6,missing,BORDERLINE: choices affect ending eligibility but no interpretation choices
+D11-7,missing,BORDERLINE: only 3 text speed settings
+D11-8,missing,
+D12-1,missing,
+D12-2,missing,doc targets 1920x1080; 1280x720 legibility not stated
+D12-3,fully_covered,"""Final Wave → Victory/Defeat screen → Return to Stage Select."""
+D12-4,violated,"""Target Resolution: 1920×1080, with scalable windowed/fullscreen support."""
+D12-5,missing,
+D12-6,fully_covered,"""Rapid-fire projectiles that only target flying enemies."""
+D12-7,fully_covered,"""Completed stages show a victory marker."""
+D12-8,violated,"""The player manages a single resource called Supply"" (also Reactor Core/Buildable terms)"
+D13-1,missing,BORDERLINE: transitions near-instant; no blind-transition animation
+D13-2,fully_covered,"""Players may purchase modifications that alter the run deck between blinds"""
+D13-3,fully_covered,"""All modifiers are applied in a visible, sequential scoring animation"""
+D13-4,missing,
+D13-5,fully_covered,"""Jokers and run upgrades persist for the remainder of the run"""
+D13-6,missing,BORDERLINE: offers have an icon but not distinct/authored
+D13-7,violated,"BORDERLINE: ""Engine is not mandated"" / ""Suitable options include Godot 4, Unity, or GameMaker."""
+D13-8,missing,
+D14-1,fully_covered,"""objective tracker (top-left)"""
+D14-2,missing,
+D14-3,missing,"BORDERLINE: explosions listed as particle effect, not tied to destruction"
+D14-4,missing,
+D14-5,violated,"""Engine: Unity (URP)"""
+D14-6,fully_covered,"""Light Vehicles (3): Scout buggy, APC, mobile artillery"""
+D14-7,fully_covered,"""A minimum of 4 boss encounters shall be included, each with multiple phases"""
+D15-1,violated,"BORDERLINE: ""Players can grab, push, pull, stack, and rotate objects via mouse/touch or keyboard controls."" (no designated ball; balls are pushable objects)"
+D15-2,missing,
+D15-3,missing,
+D15-4,missing,BORDERLINE: later levels combine mechanics; chain reactions not tied to later levels
+D15-5,fully_covered,"""50 levels across 5 themed worlds (e.g., Workshop, Laboratory, Jungle Ruins)."""
+D15-6,missing,"BORDERLINE: objects obey physics, but no designated ball and player pushes objects directly"
+D15-7,missing,"several object types, no function-communicating visual identities"
+D15-8,fully_covered,"""Level Select: World map with locked/unlocked levels and star ratings."""
+D16-1,missing,"BORDERLINE: K/M/B formatting defined, reaching such values not stated"
+D16-2,missing,only conveyor payloads and fades
+D16-3,missing,
+D16-4,fully_covered,"""Idle Factory Planet is a single-player, tile-based idle factory game built in Godot 4."""
+D16-5,fully_covered,"""Title Screen → [Play + fade] → Planet 1 (active gameplay)"" / ""[Ore = 0 → Prestige + fade] → Planet 2 (active gameplay)"""
+D16-6,missing,"deduction and Purchased state stated, no completion animation"
+D17-1,missing,"item decay described, visibility/naming not stated"
+D17-2,fully_covered,"""Every action has a visual and audio response."""
+D17-3,fully_covered,"BORDERLINE: ""A visual distortion effect (screen warp, chromatic aberration) and a short audio cue accompany each jump."" (doc also says era selection instantly warps)"
+D17-4,missing,"player/NPC sprites and themed UI, but no distinct time-device sprite"
+D17-5,missing,BORDERLINE: only some items decay; stable item class not stated
+D17-6,fully_covered,"BORDERLINE: ""No crashes or softlocks."""
+D17-7,missing,
+D17-8,fully_covered,"BORDERLINE: ""Changes made in the past propagate to the future (e.g., planting a seed in the Past grows a tree in the Present"""
+D18-1,missing,
+D18-2,missing,photo only on owned-animal detail card
+D18-3,violated,"BORDERLINE: ""Wild Seasons: Zoo Tycoon"" (different product name; no title screen described)"
+D18-4,missing,BORDERLINE: market lists available species; entry contents unspecified
+D18-5,fully_covered,"""The game launches with a minimum of 60 animal species"" (market is a rotating list)"
+D18-6,fully_covered,"""Terrain modification costs money"""
+D18-7,violated,"BORDERLINE: ""3D isometric primary camera with free rotation and zoom."" / ""free-form for paths, terrain, and water."""
+D18-8,missing,
+D19-1,missing,
+D19-2,fully_covered,"""Player progress, scores, stars, settings, and purchases stored locally."""
+D19-3,violated,"BORDERLINE: ""Two or more notes of the same type that must be hit simultaneously across lanes."""
+D19-4,missing,BORDERLINE: score adds 300/100/50 points; no +1 hit counter
+D19-5,missing,
+D19-6,fully_covered,"BORDERLINE: ""UI: sleek, modern, with thin fonts (e.g., Montserrat), semi-transparent panels, and gold accents for premium elements."""
+D19-7,missing,
+D19-8,fully_covered,"""the primary design is touch-first"""
+D20-1,violated,"BORDERLINE: ""No dragging between cells"" (tap/click placement replaces drag; cost deduction itself is stated)"
+D20-2,violated,"BORDERLINE: ""Lose condition: a pest reaches the shed and the player has zero lives remaining (starting lives = 5 per level)."""
+D20-3,missing,
+D20-4,fully_covered,"""9 cells per lane"""
+D20-5,missing,
+D20-6,fully_covered,"""Local save file (JSON) storing progress, stars, upgrades, settings."""
+D20-7,missing,
+D20-8,fully_covered,"""Some pest types have special abilities (speeding up, flying over low plants, etc.)."""
+D21-1,missing,
+D21-2,fully_covered,"""World map with 4 regions (Forest, Canyon, Ruins"" / ""3-5 stages per region"""
+D21-3,violated,"""Unity engine (2022.3+)"""
+D21-4,missing,
+D21-5,fully_covered,"""Vulnerability windows signaled by glowing visual indicators"""
+D21-6,fully_covered,"""Directional aiming with trajectory prediction line"""
+D21-7,violated,"""Unity engine (2022.3+)"""
+D21-8,missing,dodgeable projectiles but no player health
+D22-1,missing,
+D22-2,fully_covered,"BORDERLINE: ""Once the ghost is identified, the hunt phase is triggered (either automatically or by player confirmation)"""
+D22-3,missing,"protective zone, but not a visibly marked area"
+D22-4,fully_covered,"""Repels or briefly stuns the ghost"" (visible light not stated)"
+D22-5,missing,
+D22-6,fully_covered,"""All four locations must be designed and built as distinct areas"""
+D23-1,missing,obstacle contact kills; floor/ceiling not mentioned
+D23-2,violated,"""Press-and-hold = continuous upward movement"""
+D23-3,violated,"""Press-and-hold = continuous upward movement"" / ""No auto-fire/tapping mechanics (must hold button)"""
+D23-4,missing,
+D23-5,fully_covered,"""Gravity simulation with 3 difficulty tiers (Easy/Medium/Hard)"""
+D23-6,fully_covered,"BORDERLINE: ""Gravity simulation with 3 difficulty tiers (Easy/Medium/Hard)"" / ""Release = natural downward momentum"""
+D23-7,missing,instant death on contact; once-per-run not stated
+D23-8,fully_covered,"""Local high score storage with name entry"""
+D24-1,violated,"""There is no timer on deliveries."""
+D24-2,missing,"BORDERLINE: islands/buoys exist, route-choice consequence not stated"
+D24-3,fully_covered,"""Bumping into a dock, buoy, or island gently bounces the boat back with no cargo loss."""
+D24-4,fully_covered,"BORDERLINE: ""Boats, NPCs, docks, and cargo are individually illustrated sprites"" (cargo/payout table differs per destination)"
+D24-5,missing,
+D24-6,fully_covered,"BORDERLINE: ""idle animations (gentle bobbing, water ripples)"" / ""short (1.5-second) loading/unloading animation"""
+D24-7,fully_covered,"""Deliver cargo, receive payment and reputation."""
+D24-8,missing,
+D25-1,missing,
+D25-2,violated,"BORDERLINE: ""Visual distortion: Warps, hides, or scrambles the rhythm track display for a short duration."""
+D25-3,missing,Godot 4 stated; path and headless command absent
+D25-4,fully_covered,"""Projectiles/melee strikes damage front-line enemies"" / ""Squad takes reduced damage for a duration; may deflect ranged attacks"""
+D25-5,missing,no mission selection screen
+D25-6,fully_covered,"""every tactical order is executed through a four-beat rhythm pattern"""
+D25-7,fully_covered,"""Each command has a unique four-beat pattern"""
+D25-8,fully_covered,"BORDERLINE: ""Forces player to use Charge or wait for openings"""
+D26-1,fully_covered,"""Enemy behaviors include mandatory 0.5-second visual warnings before attacks"""
+D26-2,missing,
+D26-3,missing,
+D26-4,fully_covered,"BORDERLINE: ""Additional projectiles (spread shot, homing missiles)"" / ""Chaining attacks (electric arcs between enemies)"""
+D26-5,fully_covered,"BORDERLINE: ""Phase 1: Basic drones (direct pursuit) and static turrets"""
+D26-6,missing,
+D27-1,fully_covered,"""Boss battles feature unique attack patterns and award premium components"""
+D27-2,missing,
+D27-3,missing,shield on HUD; no wave/stage progress
+D27-4,fully_covered,"""Continuous upward screen scrolling at fixed speed"" / ""Layered parallax backgrounds (stellar/nebula elements)"""
+D27-5,missing,only core hitbox visibility stated
+D27-6,fully_covered,"BORDERLINE: ""Sub-weapons and wingmen add visible fire effects based on equipped loadout"""
+D28-1,fully_covered,"BORDERLINE: ""All aircraft types and airports require visually distinct artwork."""
+D28-2,fully_covered,"""crosswinds can temporarily close indicated runways"""
+D28-3,missing,
+D28-4,missing,
+D28-5,missing,"visible on-screen warning, not identifying/pulsing"
+D28-6,fully_covered,"""Commercial jets | Distinct speed and handling"""
+D29-1,violated,"BORDERLINE: ""The player distributes their shift earnings across these categories. Partial payment is allowed."""
+D29-2,missing,
+D29-3,fully_covered,"""Rules and documents grow more complex each day."""
+D29-4,missing,BORDERLINE: costs exist but partial payment allowed
+D29-5,fully_covered,"BORDERLINE: ""An accessible in-game manual updated each day with the current entry regulations."""
+D29-6,missing,
+D29-7,fully_covered,"""character portraits for travelers and family"""
+D29-8,missing,
+D30-1,fully_covered,"""Partial runs from lethal hazards do not create recordings"""
+D30-2,missing,"BORDERLINE: both screens listed, flow between them not stated"
+D30-3,missing,BORDERLINE: full reset restores level state; player respawn not explicit
+D30-4,fully_covered,"""Completion screen showing loops used, exit time, rating"""
+D30-5,missing,
+D30-6,fully_covered,"BORDERLINE: ""30-second timeline with ghost replay markers"""
+D30-7,missing,
+D31-1,fully_covered,"BORDERLINE: ""Use active and passive sonar to locate obscured wrecks, caves, minerals, coral, and creatures."""
+D31-2,fully_covered,"""Navy-to-black, very low visibility"""
+D31-3,missing,
+D31-4,missing,
+D31-5,fully_covered,"""Increases oxygen capacity per dive"""
+D31-6,missing,no cave air pocket or cave rare minerals
+D32-1,missing,golden-age aesthetic stated for ships only; no warm tones
+D32-2,fully_covered,"""Return to title/menu"""
+D32-3,fully_covered,"""Scenario-specific fleet composition and objective configurations"""
+D32-4,missing,BORDERLINE: wind indicator animates; announcement timing not stated
+D32-5,fully_covered,"""Enemy reaches its victory point target"""
+D32-6,missing,
+D33-1,missing,"deadlines exist, expiry consequence not stated"
+D33-2,missing,
+D33-3,fully_covered,"""Finite resource pool with explicit costs for agent backup and mission execution"""
+D33-4,missing,BORDERLINE: concurrent operations; independent resolution not stated
+D33-5,fully_covered,"""Branching narrative with consequence-based decision system (short-term and long-term impacts)"""
+D33-6,fully_covered,"BORDERLINE: ""explicit costs for agent backup"" (display only implied by explicit)"
+D34-1,missing,
+D34-2,fully_covered,"BORDERLINE: ""blend of hand-drawn illustration and pixel art, cohesive and distinctly noir."" / ""muted colors"" (general style; notebook listed as UI asset)"
+D34-3,missing,
+D34-4,missing,
+D34-5,violated,"""They select a suspect and optionally specify motive/means."""
+D34-6,missing,BORDERLINE: accusation is suspect plus optional motive/means; no time
+D34-7,fully_covered,"BORDERLINE: ""cohesive and distinctly noir"" / ""UI elements (text box, buttons, icons, notebook)."""
+D34-8,missing,BORDERLINE: notebook lists discoveries; preservation not stated
+D35-1,fully_covered,"""Each of the four tiers must have a visibly distinct authored environment and obstacle art set."""
+D35-2,fully_covered,"""Right Arrow | Apply throttle (rear wheel drive)"""
+D35-3,fully_covered,"BORDERLINE: ""Title Screen — entry point; provides access to Level Select."" (Play/Level Select controls not named)"
+D35-4,missing,"best results and requirements shown, not total medals"
+D35-5,fully_covered,"""Consistent grungy industrial art direction across the entire game."""
+D35-6,fully_covered,"BORDERLINE: ""Motorcycle pitch and rotational dynamics"""
+D36-1,missing,"damage applied, no animated depletion/impact feedback"
+D36-2,fully_covered,"""All damage from that projectile is negated."""
+D36-3,missing,BORDERLINE: only distinct visual identity stated
+D36-4,missing,"BORDERLINE: only standard vs power projectile, not three attack types"
+D36-5,fully_covered,"""Higher accuracy awards more charge per note."" / ""Higher combo amplifies charge gain."""
+D36-6,fully_covered,"BORDERLINE: ""A round ends when one fighter's health reaches zero."" (winner declaration implicit)"
+D36-7,missing,
+D36-8,violated,"""the player must defeat all four in sequence."""
